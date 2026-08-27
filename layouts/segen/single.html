@@ -1,21 +1,15 @@
 {{- /*
   Lebensfest — Taufe, Konfi, Trauung, Abschied, Seelsorge, Rituale.
 
-  Aufbau nach dem bisherigen Auftritt: farbiger Kopf in der Farbe des
-  Lebensfests, darunter Abschnitte mit zweispaltigem Kopf (links Titel,
-  rechts Einleitung), Karten im Raster, ein dunkler Hinweiskasten und
-  unten die Verweise auf die anderen Lebensfeste.
+  Der Kopf steht fest: farbiger Banner in der Farbe des Lebensfests, große
+  Überschrift, Anriss. Alles darunter entsteht aus Bausteinen, die im CMS
+  gewählt und sortiert werden — Karten, Text, Hinweiskasten, Personen,
+  Termine, Bild. Jeder Baustein rendert in partials/baustein.html.
 
-  Die Farbe kommt aus "farbwelt" im Frontmatter und steht als --c-this
-  am Artikel — alle Module greifen darauf zu.
+  Die Verweise auf die anderen Lebensfeste stehen immer am Schluss; sie
+  halten die sechs Seiten zusammen und müssen nicht gepflegt werden.
 
-  Gepflegt wird im CMS:
-    kachelTitel      Überschrift im Kopf, Sternchen für den kursiven Teil
-    lead             Anriss unter der Überschrift
-    wege[]           die Karten: kicker, titel, text, ziel
-    hinweisTitel     der dunkle Kasten
-    ansprechpersonen Namen aus personen.yaml
-    Fließtext        alles Weitere
+  Die Farbe kommt aus "farbwelt" und steht als --c-this am Artikel.
 */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
@@ -40,96 +34,15 @@
     </div>
   </section>
 
-  {{- /* Die Wege: als Karten im Raster */ -}}
-  {{ with .Params.wege }}
-    <section class="kasu-section">
-      <div class="container-x">
-        <div class="kasu-section-head">
-          <div>
-            <div class="kasu-section-label">{{ $.Params.wegeLabel | default "Unsere Formate" }}</div>
-            <h2 class="kasu-section-title">{{ ($.Params.wegeTitel | default "Wie wir feiern.") | markdownify }}</h2>
-          </div>
-          {{- with $.Params.wegeIntro }}
-            <p class="kasu-section-intro">{{ . }}</p>
-          {{- end }}
-        </div>
-
-        <div class="kasu-highlights">
-          {{- range $i, $w := . }}
-            {{- if $w.ziel }}
-              <a class="kasu-hl" href="{{ $w.ziel }}">
-                <div class="kasu-hl-num">{{ $w.kicker | default (printf "%02d" (add $i 1)) }}</div>
-                <h3 class="kasu-hl-title">{{ $w.titel | markdownify }}</h3>
-                <p class="kasu-hl-text">{{ $w.text }}</p>
-                <span class="kasu-hl-link">{{ $w.zielText | default "Mehr dazu" }}
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </span>
-              </a>
-            {{- else }}
-              <div class="kasu-hl">
-                <div class="kasu-hl-num">{{ $w.kicker | default (printf "%02d" (add $i 1)) }}</div>
-                <h3 class="kasu-hl-title">{{ $w.titel | markdownify }}</h3>
-                <p class="kasu-hl-text">{{ $w.text }}</p>
-              </div>
-            {{- end }}
-          {{- end }}
-        </div>
-      </div>
-    </section>
+  {{- /* Die Bausteine, in der Reihenfolge, in der sie gepflegt sind */ -}}
+  {{ range .Params.bausteine }}
+    {{ partial "baustein.html" (dict "b" . "seite" $) }}
   {{ end }}
 
-  {{- /* Fließtext — alles, was nicht in die Module passt */ -}}
+  {{- /* Fließtext aus dem Textfeld — für alles, was keinen Baustein braucht */ -}}
   {{ with .Content }}
     <section class="kasu-section">
       <div class="container-x kasu-body">{{ . }}</div>
-    </section>
-  {{ end }}
-
-  {{- /* Hinweiskasten: ein Angebot, das aus der Seite herausführt */ -}}
-  {{ if .Params.hinweisTitel }}
-    <section class="kasu-section alt">
-      <div class="container-x">
-        <div class="kasu-resource">
-          <div>
-            <h3 class="kasu-resource-title">{{ .Params.hinweisTitel | markdownify }}</h3>
-            {{- with .Params.hinweisText }}<p class="kasu-resource-text">{{ . }}</p>{{ end }}
-          </div>
-          {{- with .Params.hinweisZiel }}
-            <a class="kasu-resource-cta" href="{{ . }}"{{ if hasPrefix . "http" }} rel="noopener"{{ end }}>
-              {{ $.Params.hinweisZielText | default "Mehr erfahren" }}
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-          {{- end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-  {{- /* Ansprechpersonen */ -}}
-  {{ with .Params.ansprechpersonen }}
-    <section class="kasu-section">
-      <div class="container-x">
-        <div class="kasu-section-head">
-          <div>
-            <div class="kasu-section-label">Ansprechpersonen</div>
-            <h2 class="kasu-section-title">{{ ($.Params.personenTitel | default "Wer euch begleitet.") | markdownify }}</h2>
-          </div>
-        </div>
-        <div class="kasu-contact-grid">
-          {{- range $name := . }}
-            {{- $p := "" }}
-            {{- range hugo.Data.personen }}{{ if eq .name $name }}{{ $p = . }}{{ end }}{{ end }}
-            {{- with $p }}
-              <div class="kasu-contact-card">
-                <div class="kasu-contact-role">{{ .rolle }}</div>
-                <div class="kasu-contact-name">{{ .name }}</div>
-                {{- with .telefon }}<span class="kasu-contact-tel">{{ . }}</span>{{ end }}
-                {{- with .email }}<a class="kasu-contact-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-              </div>
-            {{- end }}
-          {{- end }}
-        </div>
-      </div>
     </section>
   {{ end }}
 

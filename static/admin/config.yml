@@ -372,84 +372,156 @@ collections:
     required: false
     hint: Zwei bis drei Sätze, groß unter der Überschrift. Leer = der Text der Kachel wird genommen.
 
-  - name: wegeLabel
-    label: 'Abschnitt Wege: kleine Zeile darüber'
-    widget: string
-    required: false
-    default: Unsere Formate
-  - name: wegeTitel
-    label: 'Abschnitt Wege: Überschrift'
-    widget: string
-    required: false
-    hint: 'Kursiver Teil mit Sternchen: Drei Wege, *Ja* zu sagen.'
-  - name: wegeIntro
-    label: 'Abschnitt Wege: Einleitung'
-    widget: text
-    required: false
-    hint: Steht rechts neben der Überschrift.
-  - name: wege
-    label: Die Wege
-    label_singular: Weg
+  - name: bausteine
+    label: Bausteine der Seite
+    label_singular: Baustein
     widget: list
     required: false
-    hint: Erscheinen als Karten nebeneinander. Ohne Eintrag entfällt der ganze Abschnitt.
-    fields:
-    - name: kicker
-      label: Kleine Zeile
-      widget: string
-      required: false
-      hint: Ort oder Stichwort, z. B. „Wesselburen“ oder „Phase 01“.
-    - name: titel
-      label: Überschrift
-      widget: string
-      hint: 'Kursiver Teil mit Sternchen: St. *Bartholomäus*'
+    types:
+
+    - name: karten
+      label: Karten nebeneinander
+      summary: 'Karten: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: karten}
+      - name: label
+        label: Kleine Zeile über der Überschrift
+        widget: string
+        required: false
+        hint: Z. B. „Unsere Formate“.
+      - name: titel
+        label: Überschrift
+        widget: string
+        required: false
+        hint: 'Kursiver Teil mit Sternchen: Drei Wege, *Ja* zu sagen.'
+      - name: intro
+        label: Einleitung
+        widget: text
+        required: false
+        hint: Steht rechts neben der Überschrift.
+      - name: karten
+        label: Die Karten
+        label_singular: Karte
+        widget: list
+        fields:
+        - name: kicker
+          label: Kleine Zeile
+          widget: string
+          required: false
+          hint: Ort oder Stichwort, z. B. „Wesselburen“ oder „Phase 01“.
+        - name: titel
+          label: Überschrift
+          widget: string
+          hint: 'Kursiver Teil mit Sternchen: St. *Bartholomäus*'
+        - {name: text, label: Text, widget: text, required: false}
+        - name: ziel
+          label: Verweis
+          widget: string
+          required: false
+          hint: Adresse einer Seite. Leer = die Karte ist kein Verweis.
+        - {name: zielText, label: Beschriftung des Verweises, widget: string, required: false}
+
     - name: text
       label: Text
-      widget: text
-    - name: ziel
-      label: Verweis
-      widget: string
-      required: false
-      hint: Adresse einer anderen Seite. Leer = die Karte ist kein Verweis.
-    - name: zielText
-      label: Beschriftung des Verweises
-      widget: string
-      required: false
+      summary: 'Text: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: text}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - name: titel
+        label: Überschrift
+        widget: string
+        required: false
+        hint: 'Kursiver Teil mit Sternchen. Leer = nur Text, ohne Überschrift.'
+      - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: text
+        label: Text
+        widget: markdown
+        hint: Häufige Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“.
+      - name: hellerGrund
+        label: Auf hellerem Grund
+        widget: boolean
+        required: false
+        default: false
+        hint: Hebt den Abschnitt vom Rest ab.
 
-  - name: hinweisTitel
-    label: 'Hinweiskasten: Überschrift'
-    widget: string
-    required: false
-    hint: Dunkler Kasten mit einem Angebot. Ohne Überschrift entfällt er.
-  - name: hinweisText
-    label: 'Hinweiskasten: Text'
-    widget: text
-    required: false
-  - name: hinweisZiel
-    label: 'Hinweiskasten: Verweis'
-    widget: string
-    required: false
-    hint: Vollständige Adresse oder Seitenpfad. Leer = kein Knopf.
-  - name: hinweisZielText
-    label: 'Hinweiskasten: Beschriftung des Knopfes'
-    widget: string
-    required: false
+    - name: hinweis
+      label: Hinweiskasten (dunkel)
+      summary: 'Hinweis: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: hinweis}
+      - name: titel
+        label: Überschrift
+        widget: string
+        hint: 'Kursiver Teil mit Sternchen: Welcher *Taufspruch* passt?'
+      - {name: text, label: Text, widget: text, required: false}
+      - name: ziel
+        label: Verweis
+        widget: string
+        required: false
+        hint: Vollständige Adresse oder Seitenpfad. Leer = kein Knopf.
+      - {name: zielText, label: Beschriftung des Knopfes, widget: string, required: false}
 
-  - name: personenTitel
-    label: 'Ansprechpersonen: Überschrift'
-    widget: string
-    required: false
-    hint: 'Kursiver Teil mit Sternchen: Wer euch *begleitet*.'
-  - name: ansprechpersonen
-    label: Ansprechpersonen
-    label_singular: Person
-    widget: list
-    required: false
-    field:
-      name: name
-      label: Name
-      widget: string
-      hint: Genau wie in der Liste der Menschen geschrieben.
+    - name: personen
+      label: Ansprechpersonen
+      summary: 'Personen: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: personen}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - name: titel
+        label: Überschrift
+        widget: string
+        required: false
+        hint: 'Kursiver Teil mit Sternchen: Wer euch *begleitet*.'
+      - name: personen
+        label: Wer
+        label_singular: Person
+        widget: list
+        field:
+          name: name
+          label: Name
+          widget: string
+          hint: Genau wie in der Liste der Menschen geschrieben.
+
+    - name: termine
+      label: Termine aus ChurchDesk
+      summary: 'Termine: {{fields.kategorie}}'
+      fields:
+      - {name: typ, widget: hidden, default: termine}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: titel, label: Überschrift, widget: string, required: false}
+      - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: kategorie
+        label: Kategorie aus ChurchDesk
+        widget: string
+        required: false
+        hint: Leer = alle Termine.
+      - name: gemeinde
+        label: Nur aus einer Gemeinde
+        widget: select
+        required: false
+        options:
+        - {label: Alle Gemeinden, value: ''}
+        - {label: Wesselburen, value: wessel}
+        - {label: Neuenkirchen, value: neuen}
+      - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20}
+
+    - name: bild
+      label: Bild
+      summary: 'Bild: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: bild}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: titel, label: Überschrift, widget: string, required: false}
+      - {name: bild, label: Bild, widget: image}
+      - name: credit
+        label: Bildnachweis
+        widget: string
+        required: false
+        hint: Wer hat das Foto gemacht? Erscheint klein darunter.
+      - name: alt
+        label: Bildbeschreibung (für Screenreader)
+        widget: string
+        required: false
 
   - name: body
     label: Text

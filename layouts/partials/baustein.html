@@ -1,0 +1,171 @@
+{{- /*
+  Ein Baustein einer Seite.
+
+  Seiten entstehen aus einer Liste von Bausteinen, die im CMS gewählt und
+  sortiert werden. Jeder Baustein kennt seine eigene Gestalt; die Farbe der
+  Seite steht als --c-this am umgebenden Artikel.
+
+  Aufruf:  {{ partial "baustein.html" (dict "b" $baustein "seite" .) }}
+
+  Wer einen neuen Baustein ergänzt, braucht zwei Stellen:
+    1. hier einen Zweig
+    2. in static/admin/config.yml einen Typ in der Liste "bausteine"
+  Sonst lässt er sich nicht pflegen.
+*/ -}}
+
+{{- $b := .b -}}
+{{- $seite := .seite -}}
+{{- $art := $b.typ | default "text" -}}
+
+{{- if eq $art "karten" -}}
+  {{- /* Karten nebeneinander — die Formate, die Orte, die Phasen */ -}}
+  <section class="kasu-section">
+    <div class="container-x">
+      {{- if or $b.titel $b.label }}
+        <div class="kasu-section-head">
+          <div>
+            {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
+            {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+          </div>
+          {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+        </div>
+      {{- end }}
+
+      {{- with $b.karten }}
+        <div class="kasu-highlights">
+          {{- range $i, $k := . }}
+            {{- $num := $k.kicker | default (printf "%02d" (add $i 1)) -}}
+            {{- if $k.ziel }}
+              <a class="kasu-hl" href="{{ $k.ziel }}"{{ if hasPrefix $k.ziel "http" }} rel="noopener"{{ end }}>
+                <div class="kasu-hl-num">{{ $num }}</div>
+                <h3 class="kasu-hl-title">{{ $k.titel | markdownify }}</h3>
+                {{- with $k.text }}<p class="kasu-hl-text">{{ . }}</p>{{ end }}
+                <span class="kasu-hl-link">{{ $k.zielText | default "Mehr dazu" }}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </a>
+            {{- else }}
+              <div class="kasu-hl">
+                <div class="kasu-hl-num">{{ $num }}</div>
+                <h3 class="kasu-hl-title">{{ $k.titel | markdownify }}</h3>
+                {{- with $k.text }}<p class="kasu-hl-text">{{ . }}</p>{{ end }}
+              </div>
+            {{- end }}
+          {{- end }}
+        </div>
+      {{- end }}
+    </div>
+  </section>
+
+{{- else if eq $art "text" -}}
+  {{- /* Fließtext — Absätze, Zwischenüberschriften, häufige Fragen */ -}}
+  <section class="kasu-section{{ if $b.hellerGrund }} alt{{ end }}">
+    <div class="container-x">
+      {{- if or $b.titel $b.label }}
+        <div class="kasu-section-head">
+          <div>
+            {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
+            {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+          </div>
+          {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+        </div>
+      {{- end }}
+      {{- with $b.text }}<div class="kasu-body">{{ . | markdownify }}</div>{{ end }}
+    </div>
+  </section>
+
+{{- else if eq $art "hinweis" -}}
+  {{- /* Dunkler Kasten mit einem Angebot, das aus der Seite herausführt */ -}}
+  <section class="kasu-section alt">
+    <div class="container-x">
+      <div class="kasu-resource">
+        <div>
+          {{- with $b.titel }}<h3 class="kasu-resource-title">{{ . | markdownify }}</h3>{{ end }}
+          {{- with $b.text }}<p class="kasu-resource-text">{{ . }}</p>{{ end }}
+        </div>
+        {{- with $b.ziel }}
+          <a class="kasu-resource-cta" href="{{ . }}"{{ if hasPrefix . "http" }} rel="noopener"{{ end }}>
+            {{ $b.zielText | default "Mehr erfahren" }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+{{- else if eq $art "personen" -}}
+  {{- /* Ansprechpersonen aus der Liste der Menschen */ -}}
+  {{- $gefunden := slice -}}
+  {{- range $name := $b.personen -}}
+    {{- range hugo.Data.personen -}}
+      {{- if eq .name $name }}{{ $gefunden = $gefunden | append . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $gefunden }}
+    <section class="kasu-section">
+      <div class="container-x">
+        {{- if or $b.titel $b.label }}
+          <div class="kasu-section-head">
+            <div>
+              <div class="kasu-section-label">{{ $b.label | default "Ansprechpersonen" }}</div>
+              {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+            </div>
+          </div>
+        {{- end }}
+        <div class="kasu-contact-grid">
+          {{- range . }}
+            <div class="kasu-contact-card">
+              <div class="kasu-contact-role">{{ .rolle }}</div>
+              <div class="kasu-contact-name">{{ .name }}</div>
+              {{- with .telefon }}<span class="kasu-contact-tel">{{ . }}</span>{{ end }}
+              {{- with .email }}<a class="kasu-contact-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+            </div>
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  {{- end }}
+
+{{- else if eq $art "termine" -}}
+  {{- /* Termine aus ChurchDesk, gefiltert nach Kategorie oder Gemeinde */ -}}
+  <section class="kasu-section">
+    <div class="container-x">
+      <div class="kasu-section-head">
+        <div>
+          <div class="kasu-section-label">{{ $b.label | default "Was ansteht" }}</div>
+          <h2 class="kasu-section-title">{{ ($b.titel | default "Termine") | markdownify }}</h2>
+        </div>
+        {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+      </div>
+      <div class="event-grid" data-termine
+           {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
+           {{ with $b.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
+           data-anzahl="{{ $b.anzahl | default 4 }}">
+        <p class="cd-lade">Termine werden geladen …</p>
+      </div>
+    </div>
+  </section>
+
+{{- else if eq $art "bild" -}}
+  {{- /* Ein Bild über die volle Breite des Textbereichs */ -}}
+  {{- with $b.bild }}
+    <section class="kasu-section">
+      <div class="container-x">
+        {{- if or $b.titel $b.label }}
+          <div class="kasu-section-head">
+            <div>
+              {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
+              {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+            </div>
+          </div>
+        {{- end }}
+        <div class="kasu-bild">
+          {{ partial "bild.html" (dict "src" . "alt" ($b.alt | default "")
+               "variante" "inhalt" "credit" ($b.credit | default "")
+               "seite" $seite.File.Path) }}
+        </div>
+      </div>
+    </section>
+  {{- end }}
+
+{{- end -}}
