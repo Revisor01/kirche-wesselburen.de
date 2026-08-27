@@ -34,42 +34,29 @@ bausteine:
       in Neuenkirchen. Erd- und Urnengräber, klassische und naturnahe Felder.
 - typ: text
   text: |
-    ## Häufige Fragen zum Abschied
-
-    <details>
-    <summary>Was ist als Erstes zu tun?</summary>
-
+    {{< fragen titel="Häufige Fragen zum Abschied" >}}
+    {{< frage titel="Was ist als Erstes zu tun?" >}}
     Rufen Sie ein Bestattungsunternehmen an — es übernimmt die Formalitäten und
     setzt sich mit uns in Verbindung. Sie können sich auch zuerst bei uns melden,
     dann helfen wir beim Weiteren.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Muss man Kirchenmitglied sein?</summary>
-
+    {{< frage titel="Muss man Kirchenmitglied sein?" >}}
     Für eine kirchliche Bestattung in der Regel ja. Es gibt Ausnahmen, und wir
     prüfen sie gern — fragen Sie uns einfach.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Was kostet eine kirchliche Bestattung?</summary>
-
+    {{< frage titel="Was kostet eine kirchliche Bestattung?" >}}
     Die Trauerfeier selbst kostet für Gemeindeglieder nichts. Für Grabstelle,
     Nutzungsrecht und Pflege erhebt der Friedhof Gebühren; die Verwaltung im
     Kirchenbüro nennt Ihnen die Beträge.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Können wir die Feier mitgestalten?</summary>
-
+    {{< frage titel="Können wir die Feier mitgestalten?" >}}
     Ja, und wir ermutigen dazu. Lieder, Texte, ein eigenes Wort, Musik vom Band —
     im Trauergespräch klären wir gemeinsam, was passt.
-
-    </details>
-
+    {{< /frage >}}
+    {{< /fragen >}}
     ## Wir melden uns
 
     Nach der ersten Nachricht rufen wir an und verabreden ein Trauergespräch — bei

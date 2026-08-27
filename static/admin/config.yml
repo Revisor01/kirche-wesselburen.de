@@ -505,6 +505,33 @@ collections:
         - {label: Neuenkirchen, value: neuen}
       - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20}
 
+    - name: formular
+      label: Formular aus ChurchDesk
+      summary: 'Formular: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: formular}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: titel, label: Überschrift, widget: string, required: false}
+      - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: adresse
+        label: Adresse des Formulars
+        widget: string
+        hint: 'Die Einbett-Adresse aus ChurchDesk, endet auf /embed — etwa https://forms.churchdesk.com/f/WVidV5OkEg/embed'
+      - name: hinweis
+        label: Kleine Zeile über dem Formular
+        widget: string
+        required: false
+        default: Das Formular läuft über das Kirchenbüro
+      - name: hoehe
+        label: Höhe in Pixeln
+        widget: number
+        required: false
+        default: 4400
+        value_type: int
+        min: 800
+        max: 9000
+        hint: 'Das Formular meldet seine Höhe nicht — sie muss hier stehen. Zu klein heißt: der Absenden-Knopf ist nicht erreichbar. Im Zweifel großzügig.'
+
     - name: bild
       label: Bild
       summary: 'Bild: {{fields.titel}}'

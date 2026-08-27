@@ -70,7 +70,9 @@
           {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
         </div>
       {{- end }}
-      {{- with $b.text }}<div class="kasu-body">{{ . | markdownify }}</div>{{ end }}
+      {{- /* RenderString statt markdownify: nur so werden Bausteine im Text
+             (etwa die häufigen Fragen) mitgerendert. */ -}}
+      {{- with $b.text }}<div class="kasu-body">{{ $seite.RenderString (dict "display" "block") . }}</div>{{ end }}
     </div>
   </section>
 
@@ -145,6 +147,47 @@
       </div>
     </div>
   </section>
+
+{{- else if eq $art "formular" -}}
+  {{- /* Ein Formular aus ChurchDesk, eingebettet.
+
+         Die eingebettete Seite meldet ihre Höhe nicht (kein postMessage,
+         kein Resizer) — deshalb steht sie fest. Gemessen wurde: Taufe
+         4326px, Konfi 4883px, Trauung 3266px, auf schmalen Geräten je
+         rund 400px mehr. Die Vorlage hatte 2400px stehen; damit war der
+         Absenden-Knopf nicht erreichbar. Wer ein Feld ergänzt, muss die
+         Höhe hier nachziehen. */ -}}
+  {{- with $b.adresse }}
+    <section class="kasu-section">
+      <div class="container-x">
+        {{- if or $b.titel $b.label }}
+          <div class="kasu-section-head">
+            <div>
+              <div class="kasu-section-label">{{ $b.label | default "Anfragen" }}</div>
+              {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+            </div>
+            {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+          </div>
+        {{- end }}
+
+        <div class="kasu-form-wrap">
+          <div class="kasu-form-meta">
+            <div class="kasu-form-meta-label">{{ $b.hinweis | default "Das Formular läuft über das Kirchenbüro" }}</div>
+            <a class="kasu-form-meta-label kasu-form-extern" href="{{ . }}" target="_blank" rel="noopener">
+              In eigenem Fenster öffnen
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <iframe class="kasu-form-iframe"
+                  src="{{ . }}"
+                  style="height: {{ $b.hoehe | default 4400 }}px"
+                  data-cookieconsent="ignore"
+                  loading="lazy"
+                  title="{{ $b.titel | default "Formular" }}"></iframe>
+        </div>
+      </div>
+    </section>
+  {{- end }}
 
 {{- else if eq $art "bild" -}}
   {{- /* Ein Bild über die volle Breite des Textbereichs */ -}}

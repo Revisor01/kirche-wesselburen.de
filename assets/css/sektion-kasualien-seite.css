@@ -155,16 +155,35 @@
   font-family:'JetBrains Mono', monospace; font-size:.65rem;
   text-transform: uppercase; letter-spacing:.14em; color: var(--muted);
 }
-/* Feste Hoehe, weil das fremde iframe seine Inhaltshoehe nicht
-   meldet. Auf schmalen Geraeten umbrechen die Felder, deshalb
-   wird der Wert in den Media-Queries unten hochgesetzt. */
+/* Feste Höhe, weil die eingebettete Seite ihre Inhaltshöhe nicht meldet
+   (kein postMessage, kein Resizer).
+
+   Gemessen am 27.08.2026 an der Taufanfrage (47 Felder): 4302px bei
+   1200px Breite, 4662px bei 390px. Die Vorlage hatte hier 2400px stehen —
+   damit war der Absenden-Knopf nicht erreichbar, weil scrolling="no" gilt.
+   Der Wert liegt bewusst über der Messung: Bei der Ortsauswahl klappt ein
+   weiteres Feld auf.
+
+   Der Wert lässt sich je Baustein überschreiben; die Höhe steht dann als
+   style am iframe. Trauung braucht rund 3300px, die Konfi-Anmeldung 4900px. */
 .kasu-form-iframe {
   width: 100%;
-  height: 2400px;
+  height: 4400px;
   border: 0;
   display: block;
   background: var(--surface);
 }
+
+/* Verweis nach außen, falls das eingebettete Formular klemmt. */
+.kasu-form-extern {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--c-this, var(--muted));
+  text-decoration: none;
+  transition: gap .3s;
+}
+.kasu-form-extern:hover { gap: .8rem; }
 
 /* ---------- Kontaktkarten (Abschied, Seelsorge) ---------- */
 
@@ -286,7 +305,7 @@
 /* Ab hier: schmale Geraete. Das Formular-iframe braucht mehr
    Hoehe, weil die Felder untereinander rutschen. */
 @media (max-width: 768px) {
-  .kasu-form-iframe { height: 2800px; }
+  .kasu-form-iframe { height: 4700px; }
 }
 
 @media (max-width: 700px) {
@@ -294,7 +313,7 @@
 }
 
 @media (max-width: 480px) {
-  .kasu-form-iframe { height: 3200px; }
+  .kasu-form-iframe { height: 4900px; }
 }
 
 
@@ -342,46 +361,156 @@
   text-decoration-thickness: 1px;
 }
 
-/* Häufige Fragen: feine Trennlinien statt eines Kastens, der
-   den ruhigen Aufbau der Seite unterbrechen würde. */
+/* ------------------------------------------------------------
+   Häufige Fragen
 
-.kasu-body details {
-  border-bottom: 1px solid var(--border);
+   Ein Akkordeon ohne Kasten: die Fragen stehen als Zeilen
+   untereinander, getrennt durch feine Linien. Beim Aufklappen
+   fährt die Antwort auf, das Pluszeichen dreht sich zum Minus,
+   und links wächst ein farbiger Strich mit — das Zeichen dafür,
+   welche Frage gerade offen ist.
+
+   details/summary kann das ohne Skript. Die Aufklapp-Bewegung
+   braucht allerdings interpolate-size; wo der Browser das nicht
+   kennt, erscheint die Antwort ohne Übergang. Das ist kein
+   Mangel, nur weniger geschmeidig.
+   ------------------------------------------------------------ */
+
+:root { interpolate-size: allow-keywords; }
+
+.fragen {
+  margin: 2.5rem 0 0;
   max-width: 62ch;
+  border-top: 1px solid var(--border);
 }
 
-.kasu-body details:first-of-type { border-top: 1px solid var(--border); }
+.fragen__titel {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.5rem;
+}
 
-.kasu-body summary {
+.frage {
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: background .4s;
+}
+
+/* Der farbige Strich links wächst beim Aufklappen von oben herein. */
+.frage::before {
+  content: "";
+  position: absolute;
+  left: -1.4rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-this, var(--fg));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.frage[open]::before { transform: scaleY(1); }
+.frage[open] { background: color-mix(in srgb, var(--c-this, #14191C) 3%, transparent); }
+
+.frage summary {
   cursor: pointer;
   list-style: none;
-  padding: 1.1rem 2rem 1.1rem 0;
+  padding: 1.15rem .5rem 1.15rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  transition: color .3s, padding-left .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+.frage summary::-webkit-details-marker { display: none; }
+.frage summary::marker { content: ""; }
+
+.frage summary:hover,
+.frage[open] summary { color: var(--c-this, var(--fg)); }
+.frage summary:hover { padding-left: .35rem; }
+
+.frage summary:focus-visible {
+  outline: 2px solid var(--c-this, currentColor);
+  outline-offset: 3px;
+}
+
+/* Das Zeichen rechts: ein Plus, das sich beim Öffnen zum Minus dreht.
+   Zwei Striche statt eines Schriftzeichens — so ist die Drehung ruhig
+   und die Strichstärke bleibt gleich. */
+.frage__zeichen {
   position: relative;
-  font-size: 1.02rem;
-  transition: color .3s;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  align-self: center;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
 }
 
-.kasu-body summary::-webkit-details-marker { display: none; }
-
-.kasu-body summary::after {
-  content: "+";
+.frage__zeichen::before,
+.frage__zeichen::after {
+  content: "";
   position: absolute;
-  right: .2rem;
+  left: 50%;
   top: 50%;
-  transform: translateY(-50%);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: opacity .3s, transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.frage__zeichen::before { width: 13px; height: 1.5px; }
+.frage__zeichen::after  { width: 1.5px; height: 13px; }
+
+.frage[open] .frage__zeichen { transform: rotate(180deg); }
+.frage[open] .frage__zeichen::after { opacity: 0; transform: translate(-50%, -50%) scaleY(0); }
+
+/* Die Antwort fährt auf. ::details-content ist der Weg, das ohne
+   Skript zu bewegen; ohne Unterstützung erscheint sie schlicht. */
+.frage::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size .45s cubic-bezier(.2, .7, .2, 1),
+              content-visibility .45s allow-discrete,
+              opacity .35s;
+}
+
+.frage[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.frage__antwort {
+  padding: 0 2rem 1.5rem 0;
   color: var(--muted);
-  transition: color .3s;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
-.kasu-body details[open] summary::after {
-  content: "−";
-  color: var(--c-this);
+.frage__antwort > :first-child { margin-top: 0; }
+.frage__antwort > :last-child  { margin-bottom: 0; }
+.frage__antwort a { color: var(--c-this, var(--fg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .frage,
+  .frage::before,
+  .frage summary,
+  .frage__zeichen,
+  .frage__zeichen::before,
+  .frage__zeichen::after,
+  .frage::details-content { transition: none; }
 }
 
-.kasu-body summary:hover { color: var(--c-this); }
-
-.kasu-body details > *:not(summary) {
-  padding-bottom: 1.2rem;
-  margin-top: 0;
+@media (max-width: 40rem) {
+  .frage::before { left: -.7rem; }
+  .frage summary { gap: 1rem; }
 }

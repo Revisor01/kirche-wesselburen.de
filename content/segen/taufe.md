@@ -37,52 +37,40 @@ bausteine:
     zielText: Zur Konfizeit
 - typ: text
   text: |
-    ## Häufige Fragen zur Taufe
-
-    <details>
-    <summary>Wer kann getauft werden?</summary>
-
+    {{< fragen titel="Häufige Fragen zur Taufe" >}}
+    {{< frage titel="Wer kann getauft werden?" >}}
     Jeder Mensch, in jedem Alter. Kinder werden auf Wunsch der Eltern getauft,
     Jugendliche und Erwachsene entscheiden selbst.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Was kostet eine Taufe?</summary>
-
+    {{< frage titel="Was kostet eine Taufe?" >}}
     Nichts. Die Taufe ist ein Geschenk und kostet keine Gebühr — weder in der
     Kirche noch draußen.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Wer kann Patin oder Pate werden?</summary>
-
+    {{< frage titel="Wer kann Patin oder Pate werden?" >}}
     Wer selbst getauft und Mitglied einer christlichen Kirche ist. Eine Patin oder
     ein Pate genügt, mehr sind möglich. Wer nicht Mitglied ist, kann als Begleiterin
     oder Begleiter dabei sein — sprecht uns einfach an.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Wie lange vorher sollen wir Bescheid sagen?</summary>
-
+    {{< frage titel="Wie lange vorher sollen wir Bescheid sagen?" >}}
     Etwa drei Monate vorher ist gut, dann lässt sich der Termin in Ruhe finden.
     Kurzfristiger geht meistens auch — fragt einfach nach.
-
-    </details>
-
-    ## Anmeldung
-
-    Sagt uns kurz Bescheid. Das Kirchenbüro in Wesselburen nimmt die Anfrage für
-    beide Gemeinden entgegen; sagt einfach dazu, in welcher Kirche ihr feiern
-    möchtet. Wir antworten innerhalb von zwei Werktagen.
+    {{< /frage >}}
+    {{< /fragen >}}
 - typ: hinweis
   titel: Welcher *Taufspruch* passt?
   text: Eine Sammlung biblischer Worte für die Taufe — durchsuchbar nach Themen, nach Personen oder schlicht
     nach Bauchgefühl. Eine schöne Vorbereitung schon vor dem Taufgespräch.
   ziel: https://www.taufspruch.de
   zielText: Taufspruch finden
+- typ: formular
+  label: Anfragen
+  titel: Anfrage zur *Taufe*.
+  intro: Sagt uns kurz Bescheid — wir antworten innerhalb von zwei Werktagen.
+  adresse: https://forms.churchdesk.com/f/WVidV5OkEg/embed
+  hoehe: 4400
 - typ: personen
   personen:
   - Simon Luthe
