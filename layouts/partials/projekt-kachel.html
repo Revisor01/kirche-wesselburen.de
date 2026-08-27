@@ -1,40 +1,48 @@
 {{- /*
-  Kachel eines Signature-Projekts — für die Startseite und Übersichtsseiten.
+  Karte eines Signature-Projekts — im Zuschnitt des bisherigen Auftritts:
+  große Überschrift in Fraunces, Bild daneben, Farbe der Gemeinde als Grund.
 
-  Zieht ihre Angaben aus derselben Seite wie das Projekt-Layout. Wer das
-  Projekt im CMS ändert, ändert damit auch die Kachel; es gibt keinen zweiten
-  Ort, an dem dasselbe noch einmal gepflegt werden müsste.
+  Der Titel darf einen kursiven Teil tragen. Im CMS wird er mit Sternchen
+  ausgezeichnet ("Mohl*tied.*"); ohne Auszeichnung steht er schlicht da.
 
   Aufruf:  {{ partial "projekt-kachel.html" $seite }}
 */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
+{{- $titel := .Params.kachelTitel | default .Title -}}
 
-<a class="projekt-kachel" href="{{ .RelPermalink }}"
-   style="--projekt-farbe: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }}">
+<a class="usp-card" href="{{ .RelPermalink }}"
+   {{ with $g }}data-c="{{ .slug }}" style="--c-usp: {{ .farbe }}"{{ end }}>
 
-  {{ with (.Params.kachelBild | default .Params.hero) }}
-    <div class="projekt-kachel__bild">
-      {{ partial "bild.html" (dict
-           "src" . "alt" "" "variante" "kachel"
-           "credit" ($.Params.kachelBildCredit | default $.Params.heroCredit | default "")) }}
+  <div class="usp-content">
+    <div>
+      <div class="usp-overline">
+        {{- with .Params.kicker }}{{ . }}{{ else }}Besonderes{{ end -}}
+        {{- with $g }} · {{ .name }}{{ end -}}
+      </div>
+
+      <h3 class="usp-name">{{ $titel | markdownify }}</h3>
+
+      {{- with (.Params.kurzbeschreibung | default .Params.motto) }}
+        <p class="usp-desc">{{ . }}</p>
+      {{- end }}
     </div>
-  {{ end }}
 
-  <div class="projekt-kachel__text">
-    <span class="projekt-kachel__kicker">
-      {{ with .Params.kicker }}{{ . }}{{ else }}Besonderes{{ end }}
-      {{ with $g }} · {{ .name }}{{ end }}
-    </span>
-
-    <h3 class="projekt-kachel__titel">{{ .Title }}</h3>
-
-    <p class="projekt-kachel__text-kurz">
-      {{ with .Params.kurzbeschreibung }}{{ . }}
-      {{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}
-    </p>
-
-    {{ with .Params.rhythmus }}
-      <span class="projekt-kachel__rhythmus">{{ . }}</span>
-    {{ end }}
+    <div>
+      <div class="usp-meta">
+        {{- with .Params.rhythmus }}<span class="usp-traeger">{{ . }}</span>{{ end }}
+      </div>
+      <span class="usp-cta">
+        {{ .Params.kachelCta | default "Mehr dazu" }}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </span>
+    </div>
   </div>
+
+  {{- with (.Params.kachelBild | default .Params.hero) }}
+    <div class="usp-image">
+      {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel"
+           "credit" ($.Params.kachelBildCredit | default $.Params.heroCredit | default "")
+           "ohneNachweis" true) }}
+    </div>
+  {{- end }}
 </a>

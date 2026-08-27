@@ -26,3 +26,6 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Angebote der Region wie Meersegen und das Tauffest am Deich sind von den Gemeinden getrennt. Sie bleiben bestehen, auch wenn eine Gemeinde vorübergehend nicht auf der Website erscheint.
 - Beim Bearbeiten wird gemeldet, wenn im Text einer Seite noch eine Gemeinde vorkommt, die gerade nicht angezeigt wird.
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
+
+### Geändert
+- Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.

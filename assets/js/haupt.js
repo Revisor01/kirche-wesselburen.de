@@ -199,6 +199,36 @@
     });
   }
 
+
+  /* --- Überschriften der Abschnitte beim Erscheinen aufziehen -----
+     Im Hero laufen die Zeilen beim Laden hoch; weiter unten sollen sie
+     erst kommen, wenn man dort ist. Ohne Bewegung wirkt die Seite tot,
+     mit Dauerbewegung unruhig — also einmal je Überschrift. */
+  function ueberschriftenAufziehen() {
+    if (ruhig || !('IntersectionObserver' in window)) return;
+    var titel = document.querySelectorAll('.week-title, .usps-title, .sermon-title, .section-label');
+    if (!titel.length) return;
+
+    titel.forEach(function (t) { t.classList.add('zieht-auf'); });
+
+    var beob = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        /* Die Marginalie eine Spur vor der Überschrift */
+        var verzug = el.classList.contains('section-label') ? 0 : 120;
+        setTimeout(function () { el.classList.add('ist-aufgezogen'); }, verzug);
+        beob.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
+
+    titel.forEach(function (t) { beob.observe(t); });
+    /* Sicherheitsnetz: nichts darf dauerhaft unsichtbar bleiben. */
+    setTimeout(function () {
+      titel.forEach(function (t) { t.classList.add('ist-aufgezogen'); });
+    }, 3000);
+  }
+
   if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
   function start() {
     zeilenEinblenden();
@@ -207,5 +237,6 @@
     navBeimScrollen();
     umschalter();
     predigtFilter();
+    ueberschriftenAufziehen();
   }
 })();

@@ -1,6 +1,7 @@
 ---
 title: Segen
 subtitle: Begleitung an den Wendepunkten
+kachelTitel: "Was <em>bleibt</em>."
 weight: 40
 ---
 

@@ -23,6 +23,22 @@
   var TOKEN = window.CD_TOKEN || '';
   var GEMEINDEN = window.CD_GEMEINDEN || [];
   var KAT_GOTTESDIENST = 71542;
+
+  /* Wiederkehrende Proben und Gruppenstunden erscheinen nicht im Kalender:
+   * Kinderflöten, Pfadfinder, Kinderchor, Kantorei, Gospelchor. Sie finden
+   * wöchentlich statt und würden die Terminliste sonst überdecken — im
+   * geprüften Zeitraum 65 von 200 Terminen, also fast ein Drittel.
+   *
+   * Gefiltert wird über die Kategorie, nicht über den Titel: So greift die
+   * Regel auch, wenn ein Termin umbenannt wird. Beide Kategorien enthalten
+   * ausschließlich diese Gruppen (geprüft für Aug 2026 bis Mär 2027).
+   * Kommt eine Probe hinzu, verschwindet sie automatisch mit.
+   */
+  var KAT_NICHT_ZEIGEN = [
+    71544,   /* Kinder- und Jugendarbeit — Kinderflöten, Pfadfinder */
+    71547    /* Musikalische Probe — Kinderchor, Kantorei, Gospelchor */
+  ];
+
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
@@ -113,6 +129,9 @@
       ort: roh.locationName || (orte[0] && orte[0].title) || '',
       gemeinde: gemeinde,
       istGottesdienst: kategorien.indexOf(KAT_GOTTESDIENST) !== -1,
+      nichtZeigen: kategorien.some(function (id) {
+        return KAT_NICHT_ZEIGEN.indexOf(id) !== -1;
+      }),
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
@@ -124,7 +143,7 @@
   function termine() {
     if (laufend) return laufend;
 
-    var zwischen = ausSpeicher('cd-termine');
+    var zwischen = ausSpeicher('cd-termine-v2');
     if (zwischen) {
       laufend = Promise.resolve(zwischen.map(function (t) {
         t.beginn = t.beginn ? new Date(t.beginn) : null;
@@ -142,8 +161,9 @@
         var alle = rohdaten
           .map(terminAufbereiten)
           .filter(function (t) { return t.beginn && t.gemeinde; })   /* ruhende Gemeinden fallen hier heraus */
+          .filter(function (t) { return !t.nichtZeigen; })            /* wöchentliche Proben und Gruppenstunden */
           .sort(function (a, b) { return a.beginn - b.beginn; });
-        inSpeicher('cd-termine', alle);
+        inSpeicher('cd-termine-v2', alle);
         return alle;
       })
       .catch(function (fehler) {

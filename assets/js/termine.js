@@ -54,10 +54,82 @@
         '<h3 class="event-title">' + t.titel + '</h3>' +
         '<div class="event-meta">' +
           (t.gemeinde ? '<span class="event-ort">' + t.gemeinde.name + '</span>' : '') +
-          (raum(t) ? '<span class="event-raum"> · ' + raum(t) + '</span>' : '') +
         '</div>' +
       '</div>';
     return a;
+  }
+
+
+  /* --- Tagesliste für die Terminübersicht -----------------------
+     Links das Datum, rechts die Termine des Tages untereinander —
+     bei vielen Terminen lesbarer als ein Kachelraster. */
+  var WOCHENTAG_LANG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+
+  function tagesSchluessel(d) {
+    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  }
+
+  function terminZeile(t) {
+    var a = document.createElement('a');
+    a.className = 'k-event';
+    a.href = '/termine/#' + t.id;
+    if (t.gemeinde) {
+      a.style.setProperty('--gc', t.gemeinde.farbe);
+      a.dataset.gem = t.gemeinde.slug;
+    }
+
+    var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || '');
+
+    a.innerHTML =
+      '<div class="k-event-time">' + (t.ganztags ? 'ganztags' : uhrzeit(t.beginn)) + '</div>' +
+      '<div class="k-event-body">' +
+        '<div class="k-event-tags">' +
+          (art ? '<span class="k-event-cat">' + art + '</span>' : '') +
+          (t.gemeinde ? '<span class="k-event-gem">' + t.gemeinde.name + '</span>' : '') +
+        '</div>' +
+        '<h3 class="k-event-title">' + t.titel + '</h3>' +
+        (raum(t) ? '<div class="k-event-people">' + raum(t) + '</div>' : '') +
+      '</div>' +
+      (t.bild ? '<div class="k-event-image"><img src="' + t.bild +
+                '" alt="" loading="lazy" decoding="async"></div>' : '');
+    return a;
+  }
+
+  function alsListe(behaelter, liste) {
+    behaelter.innerHTML = '';
+    if (!liste.length) {
+      behaelter.innerHTML = '<p class="k-empty">Zurzeit sind keine Termine eingetragen.</p>';
+      return;
+    }
+
+    var heute = tagesSchluessel(new Date());
+    var tage = [];
+    var nachTag = {};
+    liste.forEach(function (t) {
+      var k = tagesSchluessel(t.beginn);
+      if (!nachTag[k]) { nachTag[k] = []; tage.push({ schluessel: k, datum: t.beginn }); }
+      nachTag[k].push(t);
+    });
+
+    tage.forEach(function (tag) {
+      var block = document.createElement('div');
+      block.className = 'k-day-block' + (tag.schluessel === heute ? ' is-today' : '');
+      var d = tag.datum;
+
+      var kopf = document.createElement('div');
+      kopf.className = 'k-day-date';
+      kopf.innerHTML = '<strong>' + d.getDate() + '. ' + MONAT[d.getMonth()] + '</strong>' +
+                       '<span>' + WOCHENTAG_LANG[d.getDay()] +
+                       (tag.schluessel === heute ? ' · heute' : '') + '</span>';
+
+      var spalte = document.createElement('div');
+      spalte.className = 'k-events';
+      nachTag[tag.schluessel].forEach(function (t) { spalte.appendChild(terminZeile(t)); });
+
+      block.appendChild(kopf);
+      block.appendChild(spalte);
+      behaelter.appendChild(block);
+    });
   }
 
   function fuellen(behaelter, alle) {
@@ -82,6 +154,8 @@
       liste = liste.filter(function (t) { return t.beginn <= grenze; });
     }
     liste = liste.slice(0, anzahl);
+
+    if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste); return; }
 
     behaelter.innerHTML = '';
     if (!liste.length) {

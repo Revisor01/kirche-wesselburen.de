@@ -1,26 +1,42 @@
 {{- /*
-  Begleitung durchs Leben — nummerierte Karten.
+  Begleitung durchs Leben — Taufe, Konfirmation, Trauung, Abschied,
+  Seelsorge, Rituale.
 
   Die Karten entstehen aus den Seiten unter content/segen/. Wer dort eine
-  Seite anlegt, bekommt automatisch eine Karte; die Nummer ergibt sich aus
-  der Reihenfolge. Nichts wird doppelt gepflegt.
+  Seite anlegt, bekommt automatisch eine Karte samt fortlaufender Nummer.
+
+  Jede Karte trägt einen gesetzten Namen mit kursivem Teil ("Ein *Anfang*.")
+  und eine eigene Farbe. Beides ist im CMS pflegbar: "kachelTitel" und
+  "farbwelt" am jeweiligen Seiteneintrag.
 */ -}}
 {{- $segen := site.GetPage "/segen" -}}
 {{- with $segen }}
   {{- $seiten := .Pages.ByWeight }}
   {{- if $seiten }}
-<section class="sektion" id="kasualien">
+<section class="kasualien" id="kasualien">
   <div class="container-x">
-    <h2>{{ .Title }}</h2>
+    <div class="section-label">Begleitung durchs Leben</div>
+    <h2 class="week-title">{{ .Params.kachelTitel | default "Was <em>bleibt</em>." | safeHTML }}</h2>
     {{ with .Params.subtitle }}<p class="sektion-sub">{{ . }}</p>{{ end }}
+  </div>
 
-    <div class="kasu-raster">
+  <div class="container-x">
+    <div class="kasu-grid">
       {{- range $i, $s := $seiten }}
-        <a class="kasu-karte" href="{{ $s.RelPermalink }}">
-          <span class="kasu-nr">{{ printf "%02d" (add $i 1) }}</span>
-          <span class="kasu-titel">{{ $s.Title }}</span>
-          {{ with $s.Params.subtitle }}<span class="kasu-schlag">{{ . }}</span>{{ end }}
-          {{ with $s.Params.kurzbeschreibung }}<span class="kasu-text">{{ . }}</span>{{ end }}
+        <a class="kasu-card" href="{{ $s.RelPermalink }}"
+           data-c="{{ $s.Params.farbwelt | default ($s.File.ContentBaseName) }}">
+          <div class="kasu-num">{{ printf "%02d" (add $i 1) }} — {{ $s.Title }}</div>
+          <h3 class="kasu-name">
+            {{- with $s.Params.kachelTitel }}{{ . | markdownify }}
+            {{- else }}{{ $s.Params.subtitle | default $s.Title }}{{ end -}}
+          </h3>
+          {{- with $s.Params.kurzbeschreibung }}
+            <p class="kasu-text">{{ . }}</p>
+          {{- end }}
+          <span class="kasu-cta">
+            {{ $s.Params.kachelCta | default (printf "Mehr zu %s" $s.Title) }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
         </a>
       {{- end }}
     </div>

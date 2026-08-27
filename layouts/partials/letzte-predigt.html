@@ -12,7 +12,8 @@
     <div class="sermon-grid">
       <div>
         <div class="section-label">Zum Nachlesen</div>
-        <h2 class="sermon-title">{{ .Title }}</h2>
+        <h2 class="week-title">Die letzte Predigt</h2>
+        <h3 class="sermon-title">{{ .Title }}</h3>
         <div class="sermon-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2. January 2006" }}</time>
           {{ with .Params.bibeltext }} · {{ . }}{{ end }}
