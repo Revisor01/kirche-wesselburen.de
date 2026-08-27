@@ -1,0 +1,15 @@
+{{- /*
+  Häufige Fragen — aufklappbar, ohne Skript.
+
+  Im Text:
+      fragen (öffnend)
+        frage titel="Wer kann getauft werden?"  … Antwort …  (schließend)
+      fragen (schließend)
+
+  Jede Frage steht als eigener Abschnitt im Quelltext, damit Suchmaschinen
+  sie finden. Aufgeklappt wird ohne JavaScript.
+*/ -}}
+<div class="fragen">
+  {{ with .Get "titel" }}<h2 class="fragen__titel">{{ . }}</h2>{{ end }}
+  {{ .Inner }}
+</div>

@@ -13,6 +13,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Neuer Seitentyp „Besonderes" für die Formate, die das Kirchspiel prägen. Einmal angelegt, erscheint ein solches Angebot automatisch als eigene Seite, als Kachel auf der Startseite und in der Navigation.
 - Bilder bekommen einen Bildnachweis. Fehlt er, weist die Vorschau beim Bearbeiten darauf hin.
 - Bilder werden automatisch in mehreren Größen ausgeliefert, passend zum Gerät der Besucherin.
+- Neuer Baustein für häufige Fragen: aufklappbar, ohne Wartezeit, und für Suchmaschinen als Frage-Antwort-Paare erkennbar.
 - Angebote der Region wie Meersegen und das Tauffest am Deich sind von den Gemeinden getrennt. Sie bleiben bestehen, auch wenn eine Gemeinde vorübergehend nicht auf der Website erscheint.
 - Beim Bearbeiten wird gemeldet, wenn im Text einer Seite noch eine Gemeinde vorkommt, die gerade nicht angezeigt wird.
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.

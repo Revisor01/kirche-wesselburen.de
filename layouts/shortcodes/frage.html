@@ -1,0 +1,5 @@
+{{- /* Eine Frage samt Antwort. Gehört in den Baustein "fragen". */ -}}
+<details class="frage">
+  <summary>{{ .Get "titel" }}</summary>
+  <div class="frage__antwort">{{ .Inner | markdownify }}</div>
+</details>

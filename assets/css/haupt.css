@@ -179,3 +179,35 @@
 @media (prefers-reduced-motion: reduce) {
   .projekt-kachel { transition: none; }
 }
+
+/* Häufige Fragen ------------------------------------------------ */
+.fragen { margin: 2.5rem 0; max-width: 62ch; }
+.fragen__titel { margin-bottom: 1rem; }
+
+.frage {
+  border-bottom: 1px solid var(--border);
+}
+.frage summary {
+  cursor: pointer;
+  padding: .85rem 0;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+.frage summary::-webkit-details-marker { display: none; }
+.frage summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--muted);
+  flex: none;
+  line-height: 1;
+}
+.frage[open] summary::after { content: "−"; }
+.frage summary:focus-visible { outline: 2px solid var(--seiten-farbe, currentColor); outline-offset: 2px; }
+.frage__antwort { padding: 0 0 1rem; color: var(--muted); }
+.frage__antwort > :first-child { margin-top: 0; }
+.frage__antwort > :last-child { margin-bottom: 0; }

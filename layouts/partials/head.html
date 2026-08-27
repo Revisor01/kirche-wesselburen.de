@@ -29,6 +29,26 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- end }}
 
+
+{{- /* Strukturierte Daten: Häufige Fragen — damit Suchmaschinen sie als
+       Frage-Antwort-Paare erkennen. Nur wenn die Seite den Baustein nutzt. */ -}}
+{{- if .IsPage }}
+  {{- $f := findRE `<summary>[^<]*</summary>` .Content }}
+  {{- $a := findRE `<div class="frage__antwort">[\s\S]*?</div>` .Content }}
+  {{- if and $f (eq (len $f) (len $a)) }}
+    {{- $liste := slice }}
+    {{- range $i, $frage := $f }}
+      {{- $t := $frage | plainify | chomp }}
+      {{- $antwort := (index $a $i) | plainify | chomp }}
+      {{- $liste = $liste | append (dict "@type" "Question" "name" $t
+            "acceptedAnswer" (dict "@type" "Answer" "text" $antwort)) }}
+    {{- end }}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $liste | jsonify (dict "indent" "  ") | safeJS }}
+</script>
+  {{- end }}
+{{- end }}
+
 {{ partial "gemeinde-farben.html" . }}
 {{- with site.Params.googleVerification }}
 <meta name="google-site-verification" content="{{ . }}">
