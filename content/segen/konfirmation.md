@@ -35,44 +35,27 @@ bausteine:
       den Gottesdienst mit.
 - typ: text
   text: |
-    ## Häufige Fragen zur Konfizeit
-
-    <details>
-    <summary>Ab welchem Alter?</summary>
-
+    {{< fragen titel="Häufige Fragen zur Konfizeit" >}}
+    {{< frage titel="Ab welchem Alter?" >}}
     In der Regel mit 13 Jahren, also nach der siebten Klasse. Wer älter ist und
     noch mitmachen möchte, ist ebenso willkommen.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Muss man getauft sein?</summary>
-
+    {{< frage titel="Muss man getauft sein?" >}}
     Nein. Wer nicht getauft ist, wird während der Konfizeit getauft — oft ist das
     einer der schönsten Momente des Jahres.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Was kostet die Konfizeit?</summary>
-
+    {{< frage titel="Was kostet die Konfizeit?" >}}
     Der Unterricht kostet nichts. Für die Fahrt fällt ein Beitrag an; wenn das
     schwierig ist, findet sich eine Lösung. Daran scheitert niemandes Teilnahme.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Was, wenn ein Termin nicht passt?</summary>
-
+    {{< frage titel="Was, wenn ein Termin nicht passt?" >}}
     Sagt Bescheid. Bei acht Samstagen im Jahr lässt sich fast immer etwas
     nachholen oder tauschen.
-
-    </details>
-
-    ## Anmeldung
-
-    Die Anmeldung läuft über das Kirchenbüro. Wer im nächsten Jahrgang dabei sein
-    möchte, meldet sich am besten im Frühjahr.
+    {{< /frage >}}
+    {{< /fragen >}}
 - typ: hinweis
   titel: 20 Punkte bis zur *Konfirmation*.
   text: Mindestens 10 Punkte aus dem gottesdienstlichen Bereich, mindestens 10 aus den Gemeindeaktivitäten.
@@ -80,6 +63,12 @@ bausteine:
     stehst.
   ziel: https://konfi-quest.de
   zielText: Zur Konfi-Quest-App
+- typ: formular
+  label: Anfragen
+  titel: Anmeldung zur *Konfizeit*.
+  intro: Wer im nächsten Jahrgang dabei sein möchte, meldet sich hier an.
+  adresse: https://forms.churchdesk.com/f/khAlKq0Dtq/embed
+  hoehe: 5000
 - typ: personen
   personen:
   - Simon Luthe

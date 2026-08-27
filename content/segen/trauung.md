@@ -34,50 +34,39 @@ bausteine:
     text: Strand, Watt, Hof, Garten, Pastorat. Wir bringen den Segen mit.
 - typ: text
   text: |
-    ## Häufige Fragen zur Trauung
-
-    <details>
-    <summary>Müssen wir beide in der Kirche sein?</summary>
-
+    {{< fragen titel="Häufige Fragen zur Trauung" >}}
+    {{< frage titel="Müssen wir beide in der Kirche sein?" >}}
     Eine von euch beiden sollte Mitglied einer christlichen Kirche sein. Alles
     Weitere besprechen wir im Traugespräch — es gibt für fast jede Konstellation
     einen Weg.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Was kostet eine kirchliche Trauung?</summary>
-
+    {{< frage titel="Was kostet eine kirchliche Trauung?" >}}
     In den eigenen Gemeinden nichts. Für Trauungen außerhalb — am Strand, im
     Garten, in einer fremden Kirche — können Kosten entstehen; das sagen wir vorher
     klar.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Wie früh sollen wir anfragen?</summary>
-
+    {{< frage titel="Wie früh sollen wir anfragen?" >}}
     Lieber früh, gerade die Sommermonate sind beliebt. Ein Jahr vorher ist ideal,
     aber auch kurzfristig lohnt die Nachfrage.
+    {{< /frage >}}
 
-    </details>
-
-    <details>
-    <summary>Können wir eigene Musik mitbringen?</summary>
-
+    {{< frage titel="Können wir eigene Musik mitbringen?" >}}
     Ja. Ob Orgel, Band, Gesang oder eine Aufnahme — wir finden gemeinsam heraus,
     was im Raum funktioniert.
-
-    </details>
-
-    ## Sagt uns kurz Bescheid
-
-    Das Kirchenbüro nimmt eure Anfrage für beide Gemeinden entgegen. Sagt dazu, wo
-    ihr feiern möchtet — wir schicken Bestätigung und Terminvorschlag.
+    {{< /frage >}}
+    {{< /fragen >}}
 - typ: hinweis
   titel: Drei *Schritte*.
   text: Anfrage, Traugespräch, der Tag selbst. Dazwischen so viel Zeit, wie ihr braucht — im Traugespräch
     klären wir Ablauf, Lieder und Lesungen.
+- typ: formular
+  label: Anfragen
+  titel: Anfrage zur *Trauung*.
+  intro: Sagt uns kurz Bescheid. Anfragen lieber früh — die Sommermonate sind beliebt.
+  adresse: https://forms.churchdesk.com/f/zmplzodIEI/embed
+  hoehe: 3500
 - typ: personen
   personen:
   - Simon Luthe
