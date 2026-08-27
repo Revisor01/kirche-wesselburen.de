@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Geteilte Links zeigen jetzt ein Vorschaubild; Suchmaschinen erkennen Predigten samt Datum und Verfasser:in.
 - Beiträge aus den Gemeinden auf der Startseite — ohne Predigten, die ihr eigenes Archiv haben.
 - Die Menschen der Gemeinden mit Foto, Aufgabe und Kontakt. Wer nur zu einer ruhenden Gemeinde gehört, erscheint nicht — und ist wieder da, sobald sie zurückkommt.
 - Eine Terminseite mit allen Terminen, filterbar nach Gemeinde und danach, ob es ein Gottesdienst ist.
