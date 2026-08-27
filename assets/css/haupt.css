@@ -538,3 +538,9 @@
 .termin-filter .gem-filter { margin-bottom: 0; }
 
 .event-anriss { font-size: .85rem; color: var(--muted); line-height: 1.55; margin: .4rem 0 0; }
+
+/* Gleichmäßiger Abstand zwischen den Abschnitten der Startseite.
+   Die übernommenen Sektions-Regeln bringen unterschiedliche Werte mit;
+   ohne Angleichung kleben Team und Gemeinden aneinander. */
+.team, .gem-section, .sermon { padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.team + .gem-section { padding-top: 0; }

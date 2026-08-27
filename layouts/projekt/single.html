@@ -53,7 +53,7 @@
   {{ with .Params.termineKategorie }}
     <section class="projekt-termine container-x">
       <h2>Nächste Termine</h2>
-      <div class="cd-events"
+      <div class="event-grid" data-termine
            data-kategorie="{{ . }}"
            {{ with $.Params.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
            data-anzahl="{{ $.Params.termineAnzahl | default 4 }}">
