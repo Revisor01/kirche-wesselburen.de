@@ -67,7 +67,6 @@
   background: linear-gradient(180deg, rgba(20,25,28,.05) 0%, rgba(20,25,28,.4) 100%);
 }
 
-@media (min-width: 900px) {
-  .event-card.feature { grid-column: span 8; }
-  .event-card.feature + .event-card { grid-column: span 4; }
-}
+/* Die Spaltenbreite der hervorgehobenen Karte steht in haupt.css: dort
+   gilt ab 62rem "drei gleich breit" und ab 1100px der Zuschnitt 8 + 4.
+   Hier stünde sonst eine zweite, widersprechende Quelle. */
