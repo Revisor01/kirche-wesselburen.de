@@ -1,11 +1,9 @@
-# Die Gemeinden des Kirchspiels.
+# Die Kirchengemeinden.
 #
 # "aktiv: false" nimmt eine Gemeinde vollständig von der Website: aus der
-# Navigation, aus der Gemeindeübersicht, aus dem Terminfilter, aus der Fußzeile.
+# Navigation, aus der Übersicht, aus dem Terminfilter, aus der Fußzeile.
 # Inhalte und Bilder bleiben erhalten — es wird nichts gelöscht. Wieder
 # einschalten heißt: "aktiv: true" setzen.
-#
-# Reihenfolge hier = Reihenfolge auf der Website.
 
 - slug: wessel
   name: Wesselburen
@@ -15,6 +13,9 @@
   churchdeskId: 78941
   blogSiteId: 187564
   seite: /gemeinden/wesselburen
+  hero: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
+  heroCredit: Christine Raczka
+  claim: Barockkirche mit dem Zwiebelturm, mitten im Ort — und die Klapmeyer-Orgel von 1737.
 
 - slug: neuen
   name: Neuenkirchen
@@ -24,6 +25,9 @@
   churchdeskId: 85154
   blogSiteId: 187566
   seite: /gemeinden/neuenkirchen
+  hero: /images/neuenkirchen/st-jacobi.webp
+  heroCredit: ""
+  claim: Backsteinkirche über der Marsch — klein, alt und offen für alle, die kommen.
 
 - slug: buesum
   name: Büsum
@@ -43,8 +47,6 @@
   blogSiteId: 187568
   seite: /gemeinden/urlauberseelsorge
 
-# Helgoland kommt später dazu. Sobald es Inhalte gibt: churchdeskId und
-# blogSiteId eintragen, "aktiv" auf true — mehr ist nicht nötig.
 - slug: helgoland
   name: Helgoland
   kirche: St. Nicolai

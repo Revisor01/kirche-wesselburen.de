@@ -1,0 +1,21 @@
+{{- /*
+  Gemeinde-Umschalter unter dem Hero.
+
+  Die Knöpfe entstehen aus data/gemeinden.yaml. Eine abgeschaltete Gemeinde
+  erscheint hier gar nicht; bei nur einer aktiven entfällt der Umschalter.
+*/ -}}
+{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+{{- if gt (len $aktive) 1 }}
+<section class="switcher-section" id="switcher">
+  <div class="container-x switcher-inner">
+    <div class="switcher-label">Was zeigen wir?</div>
+    <div class="switcher-pills" role="group" aria-label="Gemeinde wählen">
+      <button class="pill active" data-gem="all" type="button">Beide Gemeinden</button>
+      {{- range $aktive }}
+        <button class="pill" data-gem="{{ .slug }}" type="button"
+                style="--pill-farbe: {{ .farbe }}">{{ .name }}</button>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

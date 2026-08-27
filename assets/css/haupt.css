@@ -303,3 +303,162 @@
   color: var(--surface);
 }
 .pill:focus-visible { outline: 2px solid var(--pill-farbe, var(--fg)); outline-offset: 2px; }
+
+/* Hero-Laufband ------------------------------------------------- */
+.hero-ticker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 0 0;
+  border-top: 1px solid rgba(252,250,245,.18);
+  overflow: hidden;
+}
+.hero-ticker__label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: rgba(252,250,245,.6);
+  white-space: nowrap;
+  flex: none;
+}
+.hero-ticker__bahn {
+  display: flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: hero-lauf 42s linear infinite;
+}
+.hero-ticker:hover .hero-ticker__bahn { animation-play-state: paused; }
+.hero-ticker__eintrag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6rem;
+  color: var(--surface);
+  text-decoration: none;
+  font-size: .85rem;
+}
+.hero-ticker__zeit {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  color: var(--tick-farbe, rgba(252,250,245,.65));
+}
+@keyframes hero-lauf { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker__bahn { animation: none; }
+}
+
+/* Einblenden beim Scrollen -------------------------------------- */
+.blendet-ein {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+}
+.ist-sichtbar { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .blendet-ein { opacity: 1; transform: none; transition: none; }
+}
+
+/* Gemeindekarten mit Bild --------------------------------------- */
+.gem-karte { padding: 0; overflow: hidden; }
+.gem-karte__bild img { width: 100%; aspect-ratio: 16/10; object-fit: cover; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.gem-karte:hover .gem-karte__bild img { transform: scale(1.04); }
+.gem-karte__text { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .gem-karte:hover .gem-karte__bild img { transform: none; }
+}
+
+/* Hero-Folgen ---------------------------------------------------- */
+/* Ein Bild je Gemeinde, nacheinander. Die Folgen liegen übereinander;
+   sichtbar ist immer genau eine. Kommt eine Gemeinde dazu, entsteht ihre
+   Folge von selbst — am CSS ist nichts zu ändern. */
+.hero-bg[data-slider] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--fg);
+}
+
+.hero-folie {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(.4,0,.2,1);
+}
+.hero-folie.ist-aktiv { opacity: 1; }
+
+.hero-folie img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.85) contrast(1.05) brightness(.72);
+  transform: scale(1.04);
+  transition: transform 9s ease-out;
+}
+.hero-folie.ist-aktiv img { transform: scale(1); }
+
+.hero-folie::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(20,25,28,.42) 0%, rgba(20,25,28,.5) 45%, rgba(20,25,28,.8) 100%);
+}
+/* Termin-Folien ohne Bild bekommen die Farbe ihrer Gemeinde. */
+.hero-folie--termin { background: var(--folien-farbe, var(--fg)); }
+
+/* Punkte zum Umschalten */
+.hero-punkte {
+  position: absolute;
+  bottom: 1.5rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: .55rem;
+}
+.hero-punkt {
+  width: .5rem; height: .5rem;
+  padding: 0;
+  border: 1px solid rgba(252,250,245,.55);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, width .3s ease;
+}
+.hero-punkt.ist-aktiv {
+  width: 1.6rem;
+  border-radius: 100px;
+  background: var(--punkt-farbe, var(--surface));
+  border-color: var(--punkt-farbe, var(--surface));
+}
+.hero-punkt:focus-visible { outline: 2px solid var(--surface); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-folie { transition: none; }
+  .hero-folie img { transition: none; transform: none; }
+}
+
+/* Wechselnde Hero-Texte ------------------------------------------ */
+/* Die Texte liegen übereinander; sichtbar ist der zur laufenden Folie.
+   Die Höhe richtet sich nach dem längsten, damit beim Wechsel nichts
+   springt. */
+.hero-mitte { position: relative; display: grid; }
+.hero-text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s cubic-bezier(.4,0,.2,1), visibility .6s;
+}
+.hero-text.ist-aktiv { opacity: 1; visibility: visible; }
+
+.hero-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: rgba(252,250,245,.7);
+  margin: 0 0 .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text { transition: none; }
+}

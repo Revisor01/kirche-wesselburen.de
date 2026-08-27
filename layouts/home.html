@@ -1,55 +1,90 @@
 {{ define "main" }}
 {{ $aktive := where hugo.Data.gemeinden "aktiv" true }}
 
-{{- /* Hero — die Navigation liegt darüber und erwartet ein dunkles Bild,
-       damit ihre helle Schrift lesbar ist. */ -}}
+{{- /* HERO — ein Bild je Gemeinde als Folge, Ortsname unten in der Ecke.
+       Darüber die Überschrift zeilenweise eingeblendet, darunter ein
+       Laufband mit den nächsten Terminen aus ChurchDesk. */ -}}
 <section class="hero">
-  <div class="hero-bg">
-    {{- range first 3 (where $aktive "hero" "!=" nil) }}
-      <div class="hero-bg-tile">
-        {{ partial "bild.html" (dict "src" .hero "alt" "" "variante" "hero"
-             "credit" (.heroCredit | default "")) }}
-      </div>
-    {{- else }}
-      {{- with $.Params.hero }}
-        <div class="hero-bg-tile">
+  {{- /* Folien: zuerst je eine je Gemeinde, danach die nächsten Termine aus
+         ChurchDesk. Jede Folie bringt ihren eigenen Text mit — Überschrift
+         und Unterzeile wechseln also mit dem Bild.
+
+         Die Gemeindefolien entstehen aus data/gemeinden.yaml: kommt Büsum
+         zurück, erscheint seine Folie von selbst. Die Terminfolien hängt
+         das Skript zur Laufzeit an. Ohne JavaScript bleibt die erste
+         Gemeindefolie stehen — die Seite ist dann vollständig lesbar. */ -}}
+  <div class="hero-bg" aria-hidden="true" data-slider>
+    {{- range $i, $g := $aktive }}
+      <div class="hero-folie{{ if eq $i 0 }} ist-aktiv{{ end }}"
+           data-farbe="{{ $g.farbe }}">
+        {{ with $g.hero }}
           {{ partial "bild.html" (dict "src" . "alt" "" "variante" "hero"
-               "credit" ($.Params.heroCredit | default "")) }}
-        </div>
-      {{- end }}
+               "credit" "" "seite" "Startseite") }}
+        {{ end }}
+      </div>
     {{- end }}
   </div>
 
   <div class="container-x hero-inner">
+
     <div class="hero-top">
-      <div class="hero-overline">{{ .Params.heroOverline | default "Ev.-luth. Kirchspiel West · Dithmarschen" }}</div>
-      <div class="hero-top-right hide-sm">{{ delimit (apply $aktive "index" "." "name") " · " }}</div>
+      <div class="hero-overline" data-hero-overline>{{ .Params.heroOverline | default "54.2094°N — 8.9264°E · Dithmarschen" }}</div>
+      <div class="hero-top-right hide-sm">{{ .Params.heroTopRight | default "Nordkirche · Kirchenkreis Dithmarschen" }}</div>
     </div>
 
-    <h1 class="hero-title">{{ .Params.heroTitle | default site.Title }}</h1>
-
-    {{ with .Params.heroSub }}<p class="hero-sub">{{ . }}</p>{{ end }}
-
-    <div class="hero-actions">
-      <a href="#woche" class="btn btn-solid">Termine diese Woche</a>
-      <a href="{{ "/gemeinden" | relURL }}" class="btn">Unsere Gemeinden</a>
+    <div class="hero-mitte">
+      {{- /* Texte je Gemeindefolie. Das Skript blendet sie mit dem Bild um
+             und hängt die Terminfolien hinten an. */ -}}
+      {{- range $i, $g := $aktive }}
+        <div class="hero-text{{ if eq $i 0 }} ist-aktiv{{ end }}" data-hero-text="{{ $i }}">
+          <h1 class="hero-title">
+            <span class="reveal-line"><span>{{ $g.name }}.</span></span>
+            <span class="reveal-line"><span><em>{{ $g.kirche }}</em></span></span>
+          </h1>
+          <p class="hero-sub reveal-line"><span>
+            {{- with $g.claim }}{{ . }}{{ else }}{{ $.Params.heroSub }}{{ end -}}
+          </span></p>
+          <div class="hero-actions">
+            <a href="{{ $g.seite | relURL }}" class="btn btn-solid">
+              Zur Gemeinde
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#woche" class="btn">Diese Woche</a>
+          </div>
+        </div>
+      {{- end }}
     </div>
+
+    {{- if gt (len $aktive) 1 }}
+    <div class="hero-punkte" role="group" aria-label="Folie wählen" data-hero-punkte>
+      {{- range $i, $g := $aktive }}
+        <button type="button" class="hero-punkt{{ if eq $i 0 }} ist-aktiv{{ end }}"
+                data-folie="{{ $i }}" style="--punkt-farbe: {{ $g.farbe }}"
+                aria-label="{{ $g.name }}"></button>
+      {{- end }}
+    </div>
+    {{- end }}
   </div>
+
+  <div class="scroll-cue">Scroll</div>
 </section>
+
+{{- /* Gemeinde-Umschalter */ -}}
+{{ partial "gemeinde-switcher.html" . }}
 
 {{ with .Content }}<div class="container-x start-intro">{{ . }}</div>{{ end }}
 
 <section class="sektion" id="woche">
   <div class="container-x">
-    <h2>Diese Woche</h2>
-    {{ partial "gemeinde-filter.html" . }}
+    <div class="section-label">Diese Woche</div>
+    <h2>Was ansteht</h2>
     <div class="cd-events" data-anzahl="6" data-zeitraum="woche">
       <p class="cd-lade">Termine werden geladen …</p>
     </div>
   </div>
 </section>
 
-{{- /* Was uns besonders macht — aus den Projekt-Seiten, nicht doppelt gepflegt */}}
+{{- /* Was uns besonders macht — aus den Projekt-Seiten */}}
 {{ $projekte := where site.RegularPages "Type" "projekt" }}
 {{ $aufStart := slice }}
 {{ range $projekte }}
@@ -58,7 +93,8 @@
 {{ with $aufStart }}
   <section class="sektion sektion--alt" id="besonderes">
     <div class="container-x">
-      <h2>Was uns besonders macht</h2>
+      <div class="section-label">Was uns besonders macht</div>
+      <h2>Bei uns</h2>
       <div class="projekt-raster">
         {{ range .ByWeight }}
           {{ partial "projekt-kachel.html" . }}
@@ -72,12 +108,21 @@
 
 <section class="sektion" id="gemeinden">
   <div class="container-x">
-    <h2>Unsere Gemeinden</h2>
+    <div class="section-label">Unsere Kirchen</div>
+    <h2>{{ if eq (len $aktive) 2 }}Zwei Gemeinden{{ else }}Unsere Gemeinden{{ end }}</h2>
     <div class="gem-raster">
       {{ range $aktive }}
         <a class="gem-karte" href="{{ .seite | relURL }}" style="--gem-farbe: {{ .farbe }}">
-          <strong>{{ .name }}</strong>
-          <span>{{ .kirche }}</span>
+          {{ with .hero }}
+            <div class="gem-karte__bild">
+              {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel"
+                   "credit" "" "seite" "Gemeindekarte") }}
+            </div>
+          {{ end }}
+          <div class="gem-karte__text">
+            <strong>{{ .name }}</strong>
+            <span>{{ .kirche }}</span>
+          </div>
         </a>
       {{ end }}
     </div>
