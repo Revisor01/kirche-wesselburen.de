@@ -15,13 +15,19 @@
   </header>
   <div class="container-x seite-body">{{ .Content }}</div>
 
-  {{ with .Params.termineKategorie }}
-    <section class="container-x seite-termine">
-      <h2>Termine</h2>
-      <div class="cd-events" data-kategorie="{{ . }}"
-           {{ with $.Params.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
-           data-anzahl="{{ $.Params.termineAnzahl | default 4 }}">
-        <p class="cd-lade">Termine werden geladen …</p>
+  {{- /* Termine: entweder einer Kategorie oder — auf einer Gemeindeseite —
+         die dieser Gemeinde. */ -}}
+  {{ if or .Params.termineKategorie .Params.gemeinde }}
+    <section class="week seite-termine">
+      <div class="container-x">
+        <div class="section-label">Was ansteht</div>
+        <h2 class="week-title">Termine</h2>
+        <div class="event-grid" data-termine
+             {{ with .Params.termineKategorie }}data-kategorie="{{ . }}"{{ end }}
+             {{ with .Params.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
+             data-anzahl="{{ .Params.termineAnzahl | default 4 }}">
+          <p class="cd-lade">Termine werden geladen …</p>
+        </div>
       </div>
     </section>
   {{ end }}
