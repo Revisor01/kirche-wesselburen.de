@@ -67,9 +67,9 @@ nur die 20 jüngsten Beiträge erreichbar, darunter drei Predigten.
 
 ## Bekannte offene Punkte
 
-- **15 Markenzeichen im Original, eins hier.** Die übrigen 14 stecken in
-  ChurchDesk unter Kategorie „USP" und müssen als Inhalte angelegt werden.
-- **Erste Terminkarte** ist im Original doppelt breit (`.event-card.feature`).
+- **Vier Markenzeichen ohne Bild:** Musikfestival, Konfizeit, Kaffee/Licht/Leben,
+  Kreuz & Rüben. Für die ersten beiden gibt es kein passendes Material; der
+  Verweis auf das Konfi-Quest-Bild in der alten `usps.js` ist tot (HTTP 404).
 - **Bildrechte:** 7 Bilder ungeklärt, dazu die Kürzel BP, JC, Crystal.
   Für die Raczka-Fotos ist die Nennung noch festzulegen.
 - **Nur 15 % der Termine haben ein Bild.** Der ChurchDesk-Agent kann Bilder
@@ -88,8 +88,35 @@ Zwei weitere Sitzungen liefern zu:
 
 `_local/` ist gitignored und der Ablageort für Zuarbeiten.
 
+## Zwei Fallen im CSS — bitte im Blick behalten
+
+Beide haben zusammen den Eindruck erzeugt, das Layout weiche grundlegend
+vom Vorbild ab. Beide sind behoben, können aber zurückkehren:
+
+1. **Keine verschachtelten Kommentare.** In sechs Sektions-Stylesheets stand
+   im Kopfkommentar ein `/* [BUESUM] */`. CSS kennt das nicht: Das innere
+   `*/` beendet den Block, der Parser verwirft die erste echte Regel danach.
+   So fiel unter anderem der Innenabstand von `.week` weg.
+
+2. **CSS wird nicht mehr minifiziert.** Hugos Minifier macht aus
+   `clamp(…) 0 clamp(…)` ein `clamp(…)0 clamp(…)` — ohne Leerzeichen ist der
+   Wert ungültig und der Browser verwirft die ganze Deklaration. Projektweit
+   fielen dadurch Dutzende Abstände auf null. Geregelt über `disableCSS` in
+   `hugo.toml`; `resources.Minify` ist aus `head.html` entfernt. **Nicht
+   wieder einschalten**, ohne die Abstände nachzumessen.
+
+Prüfen lässt sich beides so:
+
+```bash
+hugo --quiet
+grep -o "clamp([^)]*)[0-9]" public/css/seite*.css   # muss leer bleiben
+```
+
 ## Woran ich zuletzt gearbeitet habe
 
-Gemeindeauswahl klebend und gestylt, Porträts quadratisch mit Rahmen,
-Markenzeichen-Karte zweispaltig. Davor: Kopfleiste mit beiden Gemeinden,
-nächster Gottesdienst, seitenweite Gemeindewahl.
+Alle fünfzehn Markenzeichen aus ChurchDesk als Inhalte angelegt, dazu
+Kinderkonzerte und Schleswig-Holstein Musik Festival. Die sieben zu Büsum
+und zur Urlauberseelsorge gehörenden bleiben liegen, bis die Gemeinden
+zurückkommen — auch aus der Sitemap. Porträts stehen im Hochformat 3:4
+statt gestaucht im Quadrat, die Personenkarten sind abgesetzt und gerahmt.
+Erste Terminkarte auf der Startseite doppelt breit.
