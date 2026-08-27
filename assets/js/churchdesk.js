@@ -34,12 +34,12 @@
    * ausschließlich diese Gruppen (geprüft für Aug 2026 bis Mär 2027).
    * Kommt eine Probe hinzu, verschwindet sie automatisch mit.
    */
-  var KAT_NICHT_ZEIGEN = [
-    71544,   /* Kinder- und Jugendarbeit — Kinderflöten, Pfadfinder */
-    71547    /* Musikalische Probe — Kinderchor, Kantorei, Gospelchor */
-  ];
 
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
+  /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
+     Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
+     noch tagelang das Ergebnis der vorigen Fassung. */
+  var ABRUF_VERSION = 'v2';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -93,7 +93,9 @@
       startDate: von.toISOString(),
       endDate: bis.toISOString()
     }).then(function (seite) {
-      if (seite.length < 100 || tiefe >= 4) return seite;
+      /* Sechs Halbierungen reichen: Aus sieben Monaten werden Fenster
+         von rund drei Tagen, in denen nie 100 Termine liegen. */
+      if (seite.length < 100 || tiefe >= 6) return seite;
       var mitte = new Date((von.getTime() + bis.getTime()) / 2);
       return Promise.all([
         zeitraumHolen(von, mitte, tiefe + 1),
@@ -129,9 +131,6 @@
       ort: roh.locationName || (orte[0] && orte[0].title) || '',
       gemeinde: gemeinde,
       istGottesdienst: kategorien.indexOf(KAT_GOTTESDIENST) !== -1,
-      nichtZeigen: kategorien.some(function (id) {
-        return KAT_NICHT_ZEIGEN.indexOf(id) !== -1;
-      }),
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
@@ -153,15 +152,31 @@
       return laufend;
     }
 
-    var von = new Date(Date.now() - 2 * 3600 * 1000);
-    var bis = new Date(von.getTime() + 210 * 24 * 3600 * 1000);   /* sieben Monate */
+    /* In Monatsfenstern holen statt in einem großen Zeitraum. Grund: Pro
+       Abruf kommen höchstens 100 Termine zurück, ohne Fehlermeldung — bei
+       sieben Monaten am Stück fielen die wöchentlichen Gruppen (Kinderflöte,
+       Kantorei) still heraus. Ein Monat liegt sicher darunter. */
+    var start = new Date(Date.now() - 2 * 3600 * 1000);
+    var fenster = [];
+    for (var m = 0; m < 7; m++) {
+      var a = new Date(start.getTime());
+      a.setMonth(a.getMonth() + m);
+      var b = new Date(start.getTime());
+      b.setMonth(b.getMonth() + m + 1);
+      fenster.push([a, b]);
+    }
 
-    laufend = zeitraumHolen(von, bis, 0)
-      .then(function (rohdaten) {
+    laufend = Promise.all(fenster.map(function (f) { return zeitraumHolen(f[0], f[1], 0); }))
+      .then(function (teile) {
+        var gesehen = {}, rohdaten = [];
+        teile.forEach(function (seite) {
+          seite.forEach(function (e) {
+            if (!gesehen[e.id]) { gesehen[e.id] = true; rohdaten.push(e); }
+          });
+        });
         var alle = rohdaten
           .map(terminAufbereiten)
           .filter(function (t) { return t.beginn && t.gemeinde; })   /* ruhende Gemeinden fallen hier heraus */
-          .filter(function (t) { return !t.nichtZeigen; })            /* wöchentliche Proben und Gruppenstunden */
           .sort(function (a, b) { return a.beginn - b.beginn; });
         inSpeicher('cd-termine-v2', alle);
         return alle;
@@ -233,7 +248,7 @@
   function beitraege() {
     if (laufendBlogs) return laufendBlogs;
 
-    var zwischen = ausSpeicher('cd-beitraege');
+    var zwischen = ausSpeicher('cd-beitraege-' + ABRUF_VERSION);
     if (zwischen) {
       laufendBlogs = Promise.resolve(zwischen.map(function (b) {
         b.datum = b.datum ? new Date(b.datum) : null;
@@ -254,7 +269,7 @@
           .map(beitragAufbereiten)
           .filter(function (b) { return b.datum; })
           .sort(function (a, b) { return b.datum - a.datum; });
-        inSpeicher('cd-beitraege', alle);
+        inSpeicher('cd-beitraege-' + ABRUF_VERSION, alle);
         return alle;
       })
       .catch(function (fehler) {

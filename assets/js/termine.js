@@ -149,8 +149,11 @@
     if (nurArt === 'gottesdienst') {
       liste = liste.filter(function (t) { return t.istGottesdienst; });
     }
+    /* Ein Zeitraum wird nur begrenzt, wenn er ausdrücklich gesetzt ist.
+       Ohne Begrenzung stehen einfach die nächsten Termine da — sonst
+       bleiben in ruhigen Wochen zu wenige übrig. */
     if (zeitraum === 'woche') {
-      var grenze = new Date(Date.now() + 9 * 24 * 3600 * 1000);
+      var grenze = new Date(Date.now() + 21 * 24 * 3600 * 1000);
       liste = liste.filter(function (t) { return t.beginn <= grenze; });
     }
     liste = liste.slice(0, anzahl);

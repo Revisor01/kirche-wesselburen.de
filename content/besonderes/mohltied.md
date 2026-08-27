@@ -1,6 +1,8 @@
 ---
 title: Mohltied
 kachelTitel: "Mohl*tied.*"
+kachelBild: /images/uploads/unsplash-mittagessen-1530062845.jpg
+kachelBildCredit: Unsplash
 kachelCta: Zum Mohltied
 type: projekt
 weight: 10
