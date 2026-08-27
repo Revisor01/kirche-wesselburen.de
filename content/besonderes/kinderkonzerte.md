@@ -17,8 +17,8 @@ aufStartseite: true
 inNavigation: true
 mitmachenTitel: Mitsingen
 mitmachenText: Der Kinderchor ist offen für Kinder ab 7 Jahren — einfach vorbeikommen oder kurz melden.
-kontaktName: Gunnar Sundebo
-kontaktRolle: Kirchenmusiker
+kontaktName: Simon Luthe
+kontaktRolle: Pastor
 ---
 
 ## Wie es abläuft
