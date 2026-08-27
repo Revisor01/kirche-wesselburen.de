@@ -13,8 +13,7 @@
     <div class="switcher-pills" role="group" aria-label="Gemeinde wählen">
       <button class="pill active" data-gem="all" type="button">Alle Gemeinden</button>
       {{- range $aktive }}
-        <button class="pill" data-gem="{{ .slug }}" type="button"
-                style="--pill-farbe: {{ .farbe }}">{{ .name }}</button>
+        <button class="pill" data-gem="{{ .slug }}" type="button">{{ .name }}</button>
       {{- end }}
     </div>
   </div>
