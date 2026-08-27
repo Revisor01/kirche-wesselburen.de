@@ -449,3 +449,32 @@
   padding-bottom: 1.2rem;
   margin-top: 0;
 }
+
+
+/* ---------- Bilder im Fließtext ----------
+   Sie laufen über die Textspalte hinaus, damit sie wirken — aber nicht
+   über den ganzen Bildschirm. Der Nachweis steht darunter. */
+
+.seite-body picture,
+.projekt-body picture {
+  display: block;
+  max-width: min(100%, 52rem);
+  margin: 2.5rem 0;
+}
+
+.seite-body picture img,
+.projekt-body picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.seite-body .bildnachweis,
+.projekt-body .bildnachweis {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .62rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin: -2rem 0 2.5rem;
+}
