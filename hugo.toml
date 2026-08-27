@@ -47,6 +47,12 @@ disableKinds = ["taxonomy", "term"]
 
 [minify]
   minifyOutput = true
+  # CSS bleibt unverdichtet: Hugos Minifier entfernt in Kurzschreibweisen
+  # das Leerzeichen zwischen einer clamp()-Klammer und der folgenden Zahl
+  # ("clamp(...)0 clamp(...)"). Der Wert wird dadurch ungültig und der
+  # Browser verwirft die ganze Regel — projektweit fielen so die
+  # Abstände sämtlicher Sektionen auf null.
+  disableCSS = true
 
 [menus]
   [[menus.main]]
