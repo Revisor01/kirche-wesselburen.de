@@ -20,6 +20,15 @@ ohne Inhalte zu löschen. Zurückschalten: `aktiv: true`.
 Aktuell aktiv: Wesselburen, Neuenkirchen.
 Ruhend: Büsum, Urlauberseelsorge. Vorbereitet: Helgoland.
 
+**Was der Schalter nicht kann:** Sätze im Fließtext („Taufen in St. Clemens
+Büsum, St. Bartholomäus Wesselburen …") muss ein Mensch umschreiben. Beim
+lokalen Bauen meldet Hugo solche Stellen mit Seite und Gemeindename.
+
+**Orte sind keine Gemeinden.** Meersegen und das Tauffest am Deich liegen zwar
+in Büsum, sind aber Angebote der Region. Sie stehen in `data/orte.yaml` und
+haben einen eigenen Schalter, damit sie beim Ruhen der Gemeinde nicht
+mitverschwinden.
+
 ## Signature-Projekte
 
 Seiten unter `content/besonderes/` bekommen automatisch den Typ `projekt`.

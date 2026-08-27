@@ -1,0 +1,30 @@
+# Orte und Angebote, die NICHT an eine Gemeinde gebunden sind.
+#
+# Warum es diese Datei gibt: Manche Angebote gehören der Region, nicht einer
+# Ortsgemeinde. Das Tauffest am Deich oder die Perlebucht liegen zwar in Büsum,
+# sind aber Angebote des ganzen Kirchspiels. Würden sie am Schalter der
+# Gemeinde Büsum hängen, verschwänden sie mit ihr — obwohl sie weiterlaufen.
+#
+# "sichtbar: false" blendet einen Ort aus, unabhängig von den Gemeinden.
+
+- slug: meersegen
+  name: Meersegen
+  art: Tauffest am Meer
+  sichtbar: true
+  extern: https://meersegen.de
+  hinweis: |
+    Eigene Marke mit eigener Website. Läuft weiter, auch wenn die Gemeinde
+    Büsum ruht — das Tauffest ist ein Angebot der Region.
+
+- slug: deich
+  name: Am Deich
+  art: Taufe unter freiem Himmel
+  sichtbar: true
+  hinweis: |
+    Watt, Mole, Perlebucht. Ortsangabe, keine Gemeinde. Bei ruhender Gemeinde
+    Büsum bitte prüfen, ob die Ortsnamen im Text noch stimmig sind.
+
+- slug: wohnzimmer
+  name: Wohnzimmerkirche
+  art: Zuhause feiern
+  sichtbar: true

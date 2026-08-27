@@ -10,6 +10,7 @@
   Einmal gepflegt, dreifach ausgespielt. Nichts wird doppelt eingetragen.
 */ -}}
 {{ define "main" }}
+{{ partial "pruefe-gemeinden.html" . }}
 
 {{ $g := partial "gemeinde.html" .Params.gemeinde }}
 
