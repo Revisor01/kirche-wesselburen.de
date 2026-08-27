@@ -11,7 +11,12 @@
 <div class="person">
   {{ with $p }}
     {{ with .bild }}
-      {{ partial "bild.html" (dict "src" . "alt" $name "variante" "portrait" "credit" ($p.bildCredit | default "")) }}
+      {{- /* Porträts tragen ihren Nachweis im Datensatz der Person, nicht als
+       Einblendung am Bild — dort verdeckt er das Gesicht. Fehlt er, meldet
+       Hugo das beim lokalen Bauen. */ -}}
+      {{ partial "bild.html" (dict "src" . "alt" $name "variante" "portrait"
+           "credit" ($p.bildCredit | default "") "ohneNachweis" true
+           "seite" (printf "personen.yaml → %s" $name)) }}
     {{ end }}
   {{ end }}
   <div class="person__text">

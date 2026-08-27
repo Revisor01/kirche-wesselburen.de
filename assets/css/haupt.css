@@ -29,60 +29,10 @@
   margin-top: .5rem;
 }
 
-/* Signature-Projekt --------------------------------------------- */
-.projekt-hero { position: relative; margin-bottom: 2.5rem; }
-.projekt-hero__bild img { width: 100%; height: clamp(16rem, 42vh, 26rem); object-fit: cover; }
-.projekt-hero__text { padding-top: 2rem; }
-
-.projekt-kicker {
-  font-size: .72rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--projekt-farbe, var(--muted));
-  font-weight: 600;
-  margin: 0 0 .75rem;
-}
-.projekt-ort::before { content: " · "; color: var(--border); }
-
-.projekt-hero__text h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.1;
-  margin: 0 0 .75rem;
-  text-wrap: balance;
-}
-
-.projekt-motto {
-  font-size: 1.15rem;
-  font-style: italic;
-  color: var(--muted);
-  margin: 0 0 .5rem;
-  max-width: 40ch;
-}
-
-.projekt-rhythmus {
-  display: inline-block;
-  font-size: .8rem;
-  padding: .25rem .7rem;
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  color: var(--muted);
-}
-
-/* Lesetexte links ausrichten. container-x zentriert bis 1600px; ohne
-   margin-right:auto würde die Textspalte zusätzlich mittig sitzen und
-   links ein breites leeres Feld lassen. */
-.projekt-intro,
-.projekt-body,
-.seite-body,
-.projekt-mitmachen > *:not(h2) { max-width: 62ch; margin-inline: 0 auto; }
-.projekt-intro { font-size: 1.05rem; margin-bottom: 2rem; }
-.projekt-termine, .projekt-mitmachen { margin-top: 3rem; }
-
-.btn--projekt {
-  background: var(--projekt-farbe, var(--fg));
-  color: #fff;
-  border: none;
-}
+/* Signature-Projekt ---------------------------------------------
+   Die Gestaltung der Unterseiten steht in sektion-unterseite.css.
+   Hier stand ein Provisorium: Überschriften in Inter statt Fraunces,
+   Text in einer schmalen Spalte, kein Bild, kein Rhythmus. */
 
 /* Projekt-Kachel ------------------------------------------------ */
 .projekt-raster {
@@ -214,12 +164,9 @@
 .footer a:hover { color: var(--c-wessel, var(--fg)); }
 .footer-col span { color: var(--muted); }
 
-/* Seiten ohne Hero-Bild: Platz für die feststehende Navigation. */
-.seite-hero { padding-top: 6rem; }
-.seite-hero:has(picture) { padding-top: 0; }
-.projekt-hero { padding-top: 0; }
-.projekt-hero:not(:has(picture)) { padding-top: 6rem; }
-.seite-body { padding-bottom: 4rem; }
+/* Der Platz für die feststehende Navigation steht bei den Kopfbereichen
+   in sektion-unterseite.css — dort, wo auch alles andere zu den
+   Unterseiten geregelt ist. */
 
 /* Abstand vor der Fußzeile, damit der Inhalt nicht daran klebt. */
 .footer { margin-top: 5rem; border-top: 1px solid var(--border); }
