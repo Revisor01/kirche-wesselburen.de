@@ -18,6 +18,7 @@
       <div class="usp-overline">
         {{- with .Params.kicker }}{{ . }}{{ else }}Besonderes{{ end -}}
         {{- with $g }} · {{ .name }}{{ end -}}
+        {{- with .Params.rhythmus }}<span class="usp-rhythmus">{{ . }}</span>{{ end -}}
       </div>
 
       <h3 class="usp-name">{{ $titel | markdownify }}</h3>
@@ -29,7 +30,17 @@
 
     <div>
       <div class="usp-meta">
-        {{- with .Params.rhythmus }}<span class="usp-traeger">{{ . }}</span>{{ end }}
+        {{- with .Params.kontaktName }}
+          {{- $person := "" }}
+          {{- range hugo.Data.personen }}{{ if eq .name $.Params.kontaktName }}{{ $person = . }}{{ end }}{{ end }}
+          <span class="usp-person">
+            {{- with $person }}{{ with .bild }}
+              {{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait"
+                   "credit" "" "ohneNachweis" true) }}
+            {{ end }}{{ end }}
+            <span class="usp-person__name">{{ . }}</span>
+          </span>
+        {{- end }}
       </div>
       <span class="usp-cta">
         {{ .Params.kachelCta | default "Mehr dazu" }}
