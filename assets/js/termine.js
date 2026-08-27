@@ -178,7 +178,16 @@
       behaelter.innerHTML = '<p class="cd-leer">Zurzeit sind keine Termine eingetragen.</p>';
       return;
     }
-    liste.forEach(function (t) { behaelter.appendChild(kachel(t)); });
+    /* Wie im bisherigen Auftritt: Die erste Karte steht doppelt so breit da
+       und trägt die Überschrift größer. Nur dort, wo der Behälter es
+       ausdrücklich verlangt (data-erste="gross") — die Terminseite bleibt
+       gleichmäßig. */
+    var ersteGross = behaelter.dataset.erste === 'gross';
+    liste.forEach(function (t, i) {
+      var k = kachel(t);
+      if (ersteGross && i === 0) k.classList.add('feature');
+      behaelter.appendChild(k);
+    });
     if (typeof window.einblenden === 'function') {
       window.einblenden([].slice.call(behaelter.querySelectorAll('.event-card')));
     }
