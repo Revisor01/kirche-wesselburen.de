@@ -13,3 +13,4 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Neuer Seitentyp „Besonderes" für die Formate, die das Kirchspiel prägen. Einmal angelegt, erscheint ein solches Angebot automatisch als eigene Seite, als Kachel auf der Startseite und in der Navigation.
 - Bilder bekommen einen Bildnachweis. Fehlt er, weist die Vorschau beim Bearbeiten darauf hin.
 - Bilder werden automatisch in mehreren Größen ausgeliefert, passend zum Gerät der Besucherin.
+- Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.

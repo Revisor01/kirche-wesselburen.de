@@ -29,5 +29,5 @@
        "variante" (.Get "variante" | default "inhalt")
        "credit" $credit
        "seite" .Page.File.Path) }}
-  {{ with $text }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+  {{- with $text }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}
 </figure>
