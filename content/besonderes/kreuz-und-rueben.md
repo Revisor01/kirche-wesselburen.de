@@ -1,6 +1,7 @@
 ---
 title: Kreuz & Rüben, Kraut & Quer
 kachelTitel: "Kreuz *& Rüben.*"
+kachelBild: /images/uploads/kreuz-und-rueben.jpg
 kachelCta: Zum Gottesdienst
 type: projekt
 weight: 130
