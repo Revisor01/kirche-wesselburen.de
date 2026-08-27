@@ -294,6 +294,49 @@ collections:
     required: false
     default: false
     hint: Entwürfe erscheinen nicht auf der Website.
+- name: segen-uebersicht
+  label: 🕊️ Segen — Übersichtsseite
+  files:
+  - name: uebersicht
+    label: Übersicht der Lebensfeste
+    file: content/segen/_index.md
+    description: Der Kopf und der Anruf-Kasten der Seite, auf der alle sechs Lebensfeste stehen.
+    fields:
+    - {name: title, label: Titel, widget: string}
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+    - name: overline
+      label: Kleine Zeile über der Überschrift
+      widget: string
+      required: false
+      default: Lebensfeste im Kirchspiel
+    - name: kachelTitel
+      label: Große Überschrift
+      widget: string
+      required: false
+      hint: 'Kursiver Teil in spitzen Klammern: Was <em>bleibt</em>. Leer = alle sechs Namen hintereinander.'
+    - name: lead
+      label: Anriss darunter
+      widget: text
+      required: false
+      hint: Leer = der Untertitel wird genommen.
+    - name: anrufTitel
+      label: 'Anruf-Kasten: Überschrift'
+      widget: string
+      required: false
+      default: Lieber direkt <em>anrufen</em>?
+      hint: 'Kursiver Teil in spitzen Klammern.'
+    - name: anrufText
+      label: 'Anruf-Kasten: Text'
+      widget: text
+      required: false
+    - name: body
+      label: Text unter dem Kopf
+      widget: markdown
+      required: false
+
 - name: segen
   label: 🕊️ Segen
   label_singular: Seite

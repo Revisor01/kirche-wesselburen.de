@@ -1,0 +1,42 @@
+{{- /*
+  Karte eines Lebensfests.
+
+  Ein Baustein, der an mehreren Stellen dasselbe zeigt: auf der Übersicht
+  unter /segen/, in Bausteinen anderer Seiten, künftig überall dort, wo auf
+  ein Lebensfest verwiesen wird. Wer die Karte ändert, ändert sie überall.
+
+  Beim Überfahren fährt die Farbe des Lebensfests von unten herein; deshalb
+  liegt der Inhalt auf einer eigenen Ebene (siehe sektion-lebensfeste.css).
+
+  Aufruf:
+    {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" 1) }}
+
+  Angaben:
+    seite    die Seite unter content/segen/  (Pflicht)
+    nummer   fortlaufende Zahl vor dem Namen (ohne: keine Zeile)
+    cta      andere Beschriftung des Verweises
+*/ -}}
+{{- $s := .seite -}}
+{{- with $s }}
+  <a class="ka-card" href="{{ .RelPermalink }}"
+     data-kasu="{{ .Params.farbwelt | default .File.ContentBaseName }}">
+
+    {{- with $.nummer }}
+      <div class="ka-num">{{ printf "%02d" . }} — {{ $s.Title }}</div>
+    {{- end }}
+
+    <h3 class="ka-name">
+      {{- with .Params.kachelTitel }}{{ . | markdownify }}
+      {{- else }}{{ .Params.subtitle | default .Title }}{{ end -}}
+    </h3>
+
+    {{- with .Params.kurzbeschreibung }}
+      <p class="ka-text">{{ . }}</p>
+    {{- end }}
+
+    <span class="ka-cta">
+      {{ $.cta | default .Params.kachelCta | default (printf "Mehr zu %s" .Title) }}
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+{{- end }}
