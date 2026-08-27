@@ -1,0 +1,98 @@
+{{- /*
+  Übersicht der Lebensfeste.
+
+  Aufbau wie im bisherigen Auftritt: ein farbiger Kopf, der alle sechs
+  Namen nennt, darunter die sechs Karten nebeneinander, unten der
+  Anruf-Kasten für alle, denen ein Telefonat lieber ist.
+
+  Die Karten entstehen aus den Seiten unter content/segen/ — wer dort
+  eine anlegt, bekommt automatisch eine Karte samt Nummer und Farbe.
+
+  Gepflegt wird im CMS:
+    kachelTitel   Überschrift im Kopf, Sternchen für den kursiven Teil
+    lead          Anriss darunter
+    anrufTitel    Überschrift des Anruf-Kastens
+    anrufText     Text daneben
+*/ -}}
+{{ define "main" }}
+{{ partial "pruefe-gemeinden.html" . }}
+
+{{ $seiten := .Pages.ByWeight }}
+
+<article class="lebensfeste" style="--c-this: var(--c-konfi, #E8A33D)">
+
+  <section class="ka-hero">
+    <div class="container-x ka-hero-inner">
+      <div class="ka-overline">{{ .Params.overline | default "Lebensfeste im Kirchspiel" }}</div>
+
+      <h1 class="ka-title">
+        {{- with .Params.kachelTitel }}{{ . | safeHTML }}
+        {{- else -}}
+          {{- range $i, $s := $seiten }}{{ if $i }} {{ end }}{{ if eq (mod $i 2) 1 }}<em>{{ $s.Title }}.</em>{{ else }}{{ $s.Title }}.{{ end }}{{ end -}}
+        {{- end }}
+      </h1>
+
+      {{- with (.Params.lead | default .Params.subtitle) }}
+        <p class="ka-sub">{{ . }}</p>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="ka-picker">
+    <div class="container-x">
+      {{- with .Content }}
+        <div class="ka-picker-head">{{ . }}</div>
+      {{- end }}
+
+      <div class="ka-picker-grid">
+        {{- range $i, $s := $seiten }}
+          {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  {{- /* Für alle, denen ein Telefonat lieber ist als ein Formular */ -}}
+  {{ $kontakt := hugo.Data.kontakt }}
+  {{ with $kontakt }}
+    <section class="ka-call">
+      <div class="container-x">
+        <div class="ka-call-card">
+          <div>
+            <h2 class="ka-call-headline">
+              {{ ($.Params.anrufTitel | default "Lieber direkt <em>anrufen</em>?") | safeHTML }}
+            </h2>
+            {{- with ($.Params.anrufText | default "Für akute Fälle, schnelle Fragen oder weil ein Telefonat sich richtiger anfühlt.") }}
+              <p class="ka-call-text">{{ . }}</p>
+            {{- end }}
+          </div>
+
+          <div class="ka-call-rows">
+            {{- with .telefon }}
+              <div class="ka-call-row">
+                <span class="ka-call-row-label">Kirchenbüro</span>
+                <span class="ka-call-row-tel">
+                  <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>
+                </span>
+              </div>
+            {{- end }}
+            {{- range where hugo.Data.personen "telefon" "!=" "" }}
+              {{- $sichtbar := false }}
+              {{- range .gemeinden }}{{ if partial "gemeinde.html" . }}{{ $sichtbar = true }}{{ end }}{{ end }}
+              {{- if $sichtbar }}
+                <div class="ka-call-row">
+                  <span class="ka-call-row-label">{{ .rolle }} · {{ .name }}</span>
+                  <span class="ka-call-row-tel">
+                    <a href="tel:{{ replaceRE `[^+0-9]` "" .telefon }}">{{ .telefon }}</a>
+                  </span>
+                </div>
+              {{- end }}
+            {{- end }}
+          </div>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+</article>
+{{ end }}
