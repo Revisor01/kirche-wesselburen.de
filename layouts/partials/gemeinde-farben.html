@@ -9,5 +9,7 @@
 {{- range $aktive }}
 .ist-{{ .slug }}{--seiten-farbe:{{ .farbe }}}
 [data-g="{{ .slug }}"]{--gem-farbe:{{ .farbe }}}
+.pill[data-gem="{{ .slug }}"]{--pill-c:{{ .farbe }}}
 {{- end }}
+.pill[data-gem="all"]{--pill-c:var(--fg)}
 </style>

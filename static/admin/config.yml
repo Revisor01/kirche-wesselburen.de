@@ -547,11 +547,10 @@ collections:
   - name: gemeinden
     label: Gemeinden an- und abschalten
     file: data/gemeinden.yaml
-    description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus der Navigation,
-      der Übersicht und der Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim Wiedereinschalten
-      zurück.
-
-      '
+    description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus Navigation,
+      Bildwechsel, Gemeindeauswahl, Terminen und Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim
+      Wiedereinschalten zurück. Neue Gemeinde: unten hinzufügen, Kurznamen und Farbe vergeben, "Auf der
+      Website zeigen" anhaken.'
     fields:
     - name: gemeinden
       label: Gemeinden
@@ -587,6 +586,19 @@ collections:
       - name: seite
         label: Adresse der Gemeindeseite
         widget: string
+      - name: hero
+        label: Bild für Startseite und Karte
+        widget: image
+        required: false
+      - name: heroCredit
+        label: Bildnachweis
+        widget: string
+        required: false
+      - name: claim
+        label: Satz auf der Startseite
+        widget: text
+        required: false
+        hint: Erscheint groß unter dem Namen, wenn diese Gemeinde im Bildwechsel dran ist.
   - name: orte
     label: Orte und regionale Angebote
     file: data/orte.yaml

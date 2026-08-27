@@ -1,0 +1,106 @@
+/* Gemeindeauswahl — klebende Leiste unter der Kopfzeile.
+   Aus dem bisherigen Auftritt übernommen. Die Farben der einzelnen
+   Gemeinden werden nicht hier festgelegt, sondern aus data/gemeinden.yaml
+   erzeugt (siehe partials/gemeinde-farben.html) — sonst müsste man für
+   eine neue Gemeinde das Stylesheet anfassen.
+   Media-Blöcke aufsteigend sortiert. */
+
+/* ============================ */
+/* GLOBAL PARISH SWITCHER       */
+/* ============================ */
+.switcher-section {
+  position: sticky; top: 4.6rem; z-index: 40;
+  background: rgba(244,241,234,.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: top .35s, padding .35s;
+}
+
+.nav.scrolled ~ .switcher-section,
+body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
+
+.switcher-section.scrolled {
+  background: rgba(244,241,234,.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.switcher-inner {
+  padding: 1rem 0;
+  display: flex; flex-direction: column; align-items: center; gap: .7rem;
+}
+
+.switcher-label {
+  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+  white-space: nowrap;
+}
+
+.switcher-pills { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem .9rem .5rem .75rem; border-radius: 999px;
+  background: transparent; border: 1px solid var(--border);
+  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  text-transform: uppercase; letter-spacing: .12em;
+  cursor: pointer;
+  transition: all .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.pill::before {
+  content:""; width:.5rem; height:.5rem; border-radius:99px;
+  background: var(--pill-c, var(--fg));
+}
+
+.pill:hover { border-color: var(--pill-c, var(--fg)); transform: translateY(-1px); }
+
+.pill.active {
+  background: var(--pill-c, var(--fg));
+  border-color: var(--pill-c, var(--fg));
+  color: var(--surface);
+}
+
+.pill.active::before { background: var(--surface); }
+
+.pill[data-gem="all"]      { --pill-c: var(--fg); }
+
+/* ============================ */
+/* Pills (Filter überall)       */
+/* ============================ */
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem .9rem .5rem .75rem; border-radius: 999px;
+  background: transparent; border: 1px solid var(--border);
+  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  text-transform: uppercase; letter-spacing: .12em;
+  cursor: pointer; color: var(--fg);
+  transition: all .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.pill::before {
+  content:""; width:.5rem; height:.5rem; border-radius:99px;
+  background: var(--pill-c, var(--fg));
+}
+
+.pill:hover { border-color: var(--pill-c, var(--fg)); transform: translateY(-1px); }
+
+.pill.active {
+  background: var(--pill-c, var(--fg));
+  border-color: var(--pill-c, var(--fg));
+  color: var(--surface);
+}
+
+.pill.active::before { background: var(--surface); }
+
+.pill[data-gem="all"]      { --pill-c: var(--fg); }
+
+.pill[data-cat="all"]      { --pill-c: var(--fg); }
+
+@media (max-width: 600px) {
+  .switcher-inner { flex-direction: column; gap: .8rem; align-items: flex-start !important; padding: .8rem 0; }
+  .switcher-label { font-size: .62rem; }
+  .switcher-pills { gap: .3rem !important; }
+  .pill { padding: .42rem .75rem; font-size: .62rem; }
+}
