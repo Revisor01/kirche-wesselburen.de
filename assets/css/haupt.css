@@ -121,25 +121,7 @@
 .projekt-kachel__text-kurz { font-size: .88rem; color: var(--muted); margin: 0; }
 .projekt-kachel__rhythmus { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
 
-/* Gemeinde-Karten ----------------------------------------------- */
-.gem-raster {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1rem;
-}
-.gem-karte {
-  display: flex;
-  flex-direction: column;
-  gap: .2rem;
-  padding: 1.1rem 1.2rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gem-farbe, var(--border));
-  border-radius: 4px;
-  text-decoration: none;
-  color: inherit;
-}
-.gem-karte span { font-size: .85rem; color: var(--muted); }
+
 
 /* Person -------------------------------------------------------- */
 .person { display: flex; gap: 1rem; align-items: center; margin: 1.25rem 0; }
@@ -228,8 +210,6 @@
    Das globale CSS färbt Links hell, weil es sie über dunklen Bildern
    erwartet — im Fuß steht der Text jedoch auf hellem Grund. */
 .footer a,
-.gem-karte,
-.projekt-kachel { color: var(--fg); }
 .footer a { text-decoration: underline; text-underline-offset: .2em; }
 .footer a:hover { color: var(--c-wessel, var(--fg)); }
 .footer-col span { color: var(--muted); }
@@ -359,15 +339,6 @@
   .blendet-ein { opacity: 1; transform: none; transition: none; }
 }
 
-/* Gemeindekarten mit Bild --------------------------------------- */
-.gem-karte { padding: 0; overflow: hidden; }
-.gem-karte__bild img { width: 100%; aspect-ratio: 16/10; object-fit: cover; transition: transform .6s cubic-bezier(.16,1,.3,1); }
-.gem-karte:hover .gem-karte__bild img { transform: scale(1.04); }
-.gem-karte__text { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .2rem; }
-@media (prefers-reduced-motion: reduce) {
-  .gem-karte:hover .gem-karte__bild img { transform: none; }
-}
-
 /* Hero-Folgen ---------------------------------------------------- */
 /* Ein Bild je Gemeinde, nacheinander. Die Folgen liegen übereinander;
    sichtbar ist immer genau eine. Kommt eine Gemeinde dazu, entsteht ihre
@@ -462,3 +433,27 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-text { transition: none; }
 }
+
+/* Termine ohne Bild ---------------------------------------------- */
+/* Nur etwa jeder siebte Termin hat ein Bild. Statt einer leeren Fläche
+   steht dort die Farbe der Gemeinde mit den Initialen des Titels. */
+.event-img--leer {
+  display: grid;
+  place-items: center;
+  background: var(--c-event, var(--fg));
+  aspect-ratio: 16/10;
+}
+.event-img--leer span {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300;
+  color: rgba(252,250,245,.75);
+  letter-spacing: -.02em;
+}
+.event-raum { color: var(--muted); }
+.cd-leer { color: var(--muted); font-size: .9rem; }
+
+/* Gemeindekarten. Das übernommene Raster ist auf drei Gemeinden ausgelegt;
+   bei zweien würden die Karten sonst schmal und die Namen umbrechen. */
+.gem-grid { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+@media (max-width: 46rem) { .gem-grid { grid-template-columns: 1fr; } }

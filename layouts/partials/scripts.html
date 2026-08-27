@@ -1,6 +1,14 @@
-{{- with resources.Get "js/haupt.js" }}
-  {{- $js := . | resources.Minify | resources.Fingerprint }}
-<script src="{{ $js.RelPermalink }}" defer></script>
+{{- /* Zugangsdaten und Gemeindeliste für die ChurchDesk-Anbindung.
+       Der Lese-Token ist bewusst öffentlich — er hat keine Schreibrechte. */ -}}
+<script>
+  window.CD_ORG = {{ site.Params.churchdeskOrgId }};
+  window.CD_TOKEN = "{{ getenv "CHURCHDESK_PARTNER_TOKEN_WEST" | default site.Params.churchdeskToken }}";
+  window.CD_GEMEINDEN = {{ where hugo.Data.gemeinden "aktiv" true | jsonify | safeJS }};
+</script>
+
+{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/haupt.js") }}
+{{- with $js | resources.Concat "js/seite.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
 {{- end }}
 
 {{- /* Reichweitenmessung — leere Kennung schaltet sie ab (Testumgebung) */}}

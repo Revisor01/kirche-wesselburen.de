@@ -115,16 +115,37 @@
     starten();
   }
 
-  /* --- Abschnitte beim Scrollen einblenden ----------------------- */
+  /* --- Karten beim Scrollen einblenden --------------------------
+     Der Beobachter bleibt bestehen, damit auch Karten erfasst werden,
+     die erst später entstehen (Termine kommen nachgeladen). */
+  var einblendBeobachter = null;
+
   function beimScrollenEinblenden() {
     if (ruhig || !('IntersectionObserver' in window)) return;
-    var ziele = document.querySelectorAll('.sektion, .kasu-karte, .projekt-kachel, .gem-karte');
-    var beobachter = new IntersectionObserver(function (eintraege) {
+    einblendBeobachter = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('ist-sichtbar'); beobachter.unobserve(e.target); }
+        if (e.isIntersecting) {
+          e.target.classList.add('ist-sichtbar');
+          einblendBeobachter.unobserve(e.target);
+        }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    ziele.forEach(function (z) { z.classList.add('blendet-ein'); beobachter.observe(z); });
+    }, { rootMargin: '0px 0px -5% 0px', threshold: 0.02 });
+
+    window.einblenden = function (elemente) {
+      if (!einblendBeobachter) return;
+      elemente.forEach(function (el) {
+        if (el.classList.contains('blendet-ein')) return;
+        el.classList.add('blendet-ein');
+        einblendBeobachter.observe(el);
+        /* Sicherheitsnetz: Was nach zwei Sekunden noch unsichtbar ist,
+           wird gezeigt — eine unsichtbare Karte ist schlimmer als eine
+           ohne Einblendung. */
+        setTimeout(function () { el.classList.add('ist-sichtbar'); }, 2000);
+      });
+    };
+
+    window.einblenden([].slice.call(
+      document.querySelectorAll('.kasu-karte, .projekt-kachel, .gem-karte')));
   }
 
   /* --- Navigation färbt sich beim Scrollen ----------------------- */
