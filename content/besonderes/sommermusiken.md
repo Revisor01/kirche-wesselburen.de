@@ -1,6 +1,7 @@
 ---
 title: Sommermusiken
 kachelTitel: "Sommer*musiken.*"
+kachelBild: /images/uploads/cello-auf-abwegen.jpg
 kachelCta: Zu den Sommermusiken
 type: projekt
 weight: 100
