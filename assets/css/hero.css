@@ -1,0 +1,129 @@
+/* Hero-Bereich der Startseite.
+   Aus dem Inline-CSS der bisherigen index.html übernommen — dort lag es in
+   der Seite selbst und war nirgends wiederverwendbar. */
+
+@media (min-width: 800px) { .hero-bg { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* ============================ */
+/* HERO                         */
+/* ============================ */
+.hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; padding-top: 0; }
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: -2;
+  display: grid; grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.hero-bg-tile {
+  position: relative; overflow: hidden;
+  background: var(--fg);
+}
+
+.hero-bg-tile img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.85) contrast(1.05) brightness(.78);
+  transition: transform 8s ease-out;
+}
+
+.hero:hover .hero-bg-tile img { transform: scale(1.06); }
+
+.hero-bg-tile::after {
+  content: attr(data-name);
+  position: absolute; bottom: 1.2rem; left: 1.2rem;
+  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  text-transform: uppercase; letter-spacing:.18em;
+  color: rgba(252,250,245,.7);
+  z-index: 2;
+}
+
+.hero-bg-tile::before {
+  content:""; position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    rgba(20,25,28,.35) 0%,
+    rgba(20,25,28,.5) 45%,
+    rgba(20,25,28,.75) 100%);
+  z-index: 1;
+}
+
+/* Gesamtoverlay nur unten für Übergang zur weißen Switcher-Section */
+.hero::after {
+  content:""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: linear-gradient(180deg, rgba(20,25,28,0) 70%, rgba(232,163,61,.35) 100%);
+}
+
+.hero-inner { position: relative; min-height: 100svh; display:flex; flex-direction:column; justify-content: space-between; padding-block: clamp(4.5rem, 11vw, 8.5rem) clamp(2.5rem, 6vw, 3.0rem); color: var(--surface); }
+
+.hero-meta { display:flex; justify-content: space-between; gap: 1rem; font-family:'JetBrains Mono', monospace; font-size:.72rem; text-transform: uppercase; letter-spacing: .14em; opacity:.85; }
+
+.hero-top { display:flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+
+.hero-top-right { font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase; letter-spacing: .16em; color: rgba(252,250,245,.85); text-align: right; }
+
+.hero-overline {
+  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  text-transform: uppercase; letter-spacing: .16em;
+  color: rgba(252,250,245,.85);
+  display: inline-flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-overline::before { content:""; width: 40px; height: 1px; background: var(--surface); flex-shrink: 0; }
+
+.hero-title {
+  font-family:'Fraunces', serif;
+  font-size: clamp(2.6rem, 9vw, 9.5rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--surface);
+}
+
+.hero-title em { font-style: italic; font-weight: 400; color: var(--c-konfi); }
+
+.hero-sub {
+  font-family:'Fraunces', serif; font-weight: 300; font-style: italic;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4;
+  max-width: 40rem; margin: 1.5rem 0 0;
+  color: rgba(252,250,245,.92);
+  border-left: 3px solid rgba(252,250,245,.7);
+  padding-left: 1.5rem;
+}
+
+.hero-actions { display:flex; flex-wrap: wrap; gap: .8rem; margin-top: 3rem; }
+
+.hero-bottom { display:flex; flex-wrap: wrap; gap: 1rem; align-items:flex-end; justify-content: space-between; }
+
+.hero .btn { color: var(--surface); border-color: rgba(252,250,245,.6); }
+
+.hero .btn::before { background: var(--surface); }
+
+.hero .btn:hover { color: var(--fg); }
+
+.hero .btn-solid { background: var(--c-konfi); border-color: var(--c-konfi); color: var(--fg); }
+
+.hero .btn-solid::before { background: var(--fg); }
+
+.hero .btn-solid:hover { color: var(--surface); }
+
+.hero-quick {
+  font-family:'JetBrains Mono', monospace; font-size: .75rem;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: rgba(252,250,245,.85);
+}
+
+.hero-quick a { border-bottom: 1px solid rgba(252,250,245,.4); padding-bottom:.15em; }
+
+.hero-quick a:hover { color: var(--c-konfi); border-color: var(--c-konfi); }
+
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase;
+  letter-spacing:.18em; color: rgba(252,250,245,.7); display:flex; flex-direction:column; align-items:center; gap:.5rem;
+}
+
+.scroll-cue::before {
+  content:""; display:block; width:1px; height: 32px;
+  background: linear-gradient(180deg, rgba(252,250,245,.7), rgba(252,250,245,0));
+  animation: scroll-pulse 2s ease-in-out infinite;
+}

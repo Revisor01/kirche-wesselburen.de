@@ -1,20 +1,50 @@
 {{ define "main" }}
 {{ $aktive := where hugo.Data.gemeinden "aktiv" true }}
 
-<section class="start-hero">
-  <div class="container-x">
-    <p class="start-kicker">Ev.-luth. Kirchspiel West · Dithmarschen</p>
-    <h1>{{ .Params.heroTitle | default "Kirche an der Nordsee" }}</h1>
-    {{ with .Params.heroSub }}<p class="start-sub">{{ . }}</p>{{ end }}
+{{- /* Hero — die Navigation liegt darüber und erwartet ein dunkles Bild,
+       damit ihre helle Schrift lesbar ist. */ -}}
+<section class="hero">
+  <div class="hero-bg">
+    {{- range first 3 (where $aktive "hero" "!=" nil) }}
+      <div class="hero-bg-tile">
+        {{ partial "bild.html" (dict "src" .hero "alt" "" "variante" "hero"
+             "credit" (.heroCredit | default "")) }}
+      </div>
+    {{- else }}
+      {{- with $.Params.hero }}
+        <div class="hero-bg-tile">
+          {{ partial "bild.html" (dict "src" . "alt" "" "variante" "hero"
+               "credit" ($.Params.heroCredit | default "")) }}
+        </div>
+      {{- end }}
+    {{- end }}
+  </div>
+
+  <div class="container-x hero-inner">
+    <div class="hero-top">
+      <div class="hero-overline">{{ .Params.heroOverline | default "Ev.-luth. Kirchspiel West · Dithmarschen" }}</div>
+      <div class="hero-top-right hide-sm">{{ delimit (apply $aktive "index" "." "name") " · " }}</div>
+    </div>
+
+    <h1 class="hero-title">{{ .Params.heroTitle | default site.Title }}</h1>
+
+    {{ with .Params.heroSub }}<p class="hero-sub">{{ . }}</p>{{ end }}
+
+    <div class="hero-actions">
+      <a href="#woche" class="btn btn-solid">Termine diese Woche</a>
+      <a href="{{ "/gemeinden" | relURL }}" class="btn">Unsere Gemeinden</a>
+    </div>
   </div>
 </section>
 
 {{ with .Content }}<div class="container-x start-intro">{{ . }}</div>{{ end }}
 
-<section class="start-termine container-x" id="woche">
-  <h2>Diese Woche</h2>
-  <div class="cd-events" data-anzahl="6" data-zeitraum="woche">
-    <p class="cd-lade">Termine werden geladen …</p>
+<section class="sektion" id="woche">
+  <div class="container-x">
+    <h2>Diese Woche</h2>
+    <div class="cd-events" data-anzahl="6" data-zeitraum="woche">
+      <p class="cd-lade">Termine werden geladen …</p>
+    </div>
   </div>
 </section>
 
@@ -25,25 +55,29 @@
   {{ if ne .Params.aufStartseite false }}{{ $aufStart = $aufStart | append . }}{{ end }}
 {{ end }}
 {{ with $aufStart }}
-  <section class="start-projekte container-x" id="besonderes">
-    <h2>Was uns besonders macht</h2>
-    <div class="projekt-raster">
-      {{ range .ByWeight }}
-        {{ partial "projekt-kachel.html" . }}
-      {{ end }}
+  <section class="sektion sektion--alt" id="besonderes">
+    <div class="container-x">
+      <h2>Was uns besonders macht</h2>
+      <div class="projekt-raster">
+        {{ range .ByWeight }}
+          {{ partial "projekt-kachel.html" . }}
+        {{ end }}
+      </div>
     </div>
   </section>
 {{ end }}
 
-<section class="start-gemeinden container-x" id="gemeinden">
-  <h2>Unsere Gemeinden</h2>
-  <div class="gem-raster">
-    {{ range $aktive }}
-      <a class="gem-karte" href="{{ .seite | relURL }}" style="--gem-farbe: {{ .farbe }}">
-        <strong>{{ .name }}</strong>
-        <span>{{ .kirche }}</span>
-      </a>
-    {{ end }}
+<section class="sektion" id="gemeinden">
+  <div class="container-x">
+    <h2>Unsere Gemeinden</h2>
+    <div class="gem-raster">
+      {{ range $aktive }}
+        <a class="gem-karte" href="{{ .seite | relURL }}" style="--gem-farbe: {{ .farbe }}">
+          <strong>{{ .name }}</strong>
+          <span>{{ .kirche }}</span>
+        </a>
+      {{ end }}
+    </div>
   </div>
 </section>
 {{ end }}

@@ -24,10 +24,11 @@
   {{- end }}
 {{- end }}
 
-{{- with resources.Get "css/haupt.css" }}
-  {{- $css := . | resources.Minify | resources.Fingerprint }}
+{{- /* Das übernommene Design-System und die Ergänzungen werden zu einer
+       Datei zusammengefügt — ein Stylesheet statt zweier Abrufe. */ -}}
+{{- $teile := slice (resources.Get "css/basis.css") (resources.Get "css/hero.css") (resources.Get "css/haupt.css") }}
+{{- $css := $teile | resources.Concat "css/seite.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{- end }}
 
 
 {{- /* Strukturierte Daten: Häufige Fragen — damit Suchmaschinen sie als
