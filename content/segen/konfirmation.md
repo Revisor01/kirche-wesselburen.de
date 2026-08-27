@@ -35,7 +35,7 @@ bausteine:
       den Gottesdienst mit.
 - typ: text
   text: |
-    {{< fragen titel="Häufige Fragen zur Konfizeit" >}}
+    {{< fragen >}}
     {{< frage titel="Ab welchem Alter?" >}}
     In der Regel mit 13 Jahren, also nach der siebten Klasse. Wer älter ist und
     noch mitmachen möchte, ist ebenso willkommen.
@@ -56,6 +56,8 @@ bausteine:
     nachholen oder tauschen.
     {{< /frage >}}
     {{< /fragen >}}
+  titel: Häufige Fragen zur Konfizeit
+  label: Gut zu wissen
 - typ: hinweis
   titel: 20 Punkte bis zur *Konfirmation*.
   text: Mindestens 10 Punkte aus dem gottesdienstlichen Bereich, mindestens 10 aus den Gemeindeaktivitäten.

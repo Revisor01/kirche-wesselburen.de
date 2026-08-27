@@ -34,7 +34,7 @@ bausteine:
     text: Strand, Watt, Hof, Garten, Pastorat. Wir bringen den Segen mit.
 - typ: text
   text: |
-    {{< fragen titel="Häufige Fragen zur Trauung" >}}
+    {{< fragen >}}
     {{< frage titel="Müssen wir beide in der Kirche sein?" >}}
     Eine von euch beiden sollte Mitglied einer christlichen Kirche sein. Alles
     Weitere besprechen wir im Traugespräch — es gibt für fast jede Konstellation
@@ -57,6 +57,8 @@ bausteine:
     was im Raum funktioniert.
     {{< /frage >}}
     {{< /fragen >}}
+  titel: Häufige Fragen zur Trauung
+  label: Gut zu wissen
 - typ: hinweis
   titel: Drei *Schritte*.
   text: Anfrage, Traugespräch, der Tag selbst. Dazwischen so viel Zeit, wie ihr braucht — im Traugespräch

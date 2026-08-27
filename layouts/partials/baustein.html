@@ -189,6 +189,46 @@
     </section>
   {{- end }}
 
+{{- else if eq $art "anruf" -}}
+  {{- /* Kasten in der Farbe der Seite mit den Durchwahlen — für alle,
+         denen ein Telefonat lieber ist als ein Formular. Steht dort, wo
+         es kein Formular gibt: bei Abschied und Seelsorge. */ -}}
+  <section class="ka-call">
+    <div class="container-x">
+      <div class="ka-call-card">
+        <div>
+          <h2 class="ka-call-headline">
+            {{ ($b.titel | default "Lieber direkt <em>anrufen</em>?") | safeHTML }}
+          </h2>
+          {{- with $b.text }}<p class="ka-call-text">{{ . }}</p>{{ end }}
+        </div>
+
+        <div class="ka-call-rows">
+          {{- with hugo.Data.kontakt.telefon }}
+            <div class="ka-call-row">
+              <span class="ka-call-row-label">Kirchenbüro</span>
+              <span class="ka-call-row-tel">
+                <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>
+              </span>
+            </div>
+          {{- end }}
+          {{- range $name := $b.personen }}
+            {{- range hugo.Data.personen }}
+              {{- if and (eq .name $name) .telefon }}
+                <div class="ka-call-row">
+                  <span class="ka-call-row-label">{{ .rolle }} · {{ .name }}</span>
+                  <span class="ka-call-row-tel">
+                    <a href="tel:{{ replaceRE `[^+0-9]` "" .telefon }}">{{ .telefon }}</a>
+                  </span>
+                </div>
+              {{- end }}
+            {{- end }}
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
 {{- else if eq $art "bild" -}}
   {{- /* Ein Bild über die volle Breite des Textbereichs */ -}}
   {{- with $b.bild }}

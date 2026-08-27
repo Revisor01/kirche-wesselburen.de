@@ -33,40 +33,73 @@ bausteine:
     text: Der Friedhof der Kirchengemeinde Wesselburen und der Friedhof St. Jacobi rund um die Kirche
       in Neuenkirchen. Erd- und Urnengräber, klassische und naturnahe Felder.
 - typ: text
-  text: |
-    {{< fragen titel="Häufige Fragen zum Abschied" >}}
+  text: '{{< fragen >}}
+
     {{< frage titel="Was ist als Erstes zu tun?" >}}
+
     Rufen Sie ein Bestattungsunternehmen an — es übernimmt die Formalitäten und
+
     setzt sich mit uns in Verbindung. Sie können sich auch zuerst bei uns melden,
+
     dann helfen wir beim Weiteren.
+
     {{< /frage >}}
+
 
     {{< frage titel="Muss man Kirchenmitglied sein?" >}}
+
     Für eine kirchliche Bestattung in der Regel ja. Es gibt Ausnahmen, und wir
+
     prüfen sie gern — fragen Sie uns einfach.
+
     {{< /frage >}}
+
 
     {{< frage titel="Was kostet eine kirchliche Bestattung?" >}}
+
     Die Trauerfeier selbst kostet für Gemeindeglieder nichts. Für Grabstelle,
+
     Nutzungsrecht und Pflege erhebt der Friedhof Gebühren; die Verwaltung im
+
     Kirchenbüro nennt Ihnen die Beträge.
+
     {{< /frage >}}
+
 
     {{< frage titel="Können wir die Feier mitgestalten?" >}}
-    Ja, und wir ermutigen dazu. Lieder, Texte, ein eigenes Wort, Musik vom Band —
-    im Trauergespräch klären wir gemeinsam, was passt.
-    {{< /frage >}}
-    {{< /fragen >}}
-    ## Wir melden uns
 
-    Nach der ersten Nachricht rufen wir an und verabreden ein Trauergespräch — bei
+    Ja, und wir ermutigen dazu. Lieder, Texte, ein eigenes Wort, Musik vom Band —
+
+    im Trauergespräch klären wir gemeinsam, was passt.
+
+    {{< /frage >}}
+
+    {{< /fragen >}}
+
+    '
+  titel: Häufige Fragen zum Abschied
+  label: Gut zu wissen
+- typ: text
+  label: Wie es weitergeht
+  titel: Wir melden uns
+  text: 'Nach der ersten Nachricht rufen wir an und verabreden ein Trauergespräch — bei
+
     Ihnen zu Hause oder im Pastorat.
+
+    '
 - typ: hinweis
   titel: Fragen zu *Grab und Pflege*?
   text: Zu Grabarten, Nutzungsrechten, Gebühren und Pflege gibt die Friedhofsverwaltung im Kirchenbüro
     Auskunft — in Ruhe und ohne Eile.
   ziel: tel:+4948334286
   zielText: Kirchenbüro anrufen
+- typ: anruf
+  titel: Lieber direkt <em>anrufen</em>?
+  text: Wenn ein Mensch gestorben ist, muss vieles schnell gehen. Rufen Sie an — wir melden uns zurück,
+    sobald wir können.
+  personen:
+  - Simon Luthe
+  - Ina Brinkmann
 - typ: personen
   personen:
   - Simon Luthe

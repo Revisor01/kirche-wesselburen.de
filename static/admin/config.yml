@@ -575,6 +575,30 @@ collections:
         max: 9000
         hint: 'Das Formular meldet seine Höhe nicht — sie muss hier stehen. Zu klein heißt: der Absenden-Knopf ist nicht erreichbar. Im Zweifel großzügig.'
 
+    - name: anruf
+      label: Anruf-Kasten (farbig)
+      summary: 'Anrufen: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: anruf}
+      - name: titel
+        label: Überschrift
+        widget: string
+        required: false
+        default: Lieber direkt <em>anrufen</em>?
+        hint: 'Kursiver Teil in spitzen Klammern.'
+      - {name: text, label: Text darunter, widget: text, required: false}
+      - name: personen
+        label: Wessen Durchwahl
+        label_singular: Person
+        widget: list
+        required: false
+        hint: Das Kirchenbüro steht immer oben. Hier kommen weitere dazu.
+        field:
+          name: name
+          label: Name
+          widget: string
+          hint: Genau wie in der Liste der Menschen geschrieben.
+
     - name: bild
       label: Bild
       summary: 'Bild: {{fields.titel}}'

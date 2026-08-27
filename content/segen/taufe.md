@@ -37,7 +37,7 @@ bausteine:
     zielText: Zur Konfizeit
 - typ: text
   text: |
-    {{< fragen titel="Häufige Fragen zur Taufe" >}}
+    {{< fragen >}}
     {{< frage titel="Wer kann getauft werden?" >}}
     Jeder Mensch, in jedem Alter. Kinder werden auf Wunsch der Eltern getauft,
     Jugendliche und Erwachsene entscheiden selbst.
@@ -59,6 +59,8 @@ bausteine:
     Kurzfristiger geht meistens auch — fragt einfach nach.
     {{< /frage >}}
     {{< /fragen >}}
+  titel: Häufige Fragen zur Taufe
+  label: Gut zu wissen
 - typ: hinweis
   titel: Welcher *Taufspruch* passt?
   text: Eine Sammlung biblischer Worte für die Taufe — durchsuchbar nach Themen, nach Personen oder schlicht
