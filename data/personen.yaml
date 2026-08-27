@@ -1,6 +1,66 @@
-# Personen — einmal gepflegt, überall verwendbar.
+# Menschen im Kirchenbüro und in den Gemeinden.
+#
+# "gemeinden" bestimmt, wo jemand erscheint. Wer nur zu ruhenden Gemeinden
+# gehört, wird nicht angezeigt — ohne dass der Eintrag gelöscht werden muss.
+# Kommt die Gemeinde zurück, ist auch die Person wieder da.
+
 - name: Simon Luthe
   rolle: Pastor
+  gemeinden: [wessel, neuen]
+  fokus: "Jugend · Konfi · Pop · Predigt"
   email: simon.luthe@kirche-dithmarschen.de
-  bild: ""
+  telefon: "04833 · 42 862"
+  bild: /images/personen/simon-luthe.webp
+  bildCredit: ""
+
+- name: Ina Brinkmann
+  rolle: Pastorin
+  gemeinden: [wessel]
+  fokus: "Mohltied · Kita · Familienarbeit"
+  email: pastorin.brinkmann@kirche-dithmarschen.de
+  telefon: "04833 · 42 861"
+  bild: /images/personen/ina-brinkmann.webp
+  bildCredit: ""
+
+- name: Christian Verwold
+  rolle: Pastor
+  gemeinden: [buesum]
+  fokus: "Evangelisches Gesangbuch 2028"
+  email: christian.verwold@kirche-dithmarschen.de
+  telefon: "04834 · 93 412"
+  bild: /images/personen/christian-verwold.jpg
+  bildCredit: ""
+
+- name: Ulrike Verwold
+  rolle: Pastorin
+  gemeinden: [buesum, urlauber]
+  fokus: "Jugend · Konfi"
+  email: ulrike.verwold@kirche-dithmarschen.de
+  telefon: "04834 · 3954"
+  bild: /images/personen/ulrike-verwold.jpg
+  bildCredit: ""
+
+- name: Malte Jericke
+  rolle: Pastor
+  gemeinden: [buesum, urlauber]
+  fokus: "Kita Büsum"
+  email: malte.jericke@kirche-dithmarschen.de
+  telefon: "04834 · 96 05 946"
+  bild: /images/personen/malte-jericke.jpg
+  bildCredit: ""
+
+- name: Gunnar Sundebo
+  rolle: Kirchenmusikdirektor
+  gemeinden: [wessel, buesum]
+  fokus: "Kantorei · Kinderchor · Beerdigungen Wesselburen"
+  email: gunnar.sundebo@gmx.de
+  telefon: "04833 · 42 47 50"
+  bild: /images/personen/gunnar-sundebo.jpg
+  bildCredit: ""
+
+- name: Fabio Paiano
+  rolle: Kirchenmusiker
+  gemeinden: [buesum]
+  fokus: "Pop · Rock · Klassik"
+  bild: /images/personen/fabio-paiano.jpg
   bildCredit: ""
