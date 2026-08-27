@@ -1,0 +1,108 @@
+/* ===== gem-section =====
+   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
+   22 Regeln inline aus index.html (Zeilen 285–332)
+   0 Regeln aus shared.css
+
+   HINWEIS Variablen: --c-card wird je Karte im Markup gesetzt, nicht in :root.
+
+   BÜSUM/URLAUBERSEELSORGE: mit  /* [BUESUM] */  markiert.
+   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
+   ===== */
+
+/* index.html:285 */
+/* ============================ */
+/* GEMEINDEN                    */
+/* ============================ */
+.gem-section { padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem); background: var(--fg); color: var(--surface); position: relative; }
+
+/* index.html:290 */
+.gem-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); display:grid; grid-template-columns: 1fr; gap:1.5rem; }
+
+/* index.html:292 */
+.gem-title {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(2.8rem, 7vw, 6rem); line-height: .92; letter-spacing: -0.04em;
+}
+
+/* index.html:296 */
+.gem-title em { font-style: italic; font-weight: 400; }
+
+/* index.html:297 */
+.gem-grid {
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+/* index.html:303 */
+.gem-card {
+  position: relative; aspect-ratio: 3/4; overflow: hidden;
+  background: var(--c-card);
+  border-radius: 4px;
+  display:flex; flex-direction: column; justify-content: space-between;
+  padding: 1.3rem;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+
+/* index.html:313 */
+.gem-card:hover { transform: translateY(-6px); }
+
+/* index.html:314 */
+.gem-card img {
+  position: absolute; inset:0; width:100%; height:100%; object-fit: cover; z-index:-2;
+  transition: transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+/* index.html:318 */
+.gem-card:hover img { transform: scale(1.06); }
+
+/* index.html:319 */
+.gem-card::after {
+  content:""; position: absolute; inset:0; z-index:-1;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.85) 100%);
+}
+
+/* index.html:323 */  /* [BUESUM] */
+.gem-card[data-gem="buesum"]   { --c-card: var(--c-buesum); }
+
+/* index.html:324 */
+.gem-card[data-gem="wessel"]   { --c-card: var(--c-wessel); }
+
+/* index.html:325 */
+.gem-card[data-gem="neuen"]    { --c-card: var(--c-neuen); }
+
+/* index.html:326 */  /* [BUESUM] */
+.gem-card[data-gem="urlauber"] { --c-card: var(--c-urlauber); }
+
+/* index.html:327 */
+.gem-num { font-family:'JetBrains Mono', monospace; font-size:.72rem; text-transform: uppercase; letter-spacing:.16em; opacity:.85; color: var(--surface); }
+
+/* index.html:328 */
+.gem-info { color: var(--surface); }
+
+/* index.html:329 */
+.gem-info-church { font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase; letter-spacing:.14em; opacity:.85; margin-bottom:.5rem; }
+
+/* index.html:330 */
+.gem-info-name { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(1.7rem, 2.2vw, 2.3rem); line-height: 1; letter-spacing: -0.03em; }
+
+/* index.html:331 */
+.gem-info-arrow { margin-top: 1rem; display:inline-flex; align-items:center; gap:.5rem; font-family:'JetBrains Mono', monospace; font-size:.72rem; text-transform: uppercase; letter-spacing:.14em; opacity:.9; transition: gap .35s; }
+
+/* index.html:332 */
+.gem-card:hover .gem-info-arrow { gap: 1rem; }
+
+
+@media (min-width: 1100px) {
+  /* index.html:303 */
+  .gem-grid { grid-template-columns: repeat(4, 1fr); }
+
+}
+
+@media (min-width: 900px) {
+  /* index.html:292 */
+  .gem-head { grid-template-columns: 1fr 1fr; align-items: end; }
+
+}

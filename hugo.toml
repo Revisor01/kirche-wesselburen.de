@@ -9,6 +9,8 @@ disableKinds = ["taxonomy", "term"]
   description = "Die Ev.-luth. Kirchengemeinden Wesselburen und Neuenkirchen an der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
   churchdeskOrgId = 2729
   # Public-Read Partner-Token (kein Schreibrecht) – bewusst clientseitig nutzbar
+  # Lese-Token, bewusst öffentlich — keine Schreibrechte.
+  churchdeskToken = "ENTFERNT"
   churchdeskEventsApi = "https://api2.churchdesk.com/api/v3.0.0"
   churchdeskBlogsApi = "https://api.churchdesk.com/v3.0.0"
   # Reichweitenmessung (Umami, eigener Server). Leere umamiWebsiteId

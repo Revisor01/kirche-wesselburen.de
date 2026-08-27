@@ -1,0 +1,339 @@
+/* ===== usps =====
+   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
+   31 Regeln inline aus index.html (Zeilen 396–505)
+   31 Regeln aus shared.css
+
+   HINWEIS Variablen: --c-usp und --tag-c stammen aus :root (im Zielrepo vorhanden).
+
+   BÜSUM/URLAUBERSEELSORGE: mit  /* [BUESUM] */  markiert.
+   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
+   ===== */
+
+/* index.html:396 */
+/* ============================ */
+/* USPs                         */
+/* ============================ */
+.usps { padding: clamp(3.5rem, 8vw, 7.0rem) 0 clamp(3rem, 7vw, 6.0rem); }
+
+/* index.html:401 */
+.usps-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* index.html:402 */
+.usps-title { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
+
+/* index.html:403 */
+.usps-title em { font-style: italic; font-weight: 400; color: var(--c-konfi); }
+
+/* index.html:404 */
+.usps-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* index.html:405 */
+.usp-card {
+  position: relative;
+  background: var(--c-usp, var(--fg));
+  color: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 460px;
+  max-height: 600px;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+/* index.html:422 */
+.usp-card:hover { transform: translateY(-4px); }
+
+/* index.html:423 */  /* [BUESUM] */
+.usp-card[data-c="buesum"]   { --c-usp: var(--c-buesum); }
+
+/* index.html:424 */
+.usp-card[data-c="wessel"]   { --c-usp: var(--c-wessel); }
+
+/* index.html:425 */
+.usp-card[data-c="neuen"]    { --c-usp: var(--c-neuen); }
+
+/* index.html:426 */  /* [BUESUM] */
+.usp-card[data-c="urlauber"] { --c-usp: var(--c-urlauber); }
+
+/* index.html:427 */
+.usp-content {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+  position: relative; z-index: 2;
+}
+
+/* index.html:433 */
+.usp-overline {
+  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  text-transform: uppercase; letter-spacing: .18em; opacity: .85;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+
+/* index.html:438 */
+.usp-overline::before { content:""; width:.55rem; height:.55rem; border-radius:99px; background: var(--surface); }
+
+/* index.html:439 */
+.usp-name {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+
+/* index.html:444 */
+.usp-name em { font-style: italic; }
+
+/* index.html:445 */
+.usp-desc {
+  max-width: 32rem; line-height: 1.55; font-size: 1.05rem;
+  opacity: .92; margin: 0 0 1rem;
+}
+
+/* index.html:449 */
+.usp-cta {
+  display: inline-flex; align-items: center; gap: .6rem;
+  align-self: start;
+  padding: .9rem 1.4rem;
+  background: var(--surface); color: var(--c-usp);
+  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
+  transition: gap .35s;
+}
+
+/* index.html:458 */
+.usp-card:hover .usp-cta { gap: 1.1rem; }
+
+/* index.html:459 */
+/* Träger-Pille + Personen-Avatare unten in der Card */
+.usp-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  margin-top: 1.2rem; padding-top: 1.2rem;
+  border-top: 1px solid rgba(252,250,245,.18);
+}
+
+/* index.html:467 */
+.usp-traeger {
+  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  text-transform: uppercase; letter-spacing: .14em;
+  opacity: .85;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+
+/* index.html:473 */
+.usp-traeger::before {
+  content: ""; width: 18px; height: 1px; background: currentColor;
+}
+
+/* index.html:476 */
+.usp-avatars {
+  display: flex; align-items: center;
+}
+
+/* index.html:479 */
+.usp-avatar {
+  width: 54px; height: 54px;
+  border-radius: 999px;
+  border: 2px solid var(--c-usp, var(--fg));
+  background: var(--surface);
+  margin-left: -14px;
+  overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family:'Fraunces', serif; font-style: italic; font-weight: 400;
+  font-size: 1.1rem; color: var(--c-usp, var(--fg));
+  transition: transform .35s, z-index 0s;
+  position: relative; z-index: 1;
+}
+
+/* index.html:492 */
+.usp-avatar:first-child { margin-left: 0; }
+
+/* index.html:493 */
+.usp-avatar:hover { transform: translateY(-3px) scale(1.08); z-index: 2; }
+
+/* index.html:494 */
+.usp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* index.html:495 */
+.usp-image {
+  position: relative; overflow: hidden; min-height: 280px;
+  background: rgba(0,0,0,.15);
+}
+
+/* index.html:500 */
+.usp-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  filter: saturate(.95);
+}
+
+/* index.html:505 */
+.usp-card:hover .usp-image img { transform: scale(1.04); }
+
+/* shared.css:914 */
+/* ============================ */
+/* USPs (auf jeder Seite)       */
+/* ============================ */
+.usps { padding: 7rem 0 6rem; }
+
+/* shared.css:919 */
+.usps-head { margin-bottom: 4rem; }
+
+/* shared.css:920 */
+.usps-title { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
+
+/* shared.css:921 */
+.usps-title em { font-style: italic; font-weight: 400; }
+
+/* shared.css:922 */
+.usps-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* shared.css:923 */
+.usp-card {
+  position: relative;
+  background: var(--c-usp, var(--fg));
+  color: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 460px;
+  max-height: 600px;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+/* shared.css:939 */
+.usp-card:hover { transform: translateY(-4px); }
+
+/* shared.css:940 */  /* [BUESUM] */
+.usp-card[data-c="buesum"]   { --c-usp: var(--c-buesum); }
+
+/* shared.css:941 */
+.usp-card[data-c="wessel"]   { --c-usp: var(--c-wessel); }
+
+/* shared.css:942 */
+.usp-card[data-c="neuen"]    { --c-usp: var(--c-neuen); }
+
+/* shared.css:943 */  /* [BUESUM] */
+.usp-card[data-c="urlauber"] { --c-usp: var(--c-urlauber); }
+
+/* shared.css:944 */
+.usp-content {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+  position: relative; z-index: 2;
+}
+
+/* shared.css:949 */
+.usp-overline {
+  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  text-transform: uppercase; letter-spacing: .18em; opacity: .85;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+
+/* shared.css:954 */
+.usp-overline::before { content:""; width:.55rem; height:.55rem; border-radius:99px; background: var(--surface); }
+
+/* shared.css:955 */
+.usp-name {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+
+/* shared.css:960 */
+.usp-name em { font-style: italic; }
+
+/* shared.css:961 */
+.usp-desc {
+  max-width: 32rem; line-height: 1.55; font-size: 1.05rem;
+  opacity: .92; margin: 0 0 1rem;
+}
+
+/* shared.css:965 */
+.usp-cta {
+  display: inline-flex; align-items: center; gap: .6rem;
+  align-self: start;
+  padding: .9rem 1.4rem;
+  background: var(--surface); color: var(--c-usp);
+  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
+  transition: gap .35s;
+}
+
+/* shared.css:974 */
+.usp-card:hover .usp-cta { gap: 1.1rem; }
+
+/* shared.css:975 */
+.usp-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  margin-top: 1.2rem; padding-top: 1.2rem;
+  border-top: 1px solid rgba(252,250,245,.18);
+}
+
+/* shared.css:981 */
+.usp-traeger {
+  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  text-transform: uppercase; letter-spacing: .14em;
+  opacity: .85;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+
+/* shared.css:987 */
+.usp-traeger::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+
+/* shared.css:988 */
+.usp-avatars { display: flex; align-items: center; }
+
+/* shared.css:989 */
+.usp-avatar {
+  width: 54px; height: 54px;
+  border-radius: 999px;
+  border: 2px solid var(--c-usp, var(--fg));
+  background: var(--surface);
+  margin-left: -14px;
+  overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family:'Fraunces', serif; font-style: italic; font-weight: 400;
+  font-size: 1.1rem; color: var(--c-usp, var(--fg));
+  transition: transform .35s, z-index 0s;
+  position: relative; z-index: 1;
+}
+
+/* shared.css:1002 */
+.usp-avatar:first-child { margin-left: 0; }
+
+/* shared.css:1003 */
+.usp-avatar:hover { transform: translateY(-3px) scale(1.08); z-index: 2; }
+
+/* shared.css:1004 */
+.usp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* shared.css:1005 */
+.usp-image {
+  position: relative; overflow: hidden; min-height: 280px;
+  background: rgba(0,0,0,.15);
+}
+
+/* shared.css:1009 */
+.usp-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  filter: saturate(.95);
+}
+
+/* shared.css:1014 */
+.usp-card:hover .usp-image img { transform: scale(1.04); }
+
+
+@media (min-width: 800px) {
+  /* index.html:420 */
+  .usp-card { grid-template-columns: 1.2fr 1fr; min-height: 500px; max-height: 600px; }
+
+  /* shared.css:937 */
+  .usp-card { grid-template-columns: 1.2fr 1fr; min-height: 500px; max-height: 600px; }
+
+}

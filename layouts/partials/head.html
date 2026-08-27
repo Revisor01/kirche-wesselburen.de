@@ -33,7 +33,12 @@
 
 {{- /* Das übernommene Design-System und die Ergänzungen werden zu einer
        Datei zusammengefügt — ein Stylesheet statt zweier Abrufe. */ -}}
-{{- $teile := slice (resources.Get "css/basis.css") (resources.Get "css/hero.css") (resources.Get "css/haupt.css") }}
+{{- /* Reihenfolge zählt: Grundlagen, dann Sektionen, dann Ergänzungen. */ -}}
+{{- $teile := slice (resources.Get "css/basis.css") (resources.Get "css/hero.css") }}
+{{- range (slice "week" "sermon" "team" "gem-section" "jk-section" "usps") }}
+  {{- with resources.Get (printf "css/sektion-%s.css" .) }}{{ $teile = $teile | append . }}{{ end }}
+{{- end }}
+{{- $teile = $teile | append (resources.Get "css/haupt.css") }}
 {{- $css := $teile | resources.Concat "css/seite.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 

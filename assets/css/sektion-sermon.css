@@ -1,0 +1,58 @@
+/* ===== sermon =====
+   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
+   13 Regeln inline aus index.html (Zeilen 333–353)
+   0 Regeln aus shared.css
+
+   BÜSUM/URLAUBERSEELSORGE: mit  /* [BUESUM] */  markiert.
+   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
+   ===== */
+
+/* index.html:333 */
+/* ============================ */
+/* PREDIGT                      */
+/* ============================ */
+.sermon { padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem); background: var(--bg); }
+
+/* index.html:338 */
+.sermon-grid { display:grid; grid-template-columns: 1fr; gap:3rem; }
+
+/* index.html:340 */
+.sermon-meta { font-family:'JetBrains Mono', monospace; font-size:.78rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); margin-bottom: 1.5rem; }
+
+/* index.html:341 */
+.sermon-title {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(2.6rem, 6.5vw, 5.4rem); line-height: .95; letter-spacing: -0.04em;
+  margin: 0 0 1.5rem;
+}
+
+/* index.html:346 */  /* [BUESUM] */
+.sermon-title em { font-style: italic; font-weight: 400; color: var(--c-buesum); }
+
+/* index.html:347 */
+.sermon-lead { font-size: 1.1rem; line-height: 1.6; color: rgba(20,25,28,.85); max-width: 38rem; margin-bottom: 2rem; }
+
+/* index.html:348 */
+.sermon-actions { display:flex; gap:.7rem; flex-wrap:wrap; }
+
+/* index.html:349 */
+.sermon-img-wrap { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--fg); }
+
+/* index.html:350 */
+.sermon-img-wrap img { width:100%; height:100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+
+/* index.html:351 */
+.sermon-img-wrap:hover img { transform: scale(1.04); }
+
+/* index.html:352 */
+.sermon-img-wrap::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, transparent 40%, rgba(20,25,28,.55) 100%); }
+
+/* index.html:353 */
+.sermon-img-foot { position: absolute; bottom: 1.2rem; left: 1.2rem; right: 1.2rem; color: var(--surface); font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase; letter-spacing:.14em; display:flex; justify-content:space-between; }
+
+
+@media (min-width: 900px) {
+  /* index.html:340 */
+  .sermon-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; }
+
+}

@@ -84,7 +84,10 @@
        {{ if not $lazy }}fetchpriority="high" {{ end }}decoding="async"
        {{ with $class }}class="{{ . }}" {{ end }}{{ with $style }}style="{{ . }}"{{ end }}>
 </picture>
-{{- if $credit -}}
+{{- if .ohneNachweis -}}
+  {{- /* Bild trägt seinen Nachweis an anderer Stelle (etwa im Datensatz
+         der Gemeinde), deshalb hier keine Einblendung. */ -}}
+{{- else if $credit -}}
   <span class="bildnachweis">Foto: {{ $credit }}</span>
 {{- else if hugo.IsDevelopment -}}
   {{- warnf "Bild ohne Nachweis: %s (Seite: %s)" $src (.seite | default "unbekannt") -}}

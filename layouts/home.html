@@ -19,7 +19,7 @@
            data-farbe="{{ $g.farbe }}">
         {{ with $g.hero }}
           {{ partial "bild.html" (dict "src" . "alt" "" "variante" "hero"
-               "credit" "" "seite" "Startseite") }}
+               "credit" ($g.heroCredit | default "") "ohneNachweis" true) }}
         {{ end }}
       </div>
     {{- end }}
@@ -74,12 +74,25 @@
 
 {{ with .Content }}<div class="container-x start-intro">{{ . }}</div>{{ end }}
 
-<section class="sektion" id="woche">
+<section class="week" id="woche">
   <div class="container-x">
-    <div class="section-label">Diese Woche</div>
-    <h2>Was ansteht</h2>
-    <div class="cd-events" data-anzahl="6" data-zeitraum="woche">
+    <div class="week-head">
+      <div>
+        <div class="section-label">01 — Diese Woche</div>
+        <h2 class="week-title">Was ansteht</h2>
+      </div>
+      {{ partial "gemeinde-filter.html" . }}
+    </div>
+
+    <div class="event-grid" data-termine data-anzahl="6" data-zeitraum="woche">
       <p class="cd-lade">Termine werden geladen …</p>
+    </div>
+
+    <div class="week-foot">
+      <a href="{{ "/termine" | relURL }}" class="btn">
+        Alle Termine
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -106,25 +119,30 @@
 
 {{ partial "kasualien.html" . }}
 
-<section class="sektion" id="gemeinden">
+<section class="gem-section" id="gemeinden">
   <div class="container-x">
     <div class="section-label">Unsere Kirchen</div>
-    <h2>{{ if eq (len $aktive) 2 }}Zwei Gemeinden{{ else }}Unsere Gemeinden{{ end }}</h2>
-    <div class="gem-raster">
-      {{ range $aktive }}
-        <a class="gem-karte" href="{{ .seite | relURL }}" style="--gem-farbe: {{ .farbe }}">
-          {{ with .hero }}
-            <div class="gem-karte__bild">
-              {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel"
-                   "credit" "" "seite" "Gemeindekarte") }}
-            </div>
+    <h2 class="week-title">{{ if eq (len $aktive) 2 }}Zwei Gemeinden{{ else }}Unsere Gemeinden{{ end }}</h2>
+
+    <div class="gem-grid">
+      {{- range $i, $g := $aktive }}
+        <a class="gem-card" href="{{ $g.seite | relURL }}" data-gem="{{ $g.slug }}"
+           style="--c-card: {{ $g.farbe }}">
+          {{ with $g.hero }}
+            {{ partial "bild.html" (dict "src" . "alt" $g.name "variante" "kachel"
+                 "credit" ($g.heroCredit | default "") "ohneNachweis" true) }}
           {{ end }}
-          <div class="gem-karte__text">
-            <strong>{{ .name }}</strong>
-            <span>{{ .kirche }}</span>
+          <div class="gem-num">{{ printf "%02d" (add $i 1) }}</div>
+          <div class="gem-info">
+            <div class="gem-info-church">{{ $g.kirche }}</div>
+            <div class="gem-info-name">{{ $g.name }}</div>
+            <div class="gem-info-arrow">
+              Mehr
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
           </div>
         </a>
-      {{ end }}
+      {{- end }}
     </div>
   </div>
 </section>
