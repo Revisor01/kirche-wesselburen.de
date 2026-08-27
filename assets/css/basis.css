@@ -1026,7 +1026,7 @@ a { color: inherit; text-decoration: none; }
 }
 .member-card:hover { transform: translateY(-6px); }
 .member-img {
-  position: relative; aspect-ratio: 3/4; overflow: hidden;
+  position: relative; aspect-ratio: 1/1; overflow: hidden;
   background: var(--member-c, var(--fg));
   margin-bottom: 1.1rem;
 }

@@ -1,6 +1,7 @@
 ---
 title: Konfi-Zeit
 kachelTitel: "Konfi*zeit.*"
+kachelBild: /images/uploads/konfi-italien.jpg
 kachelCta: Zur Konfi-Zeit
 type: projekt
 weight: 50
