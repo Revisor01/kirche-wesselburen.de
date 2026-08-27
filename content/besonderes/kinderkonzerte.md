@@ -1,7 +1,7 @@
 ---
 title: Kinderkonzerte
 kachelTitel: "Kinder*konzerte.*"
-kachelBild: /images/uploads/musik.webp
+kachelBild: /images/uploads/kinderkonzert-kirche.jpg
 kachelCta: Zu den Kinderkonzerten
 type: projekt
 weight: 35

@@ -38,12 +38,13 @@
   {{- $breiten = slice 400 600 900 1200 -}}
   {{- $sizes = "(min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw" -}}
 {{- else if eq $variante "portrait" -}}
-  {{- /* Hochformat 3:4 wie im bisherigen Auftritt. Ein quadratischer
-         Zuschnitt staucht Porträts, die im Querformat aufgenommen wurden. */ -}}
+  {{- /* Quadratisch, aus der Mitte beschnitten: rundherum wird
+         weggeschnitten, nie gestaucht. Die Porträts liegen teils im Quer-,
+         teils im Hochformat vor — ein fester Zuschnitt aus der Mitte ist
+         das einzige, was bei beiden ruhig aussieht. */ -}}
   {{- $breiten = slice 240 360 480 720 -}}
   {{- $sizes = "(min-width: 600px) 360px, 45vw" -}}
   {{- $quadrat = true -}}
-  {{- $hoehenFaktor = 1.3333 -}}
 {{- else -}}
   {{- $breiten = slice 480 800 1200 -}}
   {{- $sizes = "(min-width: 800px) 760px, 92vw" -}}
@@ -69,7 +70,7 @@
     {{- $w := . -}}
     {{- $a := "" }}{{ $b := "" -}}
     {{- if $quadrat -}}
-      {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Smart") -}}
+      {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Center") -}}
       {{- $h := int (math.Round (mul (float $w) $hoehenFaktor)) -}}
       {{- $a = $res.Fill (printf "%dx%d webp q80 Lanczos %s" $w $h $anker) -}}
       {{- $b = $res.Fill (printf "%dx%d jpg q80 Lanczos %s" $w $h $anker) -}}
@@ -83,7 +84,7 @@
   {{- $grösste := index (last 1 $nutzbare) 0 -}}
   {{- $fallback := "" -}}
   {{- if $quadrat -}}
-    {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Smart") -}}
+    {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Center") -}}
     {{- $hf := int (math.Round (mul (float $grösste) $hoehenFaktor)) -}}
     {{- $fallback = $res.Fill (printf "%dx%d jpg q80 Lanczos %s" $grösste $hf $anker) -}}
   {{- else -}}

@@ -1,6 +1,7 @@
 ---
 title: Schleswig-Holstein Musik Festival
 kachelTitel: "Musik*festival.*"
+kachelBild: /images/uploads/klapmeyer-orgel.jpg
 kachelCta: Zum Musikfestival
 type: projekt
 weight: 45
