@@ -68,8 +68,14 @@
   color: var(--muted);
 }
 
-.projekt-intro { font-size: 1.05rem; max-width: 62ch; margin-bottom: 2rem; }
-.projekt-body { max-width: 62ch; }
+/* Lesetexte links ausrichten. container-x zentriert bis 1600px; ohne
+   margin-right:auto würde die Textspalte zusätzlich mittig sitzen und
+   links ein breites leeres Feld lassen. */
+.projekt-intro,
+.projekt-body,
+.seite-body,
+.projekt-mitmachen > *:not(h2) { max-width: 62ch; margin-inline: 0 auto; }
+.projekt-intro { font-size: 1.05rem; margin-bottom: 2rem; }
 .projekt-termine, .projekt-mitmachen { margin-top: 3rem; }
 
 .btn--projekt {
@@ -233,4 +239,7 @@
 .seite-hero:has(picture) { padding-top: 0; }
 .projekt-hero { padding-top: 0; }
 .projekt-hero:not(:has(picture)) { padding-top: 6rem; }
-.seite-body { padding-bottom: 4rem; max-width: 62ch; }
+.seite-body { padding-bottom: 4rem; }
+
+/* Abstand vor der Fußzeile, damit der Inhalt nicht daran klebt. */
+.footer { margin-top: 5rem; border-top: 1px solid var(--border); }
