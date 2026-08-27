@@ -180,7 +180,7 @@
           </div>
           <iframe class="kasu-form-iframe"
                   src="{{ . }}"
-                  style="height: {{ $b.hoehe | default 4400 }}px"
+                  style="--form-h: {{ $b.hoehe | default 4400 }}px"
                   data-cookieconsent="ignore"
                   loading="lazy"
                   title="{{ $b.titel | default "Formular" }}"></iframe>
