@@ -31,6 +31,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Geändert
+- Die Unterseiten sehen aus wie die Startseite: Bildkopf, große Überschriften, aufklappbare Fragen, ein Rhythmus aus hellen und dunklen Flächen.
 - Die Personenkarten sind farblich abgesetzt und haben einen schmalen Rahmen.
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
 
@@ -39,3 +40,6 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Porträts auf den Personenkarten wurden in die Breite gezogen; sie stehen jetzt im Hochformat und werden sauber beschnitten.
 - Die Markenzeichen-Kacheln erschienen doppelt, eine davon leer.
 - Seiten ruhender Gemeinden standen in der Sitemap und wären von Suchmaschinen aufgenommen worden.
+- Die Seiten zu Taufe, Trauung, Abschied, Konfirmation, Seelsorge und Ritualen enthielten nur einen Satz; jetzt stehen dort Ablauf, Orte und die häufigsten Fragen.
+- Auf Terminkarten war gelegentlich die redaktionelle Zeile „KAT: …" zu lesen.
+- Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
