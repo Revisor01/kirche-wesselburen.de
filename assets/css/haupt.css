@@ -243,3 +243,63 @@
 
 /* Abstand vor der Fußzeile, damit der Inhalt nicht daran klebt. */
 .footer { margin-top: 5rem; border-top: 1px solid var(--border); }
+
+/* Begleitung durchs Leben ---------------------------------------- */
+.sektion-sub { color: var(--muted); margin: -.75rem 0 1.75rem; }
+
+/* auto-fit statt auto-fill: die Karten füllen die Zeile aus, statt am Ende
+   leere Rasterfelder in der Trennlinienfarbe stehen zu lassen. */
+.kasu-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kasu-karte {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--fg);
+  transition: background .18s ease;
+}
+.kasu-karte:hover,
+.kasu-karte:focus-visible { background: var(--bg); }
+
+.kasu-nr {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.kasu-titel { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
+.kasu-schlag { font-style: italic; color: var(--muted); }
+.kasu-text { font-size: .85rem; color: var(--muted); margin-top: .35rem; line-height: 1.5; }
+
+/* Gemeinde-Filter ------------------------------------------------ */
+.gem-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+
+.pill {
+  font: inherit;
+  font-size: .85rem;
+  padding: .4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.pill:hover { border-color: var(--pill-farbe, var(--fg)); }
+.pill--aktiv {
+  background: var(--pill-farbe, var(--fg));
+  border-color: var(--pill-farbe, var(--fg));
+  color: var(--surface);
+}
+.pill:focus-visible { outline: 2px solid var(--pill-farbe, var(--fg)); outline-offset: 2px; }
