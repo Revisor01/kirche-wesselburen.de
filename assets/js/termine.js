@@ -2,6 +2,11 @@
 (function () {
   'use strict';
 
+  /* Wiederkehrende Proben und Gruppenstunden. Sie stehen im vollen
+     Kalender, aber nicht auf der Startseite — dort würden sie die
+     besonderen Termine verdrängen. */
+  var REGELMAESSIG = /kinderchor|kantorei|gospelchor|fl(ö|oe)te|pfadfinder|probe/i;
+
   var WOCHENTAG = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   var MONAT = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sept','Okt','Nov','Dez'];
 
@@ -145,6 +150,10 @@
     }
     if (nurKategorie) {
       liste = liste.filter(function (t) { return t.kategorien.indexOf(nurKategorie) !== -1; });
+    }
+    /* Auf der Startseite ohne die wöchentlichen Gruppen. */
+    if (behaelter.dataset.ohneGruppen !== undefined) {
+      liste = liste.filter(function (t) { return !REGELMAESSIG.test(t.titel); });
     }
     if (nurArt === 'gottesdienst') {
       liste = liste.filter(function (t) { return t.istGottesdienst; });

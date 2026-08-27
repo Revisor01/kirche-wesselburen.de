@@ -640,3 +640,64 @@
 /* Auf dunklem Grund muss auch das erste Bild lesbar bleiben. */
 .gem-section .gem-info-name,
 .gem-section .gem-info-church { color: var(--surface); }
+
+/* ---- Markenzeichen: Rhythmus und Ansprechperson ----------------- */
+
+/* Der Zeitraum steht oben bei der Rubrik, nicht unten bei der
+   Ansprechperson — dort las er sich wie deren Zusatz. */
+.usp-rhythmus {
+  display: inline-block;
+  margin-left: .6rem;
+  padding: .18rem .6rem;
+  border: 1px solid rgba(252,250,245,.35);
+  border-radius: 100px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.usp-person {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+}
+.usp-person picture,
+.usp-person img {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(252,250,245,.4);
+  display: block;
+}
+.usp-person__name {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ---- Porträts ohne Verzerrung ----------------------------------
+   Das Bild füllt den Rahmen und wird dabei beschnitten, statt in die
+   Breite gezogen zu werden. Der Kopf sitzt meist oben, deshalb wird
+   von dort aus zugeschnitten. */
+.member-img { aspect-ratio: 3 / 4; }
+.member-img picture,
+.member-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+/* ---- Abwechselnde Flächen --------------------------------------
+   Jede Sektion hebt sich von der vorigen ab: hell, gebrochen, dunkel. */
+.week          { background: var(--bg); }
+.usps          { background: var(--surface); }
+.week#blog     { background: var(--bg); }
+.sermon        { background: var(--fg); }
+.kasualien     { background: var(--surface); }
+.team          { background: var(--bg); }
+.gem-section   { background: var(--fg); }
