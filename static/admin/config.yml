@@ -1,0 +1,570 @@
+# Redaktionsoberfläche Kirchspiel West
+# Anmeldung über GitHub
+#
+# Jedes Feld, das ein Layout auswertet, hat hier ein Eingabefeld —
+# sonst kann es über die Oberfläche nicht gepflegt werden.
+
+backend:
+  name: github
+  repo: Revisor01/kirche-wesselburen
+  branch: main
+  base_url: https://cms-auth.godsapp.de
+locale: de
+media_folder: assets/images/uploads
+public_folder: /images/uploads
+site_url: https://kirche-wesselburen.de
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+- name: startseite
+  label: 🏠 Startseite
+  files:
+  - name: home
+    label: Startseite
+    file: content/_index.md
+    fields:
+    - name: title
+      label: Name der Website
+      widget: string
+    - name: heroTitle
+      label: Große Überschrift
+      widget: string
+      hint: Steht über dem Kopfbild.
+    - name: heroSub
+      label: Satz darunter
+      widget: text
+      required: false
+    - name: heroOverline
+      label: Kleine Zeile ganz oben
+      widget: string
+      required: false
+    - name: hero
+      label: Kopfbild
+      widget: image
+      required: false
+    - name: heroCredit
+      label: Bildnachweis Kopfbild
+      widget: string
+      required: false
+      hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+    - name: heroAlt
+      label: Bildbeschreibung (für Screenreader)
+      widget: string
+      required: false
+      hint: Was ist zu sehen? Ein kurzer Satz.
+    - name: body
+      label: Text unter dem Kopfbild
+      widget: markdown
+      required: false
+- name: besonderes
+  label: ⭐ Was uns besonders macht
+  label_singular: Angebot
+  folder: content/besonderes
+  create: true
+  slug: '{{slug}}'
+  summary: '{{title}} — {{rhythmus}}'
+  description: 'Formate, die das Kirchspiel prägen. Aus einem Eintrag entstehen automatisch drei Dinge:
+    die eigene Seite, die Kachel auf der Startseite und der Eintrag in der Navigation.
+
+    '
+  fields:
+  - name: title
+    label: Name
+    widget: string
+    hint: Kurz und einprägsam — z. B. „Mohltied“.
+  - name: kicker
+    label: Worum geht es?
+    widget: string
+    hint: Zwei bis drei Wörter über dem Namen. Z. B. „Essen und Gemeinschaft“.
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
+    required: false
+    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: motto
+    label: Leitsatz
+    widget: string
+    required: false
+    hint: Ein Satz, der es auf den Punkt bringt. Erscheint groß.
+  - name: rhythmus
+    label: Wie oft?
+    widget: string
+    hint: Z. B. „Einmal im Monat“, „Jeden Sonntag“, „Im Sommer“.
+  - name: kurzbeschreibung
+    label: Text für die Kachel
+    widget: text
+    hint: Ein bis zwei Sätze. Steht auf der Startseite.
+  - name: hero
+    label: Kopfbild
+    widget: image
+    required: false
+  - name: heroCredit
+    label: Bildnachweis Kopfbild
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: kachelBild
+    label: Anderes Bild für die Kachel
+    widget: image
+    required: false
+    hint: Leer = das Kopfbild wird verwendet.
+  - name: kachelBildCredit
+    label: Bildnachweis Kachelbild
+    widget: string
+    required: false
+  - name: intro
+    label: Einleitung
+    widget: text
+    required: false
+    hint: Steht hervorgehoben über dem Haupttext.
+  - name: body
+    label: Haupttext
+    widget: markdown
+  - name: termineKategorie
+    label: Termine anzeigen aus Kategorie
+    widget: string
+    required: false
+    hint: Name der Kategorie aus ChurchDesk. Leer = keine Terminliste.
+  - name: termineAnzahl
+    label: Wie viele Termine
+    widget: number
+    required: false
+    default: 4
+    value_type: int
+    min: 1
+    max: 20
+  - name: mitmachenTitel
+    label: Überschrift „Mitmachen“
+    widget: string
+    required: false
+    default: Mitmachen
+  - name: mitmachenText
+    label: Text zum Mitmachen
+    widget: text
+    required: false
+  - name: kontaktName
+    label: Ansprechperson
+    widget: string
+    required: false
+    hint: Name wie in der Personenliste.
+  - name: kontaktRolle
+    label: Rolle der Ansprechperson
+    widget: string
+    required: false
+  - name: anmeldung
+    label: Link zur Anmeldung
+    widget: string
+    required: false
+  - name: anmeldungText
+    label: Beschriftung des Knopfes
+    widget: string
+    required: false
+    default: Anmelden
+  - name: aufStartseite
+    label: Kachel auf der Startseite zeigen
+    widget: boolean
+    default: true
+  - name: inNavigation
+    label: In der Navigation zeigen
+    widget: boolean
+    default: true
+  - name: description
+    label: Beschreibung für Google und geteilte Links
+    widget: text
+    required: false
+    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+  - name: weight
+    label: Reihenfolge
+    widget: number
+    required: false
+    value_type: int
+    hint: Kleinere Zahl = weiter vorne.
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: Entwürfe erscheinen nicht auf der Website.
+- name: gemeinden
+  label: ⛪ Gemeinden
+  label_singular: Gemeinde
+  folder: content/gemeinden
+  create: true
+  fields:
+  - name: title
+    label: Name
+    widget: string
+  - name: subtitle
+    label: Name der Kirche
+    widget: string
+    required: false
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
+    required: false
+    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: hero
+    label: Kopfbild
+    widget: image
+    required: false
+  - name: heroCredit
+    label: Bildnachweis Kopfbild
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: body
+    label: Text
+    widget: markdown
+  - name: termineKategorie
+    label: Termine anzeigen aus Kategorie
+    widget: string
+    required: false
+    hint: Name der Kategorie aus ChurchDesk. Leer = keine Terminliste.
+  - name: termineAnzahl
+    label: Wie viele Termine
+    widget: number
+    required: false
+    default: 4
+    value_type: int
+    min: 1
+    max: 20
+  - name: description
+    label: Beschreibung für Google und geteilte Links
+    widget: text
+    required: false
+    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+  - name: weight
+    label: Reihenfolge
+    widget: number
+    required: false
+    value_type: int
+    hint: Kleinere Zahl = weiter vorne.
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: Entwürfe erscheinen nicht auf der Website.
+- name: segen
+  label: 🕊️ Segen
+  label_singular: Seite
+  folder: content/segen
+  create: true
+  description: Taufe, Trauung, Abschied, Konfirmation — Begleitung an den Wendepunkten.
+  fields:
+  - name: title
+    label: Titel
+    widget: string
+  - name: subtitle
+    label: Untertitel
+    widget: string
+    required: false
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
+    required: false
+    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: hero
+    label: Kopfbild
+    widget: image
+    required: false
+  - name: heroCredit
+    label: Bildnachweis Kopfbild
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: body
+    label: Text
+    widget: markdown
+    hint: 'Häufige Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“, oder von Hand
+      mit fragen/frage.
+
+      '
+  - name: termineKategorie
+    label: Termine anzeigen aus Kategorie
+    widget: string
+    required: false
+    hint: Name der Kategorie aus ChurchDesk. Leer = keine Terminliste.
+  - name: termineAnzahl
+    label: Wie viele Termine
+    widget: number
+    required: false
+    default: 4
+    value_type: int
+    min: 1
+    max: 20
+  - name: description
+    label: Beschreibung für Google und geteilte Links
+    widget: text
+    required: false
+    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+  - name: weight
+    label: Reihenfolge
+    widget: number
+    required: false
+    value_type: int
+    hint: Kleinere Zahl = weiter vorne.
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: Entwürfe erscheinen nicht auf der Website.
+- name: seiten
+  label: 📄 Weitere Seiten
+  label_singular: Seite
+  folder: content
+  create: true
+  filter:
+    field: type
+    value: ''
+  fields:
+  - name: title
+    label: Titel
+    widget: string
+  - name: subtitle
+    label: Untertitel
+    widget: string
+    required: false
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
+    required: false
+    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: hero
+    label: Kopfbild
+    widget: image
+    required: false
+  - name: heroCredit
+    label: Bildnachweis Kopfbild
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: body
+    label: Text
+    widget: markdown
+  - name: termineKategorie
+    label: Termine anzeigen aus Kategorie
+    widget: string
+    required: false
+    hint: Name der Kategorie aus ChurchDesk. Leer = keine Terminliste.
+  - name: termineAnzahl
+    label: Wie viele Termine
+    widget: number
+    required: false
+    default: 4
+    value_type: int
+    min: 1
+    max: 20
+  - name: description
+    label: Beschreibung für Google und geteilte Links
+    widget: text
+    required: false
+    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+  - name: weight
+    label: Reihenfolge
+    widget: number
+    required: false
+    value_type: int
+    hint: Kleinere Zahl = weiter vorne.
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: Entwürfe erscheinen nicht auf der Website.
+- name: verwaltung
+  label: ⚙️ Verwaltung
+  files:
+  - name: gemeinden
+    label: Gemeinden an- und abschalten
+    file: data/gemeinden.yaml
+    description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus der Navigation,
+      der Übersicht und der Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim Wiedereinschalten
+      zurück.
+
+      '
+    fields:
+    - name: gemeinden
+      label: Gemeinden
+      label_singular: Gemeinde
+      widget: list
+      summary: '{{fields.name}} — {{fields.kirche}}'
+      fields:
+      - name: slug
+        label: Kurzname
+        widget: string
+        hint: Technisch. Nicht ändern.
+      - name: name
+        label: Name
+        widget: string
+      - name: kirche
+        label: Kirche
+        widget: string
+      - name: aktiv
+        label: Auf der Website zeigen
+        widget: boolean
+        default: true
+      - name: farbe
+        label: Farbe
+        widget: color
+      - name: churchdeskId
+        label: ChurchDesk-Kennung
+        widget: number
+        value_type: int
+      - name: blogSiteId
+        label: ChurchDesk-Blog-Kennung
+        widget: number
+        value_type: int
+      - name: seite
+        label: Adresse der Gemeindeseite
+        widget: string
+  - name: orte
+    label: Orte und regionale Angebote
+    file: data/orte.yaml
+    description: 'Angebote, die zur Region gehören und nicht zu einer einzelnen Gemeinde — etwa das Tauffest
+      am Deich. Sie bleiben bestehen, auch wenn eine Gemeinde gerade nicht auf der Website erscheint.
+
+      '
+    fields:
+    - name: orte
+      label: Orte
+      label_singular: Ort
+      widget: list
+      summary: '{{fields.name}} — {{fields.art}}'
+      fields:
+      - name: slug
+        label: Kurzname
+        widget: string
+      - name: name
+        label: Name
+        widget: string
+      - name: art
+        label: Was ist das?
+        widget: string
+      - name: sichtbar
+        label: Auf der Website zeigen
+        widget: boolean
+        default: true
+      - name: extern
+        label: Eigene Website
+        widget: string
+        required: false
+      - name: hinweis
+        label: Notiz für die Redaktion
+        widget: text
+        required: false
+  - name: personen
+    label: Menschen im Kirchspiel
+    file: data/personen.yaml
+    description: Einmal gepflegt, überall verwendbar.
+    fields:
+    - name: personen
+      label: Personen
+      label_singular: Person
+      widget: list
+      summary: '{{fields.name}} — {{fields.rolle}}'
+      fields:
+      - name: name
+        label: Name
+        widget: string
+      - name: rolle
+        label: Rolle
+        widget: string
+      - name: email
+        label: E-Mail
+        widget: string
+        required: false
+      - name: telefon
+        label: Telefon
+        widget: string
+        required: false
+      - name: bild
+        label: Foto
+        widget: image
+        required: false
+      - name: bildCredit
+        label: Bildnachweis Foto
+        widget: string
+        required: false
+  - name: kontakt
+    label: Kontaktdaten des Kirchenbüros
+    file: data/kontakt.yaml
+    description: Erscheinen in der Fußzeile jeder Seite.
+    fields:
+    - name: name
+      label: Name
+      widget: string
+    - name: zusatz
+      label: Zusatz
+      widget: string
+      required: false
+    - name: strasse
+      label: Straße
+      widget: string
+    - name: ort
+      label: PLZ und Ort
+      widget: string
+    - name: telefon
+      label: Telefon
+      widget: string
+    - name: telefonAnzeige
+      label: Telefon, wie es dastehen soll
+      widget: string
+      required: false
+    - name: email
+      label: E-Mail
+      widget: string
+    - name: oeffnungszeiten
+      label: Öffnungszeiten
+      widget: string
+      required: false

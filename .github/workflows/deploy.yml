@@ -1,0 +1,66 @@
+name: Build & Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Zwei gleichzeitige Läufe würden sich gegenseitig überschreiben.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hugo installieren
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.165.0'
+          extended: true
+
+      - name: Bild-Cache wiederverwenden
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-resources-${{ hashFiles('assets/images/**') }}
+          restore-keys: hugo-resources-
+
+      - name: Prüfen, dass jedes Layout-Feld im CMS pflegbar ist
+        run: |
+          pip install --quiet pyyaml
+          python3 scripts/pruefe-cms-felder.py
+
+      - name: Build
+        run: hugo build --baseURL "https://wesselburen.godsapp.de/" --minify
+
+      - name: Prüfen, dass der Build vollständig ist
+        run: |
+          test -f public/index.html || { echo "Startseite fehlt"; exit 1; }
+          test -f public/sitemap.xml || { echo "sitemap.xml fehlt"; exit 1; }
+          n=$(find public -name index.html | wc -l)
+          [ "$n" -ge 5 ] || { echo "Nur $n Seiten gebaut"; exit 1; }
+          echo "$n Seiten gebaut"
+
+      - name: Prüfen, dass ruhende Gemeinden nicht im HTML stehen
+        run: python3 scripts/pruefe-ruhende-gemeinden.py
+
+      - name: SSH-Key einrichten
+        env:
+          DEPLOY_SSH_KEY_B64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
+        run: |
+          mkdir -p ~/.ssh
+          # Base64, damit der Key unverändert ankommt (Zeilenumbrüche!).
+          printf '%s' "$DEPLOY_SSH_KEY_B64" | base64 -d > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null
+          ssh-keyscan -H server.godsapp.de >> ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: |
+          rsync -az --delete \
+            --exclude '.DS_Store' \
+            public/ root@server.godsapp.de:/
