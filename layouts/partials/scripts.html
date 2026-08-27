@@ -6,7 +6,7 @@
   window.CD_GEMEINDEN = {{ where hugo.Data.gemeinden "aktiv" true | jsonify | safeJS }};
 </script>
 
-{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/haupt.js") }}
+{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/beitraege.js") (resources.Get "js/haupt.js") }}
 {{- with $js | resources.Concat "js/seite.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ .RelPermalink }}" defer></script>
 {{- end }}

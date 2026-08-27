@@ -536,3 +536,5 @@
   margin-bottom: 2.5rem;
 }
 .termin-filter .gem-filter { margin-bottom: 0; }
+
+.event-anriss { font-size: .85rem; color: var(--muted); line-height: 1.55; margin: .4rem 0 0; }
