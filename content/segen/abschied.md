@@ -2,83 +2,87 @@
 title: Abschied
 subtitle: Ein Trost
 weight: 40
-description: Trauerfeier und Beisetzung im Kirchspiel West — in den Kirchen, in der Kapelle und auf den Friedhöfen in Wesselburen und Neuenkirchen.
-kachelTitel: "Ein *Trost*."
+description: Trauerfeier und Beisetzung im Kirchspiel West — in den Kirchen, in der Kapelle und auf den
+  Friedhöfen in Wesselburen und Neuenkirchen.
+kachelTitel: Ein *Trost*.
 farbwelt: abschied
 kurzbeschreibung: Trauerfeier und Beerdigung — würdig, persönlich, in Ruhe.
 kachelCta: Mehr zum Abschied
-lead: >-
-  Trauerfeier und Beerdigung — würdig, persönlich, im Tempo der Trauernden. Wir
-  kommen zu Ihnen, hören zu und gestalten eine Feier, die dem Menschen gerecht
-  wird, an den wir uns erinnern.
-
-wegeLabel: Feier-Orte
-wegeTitel: "Wo wir *Abschied* feiern."
-wegeIntro: >-
-  Eine Kapelle für den engsten Kreis, zwei Kirchen für die große
-  Trauergemeinde. Und zwei Friedhöfe, jeder mit eigenem Charakter.
-wege:
+lead: Trauerfeier und Beerdigung — würdig, persönlich, im Tempo der Trauernden. Wir kommen zu Ihnen, hören
+  zu und gestalten eine Feier, die dem Menschen gerecht wird, an den wir uns erinnern.
+bausteine:
+- typ: karten
+  label: Feier-Orte
+  titel: Wo wir *Abschied* feiern.
+  intro: Eine Kapelle für den engsten Kreis, zwei Kirchen für die große Trauergemeinde. Und zwei Friedhöfe,
+    jeder mit eigenem Charakter.
+  karten:
   - kicker: Wesselburen
-    titel: "*Kapelle* Wesselburen"
-    text: Mit eigenem Abschiedsraum für die engsten Angehörigen. Still, warm, geschützt. Auch eine Trauerfeier ist hier möglich.
+    titel: '*Kapelle* Wesselburen'
+    text: Mit eigenem Abschiedsraum für die engsten Angehörigen. Still, warm, geschützt. Auch eine Trauerfeier
+      ist hier möglich.
   - kicker: Wesselburen
-    titel: "St. *Bartholomäus*"
-    text: Klapmeyer-Orgel, weiter Raum, getragene Lieder. Für eine große Trauergemeinde — und für viele ein Stück Heimat.
+    titel: St. *Bartholomäus*
+    text: Klapmeyer-Orgel, weiter Raum, getragene Lieder. Für eine große Trauergemeinde — und für viele
+      ein Stück Heimat.
   - kicker: Neuenkirchen
-    titel: "St. *Jacobi*"
+    titel: St. *Jacobi*
     text: Kleine Marschlandkirche, in der man einander nah ist.
   - kicker: Friedhöfe
-    titel: "Zwei *Friedhöfe*"
-    text: Der Friedhof der Kirchengemeinde Wesselburen und der Friedhof St. Jacobi rund um die Kirche in Neuenkirchen. Erd- und Urnengräber, klassische und naturnahe Felder.
+    titel: Zwei *Friedhöfe*
+    text: Der Friedhof der Kirchengemeinde Wesselburen und der Friedhof St. Jacobi rund um die Kirche
+      in Neuenkirchen. Erd- und Urnengräber, klassische und naturnahe Felder.
+- typ: text
+  text: |
+    ## Häufige Fragen zum Abschied
 
-hinweisTitel: "Fragen zu *Grab und Pflege*?"
-hinweisText: Zu Grabarten, Nutzungsrechten, Gebühren und Pflege gibt die Friedhofsverwaltung im Kirchenbüro Auskunft — in Ruhe und ohne Eile.
-hinweisZiel: "tel:+4948334286"
-hinweisZielText: Kirchenbüro anrufen
+    <details>
+    <summary>Was ist als Erstes zu tun?</summary>
 
-personenTitel: "Wer Sie *begleitet*."
-ansprechpersonen:
+    Rufen Sie ein Bestattungsunternehmen an — es übernimmt die Formalitäten und
+    setzt sich mit uns in Verbindung. Sie können sich auch zuerst bei uns melden,
+    dann helfen wir beim Weiteren.
+
+    </details>
+
+    <details>
+    <summary>Muss man Kirchenmitglied sein?</summary>
+
+    Für eine kirchliche Bestattung in der Regel ja. Es gibt Ausnahmen, und wir
+    prüfen sie gern — fragen Sie uns einfach.
+
+    </details>
+
+    <details>
+    <summary>Was kostet eine kirchliche Bestattung?</summary>
+
+    Die Trauerfeier selbst kostet für Gemeindeglieder nichts. Für Grabstelle,
+    Nutzungsrecht und Pflege erhebt der Friedhof Gebühren; die Verwaltung im
+    Kirchenbüro nennt Ihnen die Beträge.
+
+    </details>
+
+    <details>
+    <summary>Können wir die Feier mitgestalten?</summary>
+
+    Ja, und wir ermutigen dazu. Lieder, Texte, ein eigenes Wort, Musik vom Band —
+    im Trauergespräch klären wir gemeinsam, was passt.
+
+    </details>
+
+    ## Wir melden uns
+
+    Nach der ersten Nachricht rufen wir an und verabreden ein Trauergespräch — bei
+    Ihnen zu Hause oder im Pastorat.
+- typ: hinweis
+  titel: Fragen zu *Grab und Pflege*?
+  text: Zu Grabarten, Nutzungsrechten, Gebühren und Pflege gibt die Friedhofsverwaltung im Kirchenbüro
+    Auskunft — in Ruhe und ohne Eile.
+  ziel: tel:+4948334286
+  zielText: Kirchenbüro anrufen
+- typ: personen
+  personen:
   - Simon Luthe
   - Ina Brinkmann
+  titel: Wer Sie *begleitet*.
 ---
-
-## Häufige Fragen zum Abschied
-
-<details>
-<summary>Was ist als Erstes zu tun?</summary>
-
-Rufen Sie ein Bestattungsunternehmen an — es übernimmt die Formalitäten und
-setzt sich mit uns in Verbindung. Sie können sich auch zuerst bei uns melden,
-dann helfen wir beim Weiteren.
-
-</details>
-
-<details>
-<summary>Muss man Kirchenmitglied sein?</summary>
-
-Für eine kirchliche Bestattung in der Regel ja. Es gibt Ausnahmen, und wir
-prüfen sie gern — fragen Sie uns einfach.
-
-</details>
-
-<details>
-<summary>Was kostet eine kirchliche Bestattung?</summary>
-
-Die Trauerfeier selbst kostet für Gemeindeglieder nichts. Für Grabstelle,
-Nutzungsrecht und Pflege erhebt der Friedhof Gebühren; die Verwaltung im
-Kirchenbüro nennt Ihnen die Beträge.
-
-</details>
-
-<details>
-<summary>Können wir die Feier mitgestalten?</summary>
-
-Ja, und wir ermutigen dazu. Lieder, Texte, ein eigenes Wort, Musik vom Band —
-im Trauergespräch klären wir gemeinsam, was passt.
-
-</details>
-
-## Wir melden uns
-
-Nach der ersten Nachricht rufen wir an und verabreden ein Trauergespräch — bei
-Ihnen zu Hause oder im Pastorat.
