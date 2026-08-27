@@ -27,6 +27,11 @@ collections:
     - name: title
       label: Name der Website
       widget: string
+    - name: heroZeilen
+      label: Große Überschrift, Zeile für Zeile
+      widget: list
+      required: false
+      hint: Jede Zeile wird einzeln eingeblendet. *Kursiv* mit Sternchen.
     - name: heroTitle
       label: Große Überschrift
       widget: string
@@ -37,6 +42,10 @@ collections:
       required: false
     - name: heroOverline
       label: Kleine Zeile ganz oben
+      widget: string
+      required: false
+    - name: heroTopRight
+      label: Kleine Zeile oben rechts
       widget: string
       required: false
     - name: hero
@@ -347,6 +356,57 @@ collections:
     required: false
     default: false
     hint: Entwürfe erscheinen nicht auf der Website.
+- name: predigten
+  label: 📖 Predigten
+  label_singular: Predigt
+  folder: content/predigten
+  create: true
+  description: Kommen aus ChurchDesk und werden dort gepflegt. Hier lassen sie sich nachbearbeiten oder
+    ergänzen.
+  fields:
+  - name: title
+    label: Titel
+    widget: string
+  - name: date
+    label: Datum
+    widget: datetime
+    date_format: DD.MM.YYYY
+    time_format: false
+  - name: prediger
+    label: Wer hat gepredigt?
+    widget: string
+  - name: predigerZusatz
+    label: Funktion (bei Gästen)
+    widget: string
+    required: false
+  - name: predigerWeitere
+    label: Weitere Beteiligte
+    widget: list
+    required: false
+  - name: bibeltext
+    label: Bibelstelle
+    widget: string
+    required: false
+  - name: heroExtern
+    label: Bild (Adresse aus ChurchDesk)
+    widget: string
+    required: false
+  - name: heroCredit
+    label: Bildnachweis
+    widget: string
+    required: false
+  - name: body
+    label: Predigttext
+    widget: markdown
+  - name: description
+    label: Kurzfassung für Google
+    widget: text
+    required: false
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: false
 - name: seiten
   label: 📄 Weitere Seiten
   label_singular: Seite

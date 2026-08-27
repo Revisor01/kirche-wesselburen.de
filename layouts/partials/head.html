@@ -23,12 +23,25 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="{{ site.Title }}">
+{{- /* Vorschaubild für geteilte Links: erst das Bild der Seite, sonst das
+       der ersten aktiven Gemeinde — ein Link ohne Bild wirkt leer. */ -}}
+{{- $vorschau := "" }}
 {{- with (.Params.hero | default .Params.kachelBild) }}
   {{- with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}
-    {{- $vorschau := .Resize "1200x jpg q82 Lanczos" }}
-<meta property="og:image" content="{{ $vorschau.Permalink }}">
-<meta name="twitter:card" content="summary_large_image">
+    {{- $vorschau = (.Resize "1200x jpg q82 Lanczos").Permalink }}
   {{- end }}
+{{- end }}
+{{- with .Params.heroExtern }}{{ if not $vorschau }}{{ $vorschau = . }}{{ end }}{{ end }}
+{{- if not $vorschau }}
+  {{- with (index (where hugo.Data.gemeinden "aktiv" true) 0) }}
+    {{- with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .hero)) }}
+      {{- $vorschau = (.Resize "1200x jpg q82 Lanczos").Permalink }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with $vorschau }}
+<meta property="og:image" content="{{ . }}">
+<meta name="twitter:card" content="summary_large_image">
 {{- end }}
 
 {{- /* Das übernommene Design-System und die Ergänzungen werden zu einer
@@ -42,6 +55,24 @@
 {{- $css := $teile | resources.Concat "css/seite.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
+
+
+{{- /* Strukturierte Daten für eine Predigt — damit Suchmaschinen Datum,
+       Verfasser:in und Bibelstelle erkennen. */ -}}
+{{- if eq .Type "predigt" }}
+<script type="application/ld+json">
+{{ dict
+  "@context" "https://schema.org"
+  "@type" "Article"
+  "headline" .Title
+  "datePublished" (.Date.Format "2006-01-02")
+  "author" (dict "@type" "Person" "name" .Params.prediger)
+  "publisher" (dict "@type" "Organization" "name" site.Title)
+  "url" .Permalink
+  "description" (.Params.description | default "" | plainify)
+  | jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}
 
 {{- /* Strukturierte Daten: Häufige Fragen — damit Suchmaschinen sie als
        Frage-Antwort-Paare erkennen. Nur wenn die Seite den Baustein nutzt. */ -}}
