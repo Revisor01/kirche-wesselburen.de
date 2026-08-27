@@ -65,6 +65,7 @@
     var zeitraum = behaelter.dataset.zeitraum;
     var nurGemeinde = behaelter.dataset.gemeinde;
     var nurKategorie = behaelter.dataset.kategorie;
+    var nurArt = behaelter.dataset.art;
 
     var liste = alle.slice();
     if (nurGemeinde) {
@@ -72,6 +73,9 @@
     }
     if (nurKategorie) {
       liste = liste.filter(function (t) { return t.kategorien.indexOf(nurKategorie) !== -1; });
+    }
+    if (nurArt === 'gottesdienst') {
+      liste = liste.filter(function (t) { return t.istGottesdienst; });
     }
     if (zeitraum === 'woche') {
       var grenze = new Date(Date.now() + 9 * 24 * 3600 * 1000);
@@ -115,13 +119,25 @@
         }));
       }
 
-      /* Filterknöpfe */
-      document.querySelectorAll('.gem-filter .pill, .switcher-pills .pill').forEach(function (k) {
+      /* Filterknöpfe: Gemeinde und Art wirken zusammen. */
+      document.querySelectorAll('[data-gem], [data-art]').forEach(function (k) {
+        if (k.tagName !== 'BUTTON') return;
         k.addEventListener('click', function () {
-          var wahl = k.dataset.gem;
+          var gruppe = k.closest('.gem-filter, .switcher-pills');
+          if (gruppe) {
+            gruppe.querySelectorAll('.pill').forEach(function (a) {
+              a.classList.toggle('active', a === k);
+            });
+          }
           behaelter.forEach(function (b) {
-            if (wahl && wahl !== 'all') b.dataset.gemeinde = wahl;
-            else delete b.dataset.gemeinde;
+            if (k.dataset.gem !== undefined) {
+              if (k.dataset.gem && k.dataset.gem !== 'all') b.dataset.gemeinde = k.dataset.gem;
+              else delete b.dataset.gemeinde;
+            }
+            if (k.dataset.art !== undefined) {
+              if (k.dataset.art) b.dataset.art = k.dataset.art;
+              else delete b.dataset.art;
+            }
             fuellen(b, alle);
           });
         });
