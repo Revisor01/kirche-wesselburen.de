@@ -38,3 +38,4 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Abstände zwischen den Abschnitten fielen auf null, wodurch Termine und Aktuelles aneinanderklebten.
 - Porträts auf den Personenkarten wurden in die Breite gezogen; sie stehen jetzt im Hochformat und werden sauber beschnitten.
 - Die Markenzeichen-Kacheln erschienen doppelt, eine davon leer.
+- Seiten ruhender Gemeinden standen in der Sitemap und wären von Suchmaschinen aufgenommen worden.

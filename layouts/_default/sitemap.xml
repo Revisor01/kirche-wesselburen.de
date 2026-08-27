@@ -1,0 +1,21 @@
+{{- /*
+  Wie die Standard-Sitemap von Hugo, aber ohne die Seiten ruhender
+  Gemeinden. Sie werden weiterhin gebaut und bleiben erreichbar — sie
+  sollen nur nicht bei Suchmaschinen auftauchen, solange die Gemeinde
+  nicht auf der Website steht. Wird sie eingeschaltet, sind sie sofort
+  wieder dabei.
+*/ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Data.Pages }}
+    {{- $ruht := and .Params.gemeinde (not (partial "gemeinde.html" .Params.gemeinde)) }}
+    {{- if not $ruht }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- with .Lastmod }}
+    <lastmod>{{ .Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+  </url>
+    {{- end }}
+  {{- end }}
+</urlset>
