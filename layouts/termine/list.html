@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="seite">
+  <header class="seite-hero">
+    <div class="container-x">
+      <div class="section-label">Was ansteht</div>
+      <h1 class="week-title">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="seite-sub">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+
+  <div class="container-x">
+    <div class="termin-filter">
+      {{ partial "gemeinde-filter.html" . }}
+
+      <div class="gem-filter" role="group" aria-label="Nach Art filtern">
+        <button class="pill active" data-art="" type="button">Alles</button>
+        <button class="pill" data-art="gottesdienst" type="button">Gottesdienste</button>
+      </div>
+    </div>
+
+    <div class="event-grid" data-termine data-anzahl="60">
+      <p class="cd-lade">Termine werden geladen …</p>
+    </div>
+  </div>
+</article>
+{{ end }}

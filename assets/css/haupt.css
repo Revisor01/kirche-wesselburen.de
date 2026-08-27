@@ -526,3 +526,13 @@
 .predigt-text { font-size: 1.02rem; line-height: 1.75; }
 .predigt-text p { margin-bottom: 1.2rem; }
 .predigt-fuss { padding-bottom: 4rem; }
+
+/* Terminseite ----------------------------------------------------- */
+.termin-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.termin-filter .gem-filter { margin-bottom: 0; }
