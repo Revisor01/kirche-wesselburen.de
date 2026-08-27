@@ -1,0 +1,614 @@
+/* Kopfleiste und Navigation, aus dem bisherigen Auftritt übernommen.
+   Media-Blöcke aufsteigend sortiert. */
+
+.nav.scrolled ~ .switcher-section,
+body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
+
+/* ============================ */
+/* Navigation                   */
+/* ============================ */
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index: 50;
+  padding: 1.2rem 0;
+  transition: background .35s, padding .35s, border-color .35s, color .35s;
+  border-bottom: 0;
+  /* Subtiler dunkler Schleier damit Text auf hellem UND dunklem Hintergrund liest */
+  background: linear-gradient(180deg, rgba(20,25,28,.4) 0%, rgba(20,25,28,0) 100%);
+  color: var(--surface);
+}
+
+.nav.scrolled {
+  background: rgba(244,241,234,.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+}
+
+.nav-inner { display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+
+.nav-logo {
+  font-family:'Fraunces', serif; font-size: 1.35rem; font-weight: 400; letter-spacing:-0.02em;
+  color: inherit;
+}
+
+.nav-logo span { font-style: italic; font-weight: 300; }
+
+.nav-links { display:none; gap:2rem; font-size:.92rem; align-items: center; }
+
+.nav-links > a, .nav-links > .nav-dropdown > a {
+  position: relative; padding: .4rem 0;
+  color: inherit;
+}
+
+.nav-links > a::after, .nav-links > .nav-dropdown > a::after {
+  content:""; position:absolute; left:0; right:0; bottom:0;
+  height:1px; background: currentColor; transform:scaleX(0); transform-origin:right;
+  transition: transform .4s cubic-bezier(.7,0,.2,1);
+}
+
+.nav-links > a:hover::after,
+.nav-links > .nav-dropdown:hover > a::after { transform: scaleX(1); transform-origin:left; }
+
+/* Dropdown unter Nav-Link */
+.nav-dropdown { position: relative; display: inline-flex; align-items: center; }
+
+/* Unsichtbare Hover-Brücke damit Maus-Übergang nicht abbricht */
+.nav-dropdown::after {
+  content: ""; position: absolute; top: 100%; left: -1rem; right: -1rem;
+  height: 1rem; pointer-events: none;
+}
+
+.nav-dropdown:hover::after { pointer-events: auto; }
+
+.nav-dropdown-menu {
+  position: absolute; top: 100%; left: -1.2rem;
+  margin-top: .55rem;
+  width: 22rem;
+  background: var(--surface); color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(20,25,28,.04),
+    0 30px 80px -20px rgba(20,25,28,.35),
+    0 8px 24px -8px rgba(20,25,28,.15);
+  padding: .55rem .55rem .75rem;
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .28s, transform .28s cubic-bezier(.2,.7,.2,1);
+  z-index: 70;
+}
+
+.nav-dropdown-menu::before {
+  content:""; position: absolute; top: -6px; left: 1.8rem;
+  width: 10px; height: 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+
+.nav-dropdown-menu a {
+  display: grid; grid-template-columns: 8px 1fr;
+  grid-template-rows: auto auto; row-gap: 0; column-gap: .85rem;
+  align-items: start;
+  padding: .7rem .9rem;
+  font-family:'Fraunces', serif; font-size: 1rem; font-weight: 400;
+  color: var(--fg); white-space: normal;
+  border-radius: 4px;
+  transition: background .22s, color .22s, padding-left .22s;
+  position: relative;
+}
+
+.nav-dropdown-menu a::before {
+  content:""; width: 6px; height: 6px; border-radius: 99px;
+  background: var(--c-dd, var(--border));
+  grid-row: 1; grid-column: 1; align-self: center;
+  transition: transform .25s, background .25s;
+}
+
+.nav-dropdown-menu a::after { display: none; }
+
+.nav-dropdown-menu a .dd-main {
+  grid-column: 2; grid-row: 1;
+  display: block; margin: 0;
+  font-size: 1rem; line-height: 1;
+}
+
+.nav-dropdown-menu a .dd-sub {
+  grid-column: 2; grid-row: 2;
+  display: block;
+  font-family:'JetBrains Mono', monospace; font-size: .58rem;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+  margin: 6px 0 0;
+  line-height: 1;
+}
+
+.nav-dropdown-menu a:hover .dd-sub { color: var(--c-dd, var(--muted)); opacity: .85; }
+
+.nav-dropdown-menu a:hover {
+  background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 70%, transparent 100%);
+  color: var(--c-dd, var(--fg));
+  padding-left: 1.15rem;
+}
+
+.nav-dropdown-menu a:hover::before {
+  transform: scale(1.4);
+}
+
+.nav-dropdown-menu a[data-g="buesum"]   { --c-dd: var(--c-buesum); }
+
+.nav-dropdown-menu a[data-g="wessel"]   { --c-dd: var(--c-wessel); }
+
+.nav-dropdown-menu a[data-g="neuen"]    { --c-dd: var(--c-neuen); }
+
+.nav-dropdown-menu a[data-g="urlauber"] { --c-dd: var(--c-urlauber); }
+
+.nav-dropdown-menu a[data-g="kirchspiel"] { --c-dd: var(--c-konfi); }
+
+.nav-dropdown-menu a[data-g="musik"]      { --c-dd: var(--c-musik); }
+
+.nav-dropdown-menu a[data-g="taufe"]      { --c-dd: var(--c-taufe); }
+
+.nav-dropdown-menu a[data-g="konfi"]      { --c-dd: var(--c-konfi); }
+
+.nav-dropdown-menu a[data-g="trauung"]    { --c-dd: var(--c-trauung); }
+
+.nav-dropdown-menu a[data-g="abschied"]   { --c-dd: var(--c-abschied); }
+
+.nav-dropdown-menu a[data-g="seelsorge"]  { --c-dd: var(--c-seelsorge); }
+
+.nav-dropdown-menu a[data-g="rituale"]    { --c-dd: var(--c-rituale); }
+
+/* Heading & Beschreibung im Menu */
+.nav-dropdown-menu-title {
+  font-family:'JetBrains Mono', monospace; font-size: .58rem;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--muted);
+  padding: .8rem 1rem .55rem;
+  margin-bottom: .35rem;
+  display: flex; align-items: center; gap: .65rem;
+}
+
+.nav-dropdown-menu-title::before {
+  content:""; flex-shrink: 0; width: 22px; height: 1px; background: var(--c-this, var(--c-buesum));
+}
+
+.nav-dropdown-menu-title::after {
+  content:""; flex: 1; height: 1px; background: var(--border);
+}
+
+/* Wide-Variante (für Musik mit vielen Einträgen) */
+.nav-dropdown-menu.wide { width: 24rem; }
+
+/* Cols-Variante: Übersichtszeile + 2 echte Spalten via .dd-col */
+.nav-dropdown-menu.cols {
+  width: 36rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0 .8rem; padding: .55rem .55rem 1rem;
+}
+
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title,
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title + a {
+  grid-column: 1 / -1;
+}
+
+.nav-dropdown-menu.cols .dd-col { display: flex; flex-direction: column; min-width: 0; }
+
+.nav-dropdown-menu.cols .dd-col .nav-dropdown-menu-group:first-child { padding-top: .85rem; }
+
+/* In der Cols-Variante (Highlights):
+   Main-Titel in eigene Zeile (kein Umbruch), Sub-Titel rechtsbündig darunter */
+.nav-dropdown-menu.cols { width: 52rem; }
+
+.nav-dropdown-menu.cols .dd-col a,
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title + a {
+  grid-template-columns: 8px 1fr;
+  grid-template-rows: auto auto;
+  row-gap: 0;
+  align-items: start;
+  white-space: normal;
+}
+
+.nav-dropdown-menu.cols .dd-col a::before,
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title + a::before {
+  grid-row: 1; grid-column: 1;
+  align-self: center;
+  width: 6px; height: 6px;
+}
+
+.nav-dropdown-menu.cols .dd-col a::after,
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title + a::after { display: none; }
+
+.nav-dropdown-menu.cols .dd-col a .dd-main,
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title + a .dd-main {
+  grid-column: 2; grid-row: 1;
+  display: block;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-dropdown-menu.cols .dd-col a .dd-sub,
+.nav-dropdown-menu.cols > .nav-dropdown-menu-title + a .dd-sub {
+  grid-column: 2; grid-row: 2;
+  display: block;
+  text-align: left;
+  margin: 6px 0 0;
+  line-height: 1;
+  opacity: .75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-dropdown-menu-sep { display: block; height: 1px; background: var(--border); margin: .35rem .5rem; }
+
+.nav-dropdown-menu .nav-dropdown-menu-group {
+  grid-column: 1 / -1;
+  font-family:'JetBrains Mono', monospace; font-size:.56rem;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--muted);
+  padding: .85rem 1rem .3rem;
+  display: flex; align-items: center; gap: .55rem;
+}
+
+.nav-dropdown-menu .nav-dropdown-menu-group::before {
+  content:""; width: 14px; height: 1px; background: currentColor; opacity: .5;
+}
+
+/* Erste Gruppe ohne extra Top-Padding wenn direkt nach Title */
+.nav-dropdown-menu-title + .nav-dropdown-menu-group { padding-top: .4rem; }
+
+/* Group nach Link → klare Trennung */
+.nav-dropdown-menu a + .nav-dropdown-menu-group { margin-top: .15rem; }
+
+/* ============== MEGA-MENU (Variante für Highlights) ============== */
+/* Damit der Mega-Container die volle Viewport-Breite einnehmen kann,
+   braucht der Trigger position: static (nicht relative). Wir scopen das
+   per .mega-trigger nur dort, wo's gewollt ist. */
+.nav-dropdown.mega-trigger { position: static; }
+
+.nav-dropdown.mega-trigger::after {
+  /* die Brücke breiter machen, damit der Hover-Weg bis zum Mega-Panel reicht */
+  left: 0; right: 0;
+}
+
+.nav-mega {
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  margin-top: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 40px 80px -20px rgba(20,25,28,.25);
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .28s, transform .28s cubic-bezier(.2,.7,.2,1);
+  z-index: 70;
+}
+
+.nav-dropdown.mega-trigger:hover .nav-mega,
+.nav-dropdown.mega-trigger:focus-within .nav-mega {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+
+.nav-mega-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 2.2rem clamp(1.5rem, 4vw, 3rem) 2.6rem;
+  display: grid; gap: 2rem;
+  grid-template-columns: 1fr;
+}
+
+.nav-mega-col h4 {
+  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  text-transform: uppercase; letter-spacing: .16em; color: var(--muted);
+  margin: 0 0 1.1rem; padding-bottom: .55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-mega-col[data-g="buesum"] h4 { color: var(--c-buesum); }
+
+.nav-mega-col[data-g="wessel"] h4 { color: var(--c-wessel); }
+
+.nav-mega-col[data-g="neuen"]  h4 { color: var(--c-neuen); }
+
+.nav-mega-col[data-g="urlauber"] h4 { color: var(--c-urlauber); }
+
+.nav-mega-card {
+  display: grid; grid-template-columns: 56px 1fr; gap: 1rem;
+  padding: .85rem .5rem;
+  border-radius: 4px;
+  color: var(--fg);
+  transition: background .25s;
+  align-items: start;
+}
+
+.nav-mega-card + .nav-mega-card { margin-top: .15rem; }
+
+.nav-mega-card:hover { background: var(--bg); color: var(--c-dd, var(--fg)); }
+
+.nav-mega-card-img {
+  width: 56px; height: 56px; overflow: hidden;
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.nav-mega-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+
+.nav-mega-card:hover .nav-mega-card-img img { transform: scale(1.08); }
+
+.nav-mega-card-name {
+  font-family:'Fraunces', serif; font-weight: 400; font-size: 1.05rem;
+  line-height: 1.2; letter-spacing: -0.01em;
+  display: block;
+}
+
+.nav-mega-card-sub {
+  display: block;
+  font-family:'JetBrains Mono', monospace; font-size: .6rem;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+  margin-top: .35rem;
+}
+
+.nav-mega-card[data-g="buesum"]   { --c-dd: var(--c-buesum); }
+
+.nav-mega-card[data-g="wessel"]   { --c-dd: var(--c-wessel); }
+
+.nav-mega-card[data-g="neuen"]    { --c-dd: var(--c-neuen); }
+
+.nav-mega-card[data-g="urlauber"] { --c-dd: var(--c-urlauber); }
+
+.nav-live {
+  position: relative;
+  display:inline-flex; align-items:center; gap:.55rem;
+  padding: .5rem .9rem; border-radius: 999px;
+  background: rgba(252,250,245,.95);
+  color: var(--fg);
+  font-family:'JetBrains Mono', monospace; font-size:.68rem; text-transform: uppercase; letter-spacing:.12em;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+
+.nav.scrolled .nav-live {
+  background: var(--fg);
+  color: var(--surface);
+}
+
+.nav-live::before {
+  content:""; width:.45rem; height:.45rem; border-radius:99px;
+  background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.7);
+  animation: pulse 1.8s infinite;
+}
+
+.nav-live-pop {
+  position: absolute; top: calc(100% + .6rem); right: 0;
+  min-width: 320px; max-width: 420px;
+  background: var(--surface); color: var(--fg);
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 60px -20px rgba(20,25,28,.25);
+  padding: 1.1rem 1.2rem;
+  text-transform: none; letter-spacing: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1);
+  z-index: 60;
+}
+
+.nav-live.open .nav-live-pop { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+.nav-live-pop-date {
+  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+  margin-bottom: .8rem;
+}
+
+.nav-live-row { display:flex; gap:.7rem; padding: .55rem 0; border-bottom: 1px solid var(--border); }
+
+.nav-live-row:last-child { border-bottom: none; }
+
+.nav-live-time {
+  font-family:'JetBrains Mono', monospace; font-size:.78rem; font-weight: 500;
+  width: 3.2rem; flex-shrink: 0;
+  color: var(--fg);
+}
+
+.nav-live-body { display:flex; flex-direction: column; gap:.15rem; min-width: 0; }
+
+.nav-live-parish {
+  display:inline-flex; align-items:center; gap:.4rem;
+  font-family:'JetBrains Mono', monospace; font-size:.6rem;
+  text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+}
+
+.nav-live-parish::before { content:""; width:.45rem; height:.45rem; border-radius:99px; background: var(--lc, var(--fg)); }
+
+.nav-live-parish[data-gem="buesum"]   { --lc: var(--c-buesum); }
+
+.nav-live-parish[data-gem="wessel"]   { --lc: var(--c-wessel); }
+
+.nav-live-parish[data-gem="neuen"]    { --lc: var(--c-neuen); }
+
+.nav-live-parish[data-gem="urlauber"] { --lc: var(--c-urlauber); }
+
+.nav-live-title { font-size: .9rem; line-height: 1.3; }
+
+.nav-live-people { font-family:'JetBrains Mono', monospace; font-size:.62rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+.nav-live-empty { font-size: .9rem; color: var(--muted); }
+
+/* === KW.MOBILE-NAV (Burger) === */
+.nav-burger {
+  display: none;
+  width: 44px; height: 44px;
+  background: transparent; border: 0;
+  cursor: pointer; padding: 0;
+  position: relative; z-index: 80;
+  color: inherit;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-burger-bar {
+  position: absolute; left: 12px; right: 12px; height: 2px;
+  background: currentColor;
+  transition: transform .35s cubic-bezier(.7,0,.2,1), top .35s, opacity .2s;
+}
+
+.nav-burger-bar:nth-child(1) { top: 16px; }
+
+.nav-burger-bar:nth-child(2) { top: 21px; }
+
+.nav-burger-bar:nth-child(3) { top: 26px; }
+
+.nav-burger.open .nav-burger-bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+
+.nav-burger.open .nav-burger-bar:nth-child(2) { opacity: 0; }
+
+.nav-burger.open .nav-burger-bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+@media (max-width: 700px) { .nav-dropdown-menu.cols { width: 100% !important; } }
+
+@media (max-width: 1023px) {
+  /* Burger sichtbar, Desktop-Nav-Links versteckt — Burger sitzt sicher in der Nav-Bar */
+  .nav-burger { display: block; }
+  .nav-live { display: none !important; }
+
+  /* Klassische Desktop-Nav-Items ausblenden — wir ersetzen sie durch ein dezidiertes Overlay */
+  .nav-links {
+    display: none !important;
+  }
+
+  /* sub-back unterhalb der Nav-Bar zentriert lassen, aber bei offenem Menü verstecken */
+  body.nav-open .sub-back { display: none; }
+
+  /* Vollbild-Overlay-Menü — separates Element, nicht .nav-links */
+  .mobile-nav {
+    position: fixed; inset: 0;
+    background: var(--surface);
+    z-index: 200; /* über alles drüber, auch über .grain (60) und .nav (50) */
+    opacity: 0; pointer-events: none;
+    transform: translateY(-12px);
+    transition: opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1);
+    display: flex; flex-direction: column;
+    color: var(--fg);
+  }
+  .mobile-nav.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  .mobile-nav-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .mobile-nav-logo {
+    font-family:'Fraunces', serif; font-size: 1.35rem; font-weight: 400; letter-spacing:-0.02em;
+    color: var(--fg);
+  }
+  .mobile-nav-logo span { font-style: italic; font-weight: 300; }
+  .mobile-nav-close {
+    width: 44px; height: 44px; padding: 0;
+    background: transparent; border: 0; cursor: pointer;
+    color: var(--fg); position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-nav-close::before, .mobile-nav-close::after {
+    content:""; position: absolute; left: 12px; right: 12px; top: 21px; height: 2px;
+    background: currentColor;
+  }
+  .mobile-nav-close::before { transform: rotate(45deg); }
+  .mobile-nav-close::after  { transform: rotate(-45deg); }
+
+  .mobile-nav-body {
+    flex: 1; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 1.5rem 1.4rem 4rem;
+  }
+  .mobile-nav-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav-item > a,
+  .mobile-nav-item > button.mobile-nav-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: 1.1rem 0;
+    background: transparent; border: 0; cursor: pointer;
+    font-family:'Fraunces', serif; font-size: 1.4rem; font-weight: 400;
+    color: var(--fg); text-align: left;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-nav-toggle-icon {
+    width: 16px; height: 16px;
+    transition: transform .3s cubic-bezier(.2,.7,.2,1);
+    flex-shrink: 0;
+  }
+  .mobile-nav-item.open .mobile-nav-toggle-icon { transform: rotate(180deg); }
+
+  .mobile-nav-sub {
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .mobile-nav-item.open .mobile-nav-sub { max-height: 1200px; }
+  .mobile-nav-sub-inner {
+    padding: 0 0 1rem .8rem;
+    display: flex; flex-direction: column; gap: .2rem;
+  }
+  .mobile-nav-sub-group {
+    font-family:'JetBrains Mono', monospace; font-size:.62rem;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+    padding: .9rem .8rem .35rem;
+  }
+  .mobile-nav-sub a {
+    display: grid; grid-template-columns: 8px 1fr; align-items: start; gap: .9rem;
+    padding: .75rem .8rem;
+    color: var(--fg); font-family: 'Inter', sans-serif; font-size: 1rem;
+    border-radius: 8px;
+    position: relative;
+    transition: background .2s, color .2s, padding-left .2s;
+  }
+  .mobile-nav-sub a::before {
+    content:""; width: 8px; height: 8px; border-radius: 99px;
+    background: var(--c-mn, var(--c-konfi));
+    margin-top: .45rem;
+    transition: transform .25s;
+  }
+  .mobile-nav-sub a:hover, .mobile-nav-sub a:active {
+    background: var(--bg);
+    color: var(--c-mn, var(--fg));
+    padding-left: 1.1rem;
+  }
+  .mobile-nav-sub a:hover::before, .mobile-nav-sub a:active::before { transform: scale(1.25); }
+  .mobile-nav-sub a > .dd-main + .dd-sub { display: block; }
+  .mobile-nav-sub a .dd-main { font-weight: 500; line-height: 1.2; }
+  .mobile-nav-sub a .dd-sub  {
+    font-family:'JetBrains Mono', monospace; font-size: .6rem;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
+    margin-top: .3rem; line-height: 1.3;
+  }
+  /* Gemeinde-Farbpunkte */
+  .mobile-nav-sub a[data-g="buesum"]     { --c-mn: var(--c-buesum); }
+  .mobile-nav-sub a[data-g="wessel"]     { --c-mn: var(--c-wessel); }
+  .mobile-nav-sub a[data-g="neuen"]      { --c-mn: var(--c-neuen); }
+  .mobile-nav-sub a[data-g="urlauber"]   { --c-mn: var(--c-urlauber); }
+  .mobile-nav-sub a[data-g="kirchspiel"] { --c-mn: var(--c-konfi); }
+  .mobile-nav-sub a[data-g="musik"]      { --c-mn: var(--c-musik); }
+  .mobile-nav-sub a[data-g="taufe"]      { --c-mn: var(--c-taufe); }
+  .mobile-nav-sub a[data-g="konfi"]      { --c-mn: var(--c-konfi); }
+  .mobile-nav-sub a[data-g="trauung"]    { --c-mn: var(--c-trauung); }
+  .mobile-nav-sub a[data-g="abschied"]   { --c-mn: var(--c-abschied); }
+  .mobile-nav-sub a[data-g="seelsorge"]  { --c-mn: var(--c-seelsorge); }
+  .mobile-nav-sub a[data-g="rituale"]    { --c-mn: var(--c-rituale); }
+
+  body.nav-open { overflow: hidden; }
+}
+
+@media (min-width: 900px) { .nav-links { display:flex; } }
+
+@media (min-width: 900px) { .nav-mega-inner { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }

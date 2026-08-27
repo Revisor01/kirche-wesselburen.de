@@ -1,16 +1,13 @@
 {{- /*
-  Kopf und Navigation.
+  Kopfleiste und Navigation.
 
-  Die Navigation entsteht aus zwei Quellen und wird nirgends von Hand
-  wiederholt:
-    · die Menüpunkte aus hugo.toml
-    · die Gemeinden aus data/gemeinden.yaml — abgeschaltete fallen heraus
-    · die Signature-Projekte — jedes trägt sich selbst ein
+  Beide Gemeinden stehen gleichberechtigt nebeneinander, jede mit ihrer
+  Kirche darunter — sie sind eigenständige Kirchengemeinden, kein
+  gemeinsamer Name. Die Liste kommt aus data/gemeinden.yaml: Kommt Büsum
+  zurück, erscheint es hier von selbst.
 
-  Eine Gemeinde auf "aktiv: false" zu setzen genügt, damit sie hier
-  verschwindet. Kein Suchen in Seiten.
+  Rechts der nächste Gottesdienst, nachgeladen aus ChurchDesk.
 */ -}}
-
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
 {{- $projekte := where site.RegularPages "Type" "projekt" -}}
 {{- $projekteNav := slice -}}
@@ -20,60 +17,65 @@
 
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-<nav class="nav" aria-label="Hauptnavigation">
+<header class="nav" id="nav">
   <div class="container-x nav-inner">
 
-    <a class="nav-logo" href="{{ "/" | relURL }}">
-      {{ partial "logo.html" . }}
-      <span class="nav-logo__text">
-        <strong>{{ delimit (apply $aktive "index" "." "name") " & " | safeHTML }}</strong>
-      </span>
+    <a href="{{ "/" | relURL }}" class="nav-logo">
+      {{- range $i, $g := $aktive }}
+        {{- if gt $i 0 }}<span class="nav-logo__trenner" aria-hidden="true"></span>{{ end }}
+        <span class="nav-logo__gemeinde">
+          <span class="nav-logo__ort">Kirchengemeinde {{ $g.name }}</span>
+          <span class="nav-logo__kirche">{{ $g.kirche }}</span>
+        </span>
+      {{- end }}
     </a>
 
-    <div class="nav-links">
+    <button class="nav-burger" aria-label="Menü öffnen" type="button" aria-expanded="false">
+      <span class="nav-burger-bar"></span>
+      <span class="nav-burger-bar"></span>
+      <span class="nav-burger-bar"></span>
+    </button>
 
-      {{- range site.Menus.main }}
-        {{- $hatKinder := or .Params.childrenFrom (gt (len .Children) 0) }}
-        <span class="nav-dropdown">
-          <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
-          {{- if $hatKinder }}
-            <div class="nav-dropdown-menu">
-              <div class="nav-dropdown-menu-title">{{ .Name }}</div>
-              {{- with .Params.childrenFrom }}
-                {{- with site.GetPage . }}
-                  {{- range .Pages.ByWeight }}
-                    <a href="{{ .RelPermalink }}">
-                      <span class="dd-main">{{ .Title }}</span>
-                      {{ with .Params.subtitle }}<span class="dd-sub">{{ . }}</span>{{ end }}
-                    </a>
-                  {{- end }}
-                {{- end }}
-              {{- end }}
-              {{- range .Children }}
-                <a href="{{ .URL }}"><span class="dd-main">{{ .Name }}</span></a>
-              {{- end }}
-            </div>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <span class="nav-dropdown">
+        <a href="{{ "/termine" | relURL }}">Termine</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-menu-title">Termine</div>
+          <a href="{{ "/#woche" | relURL }}"><span class="dd-main">Als Nächstes</span><span class="dd-sub">Übersicht auf der Startseite</span></a>
+          <a href="{{ "/termine" | relURL }}"><span class="dd-main">Alle Termine</span><span class="dd-sub">voller Kalender mit Filter</span></a>
+        </div>
+      </span>
+
+      <span class="nav-dropdown">
+        <a href="{{ "/gemeinden" | relURL }}">Gemeinden</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-menu-title">Gemeinden</div>
+          {{- range $aktive }}
+            <a href="{{ .seite | relURL }}" data-g="{{ .slug }}">
+              <span class="dd-main">{{ .name }}</span>
+              <span class="dd-sub">{{ .kirche }}</span>
+            </a>
           {{- end }}
-        </span>
-      {{- end }}
+        </div>
+      </span>
 
-      {{- /* Gemeinden — direkt aus dem Datensatz */}}
-      {{- if $aktive }}
-        <span class="nav-dropdown">
-          <a href="{{ "/gemeinden" | relURL }}">Gemeinden</a>
-          <div class="nav-dropdown-menu">
-            <div class="nav-dropdown-menu-title">Gemeinden</div>
-            {{- range $aktive }}
-              <a href="{{ .seite | relURL }}" data-g="{{ .slug }}">
-                <span class="dd-main">{{ .name }}</span>
-                <span class="dd-sub">{{ .kirche }}</span>
+      <span class="nav-dropdown">
+        <a href="{{ "/segen" | relURL }}">Segen</a>
+        <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-menu-title">Begleitung durchs Leben</div>
+          {{- with site.GetPage "/segen" }}
+            {{- range .Pages.ByWeight }}
+              <a href="{{ .RelPermalink }}">
+                <span class="dd-main">{{ .Title }}</span>
+                {{ with .Params.subtitle }}<span class="dd-sub">{{ . }}</span>{{ end }}
               </a>
             {{- end }}
-          </div>
-        </span>
-      {{- end }}
+          {{- end }}
+        </div>
+      </span>
 
-      {{- /* Signature-Projekte — jedes Projekt trägt sich selbst ein */}}
+      <a href="{{ "/predigten" | relURL }}">Predigten</a>
+
       {{- if $projekteNav }}
         <span class="nav-dropdown">
           <a href="{{ "/besonderes" | relURL }}">Besonderes</a>
@@ -89,10 +91,14 @@
         </span>
       {{- end }}
 
-    </div>
-
-    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+      {{- /* Der nächste Gottesdienst — wird nachgeladen. */ -}}
+      <button class="nav-live" id="navLive" type="button" hidden>
+        <span id="navLiveLabel">Nächster Gottesdienst</span>
+        <div class="nav-live-pop" id="navLivePop">
+          <div class="nav-live-pop-date" id="navLivePopDate"></div>
+          <div id="navLivePopRows"></div>
+        </div>
+      </button>
+    </nav>
   </div>
-</nav>
+</header>

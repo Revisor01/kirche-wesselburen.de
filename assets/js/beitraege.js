@@ -51,6 +51,8 @@
         return !b.kategorien.some(function (k) { return NICHT.indexOf(k) !== -1; });
       });
 
+      window.beitraegeNeuFuellen = function () { zeichnen(); };
+      function zeichnen() {
       behaelter.forEach(function (bh) {
         var n = parseInt(bh.dataset.anzahl, 10) || 3;
         bh.innerHTML = '';
@@ -58,11 +60,17 @@
           bh.innerHTML = '<p class="cd-leer">Zurzeit gibt es keine Beiträge.</p>';
           return;
         }
-        zeigbar.slice(0, n).forEach(function (b) { bh.appendChild(kachel(b)); });
+        var liste = zeigbar;
+        if (bh.dataset.gemeinde) {
+          liste = liste.filter(function (b) { return b.gemeinde && b.gemeinde.slug === bh.dataset.gemeinde; });
+        }
+        liste.slice(0, n).forEach(function (b) { bh.appendChild(kachel(b)); });
         if (typeof window.einblenden === 'function') {
           window.einblenden([].slice.call(bh.querySelectorAll('.event-card')));
         }
       });
+      }
+      zeichnen();
     });
   }
 

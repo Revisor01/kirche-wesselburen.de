@@ -660,22 +660,34 @@
 .usp-person {
   display: inline-flex;
   align-items: center;
-  gap: .7rem;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
 }
 .usp-person picture,
 .usp-person img {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 4rem;
+  height: 4rem;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(252,250,245,.4);
+  object-position: center 28%;
+  border: 2px solid rgba(252,250,245,.5);
   display: block;
+  flex: none;
 }
+.usp-person__text { display: flex; flex-direction: column; gap: .1rem; }
 .usp-person__name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
+.usp-person__rolle {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: .68rem;
-  letter-spacing: .1em;
+  font-size: .62rem;
+  letter-spacing: .14em;
   text-transform: uppercase;
+  opacity: .75;
 }
 
 /* ---- Porträts ohne Verzerrung ----------------------------------
@@ -695,9 +707,75 @@
 /* ---- Abwechselnde Flächen --------------------------------------
    Jede Sektion hebt sich von der vorigen ab: hell, gebrochen, dunkel. */
 .week          { background: var(--bg); }
-.usps          { background: var(--surface); }
+.usps          { background: var(--bg); }
 .week#blog     { background: var(--bg); }
 .sermon        { background: var(--fg); }
 .kasualien     { background: var(--surface); }
 .team          { background: var(--bg); }
 .gem-section   { background: var(--fg); }
+
+/* ---- Kopfleiste: beide Gemeinden gleichberechtigt ---------------- */
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.nav-logo__gemeinde { display: flex; flex-direction: column; gap: .05rem; }
+.nav-logo__ort {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: -.015em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.nav-logo__kirche {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .58rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+.nav-logo__trenner {
+  width: 1px;
+  height: 2rem;
+  background: currentColor;
+  opacity: .28;
+  flex: none;
+}
+
+/* Die Navigationspunkte in derselben Schrift wie die Marginalien. */
+.nav-links > a,
+.nav-dropdown > a {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .68rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Abgesetzt mit einer Linie, sobald die Leiste das Kopfbild verlässt. */
+.nav.scrolled {
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 12px -6px rgba(20,25,28,.25);
+}
+
+/* Kurztext und Beteiligte an den Terminkacheln */
+.event-anriss { font-size: .84rem; color: var(--muted); line-height: 1.55; margin: .5rem 0 0; }
+.event-person {
+  display: block;
+  margin-top: .5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .6rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--c-event, var(--muted));
+}
+
+/* Überschriften stehen näher an ihrem Inhalt. */
+.week-head { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+.usps-head { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+.sektion-sub { margin-top: -.5rem; margin-bottom: 1.5rem; }

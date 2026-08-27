@@ -59,7 +59,11 @@
         '<h3 class="event-title">' + t.titel + '</h3>' +
         '<div class="event-meta">' +
           (t.gemeinde ? '<span class="event-ort">' + t.gemeinde.name + '</span>' : '') +
+          (raum(t) ? '<span class="event-raum"> · ' + raum(t) + '</span>' : '') +
         '</div>' +
+        (t.beschreibung ? '<p class="event-anriss">' + t.beschreibung.slice(0, 110) +
+                          (t.beschreibung.length > 110 ? ' …' : '') + '</p>' : '') +
+        (t.personen ? '<span class="event-person">' + t.personen + '</span>' : '') +
       '</div>';
     return a;
   }
@@ -180,6 +184,39 @@
     }
   }
 
+  function naechsterGottesdienst(alle) {
+    var knopf = document.getElementById('navLive');
+    if (!knopf) return;
+    var gd = alle.filter(function (t) { return t.istGottesdienst; });
+    if (!gd.length) return;
+
+    var erster = gd[0];
+    var tag = tagesSchluessel(erster.beginn);
+    var amTag = gd.filter(function (t) { return tagesSchluessel(t.beginn) === tag; });
+
+    document.getElementById('navLiveLabel').textContent =
+      WOCHENTAG[erster.beginn.getDay()] + ' ' + uhrzeit(erster.beginn);
+    document.getElementById('navLivePopDate').textContent =
+      WOCHENTAG_LANG[erster.beginn.getDay()] + ', ' + erster.beginn.getDate() + '. ' +
+      MONAT[erster.beginn.getMonth()];
+
+    document.getElementById('navLivePopRows').innerHTML = amTag.map(function (t) {
+      return '<div class="nav-live-row">' +
+        '<span class="nav-live-time">' + uhrzeit(t.beginn) + '</span>' +
+        '<span class="nav-live-body">' +
+          (t.gemeinde ? '<span class="nav-live-parish" data-gem="' + t.gemeinde.slug + '">' +
+                        t.gemeinde.name + '</span>' : '') +
+          '<span class="nav-live-title">' + t.titel + '</span>' +
+        '</span></div>';
+    }).join('');
+
+    knopf.hidden = false;
+    knopf.addEventListener('click', function () { knopf.classList.toggle('open'); });
+    document.addEventListener('click', function (e) {
+      if (!knopf.contains(e.target)) knopf.classList.remove('open');
+    });
+  }
+
   function start() {
     var behaelter = document.querySelectorAll('[data-termine]');
     if (!behaelter.length || !window.ChurchDesk) return;
@@ -204,6 +241,14 @@
           };
         }));
       }
+
+      /* Damit der Umschalter die Listen neu füllen kann. */
+      window.listenNeuFuellen = function () {
+        behaelter.forEach(function (b) { fuellen(b, alle); });
+      };
+
+      /* Nächster Gottesdienst in der Kopfleiste */
+      naechsterGottesdienst(alle);
 
       /* Filterknöpfe: Gemeinde und Art wirken zusammen. */
       document.querySelectorAll('[data-gem], [data-art]').forEach(function (k) {
