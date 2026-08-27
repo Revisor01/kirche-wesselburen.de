@@ -224,44 +224,6 @@
 /* Abstand vor der Fußzeile, damit der Inhalt nicht daran klebt. */
 .footer { margin-top: 5rem; border-top: 1px solid var(--border); }
 
-/* Begleitung durchs Leben ---------------------------------------- */
-.sektion-sub { color: var(--muted); margin: -.75rem 0 1.75rem; }
-
-/* auto-fit statt auto-fill: die Karten füllen die Zeile aus, statt am Ende
-   leere Rasterfelder in der Trennlinienfarbe stehen zu lassen. */
-.kasu-raster {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.kasu-karte {
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  padding: 1.4rem 1.5rem 1.6rem;
-  background: var(--surface);
-  text-decoration: none;
-  color: var(--fg);
-  transition: background .18s ease;
-}
-.kasu-karte:hover,
-.kasu-karte:focus-visible { background: var(--bg); }
-
-.kasu-nr {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: .7rem;
-  letter-spacing: .1em;
-  color: var(--muted);
-}
-.kasu-titel { font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
-.kasu-schlag { font-style: italic; color: var(--muted); }
-.kasu-text { font-size: .85rem; color: var(--muted); margin-top: .35rem; line-height: 1.5; }
-
 /* Gemeinde-Filter ------------------------------------------------ */
 .gem-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
 
@@ -544,3 +506,94 @@
    ohne Angleichung kleben Team und Gemeinden aneinander. */
 .team, .gem-section, .sermon { padding: clamp(3.5rem, 8vw, 7rem) 0; }
 .team + .gem-section { padding-top: 0; }
+
+/* ---- Zuschnitt der Raster -------------------------------------- */
+
+/* Das übernommene Raster hat zwölf Spalten; jede Karte belegt vier, also
+   drei nebeneinander. Nicht überschreiben — nur die Bilder quadratisch. */
+.event-img,
+.event-img--leer { aspect-ratio: 1 / 1; }
+.event-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Porträts quadratisch — im Hochformat wirkten sie verzerrt. */
+.member-img { aspect-ratio: 1 / 1; }
+.member-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+}
+
+/* Überschriften ziehen beim Erscheinen auf ----------------------- */
+.zieht-auf {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1),
+              transform .8s cubic-bezier(.16,1,.3,1);
+}
+.zieht-auf.ist-aufgezogen { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zieht-auf { opacity: 1; transform: none; transition: none; }
+}
+
+/* Termine: immer drei nebeneinander, sobald Platz ist.
+   Das übernommene Raster stellt erst ab 1100px auf drei um und setzt
+   darunter zwei — auf üblichen Bildschirmen sah man deshalb nur zwei. */
+@media (min-width: 62rem) {
+  .event-card,
+  .event-card.feature,
+  .event-card.feature + .event-card { grid-column: span 4; }
+}
+
+/* Die mitlaufende Kopfleiste braucht einen eigenen Grund, sobald sie den
+   Hero verlassen hat — sonst steht heller Text ohne Hintergrund über dem
+   Inhalt. */
+.nav.scrolled {
+  background: rgba(244, 241, 234, .94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+  padding: .7rem 0;
+}
+.nav.scrolled .nav-links a,
+.nav.scrolled .nav-logo,
+.nav.scrolled .nav-logo__text { color: var(--fg); }
+.nav.scrolled .logo-mark { color: var(--c-wessel); }
+
+/* Untermenüs am rechten Rand -------------------------------------
+   Die Menüs öffnen linksbündig unter ihrem Eintrag. Bei den letzten
+   Einträgen liefen sie dadurch über den Fensterrand hinaus. Sie richten
+   sich dort jetzt am rechten Rand ihres Eintrags aus. */
+.nav-links > .nav-dropdown:nth-last-child(-n+2) .nav-dropdown-menu {
+  left: auto;
+  right: -1.2rem;
+}
+
+/* Sicherheitsnetz: kein Menü darf breiter werden als der Bildschirm. */
+.nav-dropdown-menu {
+  max-width: calc(100vw - 2rem);
+  overflow-x: auto;
+}
+
+/* Verweis an den Beitragskacheln */
+.event-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .8rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .66rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--c-event, var(--fg));
+}
+.event-card:hover .event-cta svg { transform: translateX(3px); }
+.event-cta svg { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+
+/* Die Predigt hat jetzt eine Abschnitts-Überschrift; ihr Titel rückt
+   darunter eine Stufe zurück. */
+.sermon .week-title { margin-bottom: 1.5rem; }
+.sermon-title { margin-top: 0; }

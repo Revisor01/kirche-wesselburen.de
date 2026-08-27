@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="seite">
-  <header class="seite-hero">
+  {{- $erste := index (where hugo.Data.gemeinden "aktiv" true) 0 -}}
+  <header class="k-hero" style="--c-this: {{ $erste.farbe }}">
     <div class="container-x">
       <div class="section-label">Was ansteht</div>
       <h1 class="week-title">{{ .Title }}</h1>
@@ -8,17 +9,30 @@
     </div>
   </header>
 
-  <div class="container-x">
-    <div class="termin-filter">
-      {{ partial "gemeinde-filter.html" . }}
-
-      <div class="gem-filter" role="group" aria-label="Nach Art filtern">
-        <button class="pill active" data-art="" type="button">Alles</button>
-        <button class="pill" data-art="gottesdienst" type="button">Gottesdienste</button>
+  <section class="k-filter-section">
+    <div class="container-x k-filter-inner">
+      <div>
+        <span class="k-filter-label">Gemeinde</span>
+        <div class="k-filters">
+          <button class="pill active" data-gem="" type="button">Alle</button>
+          {{- range where hugo.Data.gemeinden "aktiv" true }}
+            <button class="pill" data-gem="{{ .slug }}" type="button"
+                    style="--pill-farbe: {{ .farbe }}">{{ .name }}</button>
+          {{- end }}
+        </div>
+      </div>
+      <div>
+        <span class="k-filter-label">Was</span>
+        <div class="k-filters">
+          <button class="pill active" data-art="" type="button">Alles</button>
+          <button class="pill" data-art="gottesdienst" type="button">Gottesdienste</button>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="event-grid" data-termine data-anzahl="60">
+  <div class="container-x">
+    <div class="k-feed" data-termine data-ansicht="liste" data-anzahl="120">
       <p class="cd-lade">Termine werden geladen …</p>
     </div>
   </div>

@@ -69,16 +69,13 @@
   <div class="scroll-cue">Scroll</div>
 </section>
 
-{{- /* Gemeinde-Umschalter */ -}}
-{{ partial "gemeinde-switcher.html" . }}
-
 {{ with .Content }}<div class="container-x start-intro">{{ . }}</div>{{ end }}
 
 <section class="week" id="woche">
   <div class="container-x">
     <div class="week-head">
       <div>
-        <div class="section-label">01 — Diese Woche</div>
+        <div class="section-label">Diese Woche</div>
         <h2 class="week-title">Was ansteht</h2>
       </div>
       {{ partial "gemeinde-filter.html" . }}
@@ -104,11 +101,13 @@
   {{ if ne .Params.aufStartseite false }}{{ $aufStart = $aufStart | append . }}{{ end }}
 {{ end }}
 {{ with $aufStart }}
-  <section class="sektion sektion--alt" id="besonderes">
+  <section class="usps" id="besonderes">
     <div class="container-x">
-      <div class="section-label">Was uns besonders macht</div>
-      <h2>Bei uns</h2>
-      <div class="projekt-raster">
+      <div class="usps-head">
+        <div class="section-label">Was uns ausmacht</div>
+        <h2 class="usps-title">Unsere <em>Markenzeichen</em>.</h2>
+      </div>
+      <div class="usps-grid">
         {{ range .ByWeight }}
           {{ partial "projekt-kachel.html" . }}
         {{ end }}

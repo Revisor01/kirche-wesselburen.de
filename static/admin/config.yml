@@ -139,6 +139,33 @@ collections:
     widget: text
     required: false
     hint: Steht hervorgehoben über dem Haupttext.
+  - name: kachelTitel
+    label: Titel auf der Kachel
+    widget: string
+    required: false
+    hint: 'Darf einen kursiven Teil haben — mit Sternchen: Ein *Anfang*. Leer = normaler Titel.'
+  - name: kachelCta
+    label: Beschriftung des Verweises
+    widget: string
+    required: false
+    hint: Z. B. „Mehr zur Taufe“.
+  - name: farbwelt
+    label: Farbe der Kachel
+    widget: select
+    required: false
+    options:
+    - label: Taufe (blau)
+      value: taufe
+    - label: Konfi (gelb)
+      value: konfi
+    - label: Trauung (rot)
+      value: trauung
+    - label: Abschied (grün)
+      value: abschied
+    - label: Seelsorge (violett)
+      value: seelsorge
+    - label: Rituale (sand)
+      value: rituale
   - name: body
     label: Haupttext
     widget: markdown
@@ -319,6 +346,38 @@ collections:
     widget: string
     required: false
     hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: kachelTitel
+    label: Titel auf der Kachel
+    widget: string
+    required: false
+    hint: 'Darf einen kursiven Teil haben — mit Sternchen: Ein *Anfang*. Leer = normaler Titel.'
+  - name: kachelCta
+    label: Beschriftung des Verweises
+    widget: string
+    required: false
+    hint: Z. B. „Mehr zur Taufe“.
+  - name: kurzbeschreibung
+    label: Text auf der Kachel
+    widget: text
+    required: false
+    hint: Ein bis zwei Sätze.
+  - name: farbwelt
+    label: Farbe der Kachel
+    widget: select
+    required: false
+    options:
+    - label: Taufe (blau)
+      value: taufe
+    - label: Konfi (gelb)
+      value: konfi
+    - label: Trauung (rot)
+      value: trauung
+    - label: Abschied (grün)
+      value: abschied
+    - label: Seelsorge (violett)
+      value: seelsorge
+    - label: Rituale (sand)
+      value: rituale
   - name: body
     label: Text
     widget: markdown

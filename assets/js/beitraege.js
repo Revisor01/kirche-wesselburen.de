@@ -33,8 +33,10 @@
         '<div class="event-meta">' +
           (b.gemeinde ? '<span class="event-ort">' + b.gemeinde.name + '</span>' : '') +
         '</div>' +
-        (b.anriss ? '<p class="event-anriss">' + b.anriss.slice(0, 130) +
-                    (b.anriss.length > 130 ? ' …' : '') + '</p>' : '') +
+        '<span class="event-cta">Mehr lesen' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>' +
+        '</span>' +
       '</div>';
     return a;
   }

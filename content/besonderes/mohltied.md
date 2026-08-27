@@ -1,14 +1,16 @@
 ---
 title: Mohltied
+kachelTitel: "Mohl*tied.*"
+kachelCta: Zum Mohltied
 type: projekt
 weight: 10
 kicker: Essen und Gemeinschaft
 gemeinde: wessel
 motto: Erst der Tisch, dann das Gespräch.
-rhythmus: Einmal im Monat
-kurzbeschreibung: Ein warmes Essen für alle, die kommen mögen — ohne Anmeldung, ohne Beitrag.
+rhythmus: Jeden Januar
+kurzbeschreibung: Einen Januar lang ein warmes Essen für alle, die kommen mögen — ohne Anmeldung, ohne Beitrag.
 intro: |
-  Mohltied heißt: Es wird gekocht, gedeckt und zusammen gegessen. Wer kommt,
+  Einen Monat lang wird gekocht, gedeckt und zusammen gegessen. Wer kommt,
   ist eingeladen. Es gibt keine Anmeldung und keinen festen Beitrag.
 aufStartseite: true
 inNavigation: true
@@ -20,8 +22,8 @@ kontaktRolle: Pastor
 
 ## Wie es abläuft
 
-Der Tisch ist gedeckt, wenn Sie kommen. Es gibt einen Gang, manchmal zwei, und
-danach so lange Kaffee, wie jemand sitzen bleiben mag.
+Im Januar ist der Tisch gedeckt, wenn Sie kommen. Es gibt einen Gang, manchmal
+zwei, und danach so lange Kaffee, wie jemand sitzen bleiben mag.
 
 ## Wo
 
