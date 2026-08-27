@@ -1,0 +1,54 @@
+{{- /*
+  Die Menschen hinter den Gemeinden.
+
+  Gezeigt wird, wer mindestens einer aktiven Gemeinde zugeordnet ist. Wer
+  ausschließlich zu ruhenden Gemeinden gehört, erscheint nicht — der Eintrag
+  in data/personen.yaml bleibt aber bestehen und kehrt mit der Gemeinde
+  zurück. Auch die Ortsschilder zeigen nur aktive Gemeinden.
+*/ -}}
+{{- $aktiveSlugs := apply (where hugo.Data.gemeinden "aktiv" true) "index" "." "slug" -}}
+{{- $zeigen := slice -}}
+{{- range $p := hugo.Data.personen -}}
+  {{- $treffer := false -}}
+  {{- range $p.gemeinden }}{{ if in $aktiveSlugs . }}{{ $treffer = true }}{{ end }}{{ end -}}
+  {{- if $treffer }}{{ $zeigen = $zeigen | append $p }}{{ end -}}
+{{- end -}}
+
+{{- if $zeigen }}
+<section class="team" id="team">
+  <div class="container-x">
+    <div class="section-label">Wer wir sind</div>
+    <h2 class="week-title">Menschen</h2>
+
+    <div class="team-grid">
+      {{- range $person := $zeigen }}
+        {{- $erste := index $person.gemeinden 0 }}
+        {{- $g := partial "gemeinde.html" $erste }}
+        <article class="member-card"
+                 style="--member-c: {{ with $g }}{{ .farbe }}{{ else }}var(--fg){{ end }}">
+          <div class="member-img">
+            {{- with $person.bild }}
+              {{ partial "bild.html" (dict "src" . "alt" $person.name "variante" "portrait"
+                   "credit" ($person.bildCredit | default "") "ohneNachweis" true) }}
+            {{- end }}
+          </div>
+          <div class="member-body">
+            <div class="member-role">{{ $person.rolle }}</div>
+            <div class="member-name">{{ $person.name }}</div>
+            <div class="member-tags">
+              {{- range $slug := $person.gemeinden }}
+                {{- with partial "gemeinde.html" $slug }}
+                  <span class="member-tag" data-g="{{ .slug }}"
+                        style="--tag-c: {{ .farbe }}">{{ .name }}</span>
+                {{- end }}
+              {{- end }}
+            </div>
+            {{- with $person.fokus }}<p class="member-focus">{{ . }}</p>{{ end }}
+            {{- with $person.email }}<a class="member-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+          </div>
+        </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
