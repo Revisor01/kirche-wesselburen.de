@@ -1,0 +1,165 @@
+/* Kleine Bewegungen der Startseite.
+   Alles hier ist Beiwerk: Ohne JavaScript bleibt die Seite vollständig
+   lesbar, nur ohne Einblendungen. */
+(function () {
+  'use strict';
+
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Überschrift zeilenweise hochschieben ---------------------- */
+  function zeilenEinblenden() {
+    var zeilen = document.querySelectorAll('.reveal-line > span');
+    zeilen.forEach(function (z, i) {
+      if (ruhig) { z.style.transform = 'none'; return; }
+      z.style.transition = 'transform .9s cubic-bezier(.16,1,.3,1)';
+      z.style.transitionDelay = (i * 0.09 + 0.15) + 's';
+      requestAnimationFrame(function () { z.style.transform = 'translateY(0)'; });
+    });
+  }
+
+
+  /* --- Hero-Folgen ----------------------------------------------
+     Zuerst je eine Folie pro Gemeinde, danach die nächsten Termine.
+     Bild und Text wechseln gemeinsam. Die Terminfolien entstehen erst,
+     wenn die Daten da sind — vorher laufen nur die Gemeindefolien. */
+  function heroFolgen() {
+    var buehne = document.querySelector('.hero-bg[data-slider]');
+    var mitte  = document.querySelector('.hero-mitte');
+    if (!buehne || !mitte) return;
+
+    var punkteLeiste = document.querySelector('[data-hero-punkte]');
+    var jetzt = 0, uhr = null;
+    var DAUER = 7000;
+
+    function folien()  { return buehne.querySelectorAll('.hero-folie'); }
+    function texte()   { return mitte.querySelectorAll('.hero-text'); }
+    function punkte()  { return punkteLeiste ? punkteLeiste.querySelectorAll('.hero-punkt') : []; }
+
+    function zeigen(i) {
+      var f = folien(), t = texte(), p = punkte();
+      if (!f.length) return;
+      jetzt = (i + f.length) % f.length;
+      f.forEach(function (el, k) { el.classList.toggle('ist-aktiv', k === jetzt); });
+      t.forEach(function (el, k) { el.classList.toggle('ist-aktiv', k === jetzt); });
+      p.forEach(function (el, k) { el.classList.toggle('ist-aktiv', k === jetzt); });
+
+      /* Zeilen der neuen Folie einblenden */
+      if (!ruhig && t[jetzt]) {
+        t[jetzt].querySelectorAll('.reveal-line > span').forEach(function (z, k) {
+          z.style.transition = 'none';
+          z.style.transform = 'translateY(110%)';
+          requestAnimationFrame(function () {
+            z.style.transition = 'transform .8s cubic-bezier(.16,1,.3,1)';
+            z.style.transitionDelay = (k * 0.07) + 's';
+            z.style.transform = 'translateY(0)';
+          });
+        });
+      }
+    }
+
+    function starten()  { if (!ruhig && !uhr && folien().length > 1) uhr = setInterval(function () { zeigen(jetzt + 1); }, DAUER); }
+    function anhalten() { clearInterval(uhr); uhr = null; }
+
+    function punkteNeu() {
+      if (!punkteLeiste) return;
+      var soll = folien().length;
+      while (punkteLeiste.children.length < soll) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hero-punkt';
+        b.dataset.folie = punkteLeiste.children.length;
+        b.setAttribute('aria-label', 'Folie ' + (punkteLeiste.children.length + 1));
+        punkteLeiste.appendChild(b);
+      }
+      punkteLeiste.querySelectorAll('.hero-punkt').forEach(function (b) {
+        b.onclick = function () { anhalten(); zeigen(parseInt(b.dataset.folie, 10)); starten(); };
+      });
+    }
+
+    /* Termine als weitere Folien anhängen */
+    window.heroTermineAnhaengen = function (termine) {
+      if (!termine || !termine.length) return;
+      termine.slice(0, 3).forEach(function (t) {
+        var folie = document.createElement('div');
+        folie.className = 'hero-folie hero-folie--termin';
+        folie.style.setProperty('--folien-farbe', t.farbe || 'var(--fg)');
+        if (t.bild) {
+          var img = document.createElement('img');
+          img.src = t.bild; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+          folie.appendChild(img);
+        }
+        buehne.appendChild(folie);
+
+        var text = document.createElement('div');
+        text.className = 'hero-text';
+        text.innerHTML =
+          '<p class="hero-kicker">' + (t.kicker || 'Als Nächstes') + '</p>' +
+          '<h1 class="hero-title"><span class="reveal-line"><span>' + t.titel + '</span></span></h1>' +
+          '<p class="hero-sub reveal-line"><span>' + (t.wann || '') +
+            (t.ort ? ' · ' + t.ort : '') + '</span></p>' +
+          (t.url ? '<div class="hero-actions"><a href="' + t.url +
+            '" class="btn btn-solid">Zum Termin</a>' +
+            '<a href="#woche" class="btn">Alle Termine</a></div>' : '');
+        mitte.appendChild(text);
+      });
+      punkteNeu();
+    };
+
+    punkteNeu();
+    document.addEventListener('visibilitychange', function () {
+      document.hidden ? anhalten() : starten();
+    });
+    var hero = buehne.closest('.hero');
+    hero.addEventListener('mouseenter', anhalten);
+    hero.addEventListener('mouseleave', starten);
+    starten();
+  }
+
+  /* --- Abschnitte beim Scrollen einblenden ----------------------- */
+  function beimScrollenEinblenden() {
+    if (ruhig || !('IntersectionObserver' in window)) return;
+    var ziele = document.querySelectorAll('.sektion, .kasu-karte, .projekt-kachel, .gem-karte');
+    var beobachter = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('ist-sichtbar'); beobachter.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    ziele.forEach(function (z) { z.classList.add('blendet-ein'); beobachter.observe(z); });
+  }
+
+  /* --- Navigation färbt sich beim Scrollen ----------------------- */
+  function navBeimScrollen() {
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var hero = document.querySelector('.hero');
+    var schwelle = hero ? hero.offsetHeight - 80 : 80;
+    function pruefen() { nav.classList.toggle('scrolled', window.scrollY > schwelle); }
+    window.addEventListener('scroll', pruefen, { passive: true });
+    pruefen();
+  }
+
+  /* --- Gemeinde-Umschalter --------------------------------------- */
+  function umschalter() {
+    var knoepfe = document.querySelectorAll('.switcher-pills .pill, .gem-filter .pill');
+    if (!knoepfe.length) return;
+    knoepfe.forEach(function (k) {
+      k.addEventListener('click', function () {
+        var wahl = k.dataset.gem || 'all';
+        knoepfe.forEach(function (a) { a.classList.toggle('active', a === k); });
+        document.documentElement.dataset.gemeinde = wahl;
+        document.querySelectorAll('[data-gem-inhalt]').forEach(function (el) {
+          el.hidden = !(wahl === 'all' || el.dataset.gemInhalt === wahl);
+        });
+      });
+    });
+  }
+
+  if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
+  function start() {
+    zeilenEinblenden();
+    heroFolgen();
+    beimScrollenEinblenden();
+    navBeimScrollen();
+    umschalter();
+  }
+})();

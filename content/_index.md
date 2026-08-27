@@ -1,8 +1,10 @@
 ---
-title: Kirchspiel West
-heroTitle: Kirche an der Nordsee
-heroSub: Wesselburen und Neuenkirchen — zwei Kirchen, ein Kirchspiel. Gottesdienste, Musik und Begleitung durchs Leben.
-hero: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
-heroAlt: Blick durch St. Bartholomäus zur Klapmeyer-Orgel
-heroCredit: Christine Raczka
+title: Kirchengemeinden Wesselburen und Neuenkirchen
+heroZeilen:
+  - Zwei Kirchen.
+  - Zwei Gemeinden.
+  - "*Ein* Norden."
+heroSub: St. Bartholomäus in Wesselburen und St. Jacobi in Neuenkirchen — Gottesdienste, Musik und Begleitung durchs Leben.
+heroOverline: 54.2094°N — 8.9264°E · Dithmarschen
+heroTopRight: Nordkirche · Kirchenkreis Dithmarschen
 ---

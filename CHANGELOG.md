@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Startseite öffnet mit einer Bildfolge: erst St. Bartholomäus, dann St. Jacobi, danach die nächsten Termine. Überschrift und Text wechseln mit dem Bild.
 - Die Website lässt sich über eine Redaktionsoberfläche pflegen; Inhalte müssen nicht mehr im Quelltext bearbeitet werden.
 - Kontaktdaten des Kirchenbüros und die Liste der Mitarbeitenden sind ebenfalls über die Oberfläche änderbar.
 - Änderungen gehen automatisch online, sobald sie gespeichert sind.

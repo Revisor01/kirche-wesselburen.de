@@ -1,12 +1,12 @@
 baseURL = "https://kirche-wesselburen.de/"
 locale = "de-DE"
-title = "Kirchspiel West"
+title = "Kirchengemeinden Wesselburen und Neuenkirchen"
 defaultContentLanguage = "de"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Kirchspiel West an der Nordsee — Wesselburen und Neuenkirchen. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
+  description = "Die Ev.-luth. Kirchengemeinden Wesselburen und Neuenkirchen an der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
   churchdeskOrgId = 2729
   # Public-Read Partner-Token (kein Schreibrecht) – bewusst clientseitig nutzbar
   churchdeskEventsApi = "https://api2.churchdesk.com/api/v3.0.0"

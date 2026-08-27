@@ -26,8 +26,7 @@
     <a class="nav-logo" href="{{ "/" | relURL }}">
       {{ partial "logo.html" . }}
       <span class="nav-logo__text">
-        <strong>Kirchspiel West</strong>
-        <span>{{ delimit (apply $aktive "index" "." "name") " · " }}</span>
+        <strong>{{ delimit (apply $aktive "index" "." "name") " & " | safeHTML }}</strong>
       </span>
     </a>
 
