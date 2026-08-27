@@ -1,0 +1,451 @@
+/* ===== Unterseiten =====
+   Die Formensprache der Startseite, fortgesetzt auf den Seiten dahinter:
+   Markenzeichen, Kasualien, Gemeinden, Musik.
+
+   Bis hierher waren die Unterseiten ein Provisorium — Überschriften in
+   Inter statt Fraunces, Text in einer schmalen Spalte am linken Rand,
+   kein Bild, kein Rhythmus aus hellen und dunklen Flächen. Sie sahen aus
+   wie ein anderes Projekt.
+
+   Aufbau einer Unterseite:
+     Kopf (Bild + Titel)  →  Anriss  →  Fließtext  →  Termine  →  Mitmachen
+
+   Die Farbe der Gemeinde kommt als --projekt-farbe von der Seite selbst.
+   ===== */
+
+
+/* ---------- Kopf ---------- */
+
+.projekt-hero {
+  position: relative;
+  margin-bottom: 0;
+  background: var(--fg);
+  color: var(--surface);
+  overflow: hidden;
+}
+
+/* Ohne Bild bleibt der Kopf hell — eine dunkle Fläche ohne Motiv
+   wirkt wie ein Fehler, nicht wie eine Gestaltung. */
+.projekt-hero:not(:has(picture)) {
+  background: var(--bg);
+  color: var(--fg);
+  padding-top: clamp(7rem, 12vw, 10rem);
+}
+
+.projekt-hero__bild {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.projekt-hero__bild img,
+.projekt-hero__bild picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Verlauf über dem Bild: hält die Schrift lesbar, auch auf hellen Motiven. */
+.projekt-hero__bild::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(20,25,28,.35) 0%,
+    rgba(20,25,28,.55) 45%,
+    rgba(20,25,28,.85) 100%);
+}
+
+.projekt-hero__text {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(9rem, 20vw, 16rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+
+/* ---------- Zeile über dem Titel ---------- */
+
+.projekt-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--c-konfi, #E8A33D);
+  font-weight: 500;
+  margin: 0 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.projekt-kicker::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.projekt-ort::before { content: "· "; opacity: .6; }
+
+
+/* ---------- Titel ---------- */
+
+.projekt-hero__text h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: .92;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.2rem;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.projekt-hero__text h1 em { font-style: italic; font-weight: 400; }
+
+
+/* ---------- Motto und Rhythmus ---------- */
+
+.projekt-motto {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+  color: inherit;
+  opacity: .82;
+  margin: 0 0 1.5rem;
+  max-width: 34ch;
+}
+
+.projekt-rhythmus {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .68rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  padding: .45rem .9rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  opacity: .72;
+  margin: 0;
+}
+
+
+/* ---------- Anriss ---------- */
+
+.projekt-intro {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* markdownify liefert bei einzeiligem Anriss keinen Absatz — deshalb
+   greift die Schrift am Container selbst, nicht nur an <p>. Die Breite
+   begrenzt ein innerer Wert, damit das Container-Padding erhalten bleibt. */
+.projekt-intro .container-x {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.projekt-intro .container-x,
+.projekt-intro p {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+/* Nur am Absatz zurücksetzen: "margin: 0" am Container würde dessen
+   margin-inline: auto aufheben und die Spalte an den linken Rand ziehen. */
+.projekt-intro p { margin-block: 0; }
+
+.projekt-intro p { max-width: 34ch; }
+.projekt-intro .container-x > *:only-child { max-width: 34ch; }
+
+
+/* ---------- Fließtext ---------- */
+
+.projekt-body,
+.seite-body {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.projekt-body > *,
+.seite-body > * {
+  max-width: 62ch;
+  margin-inline: 0;
+}
+
+.projekt-body h2,
+.seite-body h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 2.8rem 0 1rem;
+}
+
+.projekt-body h2:first-child,
+.seite-body h2:first-child { margin-top: 0; }
+
+.projekt-body h3,
+.seite-body h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.15;
+  margin: 2rem 0 .6rem;
+}
+
+.projekt-body p,
+.seite-body p {
+  font-size: 1.08rem;
+  line-height: 1.72;
+  margin: 0 0 1.1rem;
+}
+
+.projekt-body ul,
+.projekt-body ol,
+.seite-body ul,
+.seite-body ol {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  padding-left: 1.2rem;
+  margin: 0 0 1.1rem;
+}
+
+.projekt-body li,
+.seite-body li { margin-bottom: .4rem; }
+
+.projekt-body a,
+.seite-body a {
+  color: var(--projekt-farbe, var(--fg));
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+
+
+/* ---------- Termine ---------- */
+
+.projekt-termine {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--border);
+}
+
+.projekt-termine h2,
+.projekt-mitmachen h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: .96;
+  letter-spacing: -0.03em;
+  margin: 0 0 2rem;
+}
+
+
+/* ---------- Mitmachen ---------- */
+
+.projekt-mitmachen {
+  background: var(--fg);
+  color: var(--surface);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  margin-top: 0;
+}
+
+.projekt-mitmachen .container-x > *:not(h2) { max-width: 62ch; margin-inline: 0; }
+
+.projekt-mitmachen p {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  opacity: .86;
+  margin: 0 0 2rem;
+}
+
+.projekt-mitmachen .person-name { color: inherit; }
+.projekt-mitmachen .person-rolle,
+.projekt-mitmachen .person-kontakt { opacity: .72; }
+.projekt-mitmachen a { color: inherit; }
+
+.btn--projekt {
+  background: var(--projekt-farbe, var(--c-konfi, #E8A33D));
+  color: var(--fg);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .9rem 1.6rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .7rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.btn--projekt:hover { transform: translateY(-2px); }
+
+
+/* ---------- Übersichtsseiten (section.html) ---------- */
+
+.seite-hero {
+  position: relative;
+  background: var(--fg);
+  color: var(--surface);
+  overflow: hidden;
+  padding-top: clamp(9rem, 20vw, 15rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.seite-hero:not(:has(picture)) {
+  background: var(--bg);
+  color: var(--fg);
+  padding-top: clamp(7rem, 12vw, 10rem);
+}
+
+.seite-hero > picture,
+.seite-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.seite-hero .container-x { position: relative; z-index: 1; }
+
+.seite-hero h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: .92;
+  letter-spacing: -0.04em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+.seite-sub {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-style: italic;
+  font-weight: 300;
+  opacity: .82;
+  margin: 0;
+  max-width: 40ch;
+}
+
+.projekt-raster { padding-bottom: clamp(3rem, 7vw, 6rem); }
+
+
+/* ---------- Schmale Bildschirme ---------- */
+
+@media (max-width: 44rem) {
+  .projekt-hero__text { padding-top: clamp(7rem, 30vw, 10rem); }
+  .projekt-intro p { max-width: none; }
+  .projekt-motto { max-width: none; }
+}
+
+
+/* ---------- Übergang zur Fußzeile ----------
+   Endet eine Seite auf der dunklen Mitmachen-Fläche, darf davor keine
+   helle Lücke stehen; die Fußzeile schließt direkt an. */
+
+.projekt-mitmachen + .footer,
+.projekt:has(.projekt-mitmachen) ~ .footer {
+  margin-top: 0;
+  border-top: 0;
+}
+
+
+/* ---------- Terminblock auf Unterseiten ----------
+   Setzt sich als eigene Fläche vom Fließtext ab, wie auf der Startseite. */
+
+.seite-termine {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.seite-termine .week-title {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  margin: .4rem 0 2.5rem;
+}
+
+
+/* ---------- Ortszeile über dem Titel ---------- */
+
+.seite-ort {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--c-konfi, #E8A33D);
+  font-weight: 500;
+  margin: 0 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.seite-ort::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+
+/* ---------- Häufige Fragen ----------
+   Aufklappbar, ohne Rahmen um den Block: nur feine Trennlinien. */
+
+.seite-body details {
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+
+.seite-body details:first-of-type { border-top: 1px solid var(--border); }
+
+.seite-body summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 2rem 1.1rem 0;
+  position: relative;
+  font-size: 1.02rem;
+  transition: color .3s;
+}
+
+.seite-body summary::-webkit-details-marker { display: none; }
+
+.seite-body summary::after {
+  content: "+";
+  position: absolute;
+  right: .2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--muted);
+  transition: transform .3s, color .3s;
+}
+
+.seite-body details[open] summary::after {
+  content: "−";
+  color: var(--seiten-farbe, var(--fg));
+}
+
+.seite-body summary:hover { color: var(--seiten-farbe, var(--fg)); }
+
+.seite-body details > *:not(summary) {
+  padding-bottom: 1.2rem;
+  margin-top: 0;
+}

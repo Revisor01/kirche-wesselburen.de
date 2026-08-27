@@ -39,7 +39,7 @@
   /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
      Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
      noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v2';
+  var ABRUF_VERSION = 'v3';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -139,9 +139,7 @@
         var m = (roh.summary || '').match(/PERSONEN:\s*([^<\n]+)/i);
         return m ? m[1].trim() : '';
       })(),
-      beschreibung: (roh.summary || '')
-        .replace(/<p>\s*(KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED):[^<]*<\/p>/gi, '')
-        .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
+      beschreibung: ohneMarker(roh.summary)
     };
   }
 
@@ -204,6 +202,22 @@
 
   var laufendBlogs = null;
 
+  /* Die Redaktionsmarker stehen mal in einem eigenen Absatz, mal als reiner
+     Text mit Zeilenumbruch — bei Terminen fast immer als Text. Ein Filter,
+     der nur <p>-Absätze kennt, lässt "KAT: Infoscreen, Slider …" stehen und
+     es landet sichtbar auf der Karte. Deshalb beides abräumen. */
+  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT';
+
+  function ohneMarker(roh) {
+    return (roh || '')
+      .replace(new RegExp('<p>\\s*(' + MARKER + '):[^<]*<\\/p>', 'gi'), '')
+      .replace(new RegExp('^\\s*(' + MARKER + '):[^\\n<]*', 'gim'), '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(new RegExp('(^|\\s)(' + MARKER + '):[^\\n]*', 'gi'), '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   /* Die Rubrik steht nicht in einem eigenen Feld, sondern als "KAT:"-Zeile
      im Anrisstext. Ein echtes Kategorie-Feld gibt es nicht: ChurchDesk
      erlaubt pro Beitrag genau eine Kategorie, und die ist für den Ort
@@ -245,8 +259,7 @@
       gemeinde: gemeinde,
       ortName: ort,
       url: roh.url || '',
-      anriss: text.replace(/<p>\s*(KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED):[^<]*<\/p>/gi, '')
-                  .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(),
+      anriss: ohneMarker(text),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || ''
     };

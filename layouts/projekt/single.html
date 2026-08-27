@@ -17,11 +17,15 @@
 <article class="projekt" style="--projekt-farbe: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }}">
 
   <header class="projekt-hero">
-    {{ with .Params.hero }}
+    {{- /* Ohne eigenes Kopfbild nimmt die Seite das Bild ihrer Kachel —
+           besser als ein leerer Kopf, und eine Pflegestelle weniger. */ -}}
+    {{ with (.Params.hero | default .Params.kachelBild) }}
       <div class="projekt-hero__bild">
         {{ partial "bild.html" (dict
              "src" . "alt" ($.Params.heroAlt | default "")
-             "variante" "hero" "credit" ($.Params.heroCredit | default "")) }}
+             "variante" "hero"
+             "credit" ($.Params.heroCredit | default $.Params.kachelBildCredit | default "")
+             "ohneNachweis" true) }}
       </div>
     {{ end }}
 
@@ -42,7 +46,9 @@
   </header>
 
   {{ with .Params.intro }}
-    <div class="container-x projekt-intro">{{ . | markdownify }}</div>
+    <div class="projekt-intro">
+      <div class="container-x">{{ . | markdownify }}</div>
+    </div>
   {{ end }}
 
   <div class="container-x projekt-body">
@@ -64,7 +70,8 @@
 
   {{- /* Mitmachen — der eine klare nächste Schritt */ -}}
   {{ if or .Params.kontaktName .Params.anmeldung }}
-    <section class="projekt-mitmachen container-x">
+    <section class="projekt-mitmachen">
+      <div class="container-x">
       <h2>{{ .Params.mitmachenTitel | default "Mitmachen" }}</h2>
       {{ with .Params.mitmachenText }}<p>{{ . }}</p>{{ end }}
 
@@ -77,6 +84,7 @@
           {{ $.Params.anmeldungText | default "Anmelden" }}
         </a>
       {{ end }}
+      </div>
     </section>
   {{ end }}
 

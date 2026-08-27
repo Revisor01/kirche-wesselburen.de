@@ -1,7 +1,6 @@
 ---
 title: Taufe
 subtitle: Ein Anfang
-gemeinde: wessel
 weight: 10
 description: Taufe im Kirchspiel West — in St. Bartholomäus Wesselburen, St. Jacobi Neuenkirchen oder unter freiem Himmel am Deich.
 kachelTitel: "Ein *Anfang*."
