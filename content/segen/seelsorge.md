@@ -38,19 +38,23 @@ bausteine:
     titel: Einfach *reden*
     text: Es muss nicht akut sein. Manchmal ist Reden über das, was ist, schon genug.
 - typ: text
-  text: |
-    ## Wo wir uns treffen
+  text: 'Wo es Ihnen recht ist: im Pastorat, bei Ihnen zu Hause, im Krankenhaus, beim
 
-    Wo es Ihnen recht ist: im Pastorat, bei Ihnen zu Hause, im Krankenhaus, beim
     Spaziergang am Deich. Sie müssen niemandem erklären, warum Sie lieber mit der
+
     einen oder dem anderen sprechen — melden Sie sich einfach direkt.
+
+    '
+  titel: Wo wir uns treffen
+  label: Der Ort
 - typ: hinweis
   titel: Es gilt das *Seelsorgegeheimnis*.
   text: Was besprochen wird, bleibt hier — auch vor Gericht. Wir dürfen schweigen, und wir tun es. Kein
     Anmelden, keine Mitgliedschaft, kein Bekenntnis. Und nie eine Rechnung.
-- typ: personen
+- typ: anruf
+  titel: Einfach <em>anrufen</em>.
+  text: Kein Formular, keine Anmeldung. Suchen Sie sich aus, wen Sie mögen.
   personen:
   - Simon Luthe
   - Ina Brinkmann
-  titel: Suchen Sie sich aus, *wen Sie mögen*.
 ---

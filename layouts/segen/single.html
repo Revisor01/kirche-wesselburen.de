@@ -17,7 +17,7 @@
 {{ $farbe := .Params.farbwelt | default .File.ContentBaseName }}
 {{ $nummer := printf "%02d" (int (div (.Params.weight | default 10) 10)) }}
 
-<article class="kasu" style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
+<article class="kasu" data-farbwelt="{{ $farbe }}" style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
 
   <section class="kasu-hero">
     <div class="container-x">

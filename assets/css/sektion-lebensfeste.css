@@ -193,21 +193,35 @@
 .ka-call {
   padding: clamp(2.5rem, 6vw, 4.0rem) 0 clamp(3.5rem, 8vw, 7.0rem);
 }
+/* Schrift auf farbigem Grund.
+
+   Nachgerechnet für jede Farbwelt, Kontrast gegen Dunkel und gegen Hell:
+
+     Taufe      2,36 : 7,21   → hell
+     Konfi      8,21 : 2,07   → dunkel
+     Trauung    3,69 : 4,60   → hell
+     Abschied   3,61 : 4,70   → hell
+     Seelsorge  1,79 : 9,49   → hell
+     Rituale    5,74 : 2,96   → dunkel
+
+   Voreingestellt ist deshalb Hell; nur die beiden hellen Farbwelten
+   bekommen dunkle Schrift. Vorher galt überall Dunkel — auf Grün waren
+   das 3,6:1 und damit unter dem, was lesbar ist. */
 .ka-call-card {
   background: var(--c-this);
-  color: var(--fg);
+  color: var(--surface);
   padding: clamp(2.5rem, 5vw, 4rem);
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
 }
 .ka-call-headline {
+  color: inherit;
   font-family:'Fraunces', serif;
   font-weight: 300;
   font-size: clamp(2.4rem, 5vw, 4rem);
   line-height:.95;
   letter-spacing: -0.04em;
-  color: var(--fg);
 }
 .ka-call-headline em {
   font-style: italic;
@@ -218,6 +232,7 @@
   gap: .9rem;
 }
 .ka-call-row {
+  border-bottom-color: color-mix(in srgb, currentColor 25%, transparent);
   display: flex;
   flex-direction: column;
   gap: .15rem;
@@ -230,7 +245,7 @@
 }
 .ka-call-row-label {
   font-family:'JetBrains Mono', monospace;
-  color: rgba(20,25,28,.7);
+  color: color-mix(in srgb, currentColor 78%, transparent);
   text-transform: uppercase;
   letter-spacing:.12em;
   font-size: .65rem;
@@ -244,13 +259,13 @@
   letter-spacing: -0.02em;
 }
 .ka-call-row-tel a {
-  color: var(--fg);
-  border-bottom: 1px solid rgba(20,25,28,.4);
+  color: inherit;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
   padding-bottom: .15em;
   transition: border-color .25s;
 }
 .ka-call-row-tel a:hover {
-  border-bottom-color: var(--fg);
+  border-bottom-color: currentColor;
 }
 
 @media(min-width: 600px){
@@ -278,3 +293,9 @@
   grid-template-columns: repeat(6, 1fr);
 }
 }
+
+
+/* Die beiden hellen Farbwelten tragen dunkle Schrift. Das Attribut steht
+   am Artikel und sagt, welches Lebensfest die Seite zeigt. */
+[data-farbwelt="konfi"] .ka-call-card,
+[data-farbwelt="rituale"] .ka-call-card { color: var(--fg); }
