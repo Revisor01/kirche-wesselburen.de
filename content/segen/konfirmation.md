@@ -7,42 +7,40 @@ kachelTitel: "Ein *Schritt*."
 farbwelt: konfi
 kurzbeschreibung: Konfirmation für 13-Jährige — ein Jahr zusammen unterwegs.
 kachelCta: Mehr zur Konfi
+lead: >-
+  Ein Jahr lang gemeinsam unterwegs: Fragen stellen, ausprobieren, feiern. Am
+  Ende steht die Konfirmation — und dazwischen liegt das, woran sich die meisten
+  später erinnern.
+
+wegeLabel: Der Weg durchs Jahr
+wegeTitel: "Vier *Phasen*. Ein Weg."
+wegeIntro: >-
+  Vom Auftakt-Gottesdienst bis zur Konfirmation: ein Jahr in vier Etappen, mit
+  festen Terminen, viel Beteiligung und Raum für eigene Fragen.
+wege:
+  - kicker: Phase 01
+    titel: "Kennenlernen *und Grundlagen*"
+    text: "Auftakt mit den Eltern: Gottesdienst, Mittagessen, Einrichten der App. Wer sind wir, wie läuft das hier?"
+  - kicker: Phase 02
+    titel: "*Intensiv*zeit"
+    text: Kirchenübernachtung und Konfi-Fahrt. Drei intensive Tage im Sommer — hier wird aus einer Gruppe eine Gemeinschaft.
+  - kicker: Phase 03
+    titel: "Vertiefung *und Aktivphase*"
+    text: Acht Konfi-Samstage über das Jahr verteilt, jeweils von 10 bis 15 Uhr. Dazu die eigenen Aktivitäten in der Gemeinde.
+  - kicker: Phase 04
+    titel: "*Konfir*mation"
+    text: Im Mai, an mehreren Sonntagen. Jede Familie erfährt rechtzeitig, wann und wo — die Konfis gestalten den Gottesdienst mit.
+
+hinweisTitel: "20 Punkte bis zur *Konfirmation*."
+hinweisText: Mindestens 10 Punkte aus dem gottesdienstlichen Bereich, mindestens 10 aus den Gemeindeaktivitäten. Welche Mischung es wird, entscheidest du selbst — in der Konfi-Quest-App siehst du jederzeit, wo du stehst.
+hinweisZiel: https://konfi-quest.de
+hinweisZielText: Zur Konfi-Quest-App
+
+personenTitel: "Wer euch *begleitet*."
+ansprechpersonen:
+  - Simon Luthe
+  - Ina Brinkmann
 ---
-
-Ein Jahr lang gemeinsam unterwegs: Fragen stellen, ausprobieren, feiern. Am
-Ende steht die Konfirmation — und dazwischen liegt das, woran sich die meisten
-später erinnern.
-
-## Vier Phasen, ein Weg
-
-### Kennenlernen und Grundlagen
-
-Auftakt mit den Eltern: Gottesdienst, Mittagessen, Einrichten der App. Wer sind
-wir, wie läuft das hier?
-
-### Zusammenwachsen
-
-Kirchenübernachtung und Konfi-Fahrt. Drei intensive Tage im Sommer — hier wird
-aus einer Gruppe eine Gemeinschaft.
-
-### Vertiefung und Aktivphase
-
-Acht Konfi-Samstage über das Jahr verteilt, jeweils von 10 bis 15 Uhr. Dazu die
-eigenen Aktivitäten in der Gemeinde.
-
-### Konfirmation
-
-Im Mai, an mehreren Sonntagen. Die Konfis gestalten den Gottesdienst mit; jede
-Familie erfährt rechtzeitig, wann und wo gefeiert wird.
-
-## 20 Punkte bis zur Konfirmation
-
-Mindestens 10 Punkte aus dem gottesdienstlichen Bereich, mindestens 10 aus den
-Gemeindeaktivitäten. Welche Mischung es wird, entscheidest du selbst.
-
-In der **Konfi-Quest-App** siehst du jederzeit, wo du stehst: Quests, Punkte,
-Levelaufstieg — und richtige Inhalte. Sie wurde im Kirchspiel West selbst
-entwickelt.
 
 ## Häufige Fragen zur Konfizeit
 

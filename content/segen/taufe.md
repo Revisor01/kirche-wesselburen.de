@@ -7,38 +7,44 @@ kachelTitel: "Ein *Anfang*."
 farbwelt: taufe
 kurzbeschreibung: Kinder, Jugendliche, Erwachsene. Im Gottesdienst, in der Kirche oder unter freiem Himmel.
 kachelCta: Mehr zur Taufe
+lead: >-
+  Eine Taufe ist Zusage — für ein Kind, eine Jugendliche, einen Erwachsenen.
+  Wir feiern Taufen im Gottesdienst, als eigene Familienfeier, am Strand oder
+  im Watt. So individuell, wie ihr seid.
+
+wegeLabel: Unsere Formate
+wegeTitel: "Drei Wege, *Ja* zu sagen."
+wegeIntro: >-
+  Die klassische Taufe im Sonntagsgottesdienst — gerne. Eine eigene
+  Familienfeier mitten in der Woche — auch gerne. Eine Taufe am Strand bei
+  Sonnenuntergang — ebenfalls. Wir richten die Feier nach euch, nicht
+  andersherum.
+wege:
+  - kicker: In der Kirche
+    titel: "In *einer unserer Kirchen*"
+    text: St. Bartholomäus in Wesselburen oder St. Jacobi in Neuenkirchen. Eingebettet in einen Sonntagsgottesdienst oder als eigene Tauffeier — was euch besser passt.
+  - kicker: Draußen
+    titel: "Unter *freiem Himmel*"
+    text: Eine Taufe am Deich, am Watt oder an einem Ort, der zu eurer Geschichte gehört. Wir kommen mit — mit Wasser, Bibel und Segen.
+  - kicker: Zu Hause
+    titel: "Im *Wohnzimmer*"
+    text: Eine Wohnzimmer-Taufe für den engsten Kreis — bei euch zu Hause, im Garten, auf dem Hof.
+  - kicker: Später noch möglich
+    titel: "Taufe *im Erwachsenenalter*"
+    text: Wer als Kind nicht getauft wurde, kann das jederzeit nachholen. Auch während der Konfizeit — oft einer der schönsten Momente des Jahres.
+    ziel: /segen/konfirmation/
+    zielText: Zur Konfizeit
+
+hinweisTitel: "Welcher *Taufspruch* passt?"
+hinweisText: Eine Sammlung biblischer Worte für die Taufe — durchsuchbar nach Themen, nach Personen oder schlicht nach Bauchgefühl. Eine schöne Vorbereitung schon vor dem Taufgespräch.
+hinweisZiel: https://www.taufspruch.de
+hinweisZielText: Taufspruch finden
+
+personenTitel: "Wer euch *begleitet*."
+ansprechpersonen:
+  - Simon Luthe
+  - Ina Brinkmann
 ---
-
-Eine Taufe ist Zusage — für ein Kind, eine Jugendliche, einen Erwachsenen. Wir
-feiern Taufen im Gottesdienst, als eigene Familienfeier, am Strand oder im
-Watt. So individuell, wie ihr seid.
-
-## Drei Wege, Ja zu sagen
-
-Die klassische Taufe im Sonntagsgottesdienst — gerne. Eine eigene Familienfeier
-mitten in der Woche — auch gerne. Eine Taufe am Strand bei Sonnenuntergang —
-ebenfalls. Wir richten die Feier nach euch, nicht andersherum.
-
-### In einer unserer Kirchen
-
-St. Bartholomäus in Wesselburen oder St. Jacobi in Neuenkirchen. Eingebettet in
-einen Sonntagsgottesdienst oder als eigene Tauffeier — was euch besser passt.
-
-### Unter freiem Himmel
-
-Eine Taufe am Deich, am Watt oder an einem Ort, der zu eurer Geschichte gehört.
-Wir kommen mit.
-
-### Im Wohnzimmer
-
-Eine Wohnzimmer-Taufe für den engsten Kreis — bei euch zu Hause, im Garten, auf
-dem Hof. Wir bringen Wasser, Bibel und Segen mit.
-
-## Welcher Taufspruch passt?
-
-Bei [taufspruch.de](https://www.taufspruch.de) findet ihr eine Sammlung
-biblischer Worte für die Taufe — durchsuchbar nach Themen, nach Personen oder
-schlicht nach Bauchgefühl. Eine schöne Vorbereitung schon vor dem Taufgespräch.
 
 ## Häufige Fragen zur Taufe
 
@@ -46,8 +52,7 @@ schlicht nach Bauchgefühl. Eine schöne Vorbereitung schon vor dem Taufgespräc
 <summary>Wer kann getauft werden?</summary>
 
 Jeder Mensch, in jedem Alter. Kinder werden auf Wunsch der Eltern getauft,
-Jugendliche und Erwachsene entscheiden selbst. Eine Taufe im Erwachsenenalter
-ist nichts Ungewöhnliches — wir begleiten euch dabei.
+Jugendliche und Erwachsene entscheiden selbst.
 
 </details>
 
@@ -63,8 +68,8 @@ Kirche noch draußen.
 <summary>Wer kann Patin oder Pate werden?</summary>
 
 Wer selbst getauft und Mitglied einer christlichen Kirche ist. Eine Patin oder
-ein Pate genügt, mehr sind möglich. Wer nicht Mitglied ist, kann als Begleiter
-oder Begleiterin dabei sein — sprecht uns einfach an.
+ein Pate genügt, mehr sind möglich. Wer nicht Mitglied ist, kann als Begleiterin
+oder Begleiter dabei sein — sprecht uns einfach an.
 
 </details>
 
