@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Alle fünfzehn Markenzeichen des Kirchspiels sind angelegt — dazu die Kinderkonzerte und das Schleswig-Holstein Musik Festival. Was zu einer ruhenden Gemeinde gehört, bleibt liegen und kommt mit ihr zurück.
+- Die erste Terminkarte auf der Startseite steht doppelt so breit da, wie im bisherigen Auftritt.
 - Auf der Startseite stehen die besonderen Termine; die wöchentlichen Proben und Gruppenstunden erscheinen im vollen Kalender.
 - Geteilte Links zeigen jetzt ein Vorschaubild; Suchmaschinen erkennen Predigten samt Datum und Verfasser:in.
 - Beiträge aus den Gemeinden auf der Startseite — ohne Predigten, die ihr eigenes Archiv haben.
@@ -29,4 +31,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Geändert
+- Die Personenkarten sind farblich abgesetzt und haben einen schmalen Rahmen.
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
+
+### Behoben
+- Die Abstände zwischen den Abschnitten fielen auf null, wodurch Termine und Aktuelles aneinanderklebten.
+- Porträts auf den Personenkarten wurden in die Breite gezogen; sie stehen jetzt im Hochformat und werden sauber beschnitten.
+- Die Markenzeichen-Kacheln erschienen doppelt, eine davon leer.
