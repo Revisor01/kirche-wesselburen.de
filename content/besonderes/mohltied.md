@@ -18,8 +18,8 @@ aufStartseite: true
 inNavigation: true
 mitmachenTitel: Mitmachen
 mitmachenText: Wer mitkochen, decken oder abwaschen möchte, ist willkommen — eine kurze Nachricht genügt.
-kontaktName: Simon Luthe
-kontaktRolle: Pastor
+kontaktName: Ina Brinkmann
+kontaktRolle: Pastorin
 ---
 
 ## Wie es abläuft

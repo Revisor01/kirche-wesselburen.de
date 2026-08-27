@@ -1,0 +1,22 @@
+{{- /*
+  Gemeinde-Umschalter. Wirkt auf die ganze Seite: Termine, Beiträge und
+  Überschriften richten sich danach. Die Wahl bleibt beim Blättern erhalten.
+
+  Die Knöpfe kommen aus data/gemeinden.yaml — kommt Büsum zurück, erscheint
+  es hier von selbst.
+*/ -}}
+{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+{{- if gt (len $aktive) 1 }}
+<section class="switcher-section" id="switcher">
+  <div class="container-x switcher-inner">
+    <div class="switcher-label">Was zeigen wir?</div>
+    <div class="switcher-pills" role="group" aria-label="Gemeinde wählen">
+      <button class="pill active" data-gem="all" type="button">Alle Gemeinden</button>
+      {{- range $aktive }}
+        <button class="pill" data-gem="{{ .slug }}" type="button"
+                style="--pill-farbe: {{ .farbe }}">{{ .name }}</button>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

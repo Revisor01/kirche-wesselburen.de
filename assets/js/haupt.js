@@ -159,22 +159,53 @@
     pruefen();
   }
 
-  /* --- Gemeinde-Umschalter --------------------------------------- */
+  /* --- Gemeinde-Umschalter ---------------------------------------
+     Wirkt auf die ganze Seite: Termine, Beiträge und Überschriften.
+     Die Wahl bleibt beim Blättern erhalten, damit man nicht bei jedem
+     Seitenwechsel neu wählen muss. */
   function umschalter() {
-    var knoepfe = document.querySelectorAll('.switcher-pills .pill, .gem-filter .pill');
+    var knoepfe = document.querySelectorAll('.switcher-pills .pill');
     if (!knoepfe.length) return;
-    knoepfe.forEach(function (k) {
-      k.addEventListener('click', function () {
-        var wahl = k.dataset.gem || 'all';
-        knoepfe.forEach(function (a) { a.classList.toggle('active', a === k); });
-        document.documentElement.dataset.gemeinde = wahl;
-        document.querySelectorAll('[data-gem-inhalt]').forEach(function (el) {
-          el.hidden = !(wahl === 'all' || el.dataset.gemInhalt === wahl);
-        });
-      });
-    });
-  }
 
+    var GEMEINDEN = window.CD_GEMEINDEN || [];
+
+    function nameZu(slug) {
+      for (var i = 0; i < GEMEINDEN.length; i++) {
+        if (GEMEINDEN[i].slug === slug) return GEMEINDEN[i].name;
+      }
+      return '';
+    }
+
+    function anwenden(wahl, merken) {
+      document.documentElement.dataset.gemeinde = wahl;
+      knoepfe.forEach(function (k) { k.classList.toggle('active', k.dataset.gem === wahl); });
+
+      /* Überschriften nennen die gewählte Gemeinde beim Namen. */
+      document.querySelectorAll('[data-titel-gemeinde]').forEach(function (t) {
+        var name = wahl === 'all' ? '' : nameZu(wahl);
+        t.textContent = name ? 'Aktuelles aus ' + name : (t.dataset.titelAlle || t.textContent);
+      });
+
+      /* Termin- und Beitragslisten neu füllen. */
+      document.querySelectorAll('[data-termine], [data-beitraege]').forEach(function (b) {
+        if (wahl === 'all') delete b.dataset.gemeinde; else b.dataset.gemeinde = wahl;
+      });
+      if (typeof window.listenNeuFuellen === 'function') window.listenNeuFuellen();
+      if (typeof window.beitraegeNeuFuellen === 'function') window.beitraegeNeuFuellen();
+
+      if (merken) {
+        try { sessionStorage.setItem('gemeindewahl', wahl); } catch (e) {}
+      }
+    }
+
+    knoepfe.forEach(function (k) {
+      k.addEventListener('click', function () { anwenden(k.dataset.gem || 'all', true); });
+    });
+
+    var gemerkt = null;
+    try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
+    if (gemerkt && gemerkt !== 'all') anwenden(gemerkt, false);
+  }
 
   /* --- Predigtarchiv nach Prediger:in filtern -------------------- */
   function predigtFilter() {

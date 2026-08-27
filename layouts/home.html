@@ -66,8 +66,9 @@
     {{- end }}
   </div>
 
-  <div class="scroll-cue">Scroll</div>
 </section>
+
+{{ partial "gemeinde-switcher.html" . }}
 
 {{ with .Content }}<div class="container-x start-intro">{{ . }}</div>{{ end }}
 
@@ -78,7 +79,6 @@
         <div class="section-label">Als Nächstes</div>
         <h2 class="week-title">Was ansteht</h2>
       </div>
-      {{ partial "gemeinde-filter.html" . }}
     </div>
 
     <div class="event-grid" data-termine data-ohne-gruppen data-anzahl="6">

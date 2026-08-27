@@ -29,19 +29,24 @@
     </div>
 
     <div>
-      <div class="usp-meta">
-        {{- with .Params.kontaktName }}
-          {{- $person := "" }}
-          {{- range hugo.Data.personen }}{{ if eq .name $.Params.kontaktName }}{{ $person = . }}{{ end }}{{ end }}
-          <span class="usp-person">
-            {{- with $person }}{{ with .bild }}
-              {{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait"
-                   "credit" "" "ohneNachweis" true) }}
-            {{ end }}{{ end }}
+      {{- /* Die Ansprechperson steht über der Trennlinie, größer gesetzt —
+             sie ist der Anknüpfungspunkt, nicht eine Fußnote. */ -}}
+      {{- with .Params.kontaktName }}
+        {{- $person := "" }}
+        {{- range hugo.Data.personen }}{{ if eq .name $.Params.kontaktName }}{{ $person = . }}{{ end }}{{ end }}
+        <span class="usp-person">
+          {{- with $person }}{{ with .bild }}
+            {{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait"
+                 "credit" "" "ohneNachweis" true) }}
+          {{ end }}{{ end }}
+          <span class="usp-person__text">
             <span class="usp-person__name">{{ . }}</span>
+            {{- with $.Params.kontaktRolle }}<span class="usp-person__rolle">{{ . }}</span>{{ end }}
           </span>
-        {{- end }}
-      </div>
+        </span>
+      {{- end }}
+
+      <div class="usp-meta">
       <span class="usp-cta">
         {{ .Params.kachelCta | default "Mehr dazu" }}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>

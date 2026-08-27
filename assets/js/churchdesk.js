@@ -134,7 +134,14 @@
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
-      beschreibung: (roh.summary || '').replace(/<[^>]*>/g, '').trim()
+      /* Die Redaktion trägt Beteiligte als "PERSONEN:"-Zeile im Text ein. */
+      personen: (function () {
+        var m = (roh.summary || '').match(/PERSONEN:\s*([^<\n]+)/i);
+        return m ? m[1].trim() : '';
+      })(),
+      beschreibung: (roh.summary || '')
+        .replace(/<p>\s*(KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED):[^<]*<\/p>/gi, '')
+        .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
     };
   }
 
