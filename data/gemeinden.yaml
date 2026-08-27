@@ -1,0 +1,55 @@
+# Die Gemeinden des Kirchspiels.
+#
+# "aktiv: false" nimmt eine Gemeinde vollständig von der Website: aus der
+# Navigation, aus der Gemeindeübersicht, aus dem Terminfilter, aus der Fußzeile.
+# Inhalte und Bilder bleiben erhalten — es wird nichts gelöscht. Wieder
+# einschalten heißt: "aktiv: true" setzen.
+#
+# Reihenfolge hier = Reihenfolge auf der Website.
+
+- slug: wessel
+  name: Wesselburen
+  kirche: St. Bartholomäus
+  aktiv: true
+  farbe: "#C9461F"
+  churchdeskId: 78941
+  blogSiteId: 187564
+  seite: /gemeinden/wesselburen
+
+- slug: neuen
+  name: Neuenkirchen
+  kirche: St. Jacobi
+  aktiv: true
+  farbe: "#5A7A3C"
+  churchdeskId: 85154
+  blogSiteId: 187566
+  seite: /gemeinden/neuenkirchen
+
+- slug: buesum
+  name: Büsum
+  kirche: St. Clemens
+  aktiv: false
+  farbe: "#0B5C73"
+  churchdeskId: 35997
+  blogSiteId: 187567
+  seite: /gemeinden/buesum
+
+- slug: urlauber
+  name: Urlauberseelsorge
+  kirche: am Meer · saisonal
+  aktiv: false
+  farbe: "#E8A33D"
+  churchdeskId: 36433
+  blogSiteId: 187568
+  seite: /gemeinden/urlauberseelsorge
+
+# Helgoland kommt später dazu. Sobald es Inhalte gibt: churchdeskId und
+# blogSiteId eintragen, "aktiv" auf true — mehr ist nicht nötig.
+- slug: helgoland
+  name: Helgoland
+  kirche: St. Nicolai
+  aktiv: false
+  farbe: "#8B5E83"
+  churchdeskId: 0
+  blogSiteId: 0
+  seite: /gemeinden/helgoland

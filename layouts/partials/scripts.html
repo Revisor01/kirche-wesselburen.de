@@ -1,0 +1,9 @@
+{{- with resources.Get "js/haupt.js" }}
+  {{- $js := . | resources.Minify | resources.Fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{- end }}
+
+{{- /* Reichweitenmessung — leere Kennung schaltet sie ab (Testumgebung) */}}
+{{- if and site.Params.umamiWebsiteId site.Params.umamiSkript }}
+<script defer src="{{ site.Params.umamiSkript }}" data-website-id="{{ site.Params.umamiWebsiteId }}"></script>
+{{- end }}

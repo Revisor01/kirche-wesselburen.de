@@ -1,0 +1,181 @@
+/* Basis-Design-System, aus dem bisherigen Kirchspiel-Auftritt übernommen. */
+@import "basis.css";
+
+/* ------------------------------------------------------------------
+   Bausteine, die mit dem CMS dazugekommen sind.
+   Die Gemeindefarben stehen in data/gemeinden.yaml und werden von dort
+   gesetzt — hier nur die Bausteine, die sie verwenden.
+   ------------------------------------------------------------------ */
+
+/* Bildnachweis -------------------------------------------------- */
+.bildnachweis {
+  display: inline-block;
+  font-size: .68rem;
+  letter-spacing: .02em;
+  color: var(--muted);
+  margin-top: .35rem;
+}
+.bildnachweis--fehlt {
+  color: #A8402A;
+  font-weight: 600;
+}
+
+.bild-figur { margin: 2rem 0; }
+.bild-figur--schmal { max-width: 32rem; }
+.bild-figur--voll { max-width: none; }
+.bild-figur figcaption {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: .5rem;
+}
+
+/* Signature-Projekt --------------------------------------------- */
+.projekt-hero { position: relative; margin-bottom: 2.5rem; }
+.projekt-hero__bild img { width: 100%; height: clamp(16rem, 42vh, 26rem); object-fit: cover; }
+.projekt-hero__text { padding-top: 2rem; }
+
+.projekt-kicker {
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--projekt-farbe, var(--muted));
+  font-weight: 600;
+  margin: 0 0 .75rem;
+}
+.projekt-ort::before { content: " · "; color: var(--border); }
+
+.projekt-hero__text h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 .75rem;
+  text-wrap: balance;
+}
+
+.projekt-motto {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 0 0 .5rem;
+  max-width: 40ch;
+}
+
+.projekt-rhythmus {
+  display: inline-block;
+  font-size: .8rem;
+  padding: .25rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--muted);
+}
+
+.projekt-intro { font-size: 1.05rem; max-width: 62ch; margin-bottom: 2rem; }
+.projekt-body { max-width: 62ch; }
+.projekt-termine, .projekt-mitmachen { margin-top: 3rem; }
+
+.btn--projekt {
+  background: var(--projekt-farbe, var(--fg));
+  color: #fff;
+  border: none;
+}
+
+/* Projekt-Kachel ------------------------------------------------ */
+.projekt-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.25rem;
+}
+
+.projekt-kachel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  border-top: 3px solid var(--projekt-farbe, var(--border));
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.projekt-kachel:hover,
+.projekt-kachel:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px rgba(20,25,28,.25);
+}
+.projekt-kachel__bild img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.projekt-kachel__text { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+.projekt-kachel__kicker {
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--projekt-farbe, var(--muted));
+  font-weight: 600;
+}
+.projekt-kachel__titel { font-size: 1.15rem; margin: 0; }
+.projekt-kachel__text-kurz { font-size: .88rem; color: var(--muted); margin: 0; }
+.projekt-kachel__rhythmus { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+
+/* Gemeinde-Karten ----------------------------------------------- */
+.gem-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.gem-karte {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gem-farbe, var(--border));
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.gem-karte span { font-size: .85rem; color: var(--muted); }
+
+/* Person -------------------------------------------------------- */
+.person { display: flex; gap: 1rem; align-items: center; margin: 1.25rem 0; }
+.person img { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
+.person__text { display: flex; flex-direction: column; gap: .1rem; font-size: .9rem; }
+.person__text span { color: var(--muted); }
+
+/* Termine (werden nachgeladen) ---------------------------------- */
+.cd-lade { color: var(--muted); font-size: .9rem; }
+
+/* Sprungmarke --------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--fg);
+  color: var(--bg);
+  padding: .6rem 1rem;
+  z-index: 999;
+}
+.skip-link:focus { left: 0; }
+
+/* Fußzeile ------------------------------------------------------ */
+.footer-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.75rem;
+  padding: 3rem 0 2rem;
+}
+.footer-col { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; }
+.footer-col strong { margin-bottom: .3rem; }
+.footer-col[data-g] { border-left: 2px solid var(--gem-farbe, var(--border)); padding-left: .9rem; }
+.footer-recht {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--border);
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projekt-kachel { transition: none; }
+}

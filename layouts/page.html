@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $g := partial "gemeinde.html" .Params.gemeinde }}
+<article class="seite"{{ with $g }} style="--seiten-farbe: {{ .farbe }}"{{ end }}>
+  <header class="seite-hero">
+    {{ with .Params.hero }}
+      {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
+           "variante" "hero" "credit" ($.Params.heroCredit | default "") "seite" $.File.Path) }}
+    {{ end }}
+    <div class="container-x">
+      {{ with $g }}<p class="seite-ort">{{ .name }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitle }}<p class="seite-sub">{{ . }}</p>{{ end }}
+    </div>
+  </header>
+  <div class="container-x seite-body">{{ .Content }}</div>
+
+  {{ with .Params.termineKategorie }}
+    <section class="container-x seite-termine">
+      <h2>Termine</h2>
+      <div class="cd-events" data-kategorie="{{ . }}"
+           {{ with $.Params.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
+           data-anzahl="{{ $.Params.termineAnzahl | default 4 }}">
+        <p class="cd-lade">Termine werden geladen …</p>
+      </div>
+    </section>
+  {{ end }}
+</article>
+{{ end }}

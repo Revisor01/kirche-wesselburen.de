@@ -1,0 +1,31 @@
+{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+<footer class="footer">
+  <div class="container-x footer-inner">
+
+    <div class="footer-col">
+      <strong>{{ site.Params.kontakt.name }}</strong>
+      {{ with site.Params.kontakt.zusatz }}<span>{{ . }}</span>{{ end }}
+      <span>{{ site.Params.kontakt.strasse }}</span>
+      <span>{{ site.Params.kontakt.ort }}</span>
+      <a href="tel:{{ replace site.Params.kontakt.telefon " " "" }}">{{ site.Params.kontakt.telefonAnzeige | default site.Params.kontakt.telefon }}</a>
+      <a href="mailto:{{ site.Params.kontakt.email }}">{{ site.Params.kontakt.email }}</a>
+      {{ with site.Params.kontakt.oeffnungszeiten }}<span>{{ . }}</span>{{ end }}
+    </div>
+
+    {{- range $aktive }}
+      <div class="footer-col" data-g="{{ .slug }}" style="--gem-farbe: {{ .farbe }}">
+        <strong>{{ .name }}</strong>
+        <span>{{ .kirche }}</span>
+        <a href="{{ .seite | relURL }}">Zur Gemeinde</a>
+      </div>
+    {{- end }}
+
+  </div>
+
+  <div class="container-x footer-recht">
+    {{- range site.Menus.recht }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+    {{- end }}
+    <span>&copy; {{ now.Year }} {{ site.Title }}</span>
+  </div>
+</footer>

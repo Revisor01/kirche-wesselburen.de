@@ -1,0 +1,56 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{{- $titel := cond .IsHome site.Title (printf "%s — %s" .Title site.Title) }}
+<title>{{ $titel }}</title>
+
+{{- $beschreibung := .Params.description | default .Summary | default site.Params.description }}
+<meta name="description" content="{{ $beschreibung | plainify | truncate 160 }}">
+
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- /* Für geteilte Links */}}
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:title" content="{{ $titel }}">
+<meta property="og:description" content="{{ $beschreibung | plainify | truncate 160 }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{{ site.Title }}">
+{{- with (.Params.hero | default .Params.kachelBild) }}
+  {{- with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}
+    {{- $vorschau := .Resize "1200x jpg q82 Lanczos" }}
+<meta property="og:image" content="{{ $vorschau.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
+  {{- end }}
+{{- end }}
+
+{{- with resources.Get "css/haupt.css" }}
+  {{- $css := . | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- end }}
+
+{{ partial "gemeinde-farben.html" . }}
+{{- with site.Params.googleVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+
+{{- /* Strukturierte Daten: die Kirchengemeinde */}}
+{{- if .IsHome }}
+<script type="application/ld+json">
+{{- dict
+  "@context" "https://schema.org"
+  "@type" "Church"
+  "name" site.Title
+  "url" site.BaseURL
+  "description" site.Params.description
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" site.Params.kontakt.strasse
+    "addressLocality" (index (split site.Params.kontakt.ort " ") 1)
+    "postalCode" (index (split site.Params.kontakt.ort " ") 0)
+    "addressCountry" "DE")
+  "telephone" site.Params.kontakt.telefon
+  "email" site.Params.kontakt.email
+  | jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}

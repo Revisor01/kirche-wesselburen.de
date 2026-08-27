@@ -1,0 +1,17 @@
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Scrape-Arbeitsplatz (nicht Teil der Website)
+/scrape/
+wesselburen-api.txt
+/node_modules/
+package.json
+package-lock.json
+/.playwright-mcp/
+*.png
+
+# Lokales
+/_local/
+.DS_Store

@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{ $aktive := where hugo.Data.gemeinden "aktiv" true }}
+
+<section class="start-hero">
+  <div class="container-x">
+    <p class="start-kicker">Ev.-luth. Kirchspiel West · Dithmarschen</p>
+    <h1>{{ .Params.heroTitle | default "Kirche an der Nordsee" }}</h1>
+    {{ with .Params.heroSub }}<p class="start-sub">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+{{ with .Content }}<div class="container-x start-intro">{{ . }}</div>{{ end }}
+
+<section class="start-termine container-x" id="woche">
+  <h2>Diese Woche</h2>
+  <div class="cd-events" data-anzahl="6" data-zeitraum="woche">
+    <p class="cd-lade">Termine werden geladen …</p>
+  </div>
+</section>
+
+{{- /* Was uns besonders macht — aus den Projekt-Seiten, nicht doppelt gepflegt */}}
+{{ $projekte := where site.RegularPages "Type" "projekt" }}
+{{ $aufStart := slice }}
+{{ range $projekte }}
+  {{ if ne .Params.aufStartseite false }}{{ $aufStart = $aufStart | append . }}{{ end }}
+{{ end }}
+{{ with $aufStart }}
+  <section class="start-projekte container-x" id="besonderes">
+    <h2>Was uns besonders macht</h2>
+    <div class="projekt-raster">
+      {{ range .ByWeight }}
+        {{ partial "projekt-kachel.html" . }}
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+<section class="start-gemeinden container-x" id="gemeinden">
+  <h2>Unsere Gemeinden</h2>
+  <div class="gem-raster">
+    {{ range $aktive }}
+      <a class="gem-karte" href="{{ .seite | relURL }}" style="--gem-farbe: {{ .farbe }}">
+        <strong>{{ .name }}</strong>
+        <span>{{ .kirche }}</span>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

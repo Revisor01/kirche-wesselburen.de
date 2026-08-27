@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ with .Params.gemeinde }}ist-{{ . }}{{ end }}">
+  {{ partial "header.html" . }}
+  <main id="inhalt">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+</body>
+</html>

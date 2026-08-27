@@ -1,0 +1,47 @@
+baseURL = "https://kirche-wesselburen.de/"
+locale = "de-DE"
+title = "Kirchspiel West"
+defaultContentLanguage = "de"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Kirchspiel West an der Nordsee — Wesselburen und Neuenkirchen. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
+  churchdeskOrgId = 2729
+  # Public-Read Partner-Token (kein Schreibrecht) – bewusst clientseitig nutzbar
+  churchdeskEventsApi = "https://api2.churchdesk.com/api/v3.0.0"
+  churchdeskBlogsApi = "https://api.churchdesk.com/v3.0.0"
+  # Reichweitenmessung (Umami, eigener Server). Leere umamiWebsiteId
+  # schaltet die Zählung ab — etwa für die Testumgebung.
+  umamiSkript = "https://t.godsapp.de/script.js"
+  umamiWebsiteId = ""
+  googleVerification = ""
+
+[params.kontakt]
+  name = "Kirchenbüro Wesselburen & Neuenkirchen"
+  zusatz = "St. Bartholomäus · St. Jacobi"
+  strasse = "Marktstraße 2"
+  ort = "25764 Wesselburen"
+  telefon = "04833 42860"
+  telefonAnzeige = "04833 · 42 860"
+  email = "wesselburen@kirche-dithmarschen.de"
+  oeffnungszeiten = "Di–Fr · 10–12 Uhr"
+
+[security]
+  [security.funcs]
+    getenv = ['^HUGO_', '^CHURCHDESK_']
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true  # Redaktions-HTML in Markdown erlauben (migrierte Inhalte)
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[imaging]
+  quality = 82
+  resampleFilter = "Lanczos"
+
+[minify]
+  minifyOutput = true

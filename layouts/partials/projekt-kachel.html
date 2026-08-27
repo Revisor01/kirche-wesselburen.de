@@ -1,0 +1,40 @@
+{{- /*
+  Kachel eines Signature-Projekts — für die Startseite und Übersichtsseiten.
+
+  Zieht ihre Angaben aus derselben Seite wie das Projekt-Layout. Wer das
+  Projekt im CMS ändert, ändert damit auch die Kachel; es gibt keinen zweiten
+  Ort, an dem dasselbe noch einmal gepflegt werden müsste.
+
+  Aufruf:  {{ partial "projekt-kachel.html" $seite }}
+*/ -}}
+{{- $g := partial "gemeinde.html" .Params.gemeinde -}}
+
+<a class="projekt-kachel" href="{{ .RelPermalink }}"
+   style="--projekt-farbe: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }}">
+
+  {{ with (.Params.kachelBild | default .Params.hero) }}
+    <div class="projekt-kachel__bild">
+      {{ partial "bild.html" (dict
+           "src" . "alt" "" "variante" "kachel"
+           "credit" ($.Params.kachelBildCredit | default $.Params.heroCredit | default "")) }}
+    </div>
+  {{ end }}
+
+  <div class="projekt-kachel__text">
+    <span class="projekt-kachel__kicker">
+      {{ with .Params.kicker }}{{ . }}{{ else }}Besonderes{{ end }}
+      {{ with $g }} · {{ .name }}{{ end }}
+    </span>
+
+    <h3 class="projekt-kachel__titel">{{ .Title }}</h3>
+
+    <p class="projekt-kachel__text-kurz">
+      {{ with .Params.kurzbeschreibung }}{{ . }}
+      {{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}
+    </p>
+
+    {{ with .Params.rhythmus }}
+      <span class="projekt-kachel__rhythmus">{{ . }}</span>
+    {{ end }}
+  </div>
+</a>

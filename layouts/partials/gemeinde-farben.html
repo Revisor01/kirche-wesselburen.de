@@ -1,0 +1,13 @@
+{{- /* Erzeugt die CSS-Variablen der aktiven Gemeinden aus data/gemeinden.yaml,
+       damit die Farbe nur an einer Stelle gepflegt wird. Abgeschaltete
+       Gemeinden erscheinen auch hier nicht — sonst stünde ihr Name im
+       Quelltext, obwohl sie nicht auf der Website sind. */ -}}
+{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+<style>:root{
+{{- range $aktive }}--c-{{ .slug }}:{{ .farbe }};{{ end -}}
+}
+{{- range $aktive }}
+.ist-{{ .slug }}{--seiten-farbe:{{ .farbe }}}
+[data-g="{{ .slug }}"]{--gem-farbe:{{ .farbe }}}
+{{- end }}
+</style>

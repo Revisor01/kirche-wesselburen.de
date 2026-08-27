@@ -1,0 +1,96 @@
+{{- /*
+  Zentrale Bildausgabe: rendert responsives WebP mit JPEG-Rückfall.
+
+  Aufruf:
+    {{ partial "bild.html" (dict "src" "/images/…" "alt" "" "variante" "hero") }}
+
+  Parameter:
+    src      Pfad wie im Content gepflegt (/images/…) – wird gegen assets/ aufgelöst
+    alt      Alternativtext
+    variante hero | kachel | portrait | inhalt  (bestimmt Breiten & Ladeverhalten)
+    lazy     überschreibt das Ladeverhalten der Variante (true/false)
+    credit   Bildnachweis, klein in die Ecke gesetzt (z.B. "Simon Luthe")
+    class    zusätzliche CSS-Klassen
+    style    Inline-Style (z.B. object-position)
+    sizes    überschreibt das sizes-Attribut der Variante
+*/ -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $variante := .variante | default "inhalt" -}}
+{{- $class := .class | default "" -}}
+{{- $style := .style | default "" -}}
+{{- $credit := .credit | default "" -}}
+{{- $anker0 := lower ($style | default "") -}}
+
+{{- /* Breiten und sizes je Variante */ -}}
+{{- $breiten := slice 480 800 1200 -}}
+{{- $quadrat := false -}}
+{{- $sizes := "100vw" -}}
+{{- $lazy := true -}}
+{{- if eq $variante "hero" -}}
+  {{- $breiten = slice 640 1024 1600 2000 -}}
+  {{- $sizes = "100vw" -}}
+  {{- $lazy = false -}}
+{{- else if eq $variante "kachel" -}}
+  {{- $breiten = slice 400 600 900 1200 -}}
+  {{- $sizes = "(min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw" -}}
+{{- else if eq $variante "portrait" -}}
+  {{- $breiten = slice 160 320 480 640 -}}
+  {{- $sizes = "(min-width: 600px) 320px, 40vw" -}}
+  {{- $quadrat = true -}}
+{{- else -}}
+  {{- $breiten = slice 480 800 1200 -}}
+  {{- $sizes = "(min-width: 800px) 760px, 92vw" -}}
+{{- end -}}
+{{- with .sizes }}{{ $sizes = . }}{{ end -}}
+{{- if isset . "lazy" }}{{ $lazy = .lazy }}{{ end -}}
+
+{{- /* Bild aus assets/ holen; Fallback auf static/ für ungepflegte Pfade */ -}}
+{{- $res := resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" $src)) -}}
+
+{{- if and $res (ne $res.MediaType.SubType "svg") -}}
+  {{- /* Nur verkleinern, nie hochrechnen */ -}}
+  {{- if $quadrat }}{{ $style = "" }}{{ end -}}
+  {{- $nutzbare := slice -}}
+  {{- range $breiten }}
+    {{- if le . $res.Width }}{{ $nutzbare = $nutzbare | append . }}{{ end }}
+  {{- end -}}
+  {{- if not $nutzbare }}{{ $nutzbare = slice $res.Width }}{{ end -}}
+
+  {{- $webp := slice -}}
+  {{- $jpg := slice -}}
+  {{- range $nutzbare -}}
+    {{- $w := . -}}
+    {{- $a := "" }}{{ $b := "" -}}
+    {{- if $quadrat -}}
+      {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Smart") -}}
+      {{- $a = $res.Fill (printf "%dx%d webp q80 Lanczos %s" $w $w $anker) -}}
+      {{- $b = $res.Fill (printf "%dx%d jpg q80 Lanczos %s" $w $w $anker) -}}
+    {{- else -}}
+      {{- $a = $res.Resize (printf "%dx webp q80 Lanczos" $w) -}}
+      {{- $b = $res.Resize (printf "%dx jpg q80 Lanczos" $w) -}}
+    {{- end -}}
+    {{- $webp = $webp | append (printf "%s %dw" $a.RelPermalink $w) -}}
+    {{- $jpg = $jpg | append (printf "%s %dw" $b.RelPermalink $w) -}}
+  {{- end -}}
+  {{- $grösste := index (last 1 $nutzbare) 0 -}}
+  {{- $fallback := $res.Resize (printf "%dx jpg q80 Lanczos" $grösste) -}}
+<picture>
+  <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $jpg ", " }}" sizes="{{ $sizes }}"
+       width="{{ $fallback.Width }}" height="{{ $fallback.Height }}"
+       alt="{{ $alt }}"
+       loading="{{ if $lazy }}lazy{{ else }}eager{{ end }}"
+       {{ if not $lazy }}fetchpriority="high" {{ end }}decoding="async"
+       {{ with $class }}class="{{ . }}" {{ end }}{{ with $style }}style="{{ . }}"{{ end }}>
+</picture>
+{{- if $credit -}}
+  <span class="bildnachweis">Foto: {{ $credit }}</span>
+{{- else if hugo.IsDevelopment -}}
+  {{- warnf "Bild ohne Nachweis: %s (Seite: %s)" $src (.seite | default "unbekannt") -}}
+  <span class="bildnachweis bildnachweis--fehlt">Bildnachweis fehlt</span>
+{{- end -}}
+{{- else -}}
+  {{- /* SVG oder Datei nicht in assets/: unverändert ausgeben */ -}}
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="{{ if $lazy }}lazy{{ else }}eager{{ end }}" decoding="async"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . }}"{{ end }}>
+{{- end -}}

@@ -1,0 +1,25 @@
+{{- /*
+  Eine Person — aus data/personen.yaml, damit sie nur einmal gepflegt wird.
+  Aufruf: {{ partial "person.html" (dict "name" "Simon Luthe" "rolle" "Pastor") }}
+*/ -}}
+{{- $name := .name -}}
+{{- $p := false -}}
+{{- range hugo.Data.personen -}}
+  {{- if eq .name $name }}{{ $p = . }}{{ end -}}
+{{- end -}}
+
+<div class="person">
+  {{ with $p }}
+    {{ with .bild }}
+      {{ partial "bild.html" (dict "src" . "alt" $name "variante" "portrait" "credit" ($p.bildCredit | default "")) }}
+    {{ end }}
+  {{ end }}
+  <div class="person__text">
+    <strong>{{ $name }}</strong>
+    {{ with (or .rolle (and $p $p.rolle)) }}<span>{{ . }}</span>{{ end }}
+    {{ with $p }}
+      {{ with .email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      {{ with .telefon }}<a href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end }}
+    {{ end }}
+  </div>
+</div>
