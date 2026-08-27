@@ -597,3 +597,46 @@
    darunter eine Stufe zurück. */
 .sermon .week-title { margin-bottom: 1.5rem; }
 .sermon-title { margin-top: 0; }
+
+/* ---- Rhythmus der Abschnitte ----------------------------------
+   Das Original wechselt zwischen hellen und dunklen Flächen. Ohne
+   diesen Wechsel wirkt die Seite als eine durchgehende Fläche —
+   das war der auffälligste Unterschied zur Vorlage. */
+
+.sermon,
+.gem-section {
+  background: var(--fg);
+  color: var(--surface);
+}
+.sermon .week-title,
+.gem-section .week-title { color: var(--surface); }
+.sermon .sermon-title { color: var(--surface); }
+.sermon .sermon-meta,
+.sermon .sermon-lead { color: rgba(252,250,245,.7); }
+
+/* Auf dunklem Grund braucht der helle Knopf einen Rahmen. */
+.sermon .btn { border-color: rgba(252,250,245,.35); color: var(--surface); }
+.sermon .btn-solid { background: var(--surface); color: var(--fg); border-color: var(--surface); }
+
+/* Die Marginalien sind im Original farbig gesetzt, nicht dunkel. */
+.section-label { color: var(--c-konfi, #E8A33D); }
+.sermon .section-label,
+.gem-section .section-label { color: var(--c-konfi, #E8A33D); }
+
+/* Beiträge und Menschen stehen auf der ruhigen hellen Fläche. */
+.team { background: var(--surface); }
+
+/* Nachbesserungen ----------------------------------------------- */
+
+/* Die Gemeindekarten stehen auf dunklem Grund; ihre Bilder waren dort
+   von einer Farbfläche überdeckt. */
+.gem-section .gem-card { background: transparent; }
+.gem-section .gem-card img { opacity: 1; }
+
+/* Beitragskacheln ohne Bild: helle statt schwarzer Fläche, sonst
+   dominieren sie die ruhige Sektion. */
+.event-img--leer { background: var(--c-event, var(--border)); }
+
+/* Auf dunklem Grund muss auch das erste Bild lesbar bleiben. */
+.gem-section .gem-info-name,
+.gem-section .gem-info-church { color: var(--surface); }

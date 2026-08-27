@@ -1,0 +1,36 @@
+/* ===== NACHTRAG: USP-Karte — rechte Bildspalte =====
+   Aus kirche-wesselburen-buesum.de/index.html, inline <style>.
+
+   Das ist die Antwort auf Simons Frage 1: Innenabstand, Farbe, Titelgröße
+   und Kartenbreite stimmen im Neubau BEREITS exakt. Was fehlt, ist die
+   zweite Spalte mit dem Bild.
+
+   Gemessen bei 1440px:
+     Original: .usp-card 1296x533, zwei Kinder —
+               .usp-content 707px (padding 56px) + .usp-image 589px
+     Neubau:   .usp-card 1296x500, EIN Kind — nur .usp-content 707px
+
+   Ohne die Bildspalte bleiben rechts 589px Farbfläche leer. Deshalb wirkt
+   die Karte weniger "cool" als im Original — es fehlt nicht der Stil,
+   sondern das Bild.
+
+   Die Karte braucht dafür grid-template-columns; im Original steht das in
+   der .usp-card-Grundregel (bitte dort prüfen, ob im Neubau vorhanden).
+   ===== */
+
+.usp-image {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  background: rgba(0, 0, 0, .15);
+}
+
+.usp-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+  filter: saturate(.95);
+}
+
+.usp-card:hover .usp-image img { transform: scale(1.04); }
