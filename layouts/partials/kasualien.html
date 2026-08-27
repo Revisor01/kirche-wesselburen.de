@@ -1,0 +1,30 @@
+{{- /*
+  Begleitung durchs Leben — nummerierte Karten.
+
+  Die Karten entstehen aus den Seiten unter content/segen/. Wer dort eine
+  Seite anlegt, bekommt automatisch eine Karte; die Nummer ergibt sich aus
+  der Reihenfolge. Nichts wird doppelt gepflegt.
+*/ -}}
+{{- $segen := site.GetPage "/segen" -}}
+{{- with $segen }}
+  {{- $seiten := .Pages.ByWeight }}
+  {{- if $seiten }}
+<section class="sektion" id="kasualien">
+  <div class="container-x">
+    <h2>{{ .Title }}</h2>
+    {{ with .Params.subtitle }}<p class="sektion-sub">{{ . }}</p>{{ end }}
+
+    <div class="kasu-raster">
+      {{- range $i, $s := $seiten }}
+        <a class="kasu-karte" href="{{ $s.RelPermalink }}">
+          <span class="kasu-nr">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="kasu-titel">{{ $s.Title }}</span>
+          {{ with $s.Params.subtitle }}<span class="kasu-schlag">{{ . }}</span>{{ end }}
+          {{ with $s.Params.kurzbeschreibung }}<span class="kasu-text">{{ . }}</span>{{ end }}
+        </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+  {{- end }}
+{{- end }}

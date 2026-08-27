@@ -2,6 +2,7 @@
 title: Taufe
 subtitle: Ein Anfang
 gemeinde: wessel
+kurzbeschreibung: Kinder, Jugendliche, Erwachsene. Im Gottesdienst, am Deich oder im Watt.
 weight: 10
 description: Taufe im Kirchspiel West — in St. Bartholomäus Wesselburen, St. Jacobi Neuenkirchen oder unter freiem Himmel am Deich.
 ---
