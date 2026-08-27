@@ -17,7 +17,10 @@
     <div class="container-x">
       <div class="projekt-raster">
         {{ range . }}
-          {{ if eq .Type "projekt" }}{{ partial "projekt-kachel.html" . }}
+          {{- /* Ruhende Gemeinden: partial "gemeinde.html" liefert nichts. */ -}}
+          {{ $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) }}
+          {{ if not $sichtbar }}
+          {{ else if eq .Type "projekt" }}{{ partial "projekt-kachel.html" . }}
           {{ else }}
             <a class="projekt-kachel" href="{{ .RelPermalink }}">
               <div class="projekt-kachel__text">

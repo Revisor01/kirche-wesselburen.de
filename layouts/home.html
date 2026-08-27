@@ -81,7 +81,7 @@
       </div>
     </div>
 
-    <div class="event-grid" data-termine data-ohne-gruppen data-anzahl="6">
+    <div class="event-grid" data-termine data-ohne-gruppen data-anzahl="6" data-erste="gross">
       <p class="cd-lade">Termine werden geladen …</p>
     </div>
 
@@ -98,7 +98,11 @@
 {{ $projekte := where site.RegularPages "Type" "projekt" }}
 {{ $aufStart := slice }}
 {{ range $projekte }}
-  {{ if ne .Params.aufStartseite false }}{{ $aufStart = $aufStart | append . }}{{ end }}
+  {{- /* Projekte ruhender Gemeinden bleiben liegen: partial "gemeinde.html"
+         liefert für sie nichts zurück. Ohne Gemeindeangabe zählt das Projekt
+         zum Kirchspiel und wird immer gezeigt. */ -}}
+  {{ $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) }}
+  {{ if and $sichtbar (ne .Params.aufStartseite false) }}{{ $aufStart = $aufStart | append . }}{{ end }}
 {{ end }}
 {{ with $aufStart }}
   <section class="usps" id="besonderes">

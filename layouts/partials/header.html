@@ -12,7 +12,8 @@
 {{- $projekte := where site.RegularPages "Type" "projekt" -}}
 {{- $projekteNav := slice -}}
 {{- range $projekte -}}
-  {{- if ne .Params.inNavigation false }}{{ $projekteNav = $projekteNav | append . }}{{ end -}}
+  {{- $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) -}}
+  {{- if and $sichtbar (ne .Params.inNavigation false) }}{{ $projekteNav = $projekteNav | append . }}{{ end -}}
 {{- end -}}
 
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
