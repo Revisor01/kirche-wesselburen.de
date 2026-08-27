@@ -25,6 +25,9 @@
 {{- /* Breiten und sizes je Variante */ -}}
 {{- $breiten := slice 480 800 1200 -}}
 {{- $quadrat := false -}}
+{{- /* Höhe = Breite × Faktor beim Zuschnitt. 1 ergibt ein Quadrat,
+       1,3333 das Hochformat 3:4. */ -}}
+{{- $hoehenFaktor := 1.0 -}}
 {{- $sizes := "100vw" -}}
 {{- $lazy := true -}}
 {{- if eq $variante "hero" -}}
@@ -35,9 +38,12 @@
   {{- $breiten = slice 400 600 900 1200 -}}
   {{- $sizes = "(min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw" -}}
 {{- else if eq $variante "portrait" -}}
-  {{- $breiten = slice 160 320 480 640 -}}
-  {{- $sizes = "(min-width: 600px) 320px, 40vw" -}}
+  {{- /* Hochformat 3:4 wie im bisherigen Auftritt. Ein quadratischer
+         Zuschnitt staucht Porträts, die im Querformat aufgenommen wurden. */ -}}
+  {{- $breiten = slice 240 360 480 720 -}}
+  {{- $sizes = "(min-width: 600px) 360px, 45vw" -}}
   {{- $quadrat = true -}}
+  {{- $hoehenFaktor = 1.3333 -}}
 {{- else -}}
   {{- $breiten = slice 480 800 1200 -}}
   {{- $sizes = "(min-width: 800px) 760px, 92vw" -}}
@@ -64,8 +70,9 @@
     {{- $a := "" }}{{ $b := "" -}}
     {{- if $quadrat -}}
       {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Smart") -}}
-      {{- $a = $res.Fill (printf "%dx%d webp q80 Lanczos %s" $w $w $anker) -}}
-      {{- $b = $res.Fill (printf "%dx%d jpg q80 Lanczos %s" $w $w $anker) -}}
+      {{- $h := int (math.Round (mul (float $w) $hoehenFaktor)) -}}
+      {{- $a = $res.Fill (printf "%dx%d webp q80 Lanczos %s" $w $h $anker) -}}
+      {{- $b = $res.Fill (printf "%dx%d jpg q80 Lanczos %s" $w $h $anker) -}}
     {{- else -}}
       {{- $a = $res.Resize (printf "%dx webp q80 Lanczos" $w) -}}
       {{- $b = $res.Resize (printf "%dx jpg q80 Lanczos" $w) -}}
@@ -74,7 +81,14 @@
     {{- $jpg = $jpg | append (printf "%s %dw" $b.RelPermalink $w) -}}
   {{- end -}}
   {{- $grösste := index (last 1 $nutzbare) 0 -}}
-  {{- $fallback := $res.Resize (printf "%dx jpg q80 Lanczos" $grösste) -}}
+  {{- $fallback := "" -}}
+  {{- if $quadrat -}}
+    {{- $anker := cond (in $anker0 "top") "Top" (cond (in $anker0 "bottom") "Bottom" "Smart") -}}
+    {{- $hf := int (math.Round (mul (float $grösste) $hoehenFaktor)) -}}
+    {{- $fallback = $res.Fill (printf "%dx%d jpg q80 Lanczos %s" $grösste $hf $anker) -}}
+  {{- else -}}
+    {{- $fallback = $res.Resize (printf "%dx jpg q80 Lanczos" $grösste) -}}
+  {{- end -}}
 <picture>
   <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
   <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $jpg ", " }}" sizes="{{ $sizes }}"
