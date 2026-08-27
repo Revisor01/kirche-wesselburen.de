@@ -7,42 +7,40 @@ kachelTitel: "Ein *Trost*."
 farbwelt: abschied
 kurzbeschreibung: Trauerfeier und Beerdigung — würdig, persönlich, in Ruhe.
 kachelCta: Mehr zum Abschied
+lead: >-
+  Trauerfeier und Beerdigung — würdig, persönlich, im Tempo der Trauernden. Wir
+  kommen zu Ihnen, hören zu und gestalten eine Feier, die dem Menschen gerecht
+  wird, an den wir uns erinnern.
+
+wegeLabel: Feier-Orte
+wegeTitel: "Wo wir *Abschied* feiern."
+wegeIntro: >-
+  Eine Kapelle für den engsten Kreis, zwei Kirchen für die große
+  Trauergemeinde. Und zwei Friedhöfe, jeder mit eigenem Charakter.
+wege:
+  - kicker: Wesselburen
+    titel: "*Kapelle* Wesselburen"
+    text: Mit eigenem Abschiedsraum für die engsten Angehörigen. Still, warm, geschützt. Auch eine Trauerfeier ist hier möglich.
+  - kicker: Wesselburen
+    titel: "St. *Bartholomäus*"
+    text: Klapmeyer-Orgel, weiter Raum, getragene Lieder. Für eine große Trauergemeinde — und für viele ein Stück Heimat.
+  - kicker: Neuenkirchen
+    titel: "St. *Jacobi*"
+    text: Kleine Marschlandkirche, in der man einander nah ist.
+  - kicker: Friedhöfe
+    titel: "Zwei *Friedhöfe*"
+    text: Der Friedhof der Kirchengemeinde Wesselburen und der Friedhof St. Jacobi rund um die Kirche in Neuenkirchen. Erd- und Urnengräber, klassische und naturnahe Felder.
+
+hinweisTitel: "Fragen zu *Grab und Pflege*?"
+hinweisText: Zu Grabarten, Nutzungsrechten, Gebühren und Pflege gibt die Friedhofsverwaltung im Kirchenbüro Auskunft — in Ruhe und ohne Eile.
+hinweisZiel: "tel:+4948334286"
+hinweisZielText: Kirchenbüro anrufen
+
+personenTitel: "Wer Sie *begleitet*."
+ansprechpersonen:
+  - Simon Luthe
+  - Ina Brinkmann
 ---
-
-Wenn ein Mensch stirbt, ist vieles auf einmal zu regeln. Wir nehmen Ihnen davon
-ab, was wir können, und lassen Ihnen Zeit für das, was zählt.
-
-## Wo wir Abschied feiern
-
-### Kapelle Wesselburen
-
-Mit eigenem Abschiedsraum für die engsten Angehörigen. Still, warm, geschützt.
-Auch eine Trauerfeier ist hier möglich.
-
-### St. Bartholomäus Wesselburen
-
-Klapmeyer-Orgel, weiter Raum, getragene Lieder. Für eine große Trauergemeinde —
-und für viele ein Stück Heimat.
-
-### St. Jacobi Neuenkirchen
-
-Kleine Marschlandkirche, in der man einander nah ist.
-
-## Die Friedhöfe
-
-Erd- oder Urnenbeisetzung, Wahl- oder Reihengrab, klassisch oder naturnah.
-
-### Friedhof Wesselburen
-
-Der Friedhof der Kirchengemeinde: Wahl- und Reihengräber, klassische und
-naturnahe Felder, Erd- und Urnengräber.
-
-### Friedhof St. Jacobi Neuenkirchen
-
-Direkt rund um die Kirche — ein kurzer Weg von der Trauerfeier zum Grab.
-
-Für Fragen zu Grabarten, Nutzungsrechten und Pflege wenden Sie sich an die
-Friedhofsverwaltung im Kirchenbüro.
 
 ## Häufige Fragen zum Abschied
 

@@ -1,0 +1,387 @@
+/* ============================================================
+   KASUALIEN — UNTERSEITE
+   Extrahiert am 27.08.2026 aus dem style-Block von
+   kirche-wesselburen-buesum.de/taufe.html.
+
+   Zweck: Layout der einzelnen Kasualien-Unterseiten (Taufe,
+   Konfirmation, Trauung, Abschied, Seelsorge, Rituale) —
+   Hero, Textsektionen, Highlight-Karten, Formular-Embed,
+   Kontaktkarten, Resource-Box und Querverweis-Footer.
+
+   Abgrenzung zu sektion-kasualien.css: dort liegt die
+   Uebersichts-Kachel auf der Startseite (.kasualien, .kasu-card).
+   Hier liegen ausschliesslich die Unterseiten-Bausteine.
+
+   Achtung Namenskollision: .kasu-hero und .kasu-title sind auch
+   in basis.css und sektion-kasualien.css referenziert. Diese
+   Datei muss daher NACH basis.css und sektion-kasualien.css
+   eingebunden werden, sonst gewinnt die kleinere Schriftgroesse
+   der Uebersichtsseite.
+
+   Farbsteuerung: jede Unterseite setzt :root { --c-this: ... }
+   im HTML; alle Akzente hier lesen nur --c-this.
+   ============================================================ */
+
+/* ---------- Hero ---------- */
+
+/* Der Hero traegt die Seitenfarbe vollflaechig, damit die
+   Kasualie schon vor dem ersten Wort erkennbar ist. isolate
+   haelt den Verlauf im ::after auf z-index -1 unter dem Text,
+   ohne dass er hinter die Seite durchfaellt. */
+.kasu-hero {
+  padding: clamp(4.5rem, 11vw, 9.0rem) 0 clamp(2.5rem, 6vw, 5.0rem);
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--c-this);
+  color: var(--surface);
+}
+.kasu-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at top right, rgba(252,250,245,.12), transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(20,25,28,.35), transparent 60%);
+}
+
+.kasu-hero-meta {
+  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  text-transform: uppercase; letter-spacing:.16em;
+  color: rgba(252,250,245,.85);
+  display:flex; align-items:center; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+/* Der Strich ersetzt ein Icon und markiert die Brotkrumen-Zeile. */
+.kasu-hero-meta::before { content:""; width: 40px; height: 1px; background: var(--surface); }
+.kasu-hero-meta a { color: rgba(252,250,245,.85); }
+.kasu-hero-meta a:hover { color: var(--surface); border-bottom: 1px solid currentColor; }
+
+.kasu-title {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(3.5rem, 10vw, 9rem); line-height: .9;
+  letter-spacing: -0.045em; margin: 0;
+  color: var(--surface);
+}
+.kasu-title em { font-style: italic; color: var(--surface); opacity: .85; }
+
+/* Motto und Lead teilen sich die Optik; getrennte Namen nur,
+   weil manche Seiten ein Bibelwort, andere einen Vorspann fuehren. */
+.kasu-motto, .kasu-lead {
+  font-family:'Fraunces', serif; font-weight: 300; font-style: italic;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4;
+  max-width: 40rem; margin: 2.5rem 0 0;
+  color: rgba(252,250,245,.9);
+  border-left: 3px solid rgba(252,250,245,.7);
+  padding-left: 1.5rem;
+}
+
+/* ---------- Body-Sektionen ---------- */
+
+.kasu-section {
+  padding: 5rem 0;
+  border-top: 1px solid var(--border);
+}
+/* alt wechselt auf den helleren Untergrund, damit aufeinander
+   folgende Sektionen sich ohne zusaetzliche Linie absetzen. */
+.kasu-section.alt { background: var(--surface); }
+
+.kasu-section-head {
+  display: grid; gap: 2.5rem;
+  grid-template-columns: 1fr;
+  margin-bottom: clamp(1.6rem, 3.5vw, 3.0rem);
+}
+.kasu-section-label {
+  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  text-transform: uppercase; letter-spacing:.16em; color: var(--c-this);
+  display: flex; align-items: center; gap: .75rem;
+}
+.kasu-section-label::before { content:""; width: 24px; height: 1px; background: currentColor; }
+.kasu-section-title {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 4rem); line-height: .95;
+  letter-spacing: -0.035em; margin: 1.2rem 0 0;
+}
+.kasu-section-title em { font-style: italic; color: var(--c-this); }
+.kasu-section-intro {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: 1.15rem; line-height: 1.6;
+  color: rgba(20,25,28,.85);
+}
+
+/* ---------- Highlight-Karten ---------- */
+
+.kasu-highlights {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+.kasu-hl {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: transform .35s, border-color .35s;
+}
+.kasu-hl:hover { transform: translateY(-3px); border-color: var(--c-this); }
+.kasu-hl-num {
+  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  text-transform: uppercase; letter-spacing:.14em; color: var(--c-this);
+}
+.kasu-hl-title {
+  font-family:'Fraunces', serif; font-weight: 400;
+  font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em;
+}
+.kasu-hl-title em { font-style: italic; }
+.kasu-hl-text { color: var(--muted); line-height: 1.55; font-size: .98rem; }
+/* margin-top auto haelt den Link am Kartenboden, damit
+   unterschiedlich lange Texte die Links nicht versetzen. */
+.kasu-hl-link {
+  margin-top: auto; font-family:'JetBrains Mono', monospace;
+  font-size:.7rem; text-transform: uppercase; letter-spacing:.14em;
+  color: var(--c-this); display: inline-flex; gap: .5rem; align-items: center;
+  transition: gap .35s;
+}
+.kasu-hl:hover .kasu-hl-link { gap: 1rem; }
+
+/* ---------- Formular-Embed ---------- */
+
+.kasu-form-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  position: relative;
+}
+.kasu-form-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
+}
+.kasu-form-meta-label {
+  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  text-transform: uppercase; letter-spacing:.14em; color: var(--muted);
+}
+/* Feste Hoehe, weil das fremde iframe seine Inhaltshoehe nicht
+   meldet. Auf schmalen Geraeten umbrechen die Felder, deshalb
+   wird der Wert in den Media-Queries unten hochgesetzt. */
+.kasu-form-iframe {
+  width: 100%;
+  height: 2400px;
+  border: 0;
+  display: block;
+  background: var(--surface);
+}
+
+/* ---------- Kontaktkarten (Abschied, Seelsorge) ---------- */
+
+.kasu-contact-grid {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+.kasu-contact-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1.8rem;
+  display: flex; flex-direction: column; gap: .8rem;
+  transition: transform .35s, border-color .35s;
+}
+.kasu-contact-card:hover { transform: translateY(-2px); border-color: var(--c-this); }
+.kasu-contact-role {
+  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  text-transform: uppercase; letter-spacing:.14em; color: var(--c-this);
+}
+.kasu-contact-name {
+  font-family:'Fraunces', serif; font-size: 1.5rem; line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.kasu-contact-tel {
+  font-family:'JetBrains Mono', monospace; font-size:.95rem;
+  color: var(--fg);
+}
+/* break-all, weil lange Dienstadressen sonst aus der Karte laufen. */
+.kasu-contact-mail {
+  font-size: .92rem; color: var(--muted); word-break: break-all;
+}
+.kasu-contact-mail:hover { color: var(--c-this); }
+
+/* ---------- Resource-Box ---------- */
+
+.kasu-resource {
+  background: var(--fg); color: var(--surface);
+  padding: 3rem 2.5rem;
+  display: grid; gap: 2rem;
+  grid-template-columns: 1fr;
+}
+.kasu-resource-title {
+  font-family:'Fraunces', serif; font-weight: 300;
+  font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.kasu-resource-title em { font-style: italic; color: var(--c-this); }
+.kasu-resource-text { color: rgba(252,250,245,.78); line-height: 1.5; margin-top: 1rem; }
+.kasu-resource-cta {
+  display: inline-flex; align-items: center; gap: .65rem;
+  padding: 1rem 1.4rem; background: var(--c-this); color: var(--surface);
+  font-family:'JetBrains Mono', monospace; font-size:.75rem;
+  text-transform: uppercase; letter-spacing:.14em;
+  transition: gap .35s;
+}
+.kasu-resource-cta:hover { gap: 1.1rem; }
+
+/* ---------- Querverweis-Footer ---------- */
+
+.kasu-xref { padding: 5rem 0; border-top: 1px solid var(--border); background: var(--bg); }
+/* gap 1px auf farbigem Grid-Hintergrund erzeugt die Trennlinien
+   zwischen den Karten, ohne pro Karte einen Border zu setzen. */
+.kasu-xref-grid {
+  display: grid; gap: 1px;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.kasu-xref-card {
+  background: var(--bg); padding: 2rem 1.5rem;
+  display: flex; flex-direction: column; gap: .6rem;
+  position: relative; overflow: hidden;
+  transition: background .4s;
+}
+/* Die Fuellung faehrt beim Hover von unten ein. --xc setzt das
+   HTML pro Karte auf die Farbe der verlinkten Kasualie; ohne
+   Angabe bleibt es beim neutralen Dunkelton. */
+.kasu-xref-card::before {
+  content:""; position:absolute; inset:0; background: var(--xc, var(--fg));
+  transform: translateY(101%); transition: transform .5s cubic-bezier(.7,0,.2,1); z-index: 0;
+}
+.kasu-xref-card:hover { color: var(--surface); }
+.kasu-xref-card:hover::before { transform: translateY(0); }
+/* Hebt den Inhalt ueber die einfahrende Fuellung. */
+.kasu-xref-card > * { position: relative; z-index: 1; }
+.kasu-xref-num { font-family:'JetBrains Mono', monospace; font-size:.65rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); }
+.kasu-xref-card:hover .kasu-xref-num { color: rgba(252,250,245,.7); }
+.kasu-xref-name { font-family:'Fraunces', serif; font-size: 1.5rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+.kasu-xref-name em { font-style: italic; }
+
+/* ============================================================
+   MEDIA-QUERIES
+   min-width aufsteigend, danach max-width absteigend. In der
+   Vorlage standen sie gemischt; dort ueberschrieb die schmalere
+   Regel teilweise die breitere.
+   ============================================================ */
+
+/* Ab Tablet zwei Spalten fuer Highlights und Kontakte; die
+   Resource-Box stellt Text und Button nebeneinander. */
+@media (min-width: 800px) {
+  .kasu-highlights { grid-template-columns: repeat(2, 1fr); }
+  .kasu-contact-grid { grid-template-columns: repeat(2, 1fr); }
+  .kasu-resource { grid-template-columns: 1.5fr 1fr; align-items: center; }
+}
+
+/* Ab Desktop steht das Sektionslabel links neben der Ueberschrift. */
+@media (min-width: 1000px) {
+  .kasu-section-head {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem; align-items: end;
+  }
+}
+
+@media (min-width: 1200px) {
+  .kasu-contact-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Ab hier: schmale Geraete. Das Formular-iframe braucht mehr
+   Hoehe, weil die Felder untereinander rutschen. */
+@media (max-width: 768px) {
+  .kasu-form-iframe { height: 2800px; }
+}
+
+@media (max-width: 700px) {
+  .kasu-xref-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .kasu-form-iframe { height: 3200px; }
+}
+
+
+/* ------------------------------------------------------------
+   Fließtext einer Kasualien-Seite
+
+   Alles, was nicht in die Module passt: häufige Fragen, Hinweise
+   zur Anmeldung. Nimmt die Typografie der Sektionsköpfe auf,
+   damit der Textblock nicht wie ein Fremdkörper wirkt.
+   ------------------------------------------------------------ */
+
+.kasu-body > * { max-width: 62ch; }
+
+.kasu-body h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 3rem 0 1.2rem;
+}
+
+.kasu-body h2:first-child { margin-top: 0; }
+.kasu-body h2 em { font-style: italic; color: var(--c-this); }
+
+.kasu-body h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.15;
+  margin: 2rem 0 .6rem;
+}
+
+.kasu-body p,
+.kasu-body li {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  margin: 0 0 1.1rem;
+}
+
+.kasu-body a {
+  color: var(--c-this);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+
+/* Häufige Fragen: feine Trennlinien statt eines Kastens, der
+   den ruhigen Aufbau der Seite unterbrechen würde. */
+
+.kasu-body details {
+  border-bottom: 1px solid var(--border);
+  max-width: 62ch;
+}
+
+.kasu-body details:first-of-type { border-top: 1px solid var(--border); }
+
+.kasu-body summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 2rem 1.1rem 0;
+  position: relative;
+  font-size: 1.02rem;
+  transition: color .3s;
+}
+
+.kasu-body summary::-webkit-details-marker { display: none; }
+
+.kasu-body summary::after {
+  content: "+";
+  position: absolute;
+  right: .2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--muted);
+  transition: color .3s;
+}
+
+.kasu-body details[open] summary::after {
+  content: "−";
+  color: var(--c-this);
+}
+
+.kasu-body summary:hover { color: var(--c-this); }
+
+.kasu-body details > *:not(summary) {
+  padding-bottom: 1.2rem;
+  margin-top: 0;
+}

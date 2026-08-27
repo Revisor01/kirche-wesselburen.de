@@ -86,18 +86,6 @@ collections:
     label: Worum geht es?
     widget: string
     hint: Zwei bis drei Wörter über dem Namen. Z. B. „Essen und Gemeinschaft“.
-  - name: gemeinde
-    label: Gemeinde
-    widget: select
-    required: false
-    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
-    options:
-    - label: Wesselburen (rot)
-      value: wessel
-    - label: Neuenkirchen (grün)
-      value: neuen
-    - label: Ganzes Kirchspiel
-      value: ''
   - name: motto
     label: Leitsatz
     widget: string
@@ -378,6 +366,91 @@ collections:
       value: seelsorge
     - label: Rituale (sand)
       value: rituale
+  - name: lead
+    label: Anriss im Kopf
+    widget: text
+    required: false
+    hint: Zwei bis drei Sätze, groß unter der Überschrift. Leer = der Text der Kachel wird genommen.
+
+  - name: wegeLabel
+    label: 'Abschnitt Wege: kleine Zeile darüber'
+    widget: string
+    required: false
+    default: Unsere Formate
+  - name: wegeTitel
+    label: 'Abschnitt Wege: Überschrift'
+    widget: string
+    required: false
+    hint: 'Kursiver Teil mit Sternchen: Drei Wege, *Ja* zu sagen.'
+  - name: wegeIntro
+    label: 'Abschnitt Wege: Einleitung'
+    widget: text
+    required: false
+    hint: Steht rechts neben der Überschrift.
+  - name: wege
+    label: Die Wege
+    label_singular: Weg
+    widget: list
+    required: false
+    hint: Erscheinen als Karten nebeneinander. Ohne Eintrag entfällt der ganze Abschnitt.
+    fields:
+    - name: kicker
+      label: Kleine Zeile
+      widget: string
+      required: false
+      hint: Ort oder Stichwort, z. B. „Wesselburen“ oder „Phase 01“.
+    - name: titel
+      label: Überschrift
+      widget: string
+      hint: 'Kursiver Teil mit Sternchen: St. *Bartholomäus*'
+    - name: text
+      label: Text
+      widget: text
+    - name: ziel
+      label: Verweis
+      widget: string
+      required: false
+      hint: Adresse einer anderen Seite. Leer = die Karte ist kein Verweis.
+    - name: zielText
+      label: Beschriftung des Verweises
+      widget: string
+      required: false
+
+  - name: hinweisTitel
+    label: 'Hinweiskasten: Überschrift'
+    widget: string
+    required: false
+    hint: Dunkler Kasten mit einem Angebot. Ohne Überschrift entfällt er.
+  - name: hinweisText
+    label: 'Hinweiskasten: Text'
+    widget: text
+    required: false
+  - name: hinweisZiel
+    label: 'Hinweiskasten: Verweis'
+    widget: string
+    required: false
+    hint: Vollständige Adresse oder Seitenpfad. Leer = kein Knopf.
+  - name: hinweisZielText
+    label: 'Hinweiskasten: Beschriftung des Knopfes'
+    widget: string
+    required: false
+
+  - name: personenTitel
+    label: 'Ansprechpersonen: Überschrift'
+    widget: string
+    required: false
+    hint: 'Kursiver Teil mit Sternchen: Wer euch *begleitet*.'
+  - name: ansprechpersonen
+    label: Ansprechpersonen
+    label_singular: Person
+    widget: list
+    required: false
+    field:
+      name: name
+      label: Name
+      widget: string
+      hint: Genau wie in der Liste der Menschen geschrieben.
+
   - name: body
     label: Text
     widget: markdown
