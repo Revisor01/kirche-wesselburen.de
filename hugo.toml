@@ -47,3 +47,17 @@ disableKinds = ["taxonomy", "term"]
 
 [minify]
   minifyOutput = true
+
+[menus]
+  [[menus.main]]
+    name = "Termine"
+    pageRef = "/termine"
+    weight = 10
+  [[menus.main]]
+    name = "Segen"
+    pageRef = "/segen"
+    weight = 20
+  [[menus.main]]
+    name = "Predigten"
+    pageRef = "/predigten"
+    weight = 30

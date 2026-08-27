@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Ein Predigtarchiv mit 32 Predigten aus drei Jahrgängen, filterbar nach Prediger:in. Die jüngste steht auf der Startseite.
 - Termine kommen live aus ChurchDesk: auf der Startseite, im Kopfbereich und gefiltert nach Gemeinde.
 - Die Startseite öffnet mit einer Bildfolge: erst St. Bartholomäus, dann St. Jacobi, danach die nächsten Termine. Überschrift und Text wechseln mit dem Bild.
 - Die Website lässt sich über eine Redaktionsoberfläche pflegen; Inhalte müssen nicht mehr im Quelltext bearbeitet werden.
