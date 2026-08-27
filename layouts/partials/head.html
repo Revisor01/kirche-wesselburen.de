@@ -55,7 +55,9 @@
   {{- with resources.Get (printf "css/%s.css" .) }}{{ $teile = $teile | append . }}{{ end }}
 {{- end }}
 {{- $teile = $teile | append (resources.Get "css/haupt.css") }}
-{{- $css := $teile | resources.Concat "css/seite.css" | resources.Minify | resources.Fingerprint }}
+{{- /* Ohne resources.Minify: siehe [minify] in hugo.toml — der Minifier
+       macht clamp()-Kurzschreibweisen ungültig. */ -}}
+{{- $css := $teile | resources.Concat "css/seite.css" | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 
