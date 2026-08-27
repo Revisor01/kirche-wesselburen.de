@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{- /* Predigtarchiv, nach Jahrgang gruppiert. Die Predigten liegen als
+       Inhalte im Repo, nicht als Abruf zur Laufzeit: Die öffentliche
+       ChurchDesk-Schnittstelle liefert nur die 20 jüngsten Beiträge, davon
+       drei Predigten — das Archiv wäre darüber nicht erreichbar. */ -}}
+<article class="seite">
+  <header class="seite-hero">
+    <div class="container-x">
+      <div class="section-label">Zum Nachlesen</div>
+      <h1 class="week-title">{{ .Title }}</h1>
+      {{ with .Content }}<div class="seite-intro">{{ . }}</div>{{ end }}
+    </div>
+  </header>
+
+  <div class="container-x">
+    {{- $alle := .Pages.ByDate.Reverse }}
+
+    {{- /* Nur wer regelmäßig predigt, bekommt einen Filter-Knopf. Gäste
+           würden die Leiste sonst mit einmaligen Namen samt Funktion
+           sprengen — sie sind über "Alle" weiterhin zu finden. */ -}}
+    {{- $haeufig := slice }}
+    {{- range $name, $treffer := ($alle.GroupByParam "prediger") }}{{ end }}
+    {{- range $alle.GroupByParam "prediger" }}
+      {{- if ge (len .Pages) 3 }}{{ $haeufig = $haeufig | append .Key }}{{ end }}
+    {{- end }}
+
+    {{- if $haeufig }}
+    <div class="gem-filter" role="group" aria-label="Nach Prediger:in filtern">
+      <button class="pill active" data-pred="" type="button">Alle</button>
+      {{- range sort $haeufig }}
+        <button class="pill" data-pred="{{ . | urlize }}" type="button">{{ . }}</button>
+      {{- end }}
+      <button class="pill" data-pred="gaeste" type="button">Gäste</button>
+    </div>
+    {{- end }}
+
+    {{- range $alle.GroupByDate "2006" }}
+      <section class="pred-jahrgang">
+        <h2 class="pred-jahr">{{ .Key }}</h2>
+        <div class="pred-liste">
+          {{- range .Pages }}
+            {{- $ist := .Params.prediger }}
+            <a class="pred-eintrag" href="{{ .RelPermalink }}"
+               data-pred="{{ if in $haeufig $ist }}{{ $ist | urlize }}{{ else }}gaeste{{ end }}">
+              <time class="pred-datum" datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format "2. Jan" }}
+              </time>
+              <span class="pred-titel">{{ .Title }}</span>
+              <span class="pred-meta">
+                {{ with .Params.bibeltext }}<span class="pred-bibel">{{ . }}</span>{{ end }}
+                <span class="pred-person">{{ .Params.prediger }}</span>
+              </span>
+            </a>
+          {{- end }}
+        </div>
+      </section>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

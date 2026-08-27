@@ -457,3 +457,72 @@
    bei zweien würden die Karten sonst schmal und die Namen umbrechen. */
 .gem-grid { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
 @media (max-width: 46rem) { .gem-grid { grid-template-columns: 1fr; } }
+
+/* Predigtarchiv --------------------------------------------------- */
+.pred-jahrgang { margin: 3rem 0; }
+.pred-jahr {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: var(--muted);
+  margin: 0 0 1rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pred-liste { display: flex; flex-direction: column; }
+
+.pred-eintrag {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1.25rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--fg);
+  transition: padding-left .2s ease, background .2s ease;
+}
+.pred-eintrag:hover,
+.pred-eintrag:focus-visible {
+  padding-left: .6rem;
+  background: var(--surface);
+}
+.pred-eintrag[hidden] { display: none; }
+
+.pred-datum {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pred-titel {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.pred-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .15rem;
+  font-size: .78rem;
+  color: var(--muted);
+  text-align: right;
+}
+.pred-bibel { font-style: italic; }
+
+@media (max-width: 40rem) {
+  .pred-eintrag { grid-template-columns: 1fr; gap: .3rem; }
+  .pred-meta { align-items: flex-start; text-align: left; flex-direction: row; gap: .6rem; }
+}
+
+/* Einzelne Predigt */
+.predigt-bild img { width: 100%; max-height: 24rem; object-fit: cover; }
+.predigt-person { font-size: 1rem; color: var(--muted); margin: .4rem 0 0; }
+.predigt-rolle { display: block; font-size: .82rem; }
+.predigt-text { font-size: 1.02rem; line-height: 1.75; }
+.predigt-text p { margin-bottom: 1.2rem; }
+.predigt-fuss { padding-bottom: 4rem; }

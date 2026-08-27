@@ -175,6 +175,30 @@
     });
   }
 
+
+  /* --- Predigtarchiv nach Prediger:in filtern -------------------- */
+  function predigtFilter() {
+    var knoepfe = document.querySelectorAll('[data-pred]');
+    if (!knoepfe.length) return;
+    var eintraege = document.querySelectorAll('.pred-eintrag');
+    document.querySelectorAll('button[data-pred]').forEach(function (k) {
+      k.addEventListener('click', function () {
+        var wahl = k.dataset.pred;
+        document.querySelectorAll('button[data-pred]').forEach(function (a) {
+          a.classList.toggle('active', a === k);
+        });
+        eintraege.forEach(function (e) {
+          e.hidden = !!wahl && e.dataset.pred !== wahl;
+        });
+        /* Jahrgänge ohne sichtbaren Eintrag ausblenden */
+        document.querySelectorAll('.pred-jahrgang').forEach(function (j) {
+          var sichtbar = j.querySelectorAll('.pred-eintrag:not([hidden])').length;
+          j.hidden = sichtbar === 0;
+        });
+      });
+    });
+  }
+
   if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
   function start() {
     zeilenEinblenden();
@@ -182,5 +206,6 @@
     beimScrollenEinblenden();
     navBeimScrollen();
     umschalter();
+    predigtFilter();
   }
 })();

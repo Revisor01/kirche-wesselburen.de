@@ -1,0 +1,40 @@
+{{- /*
+  Die jüngste Predigt auf der Startseite.
+
+  Sie kommt aus dem Archiv unter content/predigten/ — nicht aus einem Abruf
+  zur Laufzeit. Die bisherige Seite hatte hier einen fest eingetragenen Text,
+  der ein Jahr alt war; so bleibt er von selbst aktuell.
+*/ -}}
+{{- $letzte := index (where site.RegularPages "Type" "predigt").ByDate.Reverse 0 -}}
+{{- with $letzte }}
+<section class="sermon" id="predigt">
+  <div class="container-x">
+    <div class="sermon-grid">
+      <div>
+        <div class="section-label">Zum Nachlesen</div>
+        <h2 class="sermon-title">{{ .Title }}</h2>
+        <div class="sermon-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2. January 2006" }}</time>
+          {{ with .Params.bibeltext }} · {{ . }}{{ end }}
+          · {{ .Params.prediger }}
+        </div>
+        {{ with .Params.description }}<p class="sermon-lead">{{ . }}</p>{{ end }}
+        <div class="sermon-actions">
+          <a href="{{ .RelPermalink }}" class="btn btn-solid">
+            Ganze Predigt lesen
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="{{ "/predigten" | relURL }}" class="btn">Alle Predigten</a>
+        </div>
+      </div>
+
+      {{ with .Params.heroExtern }}
+        <div class="sermon-img-wrap">
+          <img src="{{ . }}" alt="" loading="lazy" decoding="async">
+          {{ with $.Params.heroCredit }}<div class="sermon-img-foot">Foto: {{ . }}</div>{{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{- end }}

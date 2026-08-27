@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article class="seite predigt">
+  <header class="seite-hero">
+    {{ with .Params.heroExtern }}
+      <div class="predigt-bild">
+        <img src="{{ . }}" alt="" loading="eager" fetchpriority="high" decoding="async">
+        {{ with $.Params.heroCredit }}<span class="bildnachweis">Foto: {{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
+    <div class="container-x">
+      <div class="section-label">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2. January 2006" }}</time>
+        {{ with .Params.bibeltext }} · {{ . }}{{ end }}
+      </div>
+      <h1 class="week-title">{{ .Title }}</h1>
+      <p class="predigt-person">
+        {{ .Params.prediger }}
+        {{- with .Params.predigerWeitere }} und {{ delimit . " und " }}{{ end }}
+        {{- with .Params.predigerZusatz }}<span class="predigt-rolle">{{ . }}</span>{{ end }}
+      </p>
+    </div>
+  </header>
+
+  <div class="container-x seite-body predigt-text">{{ .Content }}</div>
+
+  <div class="container-x predigt-fuss">
+    <a href="{{ "/predigten" | relURL }}" class="btn">Alle Predigten</a>
+  </div>
+</article>
+{{ end }}
