@@ -1,15 +1,16 @@
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+{{- $k := hugo.Data.kontakt -}}
 <footer class="footer">
   <div class="container-x footer-inner">
 
     <div class="footer-col">
-      <strong>{{ site.Params.kontakt.name }}</strong>
-      {{ with site.Params.kontakt.zusatz }}<span>{{ . }}</span>{{ end }}
-      <span>{{ site.Params.kontakt.strasse }}</span>
-      <span>{{ site.Params.kontakt.ort }}</span>
-      <a href="tel:{{ replace site.Params.kontakt.telefon " " "" }}">{{ site.Params.kontakt.telefonAnzeige | default site.Params.kontakt.telefon }}</a>
-      <a href="mailto:{{ site.Params.kontakt.email }}">{{ site.Params.kontakt.email }}</a>
-      {{ with site.Params.kontakt.oeffnungszeiten }}<span>{{ . }}</span>{{ end }}
+      <strong>{{ $k.name }}</strong>
+      {{ with $k.zusatz }}<span>{{ . }}</span>{{ end }}
+      <span>{{ $k.strasse }}</span>
+      <span>{{ $k.ort }}</span>
+      <a href="tel:{{ replace $k.telefon " " "" }}">{{ $k.telefonAnzeige | default $k.telefon }}</a>
+      <a href="mailto:{{ $k.email }}">{{ $k.email }}</a>
+      {{ with $k.oeffnungszeiten }}<span>{{ . }}</span>{{ end }}
     </div>
 
     {{- range $aktive }}

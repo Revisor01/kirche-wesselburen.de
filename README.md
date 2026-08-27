@@ -8,7 +8,20 @@ Termine, Blog-Beiträge und Predigten kommen live aus **ChurchDesk** (Organisati
 ## Tech
 
 - **Hugo** (extended, v0.165+) — statische Site, kein Theme, eigene Layouts unter `layouts/`
-- **Sveltia CMS** unter `/admin` (folgt)
+- **Sveltia CMS** unter `/admin` — GitHub-Backend, deutsche Beschriftungen
+
+## Prüfungen
+
+Zwei Skripte laufen bei jedem Deploy und lassen sich lokal aufrufen:
+
+```bash
+python3 scripts/pruefe-cms-felder.py         # jedes Layout-Feld im CMS pflegbar?
+python3 scripts/pruefe-ruhende-gemeinden.py  # abgeschaltete Gemeinde im HTML?
+```
+
+Die erste verhindert den Fehler, der in Hennstedt aufgetreten ist: Dort werten
+die Layouts fünf Felder aus, für die es keine Eingabe gibt — mit der Folge,
+dass 20 von 30 Bildern keinen Nachweis tragen.
 - **Bildpipeline**: `layouts/partials/bild.html` — nie `<img>` direkt schreiben
 
 ## Gemeinden an- und abschalten

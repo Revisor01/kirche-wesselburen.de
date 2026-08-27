@@ -8,7 +8,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
-- Die Website lässt sich künftig über eine Redaktionsoberfläche pflegen; Inhalte müssen nicht mehr im Quelltext bearbeitet werden.
+- Die Website lässt sich über eine Redaktionsoberfläche pflegen; Inhalte müssen nicht mehr im Quelltext bearbeitet werden.
+- Kontaktdaten des Kirchenbüros und die Liste der Mitarbeitenden sind ebenfalls über die Oberfläche änderbar.
+- Änderungen gehen automatisch online, sobald sie gespeichert sind.
 - Gemeinden lassen sich einzeln an- und abschalten. Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus der Navigation, der Übersicht und der Fußzeile —, ihre Inhalte bleiben dabei erhalten.
 - Neuer Seitentyp „Besonderes" für die Formate, die das Kirchspiel prägen. Einmal angelegt, erscheint ein solches Angebot automatisch als eigene Seite, als Kachel auf der Startseite und in der Navigation.
 - Bilder bekommen einen Bildnachweis. Fehlt er, weist die Vorschau beim Bearbeiten darauf hin.
