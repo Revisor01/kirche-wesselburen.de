@@ -154,5 +154,96 @@
     return laufend;
   }
 
-  window.ChurchDesk = { termine: termine, gemeindeZuId: gemeindeZuId };
+
+  /* ---------- Beiträge ---------------------------------------------
+     Achtung: Öffentlich sind nur die 20 jüngsten Beiträge erreichbar —
+     ohne Paginierung und ohne Datumsfilter. Für Aktuelles reicht das;
+     das Predigtarchiv liegt deshalb als Inhalt im Repo. */
+
+  var laufendBlogs = null;
+
+  /* Die Rubrik steht nicht in einem eigenen Feld, sondern als "KAT:"-Zeile
+     im Anrisstext. Ein echtes Kategorie-Feld gibt es nicht: ChurchDesk
+     erlaubt pro Beitrag genau eine Kategorie, und die ist für den Ort
+     vergeben. */
+  function kategorienAusText(text) {
+    if (!text) return [];
+    var i = text.indexOf('KAT:');
+    if (i === -1) return [];
+    var rest = text.slice(i + 4);
+    ['</p>', 'URL:', 'EMBED:', '\n'].forEach(function (ende) {
+      var j = rest.indexOf(ende);
+      if (j !== -1) rest = rest.slice(0, j);
+    });
+    return rest.replace(/<[^>]*>/g, '')
+               .replace(/\u00a0/g, ' ')
+               .split(',')
+               .map(function (k) { return k.trim(); })
+               .filter(Boolean);
+  }
+
+  function beitragAufbereiten(roh) {
+    var text = roh.summary || '';
+    var bild = roh.image && roh.image['span4_16-9'] ? roh.image['span4_16-9'] : '';
+    var nachweis = roh.image && roh.image.copyright;
+    if (nachweis === 'null') nachweis = '';
+
+    var ort = (roh.category && (roh.category.name || roh.category.title)) || '';
+    var gemeinde = null;
+    for (var i = 0; i < GEMEINDEN.length; i++) {
+      if (GEMEINDEN[i].name === ort) { gemeinde = GEMEINDEN[i]; break; }
+    }
+
+    return {
+      id: roh.id,
+      titel: roh.title || '',
+      /* Das Feld heißt publishDate, nicht publishedAt. */
+      datum: roh.publishDate ? new Date(roh.publishDate) : null,
+      kategorien: kategorienAusText(text),
+      gemeinde: gemeinde,
+      ortName: ort,
+      url: roh.url || '',
+      anriss: text.replace(/<p>\s*(KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED):[^<]*<\/p>/gi, '')
+                  .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(),
+      bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
+      bildNachweis: nachweis || ''
+    };
+  }
+
+  function beitraege() {
+    if (laufendBlogs) return laufendBlogs;
+
+    var zwischen = ausSpeicher('cd-beitraege');
+    if (zwischen) {
+      laufendBlogs = Promise.resolve(zwischen.map(function (b) {
+        b.datum = b.datum ? new Date(b.datum) : null;
+        return b;
+      }));
+      return laufendBlogs;
+    }
+
+    laufendBlogs = fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
+                         '&partnerToken=' + TOKEN + '&limit=100&offset=0',
+                         { headers: { Accept: 'application/json' } })
+      .then(function (a) {
+        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
+        return a.json();
+      })
+      .then(function (d) {
+        var alle = (Array.isArray(d) ? d : (d.items || []))
+          .map(beitragAufbereiten)
+          .filter(function (b) { return b.datum; })
+          .sort(function (a, b) { return b.datum - a.datum; });
+        inSpeicher('cd-beitraege', alle);
+        return alle;
+      })
+      .catch(function (fehler) {
+        console.warn('[ChurchDesk] Beiträge konnten nicht geladen werden:', fehler);
+        return [];
+      });
+
+    return laufendBlogs;
+  }
+
+  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId };
 })();
