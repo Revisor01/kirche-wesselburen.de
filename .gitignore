@@ -3,8 +3,25 @@
 /resources/_gen/
 .hugo_build.lock
 
-# Scrape-Arbeitsplatz (nicht Teil der Website)
-/scrape/
+# Scrape-Arbeitsplatz (nicht Teil der Website).
+#
+# Die Quellen der alten Seite bleiben im Repo: Texte, Rohdaten und die
+# Inventare sind der Beleg dafür, woher die Angaben auf den Seiten stammen.
+# Ohne sie ist später nicht mehr nachvollziehbar, was gesichert ist und was
+# jemand frei formuliert hat.
+#
+# Draußen bleiben nur die schweren Bildbestände — sie sind Rohmaterial,
+# kein Beleg, und liegen zusammen bei rund 290 MB.
+/scrape/aufbereitet/bilder-neu/
+/scrape/screens/
+/scrape/assets/
+
+# Draußen bleiben außerdem drei Dateien, in denen der API-Schlüssel des
+# Losungs-Dienstes steht. Er stand im Quelltext der alten Live-Seite und ist
+# damit ohnehin öffentlich — in einem Repo hat er trotzdem nichts verloren.
+/scrape/meta/api-calls.json
+/scrape/html/index.html
+/scrape/html/index.rendered.html
 wesselburen-api.txt
 /node_modules/
 package.json

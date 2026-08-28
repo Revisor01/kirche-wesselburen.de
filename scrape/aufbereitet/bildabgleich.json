@@ -1,0 +1,111 @@
+{
+ "nur_im_scrape": [
+  "hero-hochzeit.jpg",
+  "hero-taufe.jpg",
+  "hero-trauerfeier.jpg",
+  "kirche-st-bartholomaeus-8233.jpg",
+  "kirche-st-bartholomaeus-8234.jpg",
+  "kirche-st-bartholomaeus-8235.jpg",
+  "kirche-st-bartholomaeus-8278.jpg",
+  "kirche-st-bartholomaeus-8280.jpg",
+  "kirche-st-bartholomaeus-8282.jpg",
+  "kirche-st-bartholomaeus-8284.jpg",
+  "kirche-st-bartholomaeus-8289.jpg",
+  "kirche-st-bartholomaeus-8294.jpg",
+  "kirche-st-bartholomaeus-8394.jpg",
+  "kirche-st-bartholomaeus-8411.jpg",
+  "kirche-st-bartholomaeus-8433.jpg",
+  "kirche-st-bartholomaeus-8451.jpg",
+  "kirche-st-bartholomaeus-8452.jpg",
+  "kirche-st-bartholomaeus-8465.jpg",
+  "konfis-2025.jpg",
+  "logo-sgn.png",
+  "motiv-ben-mack.jpg",
+  "motiv-bruno-ticianelli.jpg",
+  "motiv-chris-f.jpg",
+  "motiv-connor-martin.jpg",
+  "motiv-igor-starkov.jpg",
+  "motiv-luis-quintero.jpg"
+ ],
+ "in_beiden": [
+  {
+   "peer": "wessel/simon-luthe__msi___png.webp",
+   "scrape": "person-simon-luthe.png",
+   "peer_px": [
+    640,
+    427
+   ],
+   "scrape_px": [
+    1599,
+    1066
+   ]
+  },
+  {
+   "peer": "wessel/451586664_8140824599294168_7314049359414431162_n__msi___jpg.webp",
+   "scrape": "person-ina-brinkmann.jpg",
+   "peer_px": [
+    400,
+    400
+   ],
+   "scrape_px": [
+    400,
+    400
+   ]
+  },
+  {
+   "peer": "wessel/kg-wesselburen-logo.svg",
+   "scrape": "logo-kg-wesselburen.svg",
+   "peer_px": [
+    426,
+    421
+   ],
+   "scrape_px": [
+    426,
+    421
+   ]
+  }
+ ],
+ "nur_im_peer_repo": [
+  "buesum/Cello-auf-Abwegen-683x1024.jpeg",
+  "buesum/Fabio-Paiano-1-1024x683.jpg",
+  "buesum/Kreuz-und-Rueben-Hintergrund-hellblau-1-768x554.jpg",
+  "buesum/logo-st-clemens.png",
+  "buesum/st-clemens-bi-karkens-slider.jpg",
+  "buesum/st-clemens-kantor-gunnar-sundbo.jpg",
+  "buesum/st-clemens-organistin-roselinde-moeller.jpg",
+  "buesum/st-clemens-slider-1.jpg",
+  "buesum/st-clemens-team-christian-verwold.jpg",
+  "buesum/st-clemens-team-malte-jericke.jpg",
+  "buesum/st-clemens-team-ulrike-verwold.jpg",
+  "external/heike-juehlke.jpeg",
+  "external/st-jacobi.webp",
+  "logo-st-jacobi.png",
+  "mohltied/cover.jpg",
+  "sunndag/cover-1.jpg",
+  "sunndag/cover-10.jpg",
+  "sunndag/cover-11.jpg",
+  "sunndag/cover-12.jpg",
+  "sunndag/cover-13.jpg",
+  "sunndag/cover-14.jpg",
+  "sunndag/cover-15.jpg",
+  "sunndag/cover-2.jpg",
+  "sunndag/cover-3.jpg",
+  "sunndag/cover-4.jpg",
+  "sunndag/cover-5.jpg",
+  "sunndag/cover-6.jpg",
+  "sunndag/cover-7.jpg",
+  "sunndag/cover-8.jpg",
+  "sunndag/cover-9.jpg",
+  "urlauber/742408_original_R_B_by_Esther-Stosch_pixelio.de1_.jpg",
+  "urlauber/Logo_20211.png",
+  "urlauber/Team-UrSeel-Malte-Jericke-kl.jpg",
+  "urlauber/Team-UrSeel-Uli-Verwold-kl.jpg",
+  "urlauber/hero-strand.jpg",
+  "urlauber/usp-image.jpg",
+  "wessel/451586664_8140824599294168_7314049359414431162_n__msi___jpg.webp",
+  "wessel/josh-applegate-LrWiFN7tibU-unsplash.jpg",
+  "wessel/kg-wesselburen-logo.svg",
+  "wessel/simon-luthe__msi___png.webp",
+  "wessel/wesselburen-hero.webp"
+ ]
+}

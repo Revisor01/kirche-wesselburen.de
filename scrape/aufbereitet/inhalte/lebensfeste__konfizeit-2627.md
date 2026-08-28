@@ -1,0 +1,303 @@
+---
+title: "Kirchengemeinde Wesselburen"
+quelle_url: "https://www.kirche-wesselburen.de/lebensfeste/konfizeit-2627"
+quelle_gerendert: True
+---
+
+# DEIN Glaube – DEIN Weg – DEINE Konfi-Zeit
+
+Eine Zeit der Entdeckungen — du gestaltest sie selbst.
+
+April 2027 Abendmahlsgottesdienst
+
+So. 02.05.2027 – 11:00 Uhr – St. Clemens Büsum So. 02.05.2027 – 14:00 Uhr – St. Clemens Büsum Sa. 08.05.2027 – 11:00 Uhr – St. Bartholomäus Wesselburen So. 09.05.2027 – 11:00 Uhr – St. Bartholomäus Wesselburen So. 09.05.2027 – 14:00 Uhr – St. Jacobi Neuenkirchen
+
+Konfi-Zeit ist eine Zeit der Entdeckungen: Du lernst neue Menschen kennen, stellst wichtige Fragen und findest deinen eigenen Weg zum Glauben. In unseren Gemeinden gestaltest du diese Zeit aktiv mit - denn es ist DEINE Konfi-Zeit.
+
+## Dein Glaube
+
+### Entdecke, was du glaubst
+
+Wir verstehen die Konfirmand:innenzeit als Raum zur persönlichen Glaubensentdeckung. Hier geht es nicht um fertige Antworten, sondern um deine Fragen, deine Zweifel und deine Entdeckungen.
+
+Was dich erwartet
+
+Offene Gespräche über Gott und die Welt
+
+Raum für eigene Fragen und Gedanken
+
+Erfahrungen mit Spiritualität und Gebet
+
+Kennenlernen christlicher Traditionen auf moderne Art
+
+Gestalten eigener Gottesdienste
+
+Praktische Mitarbeit in Gemeindeprojekten
+
+Eigenständige spirituelle Erfahrungen
+
+Aktive Teilnahme an Ritualen und deren Reflexion
+
+## Dein Weg
+
+### Gestalte, wie du ihn gehst
+
+Jede:r Konfirmand:in ist anders - deshalb kannst du deinen Weg zur Konfirmation selbst mitgestalten. Unser Point-System gibt dir die Freiheit, deine Schwerpunkte zu setzen. Außerdem ist eine Gemeinde und der Glaube mehr als nur die Zeit im Gottesdienst. Wir möchten das du erlebst, wie viel mehr in einer Gemeinde passiert und welche Möglichkeiten Dir unsere Gemeinden bieten. Bis zu deiner Konfirmation musst du 20 Points gesammelt haben.
+
+Deine Möglichkeiten mit dem Point-System:
+
+- Gottesdienstliche Aktivitäten (mind. 10 Points) Gottesdienstbesuch (1 Point) Lektor:innendienst (2 Point) (Texte lesen im Gottesdienst) Küsterdienst (2 Point) (Bei der Vorbereitung für den Gottesdienst helfen, Lieberbücher verteilen, etc)
+
+Gottesdienstliche Aktivitäten (mind. 10 Points)
+
+- Gottesdienstbesuch (1 Point)
+
+- Lektor:innendienst (2 Point) (Texte lesen im Gottesdienst)
+
+- Küsterdienst (2 Point) (Bei der Vorbereitung für den Gottesdienst helfen, Lieberbücher verteilen, etc)
+
+- Gemeinde Aktivitäten (mind. 10 Points) Soziales Engagement Seniorenandacht (1 Point) Gemeindenachmittag (2 Points) Veranstaltung im Jugendzentrum (1 Point) Kinder- und Jugendarbeit Gute-Nacht-Kirchen Woche (3 Points) Mithelfen in der Kirchenkiste (1 Point) Gemeindekommunikation Gemeindebrief austragen (2 Points) Web-Zeit Blogbeitrag (1 Point) Gemeindeveranstaltungen Feste und Bazare (1 Point) Kirchentag (3 Points)
+
+Gemeinde Aktivitäten (mind. 10 Points)
+
+Soziales Engagement
+
+- Seniorenandacht (1 Point)
+
+- Gemeindenachmittag (2 Points)
+
+- Veranstaltung im Jugendzentrum (1 Point)
+
+Kinder- und Jugendarbeit
+
+- Gute-Nacht-Kirchen Woche (3 Points)
+
+- Mithelfen in der Kirchenkiste (1 Point)
+
+Gemeindekommunikation
+
+- Gemeindebrief austragen (2 Points)
+
+- Web-Zeit Blogbeitrag (1 Point)
+
+Gemeindeveranstaltungen
+
+- Feste und Bazare (1 Point)
+
+- Kirchentag (3 Points)
+
+## So könnte dein Weg aussehen
+
+### Du entscheidest
+
+- Sozial & Aktiv Für alle, die gerne mit Menschen arbeiten und anpacken. Der Point-Weg: 6 Gottesdienste (6 Points) 2 Lektorendienste ( 4 Points) 2 Gemeindenachmittage helfen (4 Points) 1 Besuchsdienste (1 Point) 2 Feste/Bazare mithelfen (2 Points) 1 Gemeindebriefe austragen (2 Points) 1 Seniorenandacht mitgestalten (1 Point) Was daran besonders ist: Viel Kontakt mit Menschen Praktische Hilfe leisten Verschiedene Gemeindegruppen kennenlernen Direktes Feedback auf das Engagement
+
+Sozial & Aktiv
+
+Für alle, die gerne mit Menschen arbeiten und anpacken.
+
+Der Point-Weg:
+
+- 6 Gottesdienste (6 Points)
+
+- 2 Lektorendienste ( 4 Points)
+
+- 2 Gemeindenachmittage helfen (4 Points)
+
+- 1 Besuchsdienste (1 Point)
+
+- 2 Feste/Bazare mithelfen (2 Points)
+
+- 1 Gemeindebriefe austragen (2 Points)
+
+- 1 Seniorenandacht mitgestalten (1 Point)
+
+Was daran besonders ist:
+
+- Viel Kontakt mit Menschen
+
+- Praktische Hilfe leisten
+
+- Verschiedene Gemeindegruppen kennenlernen
+
+- Direktes Feedback auf das Engagement
+
+- Kreativ & Digital Für alle, die gerne gestalten und schreiben. Der Point-Weg: 6 Gottesdienste (4 Points) 1 Lektorendienst (2 Points) 1 Küsterdienst (2 Points) 3 Web-Zeit Blogbeiträge (3 Points) Gute-Nacht-Kirche mitgestalten (3 Points) Feste mithelfen (2 Points) Gemeindebrief austragen (2 Points) Was daran besonders ist: Viel Raum für eigene Ideen Kreatives Schreiben im Blog Gestalterische Aufgaben Gute Mischung aus regelmäßigen und Projekt-Aktivitäten
+
+Kreativ & Digital
+
+Für alle, die gerne gestalten und schreiben.
+
+- 6 Gottesdienste (4 Points)
+
+- 1 Lektorendienst (2 Points)
+
+- 1 Küsterdienst (2 Points)
+
+- 3 Web-Zeit Blogbeiträge (3 Points)
+
+- Gute-Nacht-Kirche mitgestalten (3 Points)
+
+- Feste mithelfen (2 Points)
+
+- Viel Raum für eigene Ideen
+
+- Kreatives Schreiben im Blog
+
+- Gestalterische Aufgaben
+
+- Gute Mischung aus regelmäßigen und Projekt-Aktivitäten
+
+- Strukturiert & Geplant Für alle, die ihre Zeit gut einteilen und vorausplanen möchten. Der Point-Weg: 10 Gottesdienste (10 Points) 1 Gemeindenachmittag (2 Points) 3 Gemeindebrief austragen (6 Points)2 F Fest/Basar (2 Point) Was daran besonders ist: Gut planbar Effiziente Kombination von Aktivitänen Regelmäßige feste Termine Klare Struktur
+
+Strukturiert & Geplant
+
+Für alle, die ihre Zeit gut einteilen und vorausplanen möchten.
+
+- 10 Gottesdienste (10 Points)
+
+- 1 Gemeindenachmittag (2 Points)
+
+- 3 Gemeindebrief austragen (6 Points)2 F
+
+- Fest/Basar (2 Point)
+
+- Gut planbar
+
+- Effiziente Kombination von Aktivitänen
+
+- Regelmäßige feste Termine
+
+- Klare Struktur
+
+## Deine Zeit
+
+### Erlebe, was Gemeinschaft bedeutet
+
+Die Konfi-Zeit ist eine besondere Phase in deinem Leben. Sie bietet dir die Chance, neue Erfahrungen zu sammeln, Gemeinschaft zu erleben und deinen eigenen Weg zu finden.
+
+- Phase 1 – Kennenlernen und Grundlagen 31. Mai 2026 Willkommen in deiner Konfizeit 9:30 in Büsum Gottesdienst und im Anschluss mit Eltern beisammensein 10:30 - 12:00 Uhr gemeinsam Mit den Eltern 12:00 - 15:00 Uhr nur die Konfis - Grundkenntnisse App / Gottesdienst / Bibel
+
+Phase 1 – Kennenlernen und Grundlagen
+
+31. Mai 2026 Willkommen in deiner Konfizeit
+
+9:30 in Büsum Gottesdienst und im Anschluss mit Eltern beisammensein
+
+10:30 - 12:00 Uhr gemeinsam Mit den Eltern
+
+12:00 - 15:00 Uhr nur die Konfis - Grundkenntnisse App / Gottesdienst / Bibel
+
+- Phase 2 – Intensivzeit Kirchenübernachtung mit Gottesdienst am Sonntag: 19.-20. Juni 2026 (10€), Sonntag, 21. Juni - 11 Uhr. Konfi-Fahrt: 28.-30. August 2026 (100€)
+
+Phase 2 – Intensivzeit
+
+- Kirchenübernachtung mit Gottesdienst am Sonntag: 19.-20. Juni 2026 (10€), Sonntag, 21. Juni - 11 Uhr.
+
+- Konfi-Fahrt: 28.-30. August 2026 (100€)
+
+- Phase 3 – Vertiefung & Aktivphase Konfi-Samstage (10:00 - 15:00 Uhr) 12.09.2026 Konfisamstag 10.10.2026 Konfisamstag 14.11.2026 Konfisamstag 12.12.2026 Konfisamstag 16.01.2027 Konfisamstag 13.02.2027 Konfisamstag 13.03.2027 Konfisamstag 17.04.2027 Konfisamstag
+
+Phase 3 – Vertiefung & Aktivphase
+
+Konfi-Samstage (10:00 - 15:00 Uhr)
+
+- 12.09.2026 Konfisamstag
+
+- 10.10.2026 Konfisamstag
+
+- 14.11.2026 Konfisamstag
+
+- 12.12.2026 Konfisamstag
+
+- 16.01.2027 Konfisamstag
+
+- 13.02.2027 Konfisamstag
+
+- 13.03.2027 Konfisamstag
+
+- 17.04.2027 Konfisamstag
+
+- Phase 4 – Konfirmation So. 02.05.2027 - 11:00 Uhr - St. Clemens Büsum So. 02.05.2027 - 14:00 Uhr - St. Clemens Büsum Sa. 08.05.2027 - 11:00 Uhr - St. Bartholomäus Wesselburen So. 09.05.2027 - 11:00 Uhr - St. Bartholomäus Wesselburen So. 09.05.2027 - 14:00 Uhr - St. Jacobi Neuenkirchen
+
+Phase 4 – Konfirmation
+
+- So. 02.05.2027 - 11:00 Uhr - St. Clemens Büsum
+
+- So. 02.05.2027 - 14:00 Uhr - St. Clemens Büsum
+
+- Sa. 08.05.2027 - 11:00 Uhr - St. Bartholomäus Wesselburen
+
+- So. 09.05.2027 - 11:00 Uhr - St. Bartholomäus Wesselburen
+
+- So. 09.05.2027 - 14:00 Uhr - St. Jacobi Neuenkirchen
+
+## Dein Kontakt
+
+### Digital dabei mit der KonApp
+
+Für unseren Unterricht nutzen wir die KonApp die Datenschutzbestimmungen dazu finden Sie am Ende dieser Seite und Sie werden ihnen mit Beginn der Konfirmand:innenzeit ausgehändigt.
+
+Was die App kann
+
+Aktuelle Termine und Ankündigungen
+
+Buchung der Konfirmationstermine
+
+Unterrichtsmaterialien
+
+Austausch untereinander
+
+Bibel in verschiedenen Übersetzungen
+
+Ansprechpartner:innen
+
+Pastor Simon Luthe
+
+Tel: +49 151 21563194
+
+E-Mail: simon.luthe@kirche-dithmarschen.de
+
+Pastorin Ulrike Verwold
+
+Tel: +49 170 7073882
+
+E-Mail: ulrike.verwold@kirche-dithmarschen.de
+
+# Für deine Eltern
+
+Etwas über den Glauben lernen heißt auch, darüber im Gespräch sein. Nicht nur im Unterricht. Sondern mit allen die einem Nahe stehen. Begleiten Sie Ihr Kind auf seinem individuellen Weg. Entscheidend dabei: Seien sie authentisch. Erzählen Sie von Ihren eigenen Hoffnung, von Ihren Zweifeln und von Ihrem eigenen Glaubensweg. Wer weiß, vielleicht entdecken Sie ihren Glauben ja auch nochmal neu.
+
+Unterstützungsmöglichkeiten
+
+Ermutigung zur regelmäßigen Teilnahme
+
+Unterstützung bei der Planung der Konfi-Point-Aktivitäten
+
+Begleitung zu Gottesdiensten (gerne auch als Familie)
+
+Interesse zeigen an den Erlebnissen und Erfahrungen
+
+Organisatorisches
+
+Informationsabend: 21.05.2025, 19:00 Gemeindehaus Büsum
+
+Bei Verhinderung: Rechtzeitige Abmeldung
+
+Flexible Lösungen bei schulischen Verpflichtungen
+
+Individuelle Anpassungen bei besonderen Bedürfnissen möglich
+
+Kosten
+
+Konfirmandenfahrt: ca. 100 Euro
+
+Kirchenübernachtung: 10 Euro
+
+Bei finanziellen Fragen finden wir gemeinsam eine Lösung
+
+Konfizeit - Aber sicher
+
+Für unsere Arbeit mit Kindern- und Jugendlichen in unseren Gemeinden gibt es umfangreiche Schutzkonzepte
+
+# Jetzt anmelden
