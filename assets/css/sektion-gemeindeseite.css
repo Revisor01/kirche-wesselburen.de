@@ -90,6 +90,19 @@
   color: var(--surface);
 }
 
+/* Die Quelle steht unter dem Zitat, kleiner und aufrecht — sie ist
+   der Beleg, nicht Teil der Aussage. */
+.gemeinde-story .m-story-pull cite {
+  display: block;
+  margin-top: .9rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-style: normal;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--c-this);
+}
+
 /* Die Farben der Überschriften und Links kommen aus .seite-body und wären
    auf dunklem Grund nicht zu lesen. */
 .gemeinde-story .seite-body h2,
@@ -99,6 +112,15 @@
 .gemeinde-story .seite-body li { color: rgba(252, 250, 245, .85); }
 
 .gemeinde-story .seite-body a { color: var(--surface); }
+
+/* Ist der Text lang, stünde das Bild oben und ließe darunter eine große
+   leere Fläche. Es läuft deshalb mit, solange der Text neben ihm scrollt. */
+@media (min-width: 900px) {
+  .gemeinde-story .m-story-bild {
+    position: sticky;
+    top: 6rem;
+  }
+}
 
 /* ---------- Menschen ---------- */
 /* In einer kleinen Gemeinde arbeiten wenige Menschen. Ohne Begrenzung

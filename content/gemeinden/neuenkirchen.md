@@ -6,18 +6,18 @@ weight: 20
 hero: /images/neuenkirchen/st-jacobi.webp
 heroAlt: St. Jacobi in Neuenkirchen von außen
 termineAnzahl: 6
-description: St. Jacobi in Neuenkirchen — Backsteinkirche über der Marsch, klein und offen.
+description: St. Jacobi in Neuenkirchen — Gottesdienste, Lebensfeste und die Wohnzimmerkirche.
+storyTitel: Die Kirche, die auch *woandershin* geht.
 ---
 
-St. Jacobi steht auf einer Warft über der Marsch. Eine kleine Kirche aus
-Backstein, die schon lange da ist.
+St. Jacobi ist die Kirche in Neuenkirchen. Hier wird getauft, konfirmiert,
+getraut und Abschied genommen — und regelmäßig Gottesdienst gefeiert.
 
-## Gottesdienst
-
-Die Gemeinde feiert regelmäßig Gottesdienst — mal in der Kirche, mal als
-Wohnzimmerkirche in privaten Räumen.
+Wir haben aber verstanden: Kirche muss nicht warten, bis die Leute kommen.
+Sie kann auch zu ihnen. Deshalb gibt es die Wohnzimmerkirche — mal in
+St. Jacobi selbst, mit Sofas statt Bänken, mal in privaten Räumen.
 
 ## Kommen Sie vorbei
 
 Wer sich die Kirche ansehen möchte, meldet sich am besten kurz im
-Kirchenbüro.
+Kirchenbüro. Die Termine der nächsten Wochen stehen weiter unten.

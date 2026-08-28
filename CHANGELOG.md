@@ -34,7 +34,15 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Beim Bearbeiten wird gemeldet, wenn im Text einer Seite noch eine Gemeinde vorkommt, die gerade nicht angezeigt wird.
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
+### Behoben
+- Das Baujahr der Klapmeyer-Orgel stand auf den Gemeindeseiten falsch: sie stammt von 1741, nicht 1737.
+- Die Orgel hat zwei Manuale und Pedal, nicht drei Manuale. Die Angabe „45 Register" war ebenfalls falsch und steht nicht mehr da.
+- Die Angabe, Friedrich Hebbel sei hier getauft worden, ist entfernt — sie ließ sich in keiner Quelle der Gemeinde belegen.
+- Bildunterschriften zeigten das falsche Motiv: Was als Emporen beschrieben war, ist die Außenansicht mit dem Zwiebelturm.
+- Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
+
 ### Geändert
+- Die Gemeindeseiten erzählen jetzt die Geschichte ihrer Kirche: wie der Zwiebelturm nach Wesselburen kam, was es mit der Klapmeyer-Orgel auf sich hat und warum der Turm saniert wird.
 - Die Collage legt die Bilder jetzt übereinander statt nebeneinander: sie greifen an den Kanten ineinander, stehen leicht schief und lösen sich heraus, wenn man mit der Maus darübergeht.
 - Die Unterseiten sehen aus wie die Startseite: Bildkopf, große Überschriften, aufklappbare Fragen, ein Rhythmus aus hellen und dunklen Flächen.
 - Die Personenkarten sind farblich abgesetzt und haben einen schmalen Rahmen.
