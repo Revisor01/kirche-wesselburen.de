@@ -55,7 +55,7 @@
        Datei zusammengefügt — ein Stylesheet statt zweier Abrufe. */ -}}
 {{- /* Reihenfolge zählt: Grundlagen, dann Sektionen, dann Ergänzungen. */ -}}
 {{- $teile := slice (resources.Get "css/basis.css") (resources.Get "css/hero.css") }}
-{{- range (slice "navigation" "switcher" "week" "sermon" "team" "gem-section" "jk-section" "kasualien" "kalender" "usps" "unterseite" "kasualien-seite" "lebensfeste" "mohltied") }}
+{{- range (slice "navigation" "switcher" "week" "sermon" "team" "gem-section" "jk-section" "kasualien" "kalender" "usps" "unterseite" "kasualien-seite" "lebensfeste" "mohltied" "fusszeile") }}
   {{- with resources.Get (printf "css/sektion-%s.css" .) }}{{ $teile = $teile | append . }}{{ end }}
 {{- end }}
 {{- range (slice "nachtrag-termine" "nachtrag-usp-bild" "nachtrag-portraet") }}

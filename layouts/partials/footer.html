@@ -1,32 +1,89 @@
+{{- /*
+  Die Fußzeile.
+
+  Dunkle Fläche über die volle Breite, mit einer großen Überschrift, den
+  Büros in Spalten und einem Bereich für Magazin, Newsletter und Spenden —
+  im Zuschnitt des bisherigen Auftritts.
+
+  Die Spalten entstehen aus den aktiven Gemeinden: eine ruhende Gemeinde
+  verschwindet mitsamt ihrer Spalte, ohne dass hier etwas zu ändern wäre.
+
+  Gepflegt wird in data/kontakt.yaml und data/gemeinden.yaml.
+*/ -}}
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
 {{- $k := hugo.Data.kontakt -}}
-<footer class="footer">
-  <div class="container-x footer-inner">
 
-    <div class="footer-col">
-      <strong>{{ $k.name }}</strong>
-      {{ with $k.zusatz }}<span>{{ . }}</span>{{ end }}
-      <span>{{ $k.strasse }}</span>
-      <span>{{ $k.ort }}</span>
-      <a href="tel:{{ replace $k.telefon " " "" }}">{{ $k.telefonAnzeige | default $k.telefon }}</a>
-      <a href="mailto:{{ $k.email }}">{{ $k.email }}</a>
-      {{ with $k.oeffnungszeiten }}<span>{{ . }}</span>{{ end }}
+<footer class="site-footer">
+  <div class="container-x footer-grid">
+
+    <div class="footer-headline">
+      {{ (site.Params.fussTitel | default (printf "%s Orte.<em>Ein Glaube.</em>" (cond (eq (len $aktive) 2) "Zwei" "Unsere"))) | safeHTML }}
     </div>
 
-    {{- range $aktive }}
-      <div class="footer-col" data-g="{{ .slug }}" style="--gem-farbe: {{ .farbe }}">
-        <strong>{{ .name }}</strong>
-        <span>{{ .kirche }}</span>
-        <a href="{{ .seite | relURL }}">Zur Gemeinde</a>
+    <div class="footer-cols">
+
+      {{- /* Das Büro, das für alle Gemeinden zuständig ist */ -}}
+      <div class="footer-col">
+        <div class="footer-col-title">{{ $k.name }}</div>
+        {{ with $k.zusatz }}<span>{{ . }}</span>{{ end }}
+        <span>{{ $k.strasse }}</span>
+        <span>{{ $k.ort }}</span>
+        {{ with $k.telefon }}
+          <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ $k.telefonAnzeige | default . }}</a>
+        {{ end }}
+        {{ with $k.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+        {{ with $k.oeffnungszeiten }}<span>{{ . }}</span>{{ end }}
       </div>
-    {{- end }}
 
-  </div>
+      {{- /* Je eine Spalte pro aktiver Gemeinde */ -}}
+      {{- range $aktive }}
+        <div class="footer-col" data-g="{{ .slug }}" style="--gem-farbe: {{ .farbe }}">
+          <div class="footer-col-title">{{ .name }}</div>
+          <span>{{ .kirche }}</span>
+          {{ with .claim }}<span class="footer-col-claim">{{ . }}</span>{{ end }}
+          <a href="{{ .seite | relURL }}">Zur Gemeinde</a>
+        </div>
+      {{- end }}
 
-  <div class="container-x footer-recht">
-    {{- range site.Menus.recht }}
-      <a href="{{ .URL }}">{{ .Name }}</a>
-    {{- end }}
-    <span>&copy; {{ now.Year }} {{ site.Title }}</span>
+      {{- /* Was man lesen, bestellen und geben kann */ -}}
+      <div class="footer-col">
+        <div class="footer-col-title">{{ site.Params.fussLetzteSpalte | default "Folgen und lesen" }}</div>
+
+        {{- with site.Params.magazin }}
+          <span class="footer-label">Magazin</span>
+          <a href="{{ .ziel | default "/besonderes/" }}">{{ .text | default "Sünndag · jede Ausgabe" }}</a>
+        {{- end }}
+
+        {{- with site.Params.newsletter }}
+          <span class="footer-label">Newsletter</span>
+          <a href="{{ .ziel }}">{{ .text | default "Per Mail bestellen" }}</a>
+        {{- end }}
+
+        {{- with site.Params.spenden }}
+          <span class="footer-label">Spenden</span>
+          <span>{{ .iban }}</span>
+          {{ with .hinweis }}<span>{{ . }}</span>{{ end }}
+        {{- end }}
+
+        {{- with site.Params.socials }}
+          <div class="footer-socials">
+            {{- range . }}
+              <a href="{{ .ziel }}" rel="noopener" aria-label="{{ .name }}">{{ .name }}</a>
+            {{- end }}
+          </div>
+        {{- end }}
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {{ now.Year }} {{ site.Title }}</span>
+      <span>
+        {{- range site.Menus.recht }}
+          <a href="{{ .URL }}">{{ .Name }}</a>
+        {{- end }}
+      </span>
+    </div>
+
   </div>
 </footer>
