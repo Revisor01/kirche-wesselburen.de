@@ -36,6 +36,12 @@
   churchdeskId: 85154
   blogSiteId: 187566
   seite: /gemeinden/neuenkirchen
+  # ACHTUNG Herkunft ungeklärt: st-jacobi.webp taucht im Scrape der alten
+  # Live-Seite NICHT auf (scrape/aufbereitet/bildabgleich.json führt es unter
+  # "nur_im_peer_repo", im Ordner "external"). Die Gemeinde hat es also nie
+  # selbst veröffentlicht, die Quelle ist nirgends dokumentiert. Vor der
+  # Veröffentlichung klären, woher es stammt und ob es verwendet werden darf —
+  # ein eigenes Foto von St. Jacobi ist vermutlich der schnellere Weg.
   hero: /images/neuenkirchen/st-jacobi.webp
   heroCredit: ""
   claim: Die Kirche in Neuenkirchen — Gottesdienst, Lebensfeste und die Wohnzimmerkirche.
