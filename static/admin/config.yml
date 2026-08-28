@@ -488,6 +488,47 @@ collections:
         - {name: rolle, label: Aufgabe, widget: string, required: false}
         - {name: telefon, label: Telefon, widget: string, required: false}
 
+    - name: bilder
+      label: Mehrere Bilder
+      summary: 'Bilder: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: bilder}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: titel, label: Überschrift, widget: string, required: false}
+      - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: anordnung
+        label: Wie die Bilder stehen
+        widget: select
+        default: raster
+        options:
+        - {label: Raster — gleich große Felder in Reihen, value: raster}
+        - {label: Collage — ungleich große Felder, versetzt, value: collage}
+        - {label: Karussell — nebeneinander zum Wischen, value: karussell}
+      - name: spalten
+        label: Spalten in der Collage
+        widget: number
+        required: false
+        default: 3
+        value_type: int
+        min: 2
+        max: 5
+        hint: Gilt nur für die Collage. Beim Raster richtet sich die Zahl nach dem Platz.
+      - name: bilder
+        label: Die Bilder
+        label_singular: Bild
+        widget: list
+        fields:
+        - {name: bild, label: Bild, widget: image}
+        - {name: text, label: Bildunterschrift, widget: string, required: false}
+        - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht?'}
+        - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false}
+        - name: gross
+          label: Groß zeigen
+          widget: boolean
+          required: false
+          default: false
+          hint: In der Collage nimmt dieses Bild mehr Platz ein.
+
     - name: bild
       label: Bild
       summary: 'Bild: {{fields.titel}}'
