@@ -38,6 +38,12 @@ bausteine:
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8284.jpg
     credit: Christine Raczka
     gross: false
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8289.jpg
+    credit: Christine Raczka
+    gross: false
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8294.jpg
+    credit: Christine Raczka
+    gross: false
 ---
 
 Die Kirche steht mitten im Ort. Ihr Zwiebelturm ist weit über die Marsch zu
