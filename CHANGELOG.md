@@ -42,6 +42,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Die Wohnzimmerkirche steht jetzt vollständig da: St. Jacobi wird selbst zum Wohnzimmer — mit Sofas, Live-Musik und dem Fragomaten —, und die Gemeinde kommt auch zu den Leuten nach Hause.
 - Die Gemeindeseiten erzählen jetzt die Geschichte ihrer Kirche: wie der Zwiebelturm nach Wesselburen kam, was es mit der Klapmeyer-Orgel auf sich hat und warum der Turm saniert wird.
 - Die Collage legt die Bilder jetzt übereinander statt nebeneinander: sie greifen an den Kanten ineinander, stehen leicht schief und lösen sich heraus, wenn man mit der Maus darübergeht.
 - Die Unterseiten sehen aus wie die Startseite: Bildkopf, große Überschriften, aufklappbare Fragen, ein Rhythmus aus hellen und dunklen Flächen.
