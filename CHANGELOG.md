@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Bilder lassen sich als Collage, Karussell oder Raster anordnen — wählbar je Abschnitt.
 - Das Mohltied-Magazin lässt sich auf der Seite durchblättern — 36 Seiten, ohne die Seite zu verlassen.
 - Seiten entstehen aus Bausteinen, die in der Redaktionsoberfläche gewählt und sortiert werden: Karten, Text, Bild, Termine, Formular, häufige Fragen, Ansprechpersonen, Anruf-Kasten, Datenleiste, Erzählung und die Wege zu helfen.
 - Alle fünfzehn Markenzeichen des Kirchspiels sind angelegt — dazu die Kinderkonzerte und das Schleswig-Holstein Musik Festival. Was zu einer ruhenden Gemeinde gehört, bleibt liegen und kommt mit ihr zurück.

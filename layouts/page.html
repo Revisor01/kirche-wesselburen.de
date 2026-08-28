@@ -13,7 +13,13 @@
       {{ with .Params.subtitle }}<p class="seite-sub">{{ . }}</p>{{ end }}
     </div>
   </header>
-  <div class="container-x seite-body">{{ .Content }}</div>
+  {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
+
+  {{- /* Bausteine wie bei den Projekten und Lebensfesten — damit auch
+         Gemeindeseiten Karten, Bilderstrecken und Termine zeigen können. */ -}}
+  {{ range .Params.bausteine }}
+    {{ partial "baustein.html" (dict "b" . "seite" $) }}
+  {{ end }}
 
   {{- /* Termine: entweder einer Kategorie oder — auf einer Gemeindeseite —
          die dieser Gemeinde. */ -}}

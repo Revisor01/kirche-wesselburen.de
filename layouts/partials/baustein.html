@@ -323,6 +323,68 @@
     </div>
   </section>
 
+{{- else if eq $art "bilder" -}}
+  {{- /* Mehrere Bilder in einer von drei Anordnungen:
+
+         collage   ungleich große Felder, versetzt — für Bilder, die
+                   zusammen eine Stimmung ergeben
+         karussell nebeneinander zum Wischen, eines nach dem anderen
+         raster    gleich große Felder in Reihen
+
+         Die Anordnung steht als data-anordnung an der Liste; das CSS
+         macht daraus das jeweilige Layout. Ohne Skript bleibt es beim
+         Karussell bei einer Reihe zum seitlichen Scrollen — bedienbar
+         ist es also auch dann. */ -}}
+  {{- with $b.bilder }}
+    <section class="kasu-section bilder-abschnitt">
+      <div class="container-x">
+        {{- if or $b.titel $b.label }}
+          <div class="kasu-section-head">
+            <div>
+              {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
+              {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+            </div>
+            {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+          </div>
+        {{- end }}
+
+        {{- $anordnung := $b.anordnung | default "raster" }}
+        <div class="bilder bilder--{{ $anordnung }}"
+             data-anordnung="{{ $anordnung }}"
+             {{ with $b.spalten }}style="--bilder-spalten: {{ . }}"{{ end }}>
+          {{- range $i, $bi := . }}
+            <figure class="bilder__feld"{{ with $bi.gross }} data-gross="true"{{ end }}>
+              {{ partial "bild.html" (dict "src" $bi.bild
+                   "alt" ($bi.alt | default "")
+                   "variante" (cond (eq $anordnung "karussell") "kachel" "inhalt")
+                   "credit" ($bi.credit | default "")
+                   "ohneNachweis" true
+                   "seite" $seite.File.Path) }}
+              {{- if or $bi.text $bi.credit }}
+                <figcaption class="bilder__text">
+                  {{- with $bi.text }}<span>{{ . }}</span>{{ end }}
+                  {{- with $bi.credit }}<span class="bilder__nachweis">Foto: {{ . }}</span>{{ end }}
+                </figcaption>
+              {{- end }}
+            </figure>
+          {{- end }}
+        </div>
+
+        {{- if eq $anordnung "karussell" }}
+          <div class="bilder__steuerung" hidden>
+            <button type="button" class="bilder__knopf" data-richtung="-1" aria-label="Vorheriges Bild">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+            </button>
+            <span class="bilder__stand" aria-live="polite"></span>
+            <button type="button" class="bilder__knopf" data-richtung="1" aria-label="Nächstes Bild">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+
 {{- else if eq $art "bild" -}}
   {{- /* Ein Bild über die volle Breite des Textbereichs */ -}}
   {{- with $b.bild }}
