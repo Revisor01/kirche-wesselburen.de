@@ -305,8 +305,11 @@
 /* Ab hier: schmale Geraete. Das Formular-iframe braucht mehr
    Hoehe, weil die Felder untereinander rutschen. */
 @media (max-width: 768px) {
-  /* Auf schmalen Geräten brechen die Felder um: rund 8 % mehr. */
-  .kasu-form-iframe { height: calc(var(--form-h, 4400px) * 1.08); }
+  /* Auf schmalen Geräten brechen die Felder um. Wieviel mehr, hängt vom
+     Formular ab — die Anmeldung zur Jugendreise wächst von 4231 auf
+     5434px, also um ein Viertel. Deshalb ist der Wert einzeln setzbar;
+     ohne Angabe zehn Prozent mehr. */
+  .kasu-form-iframe { height: var(--form-h-schmal, calc(var(--form-h, 4400px) * 1.1)); }
 }
 
 @media (max-width: 700px) {
@@ -314,7 +317,7 @@
 }
 
 @media (max-width: 480px) {
-  .kasu-form-iframe { height: calc(var(--form-h, 4400px) * 1.12); }
+  .kasu-form-iframe { height: var(--form-h-schmal, calc(var(--form-h, 4400px) * 1.12)); }
 }
 
 
