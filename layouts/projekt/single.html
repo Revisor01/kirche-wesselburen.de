@@ -14,7 +14,13 @@
 
 {{ $g := partial "gemeinde.html" .Params.gemeinde }}
 
-<article class="projekt" style="--projekt-farbe: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }}">
+{{- /* Die Farbe der Gemeinde unter zwei Namen: --projekt-farbe für die
+       eigenen Regeln, --c-this für die aus dem bisherigen Auftritt
+       übernommenen Bausteine. */ -}}
+<article class="projekt"
+         data-farbwelt="{{ with $g }}{{ .slug }}{{ end }}"
+         style="--projekt-farbe: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }};
+                --c-this: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }}">
 
   <header class="projekt-hero">
     {{- /* Ohne eigenes Kopfbild nimmt die Seite das Bild ihrer Kachel —
@@ -51,9 +57,15 @@
     </div>
   {{ end }}
 
-  <div class="container-x projekt-body">
-    {{ .Content }}
-  </div>
+  {{- /* Die Bausteine, in der Reihenfolge, in der sie gepflegt sind.
+         Dieselbe Mechanik wie bei den Lebensfesten. */ -}}
+  {{ range .Params.bausteine }}
+    {{ partial "baustein.html" (dict "b" . "seite" $) }}
+  {{ end }}
+
+  {{ with .Content }}
+    <div class="container-x projekt-body">{{ . }}</div>
+  {{ end }}
 
   {{- /* Termine dieses Projekts, live aus ChurchDesk */ -}}
   {{ with .Params.termineKategorie }}
@@ -69,7 +81,11 @@
   {{ end }}
 
   {{- /* Mitmachen — der eine klare nächste Schritt */ -}}
-  {{ if or .Params.kontaktName .Params.anmeldung }}
+  {{- /* Entfällt, wenn ein Baustein "helfen" schon sagt, wie man mitmacht —
+         sonst stünde dieselbe Person zweimal auf der Seite. */ -}}
+  {{ $hatHelfen := false }}
+  {{ range .Params.bausteine }}{{ if eq .typ "helfen" }}{{ $hatHelfen = true }}{{ end }}{{ end }}
+  {{ if and (not $hatHelfen) (or .Params.kontaktName .Params.anmeldung) }}
     <section class="projekt-mitmachen">
       <div class="container-x">
       <h2>{{ .Params.mitmachenTitel | default "Mitmachen" }}</h2>
