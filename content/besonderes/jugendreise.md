@@ -11,13 +11,7 @@ gemeinde: wessel
 motto: Einmal im Jahr eine Woche raus.
 rhythmus: Einmal im Jahr
 kurzbeschreibung: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
-intro: 'Einmal im Jahr fahren die Jugendlichen aus dem Kirchspiel eine Woche weg.
-
-  Nicht als Programm, das abgearbeitet wird, sondern als Zeit, in der etwas
-
-  entstehen darf.
-
-  '
+intro: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
 aufStartseite: true
 inNavigation: true
 mitmachenTitel: Mitfahren
@@ -41,6 +35,8 @@ bausteine:
   bild: /images/uploads/unsplash-reise-1530541930.jpg
   bildCredit: Unsplash
   bildAlt: Jugendliche unterwegs in den Bergen
+  zitat: Einmal im Jahr fahren die Jugendlichen aus dem Kirchspiel eine Woche weg. Nicht als Programm,
+    das abgearbeitet wird, sondern als Zeit, in der etwas entstehen darf.
 - typ: karten
   label: Wohin es ging
   titel: Immer *woanders*.

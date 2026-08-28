@@ -97,6 +97,10 @@
         <h1>{{ .Title }}</h1>
   
         {{ with .Params.motto }}<p class="projekt-motto">{{ . }}</p>{{ end }}
+
+      {{- /* Der Anriss steht im Kopf, nicht darunter — sonst schöbe er sich
+             zwischen Kopf und die Angaben auf einen Blick. */ -}}
+      {{ with .Params.intro }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
   
         {{ with .Params.rhythmus }}
           <p class="projekt-rhythmus">{{ . }}</p>
@@ -105,18 +109,13 @@
     </header>
   {{ end }}
 
-  {{- /* Beim farbigen Kopf steht der Anriss schon dort. */ -}}
-  {{ if eq .Params.kopf "bild" }}
-    {{ with .Params.intro }}
-      <div class="projekt-intro">
-        <div class="container-x">{{ . | markdownify }}</div>
-      </div>
-    {{ end }}
-  {{ end }}
+  {{- /* Die Angaben auf einen Blick stehen direkt unter dem Kopf — erst
+         der Kopf, dann diese Zeile, dann die Abschnitte mit Überschrift
+         und Bild. Ein Anriss dazwischen unterbricht diesen Ablauf; er
+         steht deshalb im Kopf selbst.
 
-  {{- /* Ohne eigene Datenleiste entsteht eine aus dem, was ohnehin
-         gepflegt ist: Rhythmus, Ort, Ansprechperson. Besser als gar
-         keine Angaben auf einen Blick. */ -}}
+         Ohne eigene Datenleiste entsteht eine aus dem, was ohnehin
+         gepflegt ist: Rhythmus, Ort, Ansprechperson. */ -}}
   {{ $hatLeiste := false }}
   {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
   {{ if and (not $hatLeiste) (or .Params.rhythmus $g .Params.kontaktName) }}
