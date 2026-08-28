@@ -129,8 +129,10 @@
   {{- end }}
 
 {{- else if eq $art "termine" -}}
-  {{- /* Termine aus ChurchDesk, gefiltert nach Kategorie oder Gemeinde */ -}}
-  <section class="kasu-section">
+  {{- /* Termine aus ChurchDesk, gefiltert nach Kategorie oder Gemeinde.
+         Ohne Treffer verschwindet der Abschnitt, sofern gewünscht — ein
+         Kasten mit "keine Termine" hilft niemandem weiter. */ -}}
+  <section class="kasu-section"{{ if ne $b.zeigenWennLeer true }} data-verbergen-wenn-leer{{ end }}>
     <div class="container-x">
       <div class="kasu-section-head">
         <div>
@@ -188,6 +190,96 @@
       </div>
     </section>
   {{- end }}
+
+{{- else if eq $art "datenleiste" -}}
+  {{- /* Vier Angaben quer über die Seite: wann, wo, Auftakt, Abschluss.
+         Die wichtigsten Daten auf einen Blick, direkt unter dem Kopf. */ -}}
+  {{- with $b.angaben }}
+    <section class="m-info-strip">
+      <div class="container-x m-info-grid">
+        {{- range . }}
+          <div class="m-info-item">
+            <span class="m-info-label">{{ .label }}</span>
+            <span class="m-info-wert">{{ .wert }}</span>
+          </div>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+
+{{- else if eq $art "erzaehlung" -}}
+  {{- /* Zweispaltig: links der Text mit hervorgehobenem Zitat, rechts
+         Platz für ein Bild oder das Magazin. */ -}}
+  <section class="m-story">
+    <div class="container-x m-story-grid">
+      <div>
+        {{- with $b.titel }}<h2 class="m-story-headline">{{ . | markdownify }}</h2>{{ end }}
+        {{- with $b.text }}
+          <div class="m-story-text">{{ $seite.RenderString (dict "display" "block") . }}</div>
+        {{- end }}
+        {{- with $b.zitat }}
+          <blockquote class="m-story-pull">{{ . }}</blockquote>
+        {{- end }}
+        {{- with $b.textDanach }}
+          <div class="m-story-text">{{ $seite.RenderString (dict "display" "block") . }}</div>
+        {{- end }}
+      </div>
+
+      {{- with $b.magazin }}
+        {{ partial "magazin.html" (dict "m" . "seite" $seite) }}
+      {{- else }}
+        {{- with $b.bild }}
+          <div class="m-story-bild">
+            {{ partial "bild.html" (dict "src" . "alt" ($b.bildAlt | default "")
+                 "variante" "inhalt" "credit" ($b.bildCredit | default "")
+                 "seite" $seite.File.Path) }}
+          </div>
+        {{- end }}
+      {{- end }}
+    </div>
+  </section>
+
+{{- else if eq $art "helfen" -}}
+  {{- /* Farbiger Kasten mit den Wegen zu helfen — Zeit, Sachen, Geld —
+         und den Menschen, die dahinterstehen. */ -}}
+  <section class="m-help">
+    <div class="container-x">
+      <div class="m-help-card">
+        <div>
+          {{- with $b.titel }}<h2 class="m-help-title">{{ . | markdownify }}</h2>{{ end }}
+          {{- with $b.text }}<p class="m-help-text">{{ . }}</p>{{ end }}
+        </div>
+        <div class="m-help-list">
+          {{- range $b.wege }}
+            <div class="m-help-item">
+              <span class="m-help-item-titel">{{ .titel }}</span>
+              {{- with .text }}<span class="m-help-item-text">{{ . }}</span>{{ end }}
+            </div>
+          {{- end }}
+          {{- range $name := $b.personen }}
+            {{- range hugo.Data.personen }}
+              {{- if eq .name $name }}
+                <div class="m-help-item">
+                  <span class="m-help-item-titel">{{ .name }}</span>
+                  <span class="m-help-item-text">
+                    {{- .rolle }}{{ with .telefon }} · <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>{{ end -}}
+                  </span>
+                </div>
+              {{- end }}
+            {{- end }}
+          {{- end }}
+          {{- range $b.weiterePersonen }}
+            <div class="m-help-item">
+              <span class="m-help-item-titel">{{ .name }}</span>
+              <span class="m-help-item-text">
+                {{- .rolle }}{{ with .telefon }} · <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>{{ end -}}
+              </span>
+            </div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </section>
 
 {{- else if eq $art "anruf" -}}
   {{- /* Kasten in der Farbe der Seite mit den Durchwahlen — für alle,
