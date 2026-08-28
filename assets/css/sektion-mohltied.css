@@ -693,3 +693,22 @@
   letter-spacing: .08em;
   color: var(--muted);
 }
+
+
+/* ------------------------------------------------------------
+   Anriss im Bildkopf
+
+   Steht unter dem Claim, auf dem Bild. Etwas kleiner als der
+   Claim und in der Grundschrift — er erklärt, während der Claim
+   die Losung ist.
+   ------------------------------------------------------------ */
+
+.projekt-anriss {
+  max-width: 46ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: 0 0 1.6rem;
+  opacity: .92;
+}
+
+.projekt-anriss p { margin: 0; }
