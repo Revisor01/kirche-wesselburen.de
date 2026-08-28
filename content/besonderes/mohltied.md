@@ -15,7 +15,19 @@ intro: |
   Im Januar verwandelt sich St. Bartholomäus drei Wochen lang in einen Tisch
   für die ganze Stadt. Mittagessen an gedeckten Tischen, Kaffee und Kuchen
   danach. Wer kann, gibt eine Spende. Wer nicht kann, isst kostenlos.
-auszeichnung: Ausgezeichnet mit dem Nordstern 2024
+kopf: farbe
+auszeichnung: |
+  Ausgezeichnet mit dem
+  **Nordstern 2024**
+traeger: |
+  Eine Initiative von
+  **St. Bartholomäus Wesselburen**
+knoepfe:
+- text: Magazin lesen
+  ziel: "#magazin"
+- text: Mitmachen
+  ziel: "#helfen"
+  schlicht: true
 aufStartseite: true
 inNavigation: true
 kontaktName: Ina Brinkmann

@@ -1,0 +1,153 @@
+/* ============================================================
+   FUSSZEILE
+
+   Extrahiert am 28.08.2026 aus dem bisherigen Auftritt.
+   Dunkle Fläche über die volle Breite, große Überschrift,
+   darunter die Büros in Spalten und ein Bereich für Magazin,
+   Newsletter und Spenden.
+
+   Die Spalten entstehen aus den aktiven Gemeinden — eine
+   ruhende Gemeinde verschwindet mitsamt ihrer Spalte.
+   ============================================================ */
+.site-footer a {
+  color: var(--surface);
+}
+.footer-grid {
+  display:flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.footer-headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: .95;
+  margin: 0;
+}
+.footer-headline em {
+  font-style: italic;
+  color: var(--c-urlauber);
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.footer-col {
+  font-family:'Inter', system-ui, sans-serif;
+  font-size: .85rem;
+  line-height: 1.65;
+  opacity: .92;
+}
+.footer-col-title {
+  font-family:'JetBrains Mono', monospace;
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .55;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.footer-col-title::before {
+  content: '';
+  width: .5rem;
+  height: .5rem;
+  border-radius: 999px;
+  background: var(--footer-c, var(--c-urlauber));
+}
+.footer-col[data-g="buesum"] {
+  --footer-c: var(--c-buesum);
+}
+.footer-col[data-g="wessel"] {
+  --footer-c: var(--c-wessel);
+}
+.footer-col[data-g="urlauber"] {
+  --footer-c: var(--c-urlauber);
+}
+.footer-col[data-g="follow"] {
+  --footer-c: #ccc;
+}
+.footer-col strong {
+  display: block;
+  font-weight: 500;
+  opacity: 1;
+  margin-bottom: .2rem;
+}
+.footer-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .9;
+}
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  padding: 0;
+  color: rgba(252,250,245,.7);
+  transition: color .25s, transform .25s;
+  border-bottom: 0 !important;
+}
+.footer-socials a:hover {
+  color: var(--footer-c, var(--c-urlauber));
+  transform: translateY(-2px);
+  background: transparent;
+}
+.footer-socials svg {
+  width: 20px;
+  height: 20px;
+}
+.footer-col a {
+  display: inline-block;
+  color: var(--surface);
+  border-bottom: 1px solid rgba(252,250,245,.25);
+  padding-bottom: .05em;
+  transition: border-color .25s;
+}
+.footer-col a:hover {
+  border-bottom-color: var(--footer-c, var(--c-urlauber));
+}
+.footer-col .footer-sep {
+  display: block;
+  height: 1px;
+  background: rgba(252,250,245,.12);
+  margin: .9rem 0;
+  border: none;
+}
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(252,250,245,.15);
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  justify-content:space-between;
+  align-items: center;
+  font-family:'JetBrains Mono', monospace;
+  font-size: .68rem;
+  opacity:.55;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+@media(min-width: 700px){
+.footer-cols {
+  grid-template-columns: 1fr 1fr;
+}
+}
+
+@media(min-width: 1000px){
+.footer-cols {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+}
+}

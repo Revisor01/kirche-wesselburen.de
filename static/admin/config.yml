@@ -127,6 +127,49 @@ collections:
     widget: text
     required: false
     hint: Steht hervorgehoben über dem Haupttext.
+  - name: kopf
+    label: Art des Kopfes
+    widget: select
+    required: false
+    default: farbe
+    hint: Farbfläche ist die Regel. Ein Bild lohnt nur, wo ein wirklich gutes Motiv vorliegt.
+    options:
+    - {label: Farbfläche, value: farbe}
+    - {label: Bild, value: bild}
+  - name: kopffarbe
+    label: Farbe des Kopfes
+    widget: select
+    required: false
+    hint: Ohne Angabe die Farbe der Gemeinde.
+    options:
+    - {label: Farbe der Gemeinde, value: ''}
+    - {label: Wesselburen (rot), value: wessel}
+    - {label: Neuenkirchen (grün), value: neuen}
+    - {label: Taufe (blau), value: taufe}
+    - {label: Konfi (gelb), value: konfi}
+    - {label: Trauung (rot), value: trauung}
+    - {label: Abschied (grün), value: abschied}
+    - {label: Seelsorge (violett), value: seelsorge}
+    - {label: Rituale (sand), value: rituale}
+  - name: auszeichnung
+    label: Auszeichnung (rechts im Kopf)
+    widget: text
+    required: false
+    hint: 'Z. B. „Ausgezeichnet mit dem **Nordstern 2024**". Fettdruck mit zwei Sternchen.'
+  - name: traeger
+    label: Wer dahintersteht (rechts im Kopf)
+    widget: text
+    required: false
+  - name: knoepfe
+    label: Knöpfe im Kopf
+    label_singular: Knopf
+    widget: list
+    required: false
+    fields:
+    - {name: text, label: Beschriftung, widget: string}
+    - {name: ziel, label: Ziel, widget: string, hint: 'Adresse oder Sprungmarke wie #magazin'}
+    - {name: schlicht, label: Schlicht (ohne Farbfläche), widget: boolean, required: false, default: false}
+
   - name: kachelTitel
     label: Titel auf der Kachel
     widget: string

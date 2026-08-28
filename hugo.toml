@@ -19,6 +19,19 @@ disableKinds = ["taxonomy", "term"]
   umamiWebsiteId = ""
   googleVerification = ""
 
+  # Fußzeile: Überschrift, Magazin, Newsletter und Spenden.
+  # Die Spalten der Gemeinden entstehen aus data/gemeinden.yaml.
+  fussTitel = "Zwei Orte.<em>Ein Glaube.</em>"
+  fussLetzteSpalte = "Folgen und lesen"
+
+  [params.magazin]
+    text = "Sünndag · jede Ausgabe"
+    ziel = "/besonderes/"
+
+  [params.spenden]
+    iban = "DE92 5206 0410 3906 4031 07"
+    hinweis = "Kirchengemeinde Wesselburen"
+
 [params.kontakt]
   name = "Kirchenbüro Wesselburen & Neuenkirchen"
   zusatz = "St. Bartholomäus · St. Jacobi"

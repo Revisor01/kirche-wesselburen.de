@@ -198,9 +198,11 @@
     <section class="m-info-strip">
       <div class="container-x m-info-grid">
         {{- range . }}
+          {{- /* Der Wert steht in <b>: so erwartet es das übernommene CSS,
+                 das ihn in Fraunces setzt. Eigene Klassen dafür blieben
+                 ohne Wirkung — die Leiste sah dadurch blass aus. */ -}}
           <div class="m-info-item">
-            <span class="m-info-label">{{ .label }}</span>
-            <span class="m-info-wert">{{ .wert }}</span>
+            {{ .label }}<br><b>{{ .wert }}</b>
           </div>
         {{- end }}
       </div>
@@ -210,7 +212,7 @@
 {{- else if eq $art "erzaehlung" -}}
   {{- /* Zweispaltig: links der Text mit hervorgehobenem Zitat, rechts
          Platz für ein Bild oder das Magazin. */ -}}
-  <section class="m-story">
+  <section class="m-story"{{ if $b.magazin }} id="magazin"{{ end }}>
     <div class="container-x m-story-grid">
       <div>
         {{- with $b.titel }}<h2 class="m-story-headline">{{ . | markdownify }}</h2>{{ end }}
@@ -242,7 +244,7 @@
 {{- else if eq $art "helfen" -}}
   {{- /* Farbiger Kasten mit den Wegen zu helfen — Zeit, Sachen, Geld —
          und den Menschen, die dahinterstehen. */ -}}
-  <section class="m-help">
+  <section class="m-help" id="helfen">
     <div class="container-x">
       <div class="m-help-card">
         <div>
