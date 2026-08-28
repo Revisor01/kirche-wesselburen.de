@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Gemeindeseiten zeigen jetzt den ganzen Ort: die Kirche mit ihrer Geschichte, die Markenzeichen der Gemeinde, die nächsten Termine, die Menschen vor Ort und zum Schluss Anschrift, Öffnungszeiten und Anreise.
 - Bilder lassen sich als Collage, Karussell oder Raster anordnen — wählbar je Abschnitt.
 - Das Mohltied-Magazin lässt sich auf der Seite durchblättern — 36 Seiten, ohne die Seite zu verlassen.
 - Seiten entstehen aus Bausteinen, die in der Redaktionsoberfläche gewählt und sortiert werden: Karten, Text, Bild, Termine, Formular, häufige Fragen, Ansprechpersonen, Anruf-Kasten, Datenleiste, Erzählung und die Wege zu helfen.
@@ -34,6 +35,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Geändert
+- Die Collage legt die Bilder jetzt übereinander statt nebeneinander: sie greifen an den Kanten ineinander, stehen leicht schief und lösen sich heraus, wenn man mit der Maus darübergeht.
 - Die Unterseiten sehen aus wie die Startseite: Bildkopf, große Überschriften, aufklappbare Fragen, ein Rhythmus aus hellen und dunklen Flächen.
 - Die Personenkarten sind farblich abgesetzt und haben einen schmalen Rahmen.
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.

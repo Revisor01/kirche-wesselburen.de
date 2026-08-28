@@ -68,7 +68,14 @@
    Ungleiche Felder in einem festen Raster. Das erste und jedes
    als "groß" markierte Bild nimmt mehr Platz ein — dadurch
    entsteht der versetzte Eindruck, ohne dass jemand Positionen
-   von Hand setzen muss. */
+   von Hand setzen muss.
+
+   Ab der Breite, wo das Raster greift, schieben sich die Felder
+   ineinander und stehen leicht schief — wie hingelegte Abzüge.
+   Wer mit dem Zeiger darübergeht, holt eines nach vorn.
+
+   Schmale Geräte bekommen davon nichts ab: dort stehen die
+   Bilder untereinander, Überlappung würde nur verdecken. */
 
 .bilder--collage {
   display: grid;
@@ -141,24 +148,69 @@
 /* ---------- Ab hier ist Platz für mehr Spalten ---------- */
 
 @media (min-width: 40rem) {
+  /* Ein Abstand von 1,4 rem, den die Felder mit -0,7 rem Rand zur
+     Hälfte wieder aufbrauchen: sie greifen um 0,7 rem ineinander,
+     statt einander zu verdecken. Außen bekommt die Collage dieselbe
+     Luft zurück, damit ihre Ränder gerade bleiben. */
   .bilder--collage {
     grid-template-columns: repeat(var(--bilder-spalten, 3), 1fr);
-    grid-auto-rows: 12rem;
-    gap: 1.2rem;
+    grid-auto-rows: 10rem;
+    gap: 1.4rem;
+    padding: .7rem;
+
+    /* Füllt die Lücken, die das große Feld hinterlässt — sonst
+       bleibt am Ende eine leere Ecke stehen. */
+    grid-auto-flow: dense;
   }
 
   .bilder--collage .bilder__feld {
     aspect-ratio: auto;
     grid-row: span 2;
+    margin: -.7rem;
+    border-radius: 3px;
+    box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .16);
+    transition:
+      transform .55s cubic-bezier(.2, .7, .2, 1),
+      box-shadow .55s cubic-bezier(.2, .7, .2, 1);
   }
 
-  /* Das erste Bild und alle als groß markierten spannen sich
-     über zwei Spalten und drei Reihen — daher der Versatz. */
+  /* Die Drehung wechselt von Feld zu Feld die Richtung, damit kein
+     Muster entsteht. Jedes vierte bleibt gerade — sonst wirkt die
+     ganze Fläche unruhig. */
+  .bilder--collage .bilder__feld:nth-child(3n + 1) { transform: rotate(-1.1deg); }
+  .bilder--collage .bilder__feld:nth-child(3n + 2) { transform: rotate(.8deg); }
+  .bilder--collage .bilder__feld:nth-child(4n)     { transform: rotate(0); }
+
+  /* Das erste Bild und alle als groß markierten spannen sich über
+     zwei Spalten und vier Reihen: daneben stehen genau zwei
+     Nachbarn übereinander, sodass die Reihe glatt aufgeht. Sie
+     liegen zuunterst, die kleineren schieben sich darüber. */
   .bilder--collage .bilder__feld:first-child,
   .bilder--collage .bilder__feld[data-gross="true"] {
     grid-column: span 2;
-    grid-row: span 3;
+    grid-row: span 4;
+    z-index: 0;
   }
+
+  .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]) {
+    z-index: 1;
+  }
+
+  /* Beim Darüberfahren löst sich das Bild aus dem Stapel: es kommt
+     nach vorn, richtet sich auf und wirft einen weicheren Schatten.
+
+     Der Selektor trägt dieselben Ausschlüsse wie die Stapelung
+     darüber. Ohne sie wäre jene spezifischer, und das Bild bliebe
+     trotz Hervorhebung hinter seinen Nachbarn. */
+  .bilder--collage .bilder__feld:hover,
+  .bilder--collage .bilder__feld:focus-within,
+  .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]):hover,
+  .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]):focus-within {
+    transform: rotate(0) translateY(-.5rem) scale(1.035);
+    box-shadow: 0 2rem 3.5rem rgba(0, 0, 0, .28);
+    z-index: 2;
+  }
+
 
   .bilder--karussell .bilder__feld { flex-basis: min(60%, 32rem); }
 }
@@ -172,4 +224,13 @@
   .bilder--karussell { scroll-behavior: auto; }
   .bilder__feld img { transition: none; }
   .bilder__feld:hover img { transform: none; }
+
+  /* Die Collage behält ihren Versatz, aber sie bewegt sich nicht:
+     die Drehung bleibt, das Herauslösen entfällt. */
+  .bilder--collage .bilder__feld { transition: none; }
+
+  .bilder--collage .bilder__feld:hover,
+  .bilder--collage .bilder__feld:focus-within {
+    transform: none;
+  }
 }
