@@ -1,0 +1,88 @@
+{{- /*
+  Ein Magazin zum Blättern.
+
+  Nutzt DearFlip (Lite, CC BY-NC-ND), übernommen aus kirche-hennstedt.de.
+  Die Bibliothek liegt vollständig unter static/blaetterer/ — kein Abruf
+  von fremden Servern.
+
+  Ohne JavaScript bleibt der Verweis auf die Datei stehen; das Heft ist
+  also auch dann erreichbar.
+
+  Aufruf:
+    {{ partial "magazin.html" (dict "m" $magazin "seite" $seite) }}
+
+  Angaben (im CMS gepflegt):
+    datei     die PDF-Datei          (Pflicht)
+    titel     Name der Ausgabe
+    hoehe     Höhe des Blätterers in Pixeln (ohne Angabe 620)
+    ladenText Beschriftung des Verweises zum Herunterladen
+
+  Nicht übernommen: die Zeichensätze für ostasiatische Schriften und eine
+  zweite Kopie von pdf.js. Beides braucht ein deutschsprachiges Heft nicht
+  und hätte die Bibliothek von 2,5 auf 7,5 MB gebracht. Wer ein Heft mit
+  japanischen oder chinesischen Zeichen einbindet, muss libs/cmaps/ aus
+  dem Quellprojekt nachholen.
+*/ -}}
+{{- $m := .m -}}
+{{- $seite := .seite -}}
+
+{{- with $m.datei }}
+<div class="m-magazine-wrap">
+  {{- with $m.titel }}<div class="m-magazine-titel">{{ . }}</div>{{ end }}
+
+  <link href="/blaetterer/css/dflip.min.css" rel="stylesheet">
+
+  <div class="_df_book m-magazine-stage"
+       id="magazin-{{ $seite.File.ContentBaseName }}"
+       height="{{ $m.hoehe | default 620 }}"
+       backgroundcolor="transparent"
+       source="{{ . }}"></div>
+
+  <noscript>
+    <p class="m-magazine-loading">
+      Zum Blättern im Heft wird JavaScript gebraucht.
+      <a href="{{ . }}">Das Heft lässt sich auch als Datei öffnen.</a>
+    </p>
+  </noscript>
+
+  <div class="m-magazine-cta">
+    <a class="m-magazine-open outline" href="{{ . }}" target="_blank" rel="noopener">
+      {{ $m.ladenText | default "Als Datei öffnen" }}
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+    </a>
+  </div>
+
+  <script src="/blaetterer/js/libs/jquery.min.js"></script>
+  <script src="/blaetterer/js/dflip.min.js"></script>
+  <script>
+    /* Die Bedienelemente auf Deutsch. Ohne das stehen dort englische
+       Bezeichnungen, die niemand hier erwartet. */
+    window.DFLIP = window.DFLIP || {};
+    DFLIP.defaults = DFLIP.defaults || {};
+    DFLIP.defaults.enableDownload = false;
+    DFLIP.defaults.moreControls = 'pageMode,startPage,endPage,sound';
+    DFLIP.defaults.text = {
+      toggleSound: 'Ton an und aus',
+      close: 'Schließen',
+      backgroundColor: 'Hintergrundfarbe',
+      loading: 'Wird geladen …',
+      toggleThumbnails: 'Seitenübersicht',
+      toggleOutline: 'Inhalt',
+      previousPage: 'Vorherige Seite',
+      nextPage: 'Nächste Seite',
+      toggleFullscreen: 'Vollbild',
+      zoomIn: 'Größer',
+      zoomOut: 'Kleiner',
+      toggleHelp: 'Hilfe',
+      singlePageMode: 'Einzelseite',
+      doublePageMode: 'Doppelseite',
+      downloadPDFFile: 'Heft herunterladen',
+      gotoFirstPage: 'Erste Seite',
+      gotoLastPage: 'Letzte Seite',
+      share: 'Teilen',
+      search: 'Suchen',
+      print: 'Drucken'
+    };
+  </script>
+</div>
+{{- end }}
