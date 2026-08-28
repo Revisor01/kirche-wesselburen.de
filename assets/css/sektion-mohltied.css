@@ -664,3 +664,32 @@
   max-width: 26ch;
   opacity: .92;
 }
+
+
+/* ------------------------------------------------------------
+   Bild neben dem Text
+
+   Steht rechts in der Erzählung, wo sonst das Magazin läge.
+   Ohne diese Regel blieb es auf Vorschaugröße und wirkte
+   verloren neben der breiten Textspalte.
+   ------------------------------------------------------------ */
+
+.m-story-bild {
+  align-self: start;
+}
+
+.m-story-bild picture,
+.m-story-bild img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.m-story-bild .bildnachweis {
+  display: block;
+  margin-top: .6rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .6rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+}

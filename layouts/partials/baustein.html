@@ -182,7 +182,7 @@
           </div>
           <iframe class="kasu-form-iframe"
                   src="{{ . }}"
-                  style="--form-h: {{ $b.hoehe | default 4400 }}px"
+                  style="--form-h: {{ $b.hoehe | default 4400 }}px; --form-h-schmal: {{ $b.hoeheSchmal | default (mul ($b.hoehe | default 4400) 1.1) }}px"
                   data-cookieconsent="ignore"
                   loading="lazy"
                   title="{{ $b.titel | default "Formular" }}"></iframe>

@@ -357,6 +357,14 @@ collections:
         min: 800
         max: 9000
         hint: 'Das Formular meldet seine Höhe nicht — sie muss hier stehen. Zu klein heißt: der Absenden-Knopf ist nicht erreichbar. Im Zweifel großzügig.'
+      - name: hoeheSchmal
+        label: Höhe auf dem Telefon
+        widget: number
+        required: false
+        value_type: int
+        min: 800
+        max: 12000
+        hint: Auf schmalen Geräten brechen die Felder um, das Formular wird länger. Ohne Angabe zehn Prozent mehr als oben.'
 
     - name: anruf
       label: Anruf-Kasten (farbig)

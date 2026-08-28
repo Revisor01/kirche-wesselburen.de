@@ -162,7 +162,7 @@
   {{- /* Entfällt, wenn ein Baustein "helfen" schon sagt, wie man mitmacht —
          sonst stünde dieselbe Person zweimal auf der Seite. */ -}}
   {{ $hatHelfen := false }}
-  {{ range .Params.bausteine }}{{ if eq .typ "helfen" }}{{ $hatHelfen = true }}{{ end }}{{ end }}
+  {{ range .Params.bausteine }}{{ if in (slice "helfen" "personen" "anruf" "formular") .typ }}{{ $hatHelfen = true }}{{ end }}{{ end }}
   {{ if and (not $hatHelfen) (or .Params.kontaktName .Params.anmeldung) }}
     <section class="projekt-mitmachen">
       <div class="container-x">
