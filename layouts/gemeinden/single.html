@@ -119,12 +119,19 @@
             <h2 class="m-story-headline">{{ . | markdownify }}</h2>
           {{ end }}
           <div class="m-story-text seite-body">{{ .Content }}</div>
-          {{ with .Params.zitat }}<blockquote class="m-story-pull">{{ . }}</blockquote>{{ end }}
+          {{- /* Ein Zitat ohne Urheber ist eine Behauptung. Steht eine
+                 Quelle dabei, wird sie mitgenannt. */ -}}
+          {{ with .Params.zitat }}
+            <blockquote class="m-story-pull">
+              {{ . }}
+              {{ with $.Params.zitatQuelle }}<cite>{{ . }}</cite>{{ end }}
+            </blockquote>
+          {{ end }}
         </div>
 
         {{ with (.Params.storyBild | default .Params.hero) }}
           <div class="m-story-bild">
-            {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
+            {{ partial "bild.html" (dict "src" . "alt" ($.Params.storyBildAlt | default $.Params.heroAlt | default "")
                  "variante" "inhalt"
                  "credit" ($.Params.storyBildCredit | default $.Params.heroCredit | default "")
                  "seite" $.File.Path) }}
