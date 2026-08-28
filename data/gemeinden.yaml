@@ -16,6 +16,12 @@
   hero: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
   heroCredit: Christine Raczka
   claim: Barockkirche mit dem Zwiebelturm, mitten im Ort — und die Klapmeyer-Orgel von 1737.
+  adresse: Kirchhof 1, 25764 Wesselburen
+  oeffnung: Tagsüber geöffnet
+  anreise: |
+    Marktplatz Wesselburen. Parken am Hebbel-Museum,
+    von dort zwei Minuten zu Fuß.
+  karte: https://www.openstreetmap.org/?mlat=54.2167&mlon=8.9333#map=17/54.2167/8.9333
 
 - slug: neuen
   name: Neuenkirchen
@@ -28,6 +34,11 @@
   hero: /images/neuenkirchen/st-jacobi.webp
   heroCredit: ""
   claim: Backsteinkirche über der Marsch — klein, alt und offen für alle, die kommen.
+  adresse: Kirchweg 1, 25764 Neuenkirchen
+  oeffnung: Nach Absprache
+  anreise: |
+    Die Kirche steht auf der Warft. Parken direkt am Kirchweg.
+  karte: https://www.openstreetmap.org/?mlat=54.2500&mlon=8.9833#map=17/54.2500/8.9833
 
 - slug: buesum
   name: Büsum

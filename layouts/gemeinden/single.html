@@ -1,0 +1,254 @@
+{{- /*
+  Eine Gemeindeseite — St. Bartholomäus in Wesselburen, St. Jacobi in
+  Neuenkirchen.
+
+  Die Seite folgt derselben Ordnung wie die Signature-Projekte: erst der
+  farbige Kopf, dann die Angaben auf einen Blick, dann die Abschnitte. Was
+  eine Gemeindeseite darüber hinaus zeigt, entsteht von selbst aus dem, was
+  ohnehin gepflegt ist:
+
+    · Markenzeichen   aus content/besonderes/, gefiltert nach "gemeinde"
+    · Menschen        aus data/personen.yaml, gefiltert nach "gemeinden"
+    · Termine         aus ChurchDesk, gefiltert über die churchdeskId
+    · Anschrift       aus data/gemeinden.yaml
+
+  Ruht eine Gemeinde (aktiv: false), gibt partials/gemeinde.html nichts
+  zurück — die Seite fiele farblos aus. Deshalb wird hier auf den ganzen
+  Datensatz zurückgegriffen, die Sichtbarkeit regelt die Navigation.
+*/ -}}
+{{ define "main" }}
+{{ partial "pruefe-gemeinden.html" . }}
+
+{{- /* Der Datensatz der Gemeinde, unabhängig davon, ob sie aktiv ist —
+       sonst stünde eine ruhende Gemeinde ohne Farbe und ohne Anschrift da,
+       falls jemand ihre Adresse direkt aufruft. */ -}}
+{{ $g := "" }}
+{{ range hugo.Data.gemeinden }}{{ if eq .slug $.Params.gemeinde }}{{ $g = . }}{{ end }}{{ end }}
+{{ $farbe := cond (ne $g "") (printf "%v" $g.farbe) "var(--c-kirchspiel)" }}
+
+<article class="projekt gemeinde-seite"
+         data-farbwelt="{{ with $g }}{{ .slug }}{{ end }}"
+         style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}">
+
+  {{- /* KOPF — die Farbe der Gemeinde großflächig, der Name sehr groß,
+         darunter der Claim. Wer ein wirklich gutes Motiv hat, setzt
+         "kopf: bild"; dann trägt das Bild den Kopf. */ -}}
+  {{ if eq .Params.kopf "bild" }}
+    <header class="projekt-hero">
+      {{ with .Params.hero }}
+        <div class="projekt-hero__bild">
+          {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
+               "variante" "hero" "credit" ($.Params.heroCredit | default "")
+               "ohneNachweis" true) }}
+        </div>
+      {{ end }}
+      <div class="projekt-hero__text container-x">
+        <p class="projekt-kicker">
+          Unsere Gemeinden
+          {{ with $g }}<span class="projekt-ort">{{ .kirche }}</span>{{ end }}
+        </p>
+        <h1>{{ .Title }}</h1>
+        {{ with (.Params.motto | default (and $g $g.claim)) }}<p class="projekt-motto">{{ . }}</p>{{ end }}
+        {{ with .Params.intro }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
+      </div>
+    </header>
+  {{ else }}
+    <section class="m-hero">
+      <div class="container-x m-hero-grid">
+        <div>
+          <div class="m-overline">{{ .Params.kicker | default "Unsere Gemeinden" }}</div>
+          <h1 class="m-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
+
+          {{- /* Der Claim steht im Datensatz der Gemeinde — dieselbe Zeile
+                 trägt die Kachel auf der Startseite. Einmal gepflegt. */ -}}
+          {{ with (.Params.motto | default (and $g $g.claim)) }}
+            <p class="m-claim">{{ . }}</p>
+          {{ end }}
+
+          {{ with .Params.intro }}<p class="m-sub">{{ . | markdownify }}</p>{{ end }}
+
+          <div class="m-actions">
+            <a class="btn btn-solid" href="#termine">Nächste Termine
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a class="btn" href="#kontakt-gemeinde">Kommen Sie vorbei</a>
+          </div>
+        </div>
+
+        {{ with $g }}
+          <div class="m-hero-side">
+            <div class="m-hero-preis">{{ .kirche }}</div>
+            {{ with .adresse }}<div class="m-hero-traeger">{{ . }}</div>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{- /* ANGABEN AUF EINEN BLICK — direkt unter dem Kopf. Eine eigene
+         Datenleiste im Baustein hat Vorrang; ohne sie entsteht die Zeile
+         aus Kirche, Anschrift, Öffnung und Ansprechperson. */ -}}
+  {{ $hatLeiste := false }}
+  {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
+  {{ if and (not $hatLeiste) $g }}
+    <section class="m-info-strip">
+      <div class="container-x m-info-grid">
+        {{- /* Der Wert steht in <b>: so erwartet es das übernommene CSS. */ -}}
+        <div class="m-info-item">Kirche<br><b>{{ $g.kirche }}</b></div>
+        {{ with $g.adresse }}<div class="m-info-item">Wo<br><b>{{ . }}</b></div>{{ end }}
+        {{ with $g.oeffnung }}<div class="m-info-item">Geöffnet<br><b>{{ . }}</b></div>{{ end }}
+        {{ with .Params.kontaktName }}
+          <div class="m-info-item">{{ $.Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ . }}</b></div>
+        {{ else }}
+          {{ with hugo.Data.kontakt.telefonAnzeige }}
+            <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{- /* DIE KIRCHE — was diesen Ort ausmacht. Der Fließtext der Seite steht
+         zweispaltig neben dem Bild, wie im bisherigen Auftritt: links die
+         Geschichte, rechts das Motiv mit Bildunterschrift. */ -}}
+  {{ if .Content }}
+    <section id="kirche" class="m-story gemeinde-story">
+      <div class="container-x m-story-grid">
+        <div>
+          <div class="section-label">{{ with $g }}{{ .kirche }}{{ else }}Die Kirche{{ end }}</div>
+          {{ with .Params.storyTitel }}
+            <h2 class="m-story-headline">{{ . | markdownify }}</h2>
+          {{ end }}
+          <div class="m-story-text seite-body">{{ .Content }}</div>
+          {{ with .Params.zitat }}<blockquote class="m-story-pull">{{ . }}</blockquote>{{ end }}
+        </div>
+
+        {{ with (.Params.storyBild | default .Params.hero) }}
+          <div class="m-story-bild">
+            {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
+                 "variante" "inhalt"
+                 "credit" ($.Params.storyBildCredit | default $.Params.heroCredit | default "")
+                 "seite" $.File.Path) }}
+          </div>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  {{- /* Die Bausteine der Seite — Bilder, Karten, Formulare. */ -}}
+  {{ range .Params.bausteine }}
+    {{ partial "baustein.html" (dict "b" . "seite" $) }}
+  {{ end }}
+
+  {{- /* MARKENZEICHEN — was es an diesem Ort gibt. Entsteht aus den Seiten
+         unter content/besonderes/, die dieser Gemeinde zugeordnet sind;
+         eine eigene Pflegestelle gibt es dafür nicht. */ -}}
+  {{ $meine := where (where site.RegularPages "Type" "projekt") "Params.gemeinde" .Params.gemeinde }}
+  {{ with $meine.ByWeight }}
+    <section class="usps gemeinde-usps" id="besonderes">
+      <div class="container-x">
+        <div class="usps-head">
+          <div class="section-label">Markenzeichen{{ with $g }} in {{ .name }}{{ end }}</div>
+          <h2 class="usps-title">Was es bei <em>uns</em> gibt.</h2>
+        </div>
+        <div class="usps-grid">
+          {{ range . }}{{ partial "projekt-kachel.html" . }}{{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{- /* TERMINE dieser Gemeinde, live aus ChurchDesk. */ -}}
+  {{ with .Params.gemeinde }}
+    <section class="week seite-termine" id="termine">
+      <div class="container-x">
+        <div class="section-label">Was ansteht</div>
+        <h2 class="week-title">Diese <em>Tage</em>{{ with $g }} bei {{ $g.kirche }}{{ end }}.</h2>
+        <div class="event-grid" data-termine
+             data-gemeinde="{{ . }}"
+             data-anzahl="{{ $.Params.termineAnzahl | default 6 }}">
+          <p class="cd-lade">Termine werden geladen …</p>
+        </div>
+        <p class="gemeinde-termine-mehr">
+          <a class="btn" href="/termine/">Voller Kalender
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </p>
+      </div>
+    </section>
+  {{ end }}
+
+  {{- /* MENSCHEN — wer hier arbeitet. Aus data/personen.yaml, gefiltert
+         auf diese Gemeinde. Wer zu mehreren gehört, steht auf mehreren
+         Seiten; die Ortsschilder zeigen nur aktive Gemeinden. */ -}}
+  {{ $slug := .Params.gemeinde }}
+  {{ $team := slice }}
+  {{ range hugo.Data.personen }}
+    {{ if in .gemeinden $slug }}{{ $team = $team | append . }}{{ end }}
+  {{ end }}
+  {{ with $team }}
+    <section class="team gemeinde-team" id="team">
+      <div class="container-x">
+        <div class="section-label">Mitarbeitende</div>
+        <h2 class="week-title">Wer hier <em>arbeitet</em>.</h2>
+
+        <div class="team-grid">
+          {{ range $person := . }}
+            <article class="member-card" style="--member-c: {{ $farbe }}">
+              <div class="member-img">
+                {{ with $person.bild }}
+                  {{ partial "bild.html" (dict "src" . "alt" $person.name "variante" "portrait"
+                       "credit" ($person.bildCredit | default "") "ohneNachweis" true) }}
+                {{ end }}
+              </div>
+              <div class="member-body">
+                <div class="member-role">{{ $person.rolle }}</div>
+                <div class="member-name">{{ $person.name }}</div>
+                {{ with $person.fokus }}<p class="member-focus">{{ . }}</p>{{ end }}
+                {{ with $person.telefon }}
+                  <a class="member-tel" href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>
+                {{ end }}
+                {{ with $person.email }}<a class="member-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{- /* KONTAKTLEISTE — der Abschluss jeder Gemeindeseite: Anschrift,
+         Anreise, ein Anruf. Was hier steht, kommt aus dem Datensatz der
+         Gemeinde und dem Kirchenbüro. */ -}}
+  <section class="b-contact-bar" id="kontakt-gemeinde">
+    <div class="container-x b-contact-grid">
+      <h2 class="b-contact-title">Kommen Sie<br>vorbei. <em>Oder rufen Sie an.</em></h2>
+
+      <div class="b-contact-col">
+        <strong>{{ with $g }}{{ .kirche }}{{ else }}Die Kirche{{ end }}</strong>
+        {{ with $g }}{{ with .adresse }}{{ . }}<br>{{ end }}{{ end }}
+        {{ with $g }}{{ with .oeffnung }}{{ . }}{{ end }}{{ end }}
+      </div>
+
+      <div class="b-contact-col">
+        <strong>Kirchenbüro</strong>
+        {{ with hugo.Data.kontakt }}
+          {{ .strasse }}<br>{{ .ort }}<br>
+          {{ with .oeffnungszeiten }}{{ . }}<br>{{ end }}
+          <a href="mailto:{{ .email }}">{{ .email }}</a><br>
+          <a href="tel:{{ replaceRE `[^+0-9]` "" .telefon }}">{{ .telefonAnzeige | default .telefon }}</a>
+        {{ end }}
+      </div>
+
+      {{ with $g }}
+        {{ if or .anreise .karte }}
+          <div class="b-contact-col">
+            <strong>Anreise</strong>
+            {{ with .anreise }}{{ . | markdownify }}{{ end }}
+            {{ with .karte }}<a href="{{ . }}" rel="noopener">Auf der Karte</a>{{ end }}
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+</article>
+{{ end }}
