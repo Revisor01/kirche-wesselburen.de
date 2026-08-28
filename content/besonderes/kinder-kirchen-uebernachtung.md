@@ -1,8 +1,7 @@
 ---
 title: Kinder-Kirchen-Übernachtung
 kachelTitel: "Über*nachtung.*"
-kachelBild: /images/uploads/unsplash-uebernachtung-1516627145.jpg
-kachelBildCredit: Unsplash
+kachelBild: /images/uploads/klapmeyer-orgel.jpg
 kachelCta: Zur Übernachtung
 type: projekt
 weight: 40

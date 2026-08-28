@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Das Mohltied-Magazin lässt sich auf der Seite durchblättern — 36 Seiten, ohne die Seite zu verlassen.
+- Seiten entstehen aus Bausteinen, die in der Redaktionsoberfläche gewählt und sortiert werden: Karten, Text, Bild, Termine, Formular, häufige Fragen, Ansprechpersonen, Anruf-Kasten, Datenleiste, Erzählung und die Wege zu helfen.
 - Alle fünfzehn Markenzeichen des Kirchspiels sind angelegt — dazu die Kinderkonzerte und das Schleswig-Holstein Musik Festival. Was zu einer ruhenden Gemeinde gehört, bleibt liegen und kommt mit ihr zurück.
 - Die erste Terminkarte auf der Startseite steht doppelt so breit da, wie im bisherigen Auftritt.
 - Auf der Startseite stehen die besonderen Termine; die wöchentlichen Proben und Gruppenstunden erscheinen im vollen Kalender.
@@ -39,6 +41,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Abstände zwischen den Abschnitten fielen auf null, wodurch Termine und Aktuelles aneinanderklebten.
 - Porträts auf den Personenkarten wurden in die Breite gezogen; sie stehen jetzt im Hochformat und werden sauber beschnitten.
 - Die Markenzeichen-Kacheln erschienen doppelt, eine davon leer.
+- Abschnitte mit Terminen blieben als leerer Kasten stehen, wenn gerade nichts anstand.
+- Auf farbigen Flächen war die Schrift teils zu blass zum Lesen.
 - Seiten ruhender Gemeinden standen in der Sitemap und wären von Suchmaschinen aufgenommen worden.
 - Die Seiten zu Taufe, Trauung, Abschied, Konfirmation, Seelsorge und Ritualen enthielten nur einen Satz; jetzt stehen dort Ablauf, Orte und die häufigsten Fragen.
 - Auf Terminkarten war gelegentlich die redaktionelle Zeile „KAT: …" zu lesen.

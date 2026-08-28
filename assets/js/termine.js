@@ -175,6 +175,12 @@
 
     behaelter.innerHTML = '';
     if (!liste.length) {
+      /* Ein Abschnitt, der nur sagt, dass nichts da ist, hilft niemandem.
+         Trägt der Behälter data-verbergen-wenn-leer, verschwindet er samt
+         Überschrift — etwa bei einem Projekt, das nur im Januar läuft. */
+      var huelle = behaelter.closest('[data-verbergen-wenn-leer]')
+                || (behaelter.dataset.verbergenWennLeer !== undefined ? behaelter : null);
+      if (huelle) { huelle.hidden = true; return; }
       behaelter.innerHTML = '<p class="cd-leer">Zurzeit sind keine Termine eingetragen.</p>';
       return;
     }
