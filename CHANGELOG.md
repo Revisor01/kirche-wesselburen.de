@@ -35,6 +35,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Das Foto von St. Jacobi trägt jetzt seinen Bildnachweis: Christine Raczka.
 - Das Baujahr der Klapmeyer-Orgel stand auf den Gemeindeseiten falsch: sie stammt von 1741, nicht 1737.
 - Die Orgel hat zwei Manuale und Pedal, nicht drei Manuale. Die Angabe „45 Register" war ebenfalls falsch und steht nicht mehr da.
 - Die Angabe, Friedrich Hebbel sei hier getauft worden, ist entfernt — sie ließ sich in keiner Quelle der Gemeinde belegen.
