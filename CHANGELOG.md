@@ -35,6 +35,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Die Fußzeile setzt sich jetzt sichtbar vom Rest der Seite ab. Zuvor lief sie mit der Gemeindeübersicht darüber zu einer einzigen dunklen Fläche zusammen.
 - Termine ohne eigenes Foto zeigen jetzt ein Bild statt einer leeren Farbfläche mit zwei Buchstaben: das Motiv des passenden Angebots, sonst die Kirche der Gemeinde. Der Bildnachweis steht dabei.
 - Anrisse unter Terminen brechen nicht mehr mitten im Wort ab; zu kurze Fragmente bleiben ganz weg.
 - Die Redaktionsoberfläche ließ sich nicht mehr öffnen: Ein Komma in der Beschriftung der Bildanordnung („Collage — ungleich große Felder, versetzt") zerlegte die Einstellungen, woraufhin die Oberfläche sie vollständig verwarf.

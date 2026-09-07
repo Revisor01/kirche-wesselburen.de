@@ -9,6 +9,26 @@
    Die Spalten entstehen aus den aktiven Gemeinden — eine
    ruhende Gemeinde verschwindet mitsamt ihrer Spalte.
    ============================================================ */
+/* Die Fußzeile muss sich vom Vorhergehenden absetzen.
+
+   Die Gemeindesektion darüber trägt dasselbe Dunkel (--fg, #14191C) wie
+   die Fußzeile. Beide liefen dadurch zu einer einzigen schwarzen Fläche
+   zusammen: Die Überschrift "Zwei Orte. Ein Glaube." schwebte ohne
+   erkennbaren Anfang im Nichts, und wo die Seite endete, war nicht zu
+   sehen.
+
+   Drei Mittel, zusammen gedacht:
+   1. ein Ton tiefer als --fg, damit die Kante auch ohne Linie sichtbar
+      ist — auf hellen wie auf dunklen Bildschirmen,
+   2. eine feine Lichtkante obendrauf, die den Schnitt benennt,
+   3. mehr Luft über der Überschrift, damit sie als Anfang liest und
+      nicht als Fortsetzung. */
+.site-footer {
+  background: #0E1214;
+  box-shadow: inset 0 1px 0 rgba(252,250,245,.10);
+  padding-top: 6.5rem;
+}
+
 .site-footer a {
   color: var(--surface);
 }
