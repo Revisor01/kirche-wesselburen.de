@@ -35,6 +35,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Die Gemeindeseiten lassen sich jetzt vollständig über die Redaktionsoberfläche pflegen: Überschrift, Text, Zitat und Bild des Kirchen-Abschnitts sowie die Bausteine der Seite waren dort bisher nicht eingerichtet und nur im Quelltext änderbar.
 - Das Foto von St. Jacobi trägt jetzt seinen Bildnachweis: Christine Raczka.
 - Das Baujahr der Klapmeyer-Orgel stand auf den Gemeindeseiten falsch: sie stammt von 1741, nicht 1737.
 - Die Orgel hat zwei Manuale und Pedal, nicht drei Manuale. Die Angabe „45 Register" war ebenfalls falsch und steht nicht mehr da.
@@ -43,6 +44,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Die Probeausgabe der Website bittet Suchmaschinen, sie nicht aufzunehmen — damit sie der späteren Adresse keine Konkurrenz macht.
 - Die Wohnzimmerkirche steht jetzt vollständig da: St. Jacobi wird selbst zum Wohnzimmer — mit Sofas, Live-Musik und dem Fragomaten —, und die Gemeinde kommt auch zu den Leuten nach Hause.
 - Die Gemeindeseiten erzählen jetzt die Geschichte ihrer Kirche: wie der Zwiebelturm nach Wesselburen kam, was es mit der Klapmeyer-Orgel auf sich hat und warum der Turm saniert wird.
 - Die Collage legt die Bilder jetzt übereinander statt nebeneinander: sie greifen an den Kanten ineinander, stehen leicht schief und lösen sich heraus, wenn man mit der Maus darübergeht.

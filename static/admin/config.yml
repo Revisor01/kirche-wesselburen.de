@@ -6,13 +6,13 @@
 
 backend:
   name: github
-  repo: Revisor01/kirche-wesselburen
+  repo: Revisor01/kirche-wesselburen.de
   branch: main
   base_url: https://cms-auth.godsapp.de
 locale: de
 media_folder: assets/images/uploads
 public_folder: /images/uploads
-site_url: https://kirche-wesselburen.de
+site_url: https://wesselburen.godsapp.de
 slug:
   encoding: ascii
   clean_accents: true
@@ -655,9 +655,42 @@ collections:
     widget: string
     required: false
     hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: storyTitel
+    label: 'Die Kirche: Überschrift'
+    widget: string
+    required: false
+    hint: 'Steht über dem Text der Seite. Kursiver Teil mit Sternchen: Eine Kirche und ihre *Orgel*.'
   - name: body
-    label: Text
+    label: 'Die Kirche: Text'
     widget: markdown
+    hint: Die Geschichte des Ortes. Steht zweispaltig neben dem Bild.
+  - name: zitat
+    label: 'Die Kirche: Zitat'
+    widget: text
+    required: false
+    hint: Ein hervorgehobener Satz neben dem Text. Ohne Quelle bleibt es eine Behauptung — die Quelle gehört ins nächste Feld.
+  - name: zitatQuelle
+    label: 'Die Kirche: Wer hat das gesagt?'
+    widget: string
+    required: false
+    hint: Name und Funktion. Erscheint klein unter dem Zitat.
+  - name: storyBild
+    label: 'Die Kirche: Bild'
+    widget: image
+    required: false
+    hint: Steht rechts neben dem Text. Leer = das Kopfbild wird genommen.
+  - name: storyBildCredit
+    label: 'Die Kirche: Bildnachweis'
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Pflicht, sobald hier ein eigenes Bild steht.
+  - name: storyBildAlt
+    label: 'Die Kirche: Bildbeschreibung (für Screenreader)'
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+
+  - *bausteine
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
