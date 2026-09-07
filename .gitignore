@@ -27,7 +27,14 @@ wesselburen-api.txt
 package.json
 package-lock.json
 /.playwright-mcp/
-*.png
+# Bildschirmfotos aus der Arbeit am Projekt landen im
+# Repo-Wurzelverzeichnis und gehören nicht hinein. Bilder unter assets/
+# und static/ sind dagegen Inhalt.
+#
+# Vorher stand hier "*.png" für alles. Folge: Die Logos der Gemeinden
+# wären nach dem Deploy gefehlt, und /apple-touch-icon.png lieferte auf
+# der Testausgabe seit jeher 404 — obwohl der Seitenkopf es verlinkt.
+/*.png
 
 # Lokales
 /_local/
