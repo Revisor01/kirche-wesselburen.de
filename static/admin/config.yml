@@ -501,9 +501,12 @@ collections:
         widget: select
         default: raster
         options:
-        - {label: Raster — gleich große Felder in Reihen, value: raster}
-        - {label: Collage — ungleich große Felder, versetzt, value: collage}
-        - {label: Karussell — nebeneinander zum Wischen, value: karussell}
+        - label: Raster — gleich große Felder in Reihen
+          value: raster
+        - label: Collage — ungleich große Felder, versetzt
+          value: collage
+        - label: Karussell — nebeneinander zum Wischen
+          value: karussell
       - name: spalten
         label: Spalten in der Collage
         widget: number
