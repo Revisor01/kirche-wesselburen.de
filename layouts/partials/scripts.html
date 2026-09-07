@@ -4,6 +4,53 @@
   window.CD_ORG = {{ site.Params.churchdeskOrgId }};
   window.CD_TOKEN = "{{ getenv "CHURCHDESK_PARTNER_TOKEN_WEST" | default site.Params.churchdeskToken }}";
   window.CD_GEMEINDEN = {{ where hugo.Data.gemeinden "aktiv" true | jsonify | safeJS }};
+
+  {{- /* Bilder für Termine ohne eigenes Foto.
+
+         Nur 15 % der Termine tragen in ChurchDesk ein Bild. Der Rest stand
+         als farbige Fläche mit den Anfangsbuchstaben des Titels da — eine
+         Kachel, die nichts zeigt. Statt dessen wird der Reihe nach gesucht:
+         das Bild des Termins, dann das Motiv des passenden Angebots
+         (Mohltied, Wohnzimmerkirche …), zuletzt die Kirche der Gemeinde.
+
+         Die Namen kommen aus den Angeboten selbst, damit ein neues Angebot
+         sein Motiv mitbringt, ohne dass hier etwas nachzutragen wäre. */ -}}
+  {{- /* Die Bilder laufen durch dieselbe Pipeline wie alle anderen
+         (assets/, verkleinert, WebP mit JPEG-Rückfall). Der rohe Pfad aus
+         dem Inhalt zeigt ins Leere — deshalb stehen hier die fertigen
+         Adressen. */ -}}
+  {{- $motive := slice -}}
+  {{- range where site.RegularPages "Type" "projekt" -}}
+    {{- $seite := . -}}
+    {{- with $seite.Params.kachelBild -}}
+      {{- $res := resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) -}}
+      {{- with $res -}}
+        {{- $klein := .Fill "600x600 webp q80 Lanczos Center" -}}
+        {{- $motive = $motive | append (dict
+              "name" $seite.Title
+              "stichworte" (slice $seite.Title | append ($seite.Params.stichworte | default slice))
+              "bild" $klein.RelPermalink
+              "credit" ($seite.Params.kachelBildCredit | default "")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  window.CD_MOTIVE = {{ $motive | jsonify | safeJS }};
+
+  {{- /* Die Kirche der Gemeinde als letzter Rückfall. */ -}}
+  {{- $kirchen := dict -}}
+  {{- range where hugo.Data.gemeinden "aktiv" true -}}
+    {{- $g := . -}}
+    {{- with $g.hero -}}
+      {{- $res := resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) -}}
+      {{- with $res -}}
+        {{- $klein := .Fill "600x600 webp q80 Lanczos Center" -}}
+        {{- $kirchen = merge $kirchen (dict $g.slug (dict
+              "bild" $klein.RelPermalink
+              "credit" ($g.heroCredit | default ""))) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  window.CD_KIRCHEN = {{ $kirchen | jsonify | safeJS }};
 </script>
 
 {{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/beitraege.js") (resources.Get "js/haupt.js") (resources.Get "js/bilder.js") }}
