@@ -9,7 +9,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Hinzugefügt
 - Geschichten: Was Kirche bewirkt, erzählt an einzelnen Menschen und einzelnen Tagen — Hochzeiten, Abschiede, Gottesdienste, die jemand nicht vergisst. Mit eigener Übersicht, einem Platz weit oben auf der Startseite und einem Feld für den Text, mit dem sich die Geschichte bei Instagram und Facebook teilen lässt.
-- Sechs Geschichten sind als Entwurf angelegt: Aufbau und Tonfall stehen, die Begebenheiten trägt die Redaktion ein. Entwürfe erscheinen nicht auf der Website.
+- Sechs Geschichten sind angelegt: Aufbau und Tonfall stehen, die Begebenheiten trägt die Redaktion ein. Bis dahin stehen an ihrer Stelle Platzhalter in eckigen Klammern — sichtbar für alle Besucher.
 - Eine Musikseite mit allen Konzerten: Was in den nächsten Monaten erklingt, steht als Reihe zum Durchblättern, filterbar nach Ort. Dazu die Klapmeyer-Orgel, die Chöre und die Ansprechperson.
 - Die Gemeindeseiten zeigen jetzt den ganzen Ort: die Kirche mit ihrer Geschichte, die Markenzeichen der Gemeinde, die nächsten Termine, die Menschen vor Ort und zum Schluss Anschrift, Öffnungszeiten und Anreise.
 - Bilder lassen sich als Collage, Karussell oder Raster anordnen — wählbar je Abschnitt.

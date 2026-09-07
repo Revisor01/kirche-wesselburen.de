@@ -1,7 +1,7 @@
 ---
 title: "Als die Kirche *plötzlich voll war.*"
 date: 2026-09-01
-draft: true
+draft: false
 anlass: Ein Gottesdienst
 gemeinde: neuen
 vorspann: |

@@ -1,7 +1,7 @@
 ---
 title: "Was am Grab *gesagt wurde.*"
 date: 2026-09-04
-draft: true
+draft: false
 anlass: Ein Abschied
 gemeinde: wessel
 vorspann: |
