@@ -64,7 +64,7 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
 
 .pill.active::before { background: var(--surface); }
 
-.pill[data-gem="all"]      { --pill-c: var(--fg); }
+.pill[data-gem="all"]      { --pill-c: #3E4A52; }
 
 /* ============================ */
 /* Pills (Filter überall)       */
@@ -94,12 +94,24 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
 
 .pill.active::before { background: var(--surface); }
 
-.pill[data-gem="all"]      { --pill-c: var(--fg); }
+/* "Alle Gemeinden" trug --fg (#14191C) — dasselbe Schwarz wie die
+   Gemeindesektion und die Fußzeile. Scrollte die klebende Leiste über
+   eine dunkle Fläche, verschwand die Grenze zwischen Knopf und
+   Hintergrund. Ein wärmeres Anthrazit setzt sich von beidem ab und
+   bleibt trotzdem ruhig genug, um die Gemeindefarben daneben nicht zu
+   überstrahlen. */
+.pill[data-gem="all"]      { --pill-c: #3E4A52; }
 
-.pill[data-cat="all"]      { --pill-c: var(--fg); }
+.pill[data-cat="all"]      { --pill-c: #3E4A52; }
+.pill[data-art=""]         { --pill-c: #3E4A52; }
+.pill[data-pred=""]        { --pill-c: #3E4A52; }
+.pill[data-gesch=""]       { --pill-c: #3E4A52; }
 
 @media (max-width: 600px) {
-  .switcher-inner { flex-direction: column; gap: .8rem; align-items: flex-start !important; padding: .8rem 0; }
+  /* Der Seitenabstand kommt sonst von .container-x; die Leiste stand
+     ohne ihn, weshalb "Was zeigen wir?" am linken Rand abgeschnitten
+     war. */
+  .switcher-inner { flex-direction: column; gap: .8rem; align-items: flex-start !important; padding: .8rem 1.4rem; }
   .switcher-label { font-size: .62rem; }
   .switcher-pills { gap: .3rem !important; }
   .pill { padding: .42rem .75rem; font-size: .62rem; }

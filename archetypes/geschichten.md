@@ -23,6 +23,11 @@ aufgeschriebenVon: ""
 # Der Text muss dazu passen — das kann keine Vorlage prüfen.
 namensform: vorname
 
+# Wo die Geschichte sonst noch steht — Adresse des konkreten Beitrags,
+# nicht des Profils. Erscheint als Verweis unter der Geschichte.
+instagram: ""
+facebook: ""
+
 # Für Instagram und Facebook. Wird von Hand gepostet.
 socialText: ""
 socialBild: ""

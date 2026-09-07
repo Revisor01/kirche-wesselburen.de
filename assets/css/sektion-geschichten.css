@@ -261,3 +261,60 @@
   letter-spacing: .1em;
   color: var(--c-urlauber);
 }
+
+/* ---- Aktuelles aus dem Kirchspiel (Startseite) --------------- */
+
+/* Der Abschnitt sitzt im Rhythmus der Terminsektion darüber und
+   übernimmt deren Kopf (.week-head). Nur das Raster ist enger:
+   drei Geschichten statt sechs Termine. */
+.gesch-raster--start {
+  padding-bottom: 0;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.week-intro {
+  max-width: 34rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---- Wo die Geschichte sonst noch steht ---------------------- */
+
+.gesch-kanaele {
+  max-width: 40rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 1.4rem;
+}
+
+.gesch-kanaele-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+
+.gesch-kanaele-liste { display: flex; gap: 1.2rem; }
+
+.gesch-kanal {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: .85rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .1em;
+  transition: color .25s, border-color .25s;
+}
+
+.gesch-kanal:hover {
+  color: var(--c-seite, var(--c-urlauber));
+  border-bottom-color: currentColor;
+}
+
+.gesch-kanal svg { width: 15px; height: 15px; }

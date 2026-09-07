@@ -9,6 +9,9 @@ vorspann: |
   hätte niemand so bestellt — und keiner der Gäste hat es vergessen.
 aufgeschriebenVon: ""
 namensform: vorname
+# Adresse des konkreten Beitrags eintragen, sobald er gepostet ist.
+instagram: ""
+facebook: ""
 socialText: |
   [Ein Satz, der neugierig macht — der erste Satz der Geschichte tut es oft.]
 

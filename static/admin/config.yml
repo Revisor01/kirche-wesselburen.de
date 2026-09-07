@@ -756,6 +756,16 @@ collections:
       value: klarname
     - label: Anonym (keine Namen)
       value: anonym
+  - name: instagram
+    label: Link zum Instagram-Beitrag
+    widget: string
+    required: false
+    hint: Die Adresse des konkreten Beitrags, nicht des Profils. Erscheint unter der Geschichte.
+  - name: facebook
+    label: Link zum Facebook-Beitrag
+    widget: string
+    required: false
+    hint: Die Adresse des konkreten Beitrags, nicht der Seite.
   - name: socialText
     label: Text für Instagram und Facebook
     widget: text

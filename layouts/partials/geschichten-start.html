@@ -1,25 +1,34 @@
 {{- /*
-  Die Geschichten auf der Startseite.
+  Aktuelles aus dem Kirchspiel — die Geschichten.
 
-  Warum weit oben: Was Kirche bewirkt, zeigt sich an einzelnen Menschen.
-  Der Abschnitt steht deshalb direkt hinter den Terminen — was ansteht,
-  zieht die Leute auf die Seite, was geschehen ist, zeigt ihnen, warum es
-  sich lohnt.
+  Ersetzt den früheren Blog-Abschnitt, der die zwanzig jüngsten Beiträge
+  aus ChurchDesk zog. Der Grund: Was Kirche bewirkt, zeigt sich an
+  einzelnen Menschen und einzelnen Tagen — eine Hochzeit, ein Abschied,
+  ein Gottesdienst, den jemand nicht vergisst. Solche Texte entstehen
+  hier, nicht nebenbei in einem Kalenderwerkzeug, und sie sollen bleiben,
+  statt nach zwanzig Einträgen aus der Schnittstelle zu fallen.
 
-  Entwürfe (draft: true) erscheinen nicht — Hugo lässt sie beim Bauen
-  weg. Solange keine veröffentlichte Geschichte existiert, verschwindet
-  der ganze Abschnitt: Eine Überschrift ohne Inhalt hilft niemandem.
+  Berichte gehören genauso hierher: Der Unterschied zwischen "Bericht"
+  und "Geschichte" ist der Anlass, nicht die Form.
+
+  Der Abschnitt steht direkt hinter den Terminen — was ansteht, zieht die
+  Leute auf die Seite, was geschehen ist, zeigt ihnen, warum es sich
+  lohnt.
+
+  Entwürfe erscheinen nicht. Solange keine Geschichte veröffentlicht ist,
+  verschwindet der ganze Abschnitt: Eine Überschrift ohne Inhalt hilft
+  niemandem.
 */ -}}
 {{- $alle := where site.RegularPages "Type" "geschichte" -}}
 {{- with first 3 $alle.ByDate.Reverse }}
-<section class="jk-section gesch-start" id="geschichten">
+<section class="week gesch-start" id="aktuelles">
   <div class="container-x">
-    <div class="jk-head">
+    <div class="week-head">
       <div>
-        <div class="section-label">Aus dem Kirchspiel</div>
-        <h2 class="jk-title">Was hier <em>geschieht.</em></h2>
+        <div class="section-label">Aktuelles</div>
+        <h2 class="week-title">Aus dem <em>Kirchspiel</em></h2>
       </div>
-      <p class="jk-intro">
+      <p class="week-intro">
         Kirche zeigt sich in Begegnungen, nicht in Zahlen. Hier stehen die
         Geschichten dahinter.
       </p>
@@ -32,7 +41,12 @@
     </div>
 
     {{- if gt (len $alle) 3 }}
-      <a href="{{ "/geschichten" | relURL }}" class="btn">Alle Geschichten</a>
+      <div class="week-foot">
+        <a href="{{ "/geschichten" | relURL }}" class="btn">
+          Alle Geschichten
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
     {{- end }}
   </div>
 </section>
