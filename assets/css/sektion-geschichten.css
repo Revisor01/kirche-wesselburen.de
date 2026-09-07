@@ -1,0 +1,200 @@
+/* ============================================================
+   GESCHICHTEN
+
+   Was Kirche bewirkt, zeigt sich an einzelnen Menschen und
+   einzelnen Tagen. Diese Seiten sind deshalb bewusst ruhiger
+   gebaut als der Rest: ein Bild, eine Überschrift, Text.
+   Nichts, was vom Lesen ablenkt.
+
+   Die Farbe der Gemeinde steht als schmale Kante an der
+   Kachel — genug, um die Zuordnung zu zeigen, zu wenig, um
+   mit dem Bild zu konkurrieren.
+   ============================================================ */
+
+/* ---- Kopf einer Geschichte ---------------------------------- */
+
+.gesch-kopf { position: relative; }
+
+.gesch-kopf--bild .gesch-kopf-bild {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 70svh;
+  overflow: hidden;
+  background: var(--fg);
+}
+
+.gesch-kopf--bild .gesch-kopf-bild img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+.gesch-kopf-text {
+  /* Die Kopfleiste liegt fest über der Seite. Ohne Bild darüber muss der
+     Text ihr ausweichen — dasselbe Maß wie bei den übrigen Unterseiten
+     (sektion-unterseite.css), damit alle gleich anfangen. */
+  padding-top: clamp(7rem, 12vw, 10rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 46rem;
+}
+
+/* Mit Bild darüber trägt das Bild den Abstand — dann reicht wenig. */
+.gesch-kopf--bild .gesch-kopf-text {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.gesch-titel {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: -.03em;
+  line-height: 1.02;
+  margin: .6rem 0 0;
+}
+
+.gesch-titel em { font-style: italic; color: var(--c-seite, var(--c-urlauber)); }
+
+/* Der Vorspann trägt den Sog: Er sagt, worum es geht, ohne die
+   Pointe zu verraten. Deshalb größer als der Fließtext. */
+.gesch-vorspann {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 1.2rem 0 0;
+}
+
+/* ---- Der Text ----------------------------------------------- */
+
+/* Eine Zeilenlänge, die sich lesen lässt: etwa 65 Zeichen. Der
+   Rest der Seite ist breiter, hier zählt nur das Lesen. */
+.gesch-text {
+  max-width: 40rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.gesch-text p + p { margin-top: 1.1em; }
+
+/* Ein hervorgehobener Satz mitten im Text — der Moment, um den
+   sich die Geschichte dreht. */
+.gesch-text blockquote {
+  margin: 2rem 0;
+  padding-left: 1.4rem;
+  border-left: 3px solid var(--c-seite, var(--c-urlauber));
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.gesch-autor {
+  max-width: 40rem;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+
+/* ---- Kacheln ------------------------------------------------ */
+
+.gesch-raster {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+@media (min-width: 640px) {
+  .gesch-raster { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .gesch-raster { grid-template-columns: repeat(3, 1fr); }
+}
+
+.gesch-karte {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  /* Die Gemeindefarbe als Kante oben — schmal, damit sie zeigt und
+     nicht schreit. */
+  border-top: 3px solid var(--c-gesch, var(--border));
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s;
+}
+
+.gesch-karte:hover {
+  transform: translateY(-4px);
+  border-color: var(--c-gesch, var(--fg));
+}
+
+.gesch-karte-bild {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.gesch-karte-bild img { width: 100%; height: 100%; object-fit: cover; }
+
+.gesch-karte-bild--leer {
+  width: 100%; height: 100%;
+  background: var(--c-gesch, var(--border));
+}
+
+.gesch-karte-text {
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  flex: 1;
+}
+
+.gesch-karte-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--c-gesch, var(--muted));
+}
+
+.gesch-karte-titel {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.gesch-karte-anriss {
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---- Weiterlesen unter einer Geschichte --------------------- */
+
+.gesch-weiter {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.gesch-weiter-liste {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .gesch-weiter-liste { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{- /*
+  Eine Geschichte.
+
+  Der Aufbau folgt dem, was eine Geschichte trägt: ein Bild, das den
+  Moment zeigt, eine Überschrift, die neugierig macht, und darunter der
+  Text. Kein Baustein-Baukasten — eine Geschichte ist ein Text, keine
+  Sammlung von Abschnitten.
+
+  Zwei Dinge stehen hier bewusst nicht:
+  - kein Datum im Kopf. Eine gute Geschichte veraltet nicht, und "vom
+    12. März" lässt sie älter wirken, als sie ist. Für die Sortierung
+    zählt das Datum trotzdem.
+  - keine Namen ohne Einwilligung. Wie jemand genannt wird, steht in
+    "namensform" — der Text selbst muss dazu passen, das kann keine
+    Vorlage prüfen.
+*/ -}}
+{{- $g := partial "gemeinde.html" .Params.gemeinde -}}
+<article class="seite geschichte"{{ with $g }} style="--c-seite: {{ .farbe }}"{{ end }}>
+
+  <header class="gesch-kopf{{ if .Params.bild }} gesch-kopf--bild{{ end }}">
+    {{- with .Params.bild }}
+      <div class="gesch-kopf-bild">
+        {{ partial "bild.html" (dict "src" . "alt" ($.Params.bildAlt | default "")
+             "variante" "hero" "credit" ($.Params.bildCredit | default "")
+             "seite" $.File.Path) }}
+      </div>
+    {{- end }}
+    <div class="container-x gesch-kopf-text">
+      <div class="section-label">
+        {{ with .Params.anlass }}{{ . }}{{ else }}Eine Geschichte{{ end }}
+        {{- with $g }} · {{ .name }}{{ end }}
+      </div>
+      <h1 class="gesch-titel">{{ .Title | markdownify }}</h1>
+      {{- with .Params.vorspann }}
+        <p class="gesch-vorspann">{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="container-x gesch-text seite-body">
+    {{ .Content }}
+  </div>
+
+  {{- /* Wer die Geschichte aufgeschrieben hat. Ohne Angabe bleibt die
+         Zeile weg — lieber keine Nennung als eine erfundene. */ -}}
+  {{- with .Params.aufgeschriebenVon }}
+    <div class="container-x gesch-autor">Aufgeschrieben von {{ . }}</div>
+  {{- end }}
+
+  {{- /* Weiterlesen: die beiden jüngsten anderen Geschichten. Wer eine
+         zu Ende liest, ist der wahrscheinlichste Leser der nächsten. */ -}}
+  {{- $andere := where (where .Site.RegularPages "Type" "geschichte") "Permalink" "!=" .Permalink -}}
+  {{- with first 2 $andere.ByDate.Reverse }}
+    <section class="gesch-weiter">
+      <div class="container-x">
+        <div class="section-label">Weiterlesen</div>
+        <div class="gesch-weiter-liste">
+          {{- range . }}
+            {{ partial "geschichte-karte.html" . }}
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  {{- end }}
+</article>
+{{ end }}

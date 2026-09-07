@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Geschichten: Was Kirche bewirkt, erzählt an einzelnen Menschen und einzelnen Tagen — Hochzeiten, Abschiede, Gottesdienste, die jemand nicht vergisst. Mit eigener Übersicht, einem Platz weit oben auf der Startseite und einem Feld für den Text, mit dem sich die Geschichte bei Instagram und Facebook teilen lässt.
+- Sechs Geschichten sind als Entwurf angelegt: Aufbau und Tonfall stehen, die Begebenheiten trägt die Redaktion ein. Entwürfe erscheinen nicht auf der Website.
 - Eine Musikseite mit allen Konzerten: Was in den nächsten Monaten erklingt, steht als Reihe zum Durchblättern, filterbar nach Ort. Dazu die Klapmeyer-Orgel, die Chöre und die Ansprechperson.
 - Die Gemeindeseiten zeigen jetzt den ganzen Ort: die Kirche mit ihrer Geschichte, die Markenzeichen der Gemeinde, die nächsten Termine, die Menschen vor Ort und zum Schluss Anschrift, Öffnungszeiten und Anreise.
 - Bilder lassen sich als Collage, Karussell oder Raster anordnen — wählbar je Abschnitt.
@@ -36,6 +38,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Überschriften mit Kursivem zeigten im Reiter des Browsers und in geteilten Links die Sternchen der Textauszeichnung.
 - Die Fußzeile setzt sich jetzt sichtbar vom Rest der Seite ab. Zuvor lief sie mit der Gemeindeübersicht darüber zu einer einzigen dunklen Fläche zusammen.
 - Termine ohne eigenes Foto zeigen jetzt ein Bild statt einer leeren Farbfläche mit zwei Buchstaben: das Motiv des passenden Angebots, sonst die Kirche der Gemeinde. Der Bildnachweis steht dabei.
 - Anrisse unter Terminen brechen nicht mehr mitten im Wort ab; zu kurze Fragmente bleiben ganz weg.

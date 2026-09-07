@@ -99,6 +99,12 @@
         </span>
       {{- end }}
 
+      {{- /* Geschichten stehen nur im Menü, wenn es welche gibt —
+             Entwürfe zählen nicht mit. */ -}}
+      {{- with where site.RegularPages "Type" "geschichte" }}
+        <a href="{{ "/geschichten" | relURL }}">Geschichten</a>
+      {{- end }}
+
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
 
       {{- if $projekteNav }}

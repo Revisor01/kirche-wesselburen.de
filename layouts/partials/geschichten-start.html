@@ -1,0 +1,38 @@
+{{- /*
+  Die Geschichten auf der Startseite.
+
+  Warum weit oben: Was Kirche bewirkt, zeigt sich an einzelnen Menschen —
+  nicht an Terminlisten. Deshalb stehen die Geschichten direkt nach den
+  Markenzeichen und vor allem Übrigen.
+
+  Entwürfe (draft: true) erscheinen nicht — Hugo lässt sie beim Bauen
+  weg. Solange keine veröffentlichte Geschichte existiert, verschwindet
+  der ganze Abschnitt: Eine Überschrift ohne Inhalt hilft niemandem.
+*/ -}}
+{{- $alle := where site.RegularPages "Type" "geschichte" -}}
+{{- with first 3 $alle.ByDate.Reverse }}
+<section class="jk-section gesch-start" id="geschichten">
+  <div class="container-x">
+    <div class="jk-head">
+      <div>
+        <div class="section-label">Aus dem Kirchspiel</div>
+        <h2 class="jk-title">Was hier <em>geschieht.</em></h2>
+      </div>
+      <p class="jk-intro">
+        Kirche zeigt sich in Begegnungen, nicht in Zahlen. Hier stehen die
+        Geschichten dahinter.
+      </p>
+    </div>
+
+    <div class="gesch-raster gesch-raster--start">
+      {{- range . }}
+        {{ partial "geschichte-karte.html" . }}
+      {{- end }}
+    </div>
+
+    {{- if gt (len $alle) 3 }}
+      <a href="{{ "/geschichten" | relURL }}" class="btn">Alle Geschichten</a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
