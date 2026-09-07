@@ -667,6 +667,36 @@
   flex: none;
 }
 
+/* ---- Kopfleiste auf schmalen Geräten ---------------------------- */
+/* Beide Gemeindenamen stehen auf "nowrap" und brauchen zusammen 452 px.
+   Auf einem Telefon (390 px) schoben sie den Burger aus dem Bild — er
+   saß bei x=508 und war auf 0 px zusammengedrückt, also unerreichbar.
+   Gemessen am 07.09.2026 auf 390×844.
+
+   Deshalb hier statt der zwei vollen Namen die kurze Wortmarke. Sie
+   steht nur in dieser Ansicht; ab 700 px erscheinen wieder beide
+   Gemeinden, wie es sich für eine Seite zweier eigenständiger
+   Kirchengemeinden gehört. */
+@media (max-width: 699px) {
+  .nav-logo__gemeinde,
+  .nav-logo__trenner { display: none; }
+
+  .nav-logo::before {
+    content: 'Kirchspiel West';
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+
+  /* Der Burger darf nie gequetscht werden — er ist die einzige
+     Navigation auf dem Telefon. */
+  .nav-burger { flex: none; }
+
+  .nav-inner { gap: 1rem; }
+}
+
 /* Die Navigationspunkte in derselben Schrift wie die Marginalien. */
 .nav-links > a,
 .nav-dropdown > a {

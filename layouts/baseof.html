@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="de">
+{{- /* "kein-js" steht fest im Markup; assets/js/navi.js entfernt die
+       Klasse beim Laden. Ist JavaScript aus, bleibt sie stehen — dann
+       zeigt das Stylesheet die Kopfleiste umgebrochen statt eines
+       Burgers, der ohne Skript nichts täte. */ -}}
+<html lang="de" class="kein-js">
 <head>
   {{ partial "head.html" . }}
 </head>
