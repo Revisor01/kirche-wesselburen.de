@@ -7,7 +7,7 @@ kachelCta: Zur Jugendreise
 type: projekt
 weight: 20
 kicker: Jugend unterwegs
-gemeinde: wessel
+gemeinde: ""
 motto: Einmal im Jahr eine Woche raus.
 rhythmus: Einmal im Jahr
 kurzbeschreibung: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
