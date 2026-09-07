@@ -178,6 +178,11 @@
 
     function anwenden(wahl, merken) {
       document.documentElement.dataset.gemeinde = wahl;
+
+      /* Beide Bedienelemente auf denselben Stand bringen: Wer das Gerät
+         dreht, soll nicht plötzlich eine andere Auswahl sehen. */
+      var liste = document.getElementById('gemeindeAuswahl');
+      if (liste && liste.value !== wahl) liste.value = wahl;
       knoepfe.forEach(function (k) { k.classList.toggle('active', k.dataset.gem === wahl); });
 
       /* Überschriften nennen die gewählte Gemeinde beim Namen. */
@@ -216,6 +221,16 @@
     knoepfe.forEach(function (k) {
       k.addEventListener('click', function () { anwenden(k.dataset.gem || 'all', true); });
     });
+
+    /* Auf schmalen Geräten steht statt der Knopfreihe eine Auswahlliste
+       (siehe partials/gemeinde-switcher.html). Beide bedienen dieselbe
+       Funktion; welche zu sehen ist, entscheidet das Stylesheet. */
+    var auswahl = document.getElementById('gemeindeAuswahl');
+    if (auswahl) {
+      auswahl.addEventListener('change', function () {
+        anwenden(auswahl.value || 'all', true);
+      });
+    }
 
     var gemerkt = null;
     try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}

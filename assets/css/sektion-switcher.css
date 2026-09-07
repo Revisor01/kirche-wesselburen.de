@@ -107,12 +107,65 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
 .pill[data-pred=""]        { --pill-c: #3E4A52; }
 .pill[data-gesch=""]       { --pill-c: #3E4A52; }
 
+/* Nur für Screenreader — die Auswahlliste braucht eine Beschriftung,
+   sichtbar steht sie schon daneben ("Was zeigen wir?"). */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Die Auswahlliste ersetzt auf schmalen Geräten die Knopfreihe. Auf
+   breiten bleibt es bei den Knöpfen — dort ist Platz genug, und sie
+   zeigen die Gemeindefarben. */
+.switcher-auswahl { display: none; }
+
+.switcher-auswahl select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: .55rem 2.2rem .55rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  /* Pfeil als Hintergrundbild, damit kein zusätzliches Element nötig
+     ist. Die Farbe steckt im SVG und folgt dem Text. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314191C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .8rem center;
+  background-size: 14px;
+}
+
+.switcher-auswahl select:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
 @media (max-width: 600px) {
-  /* Der Seitenabstand kommt sonst von .container-x; die Leiste stand
-     ohne ihn, weshalb "Was zeigen wir?" am linken Rand abgeschnitten
-     war. */
-  .switcher-inner { flex-direction: column; gap: .8rem; align-items: flex-start !important; padding: .8rem 1.4rem; }
-  .switcher-label { font-size: .62rem; }
-  .switcher-pills { gap: .3rem !important; }
+  /* Eine Zeile statt drei Knöpfen: Die Reihe brauchte 156 px, fast ein
+     Fünftel des Bildschirms. */
+  .switcher-auswahl { display: block; }
+  .switcher-pills { display: none; }
+
+  /* Beschriftung und Auswahl nebeneinander in einer Zeile — das ist der
+     eigentliche Gewinn: aus 156 px werden rund 50. Der Seitenabstand
+     steht hier, weil .container-x ihn auf dieser Breite nicht mitbringt;
+     ohne ihn klebte "Was zeigen wir?" am Rand. */
+  .switcher-inner {
+    flex-direction: row;
+    align-items: center !important;
+    gap: .8rem;
+    padding: .6rem var(--rand, 24px);
+  }
+  .switcher-label { font-size: .62rem; flex: none; }
+  .switcher-auswahl { flex: 1; min-width: 0; }
   .pill { padding: .42rem .75rem; font-size: .62rem; }
 }
