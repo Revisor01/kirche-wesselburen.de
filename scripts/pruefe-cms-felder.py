@@ -35,6 +35,36 @@ for sammlung in konfig['collections']:
         for feld in datei.get('fields', []):
             cms.add(feld['name'])
 
+# Kurzform mit Komma im Text: {label: A, B, value: c} zerfaellt in YAML an
+# jedem Komma. Aus dem Rest des Labels wird ein eigenes, leeres Feld — die
+# Redaktionsoberflaeche verwirft daraufhin die gesamte Konfiguration und
+# laesst sich nicht mehr oeffnen. Konkret passiert mit
+# "Collage — ungleich grosse Felder, versetzt".
+ERLAUBT = {'label', 'value'}
+kaputt = []
+
+def pruefe_optionen(o, pfad=''):
+    if isinstance(o, dict):
+        for eintrag in o.get('options', []) or []:
+            if isinstance(eintrag, dict):
+                for schluessel, wert in eintrag.items():
+                    if schluessel not in ERLAUBT and wert is None:
+                        kaputt.append((pfad or o.get('name', '?'), schluessel, eintrag))
+        for schluessel, wert in o.items():
+            pruefe_optionen(wert, o.get('name', pfad))
+    elif isinstance(o, list):
+        for eintrag in o:
+            pruefe_optionen(eintrag, pfad)
+
+pruefe_optionen(konfig)
+if kaputt:
+    print('Diese Auswahlfelder sind durch ein Komma im Text zerfallen:')
+    for feld, schluessel, eintrag in kaputt:
+        print(f'  - {feld}: unerwartetes Feld {schluessel!r} in {eintrag}')
+    print('\nDie Beschriftung in Blockform schreiben (label: und value: je')
+    print('eigene Zeile) statt in der Kurzform mit geschweiften Klammern.')
+    sys.exit(1)
+
 fehlend = sorted(pruefen - cms)
 if fehlend:
     print('Diese Felder werten die Layouts aus, aber im CMS fehlt ein Eingabefeld:')
