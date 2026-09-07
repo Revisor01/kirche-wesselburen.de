@@ -6,7 +6,11 @@ kachelCta: Zum Meersegen
 type: projekt
 weight: 140
 kicker: Tauffest am Meer
-gemeinde: buesum
+# Ortsangabe, keine Gemeinde: Das Tauffest liegt in der Perlebucht,
+# ist aber ein Angebot der Region — so steht es in data/orte.yaml.
+# Stünde hier "buesum", verschwände es mit der ruhenden Gemeinde,
+# obwohl es weiterläuft.
+gemeinde: ""
 motto: Die Perlebucht wird zur Taufkapelle.
 rhythmus: Einmal im Sommer
 kurzbeschreibung: Einmal im Sommer werden Kinder, Jugendliche und Erwachsene im Meer getauft.

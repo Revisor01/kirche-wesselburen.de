@@ -6,7 +6,7 @@ kachelCta: Zur Konfi-Zeit
 type: projekt
 weight: 50
 kicker: Konfirmation
-gemeinde: wessel
+gemeinde: ""
 motto: Unterricht, der sich nicht wie Unterricht anfühlt.
 rhythmus: Jedes Jahr
 kurzbeschreibung: Moderne Konzepte, ehrliche Themen, Wochenenden und Camps — und eine eigene App, die den Unterricht zum Spiel macht.

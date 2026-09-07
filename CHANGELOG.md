@@ -48,6 +48,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Das Menü „Besonderes" steht jetzt zweispaltig und nach Gemeinden sortiert — bei neun Angeboten war die einspaltige Liste eine Wand.
+- Jugendreise, Konfi-Zeit und Meersegen gehören dem ganzen Kirchspiel, nicht einer einzelnen Gemeinde. Meersegen verschwand dadurch bisher mit der ruhenden Gemeinde Büsum, obwohl es weiterläuft.
 - Die Probeausgabe der Website bittet Suchmaschinen, sie nicht aufzunehmen — damit sie der späteren Adresse keine Konkurrenz macht.
 - Die Wohnzimmerkirche steht jetzt vollständig da: St. Jacobi wird selbst zum Wohnzimmer — mit Sofas, Live-Musik und dem Fragomaten —, und die Gemeinde kommt auch zu den Leuten nach Hause.
 - Die Gemeindeseiten erzählen jetzt die Geschichte ihrer Kirche: wie der Zwiebelturm nach Wesselburen kam, was es mit der Klapmeyer-Orgel auf sich hat und warum der Turm saniert wird.

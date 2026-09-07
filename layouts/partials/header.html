@@ -78,15 +78,80 @@
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
 
       {{- if $projekteNav }}
+        {{- /* Die Markenzeichen sind das Herz des Auftritts — bei neun
+               Einträgen wird eine einspaltige Liste zur Wand. Deshalb wie
+               im bisherigen Auftritt zwei Spalten, nach Gemeinde
+               gruppiert: Man sieht auf einen Blick, was zu welchem Ort
+               gehört und was dem ganzen Kirchspiel.
+
+               Die Gruppen entstehen aus den aktiven Gemeinden. Kommt
+               Büsum zurück, erscheint seine Gruppe von selbst; was keiner
+               Gemeinde zugeordnet ist, sammelt sich unter
+               "Im ganzen Kirchspiel".
+
+               Aufgeteilt wird nicht nach Gemeindezahl, sondern nach
+               Einträgen: Die Spalten sollen ähnlich lang sein, sonst
+               steht rechts eine halbe leere Spalte. */ -}}
+        {{- $gruppen := slice -}}
+        {{- range $aktive -}}
+          {{- $g := . -}}
+          {{- $seiten := where $projekteNav "Params.gemeinde" $g.slug -}}
+          {{- with $seiten -}}
+            {{- $gruppen = $gruppen | append (dict "titel" $g.name "slug" $g.slug "seiten" .) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- /* Ohne Gemeinde heißt: dem ganzen Kirchspiel zugeordnet. Das
+               Feld kann fehlen (nil) oder leer sein ("") — beides zählt,
+               sonst fallen diese Angebote lautlos aus dem Menü. */ -}}
+        {{- $ohne := slice -}}
+        {{- range $projekteNav -}}
+          {{- if not (.Params.gemeinde | default "") }}{{ $ohne = $ohne | append . }}{{ end -}}
+        {{- end -}}
+        {{- with $ohne -}}
+          {{- $gruppen = $gruppen | append (dict "titel" "Im ganzen Kirchspiel" "slug" "kirchspiel" "seiten" .) -}}
+        {{- end -}}
+
+        {{- /* Umbruchstelle: die Gruppe, ab der die zweite Spalte beginnt.
+               Gesucht ist die Stelle, an der die linke Spalte der Hälfte
+               aller Einträge am nächsten kommt — sonst steht bei einer
+               großen und einer kleinen Gemeinde rechts fast nichts.
+               Eine Gruppe wird dabei nie zerrissen. */ -}}
+        {{- $gesamt := len $projekteNav -}}
+        {{- $umbruch := 1 -}}
+        {{- $besteAbweichung := $gesamt -}}
+        {{- $bisher := 0 -}}
+        {{- range $i, $gr := $gruppen -}}
+          {{- $bisher = add $bisher (len $gr.seiten) -}}
+          {{- /* Nach dieser Gruppe umbrechen? Dann stünden $bisher links. */ -}}
+          {{- $abweichung := math.Abs (sub (mul 2 $bisher) $gesamt) -}}
+          {{- if and (lt $abweichung $besteAbweichung) (lt (add $i 1) (len $gruppen)) -}}
+            {{- $besteAbweichung = $abweichung -}}
+            {{- $umbruch = add $i 1 -}}
+          {{- end -}}
+        {{- end -}}
+
         <span class="nav-dropdown">
           <a href="{{ "/besonderes" | relURL }}">Besonderes</a>
-          <div class="nav-dropdown-menu">
+          <div class="nav-dropdown-menu cols">
             <div class="nav-dropdown-menu-title">Was uns besonders macht</div>
-            {{- range $projekteNav.ByWeight }}
-              <a href="{{ .RelPermalink }}">
-                <span class="dd-main">{{ .Title }}</span>
-                {{ with .Params.rhythmus }}<span class="dd-sub">{{ . }}</span>{{ end }}
-              </a>
+            <a href="{{ "/besonderes" | relURL }}">
+              <span class="dd-main">Übersicht</span>
+              <span class="dd-sub">alle Markenzeichen auf einen Blick</span>
+            </a>
+
+            {{- range $spalte := slice (seq 0 (sub $umbruch 1)) (seq $umbruch (sub (len $gruppen) 1)) }}
+              <div class="dd-col">
+                {{- range $spalte }}
+                  {{- $gr := index $gruppen . }}
+                  <div class="nav-dropdown-menu-group">{{ $gr.titel }}</div>
+                  {{- range $gr.seiten.ByWeight }}
+                    <a href="{{ .RelPermalink }}" data-g="{{ $gr.slug }}">
+                      <span class="dd-main">{{ .Title }}</span>
+                      {{ with .Params.rhythmus }}<span class="dd-sub">{{ . }}</span>{{ end }}
+                    </a>
+                  {{- end }}
+                {{- end }}
+              </div>
             {{- end }}
           </div>
         </span>
