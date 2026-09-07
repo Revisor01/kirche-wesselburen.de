@@ -165,6 +165,35 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
     gap: .8rem;
     padding: .6rem var(--rand, 24px);
   }
+
+  /* Die Leiste klebt beim Blättern unter der Kopfzeile. Ohne Abstand
+     schiebt sich der Inhalt bis an ihre Unterkante — "Was ansteht" saß
+     direkt auf der Linie und wirkte, als hinge es an der Leiste.
+     Ein Schatten setzt sie zusätzlich vom Inhalt ab, sobald etwas
+     darunter durchläuft. */
+  .switcher-section {
+    box-shadow: 0 6px 16px -12px rgba(20, 25, 28, .35);
+  }
+
+  /* Der Abstand gehört an den Inhalt, nicht an die Leiste: Sie ist
+     klebend, ihr eigener Rand würde mitwandern und beim Blättern eine
+     wachsende Lücke erzeugen.
+
+     scroll-margin-top sorgt dafür, dass beim Blättern nichts unter der
+     Leiste verschwindet: Die Kopfzeile ist 3,4 rem hoch, die Leiste
+     etwa 3,2 rem — zusammen gut 7 rem, plus etwas Luft. */
+  .week, .gesch-start, .usps, .kasu-section, .team {
+    scroll-margin-top: 8rem;
+  }
+
+  /* Die erste Überschrift unter der Leiste braucht Luft nach oben. Das
+     Innenabstands-Maß der Sektion reicht nicht: Die Überschrift beginnt
+     optisch weiter oben als ihr Kasten, weil die Schrift wenig
+     Oberlänge über den Versalien lässt. */
+  .switcher-section + .week .week-head,
+  .switcher-section + section .section-label:first-child {
+    padding-top: 1.2rem;
+  }
   .switcher-label { font-size: .62rem; flex: none; }
   .switcher-auswahl { flex: 1; min-width: 0; }
   .pill { padding: .42rem .75rem; font-size: .62rem; }
