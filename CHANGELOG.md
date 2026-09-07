@@ -38,6 +38,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Im Menü auf dem Telefon brachen die Unterzeilen auf bis zu vier Zeilen um; sie stehen jetzt einzeilig unter dem Namen.
+- Der Knopf „Alle Gemeinden" hatte dasselbe Schwarz wie die dunklen Abschnitte darunter — beim Scrollen war nicht mehr zu sehen, wo der Knopf endet.
+- Auf dem Telefon klebte die Zeile „Was zeigen wir?" am linken Bildschirmrand.
 - Das Symbol, das beim Ablegen der Seite auf dem Startbildschirm eines iPhones erscheint, fehlte — es war versehentlich nie mit veröffentlicht worden.
 - Auf dem Telefon gab es kein Menü: Die beiden Gemeindenamen sind breiter als ein Handydisplay und schoben den Menüknopf aus dem Bild. Im Hochformat war er gar nicht zu sehen, im Querformat ohne Wirkung. Die Kopfleiste zeigt auf schmalen Geräten jetzt „Kirchspiel West", und das Menü öffnet sich.
 - Der Satz „Von der Taufe bis zum Abschied" auf der Segen-Übersicht sah aus wie vergessener Fließtext; er steht jetzt als Anriss.
@@ -58,6 +61,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- „Aktuelles aus den Gemeinden" auf der Startseite zeigt jetzt die Geschichten und Berichte des Kirchspiels statt der Beiträge aus ChurchDesk. Sie werden in der Redaktionsoberfläche geschrieben, bleiben dauerhaft erhalten und lassen sich nach Gemeinde filtern — die alten Beiträge verschwanden nach den zwanzig jüngsten aus der Schnittstelle.
+- Jede Geschichte kann auf ihren Beitrag bei Instagram und Facebook verweisen.
 - Die Fußzeile zeigt jetzt wieder die Logos der Gemeinden, die vollständigen Anschriften mit Öffnungszeiten und die Kanäle bei Facebook, Instagram und WhatsApp — wie im bisherigen Auftritt. Kommen Büsum oder die Urlauberseelsorge zurück, erscheinen ihre Büros mitsamt Logo von selbst.
 - Die Überschrift der Fußzeile zählt die Gemeinden jetzt selbst („Zwei Orte", „Vier Orte") statt fest zu stehen.
 - Die Geschichten stehen auf der Startseite jetzt direkt hinter den Terminen: Was ansteht, zieht die Leute auf die Seite — was geschehen ist, zeigt ihnen, warum es sich lohnt.

@@ -42,6 +42,27 @@
     {{ .Content }}
   </div>
 
+  {{- /* Wo die Geschichte sonst noch steht. Die Verweise zeigen auf den
+         konkreten Beitrag, nicht auf das Profil — wer hier klickt, will
+         diese Geschichte sehen, nicht die Seite durchsuchen. */ -}}
+  {{- if or .Params.instagram .Params.facebook }}
+    <div class="container-x gesch-kanaele">
+      <span class="gesch-kanaele-label">Auch hier zu finden</span>
+      <div class="gesch-kanaele-liste">
+        {{- with .Params.instagram }}
+          <a href="{{ . }}" rel="noopener" target="_blank" class="gesch-kanal">
+            {{ partial "social-symbol.html" "instagram" }}<span>Instagram</span>
+          </a>
+        {{- end }}
+        {{- with .Params.facebook }}
+          <a href="{{ . }}" rel="noopener" target="_blank" class="gesch-kanal">
+            {{ partial "social-symbol.html" "facebook" }}<span>Facebook</span>
+          </a>
+        {{- end }}
+      </div>
+    </div>
+  {{- end }}
+
   {{- /* Wer die Geschichte aufgeschrieben hat. Ohne Angabe bleibt die
          Zeile weg — lieber keine Nennung als eine erfundene. */ -}}
   {{- with .Params.aufgeschriebenVon }}

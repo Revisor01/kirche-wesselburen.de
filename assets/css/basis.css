@@ -917,8 +917,10 @@ a { color: inherit; text-decoration: none; }
 .pill[data-gem="wessel"]   { --pill-c: var(--c-wessel); }
 .pill[data-gem="neuen"]    { --pill-c: var(--c-neuen); }
 .pill[data-gem="urlauber"] { --pill-c: var(--c-urlauber); }
-.pill[data-gem="all"]      { --pill-c: var(--fg); }
-.pill[data-cat="all"]      { --pill-c: var(--fg); }
+/* Anthrazit statt --fg: siehe sektion-switcher.css — im selben
+   Schwarz wie die dunklen Sektionen verschwand der Knopf. */
+.pill[data-gem="all"]      { --pill-c: #3E4A52; }
+.pill[data-cat="all"]      { --pill-c: #3E4A52; }
 
 /* ============================ */
 /* USPs (auf jeder Seite)       */

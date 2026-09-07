@@ -11,5 +11,13 @@
 [data-g="{{ .slug }}"]{--gem-farbe:{{ .farbe }}}
 .pill[data-gem="{{ .slug }}"]{--pill-c:{{ .farbe }}}
 {{- end }}
-.pill[data-gem="all"]{--pill-c:var(--fg)}
+{{- /* "Alle Gemeinden" trug --fg (#14191C) — dasselbe Schwarz wie die
+       Gemeindesektion und die Fußzeile. Scrollte die klebende Leiste über
+       eine dunkle Fläche, war der Knopf nicht mehr vom Grund zu
+       unterscheiden. Ein wärmeres Anthrazit setzt sich von beidem ab und
+       überstrahlt die Gemeindefarben daneben nicht.
+
+       Diese Regel steht bewusst hier und nicht im Stylesheet: Sie wird
+       in die Seite geschrieben und gewinnt damit gegen jede Datei. */ -}}
+.pill[data-gem="all"],.pill[data-cat="all"]{--pill-c:#3E4A52}
 </style>

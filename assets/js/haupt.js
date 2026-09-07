@@ -183,15 +183,30 @@
       /* Überschriften nennen die gewählte Gemeinde beim Namen. */
       document.querySelectorAll('[data-titel-gemeinde]').forEach(function (t) {
         var name = wahl === 'all' ? '' : nameZu(wahl);
-        t.textContent = name ? 'Aktuelles aus ' + name : (t.dataset.titelAlle || t.textContent);
+        t.textContent = name ? 'Aus ' + name : (t.dataset.titelAlle || t.textContent);
       });
 
-      /* Termin- und Beitragslisten neu füllen. */
-      document.querySelectorAll('[data-termine], [data-beitraege]').forEach(function (b) {
+      /* Terminlisten neu füllen. */
+      document.querySelectorAll('[data-termine]').forEach(function (b) {
         if (wahl === 'all') delete b.dataset.gemeinde; else b.dataset.gemeinde = wahl;
       });
       if (typeof window.listenNeuFuellen === 'function') window.listenNeuFuellen();
-      if (typeof window.beitraegeNeuFuellen === 'function') window.beitraegeNeuFuellen();
+
+      /* Die Geschichten stehen als fertige Karten im HTML — sie werden
+         nicht nachgeladen, sondern ein- und ausgeblendet. Karten ohne
+         Gemeinde gehören dem ganzen Kirchspiel und bleiben immer
+         stehen. */
+      document.querySelectorAll('.gesch-raster .gesch-karte').forEach(function (k) {
+        var gem = k.dataset.gem;
+        k.hidden = !(wahl === 'all' || !gem || gem === wahl);
+      });
+      /* Bleibt bei einer Gemeinde nichts übrig, verschwindet der ganze
+         Abschnitt — eine Überschrift über einer leeren Fläche hilft
+         niemandem. */
+      document.querySelectorAll('.gesch-start').forEach(function (a) {
+        var sichtbar = a.querySelectorAll('.gesch-karte:not([hidden])').length;
+        a.hidden = sichtbar === 0;
+      });
 
       if (merken) {
         try { sessionStorage.setItem('gemeindewahl', wahl); } catch (e) {}
