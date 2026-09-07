@@ -1,76 +1,114 @@
 {{- /*
-  Die Fußzeile.
+  Die Fußzeile — im Zuschnitt des bisherigen Auftritts.
 
-  Dunkle Fläche über die volle Breite, mit einer großen Überschrift, den
-  Büros in Spalten und einem Bereich für Magazin, Newsletter und Spenden —
-  im Zuschnitt des bisherigen Auftritts.
+  Eine Spalte je BÜRO, nicht je Gemeinde: Wesselburen und Neuenkirchen
+  teilen sich das Büro in der Marktstraße und stehen deshalb zusammen in
+  einer Spalte, mit beiden Logos nebeneinander. Zwei Spalten hätten
+  dieselbe Anschrift zweimal gezeigt.
 
-  Die Spalten entstehen aus den aktiven Gemeinden: eine ruhende Gemeinde
-  verschwindet mitsamt ihrer Spalte, ohne dass hier etwas zu ändern wäre.
+  Gepflegt wird in data/bueros.yaml. Ein Büro erscheint, solange
+  mindestens eine der dort genannten Gemeinden aktiv ist: Ruht Büsum,
+  verschwindet seine Spalte samt Logo und Kanälen — kommt es zurück, ist
+  sie wieder da, ohne dass hier etwas zu ändern wäre.
 
-  Gepflegt wird in data/kontakt.yaml und data/gemeinden.yaml.
+  Die letzte Spalte (Magazin, Newsletter, Spenden) steht in hugo.toml.
 */ -}}
-{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
-{{- $k := hugo.Data.kontakt -}}
+{{- $aktive := apply (where hugo.Data.gemeinden "aktiv" true) "index" "." "slug" -}}
 
-<footer class="site-footer">
+{{- /* Nur Büros zeigen, die zu einer aktiven Gemeinde gehören. */ -}}
+{{- $bueros := slice -}}
+{{- range hugo.Data.bueros -}}
+  {{- $b := . -}}
+  {{- $sichtbar := false -}}
+  {{- range $b.gemeinden }}{{ if in $aktive . }}{{ $sichtbar = true }}{{ end }}{{ end -}}
+  {{- if $sichtbar }}{{ $bueros = $bueros | append $b }}{{ end -}}
+{{- end -}}
+
+<footer class="site-footer" id="kontakt">
   <div class="container-x footer-grid">
 
+    {{- /* Die Zahl im Titel richtet sich nach den aktiven Gemeinden.
+           Ein fester Text in hugo.toml geht vor — dann aber muss ihn bei
+           einer Änderung jemand nachziehen. */ -}}
+    {{- /* Schlüssel als Text: dict verlangt Zeichenketten. */ -}}
+    {{- $zahlwort := dict "1" "Ein" "2" "Zwei" "3" "Drei" "4" "Vier" "5" "Fünf" "6" "Sechs" -}}
+    {{- $wort := index $zahlwort (string (len $aktive)) | default "Unsere" -}}
+    {{- $ortWort := cond (eq (len $aktive) 1) "Ort" "Orte" -}}
     <div class="footer-headline">
-      {{ (site.Params.fussTitel | default (printf "%s Orte.<em>Ein Glaube.</em>" (cond (eq (len $aktive) 2) "Zwei" "Unsere"))) | safeHTML }}
+      {{ (site.Params.fussTitel | default (printf "%s %s.<em>Ein Glaube.</em>" $wort $ortWort)) | safeHTML }}
     </div>
 
     <div class="footer-cols">
 
-      {{- /* Das Büro, das für alle Gemeinden zuständig ist */ -}}
-      <div class="footer-col">
-        <div class="footer-col-title">{{ $k.name }}</div>
-        {{ with $k.zusatz }}<span>{{ . }}</span>{{ end }}
-        <span>{{ $k.strasse }}</span>
-        <span>{{ $k.ort }}</span>
-        {{ with $k.telefon }}
-          <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ $k.telefonAnzeige | default . }}</a>
-        {{ end }}
-        {{ with $k.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-        {{ with $k.oeffnungszeiten }}<span>{{ . }}</span>{{ end }}
-      </div>
+      {{- range $bueros }}
+        {{- $b := . -}}
+        {{- /* Die Farbe der ersten Gemeinde des Büros. */ -}}
+        {{- $farbe := "" -}}
+        {{- with index $b.gemeinden 0 -}}
+          {{- with partial "gemeinde.html" . }}{{ $farbe = .farbe }}{{ end -}}
+        {{- end }}
+        <div class="footer-col" data-g="{{ $b.slug }}"{{ with $farbe }} style="--footer-c: {{ . }}"{{ end }}>
 
-      {{- /* Je eine Spalte pro aktiver Gemeinde */ -}}
-      {{- range $aktive }}
-        <div class="footer-col" data-g="{{ .slug }}" style="--gem-farbe: {{ .farbe }}">
-          <div class="footer-col-title">{{ .name }}</div>
-          <span>{{ .kirche }}</span>
-          {{ with .claim }}<span class="footer-col-claim">{{ . }}</span>{{ end }}
-          <a href="{{ .seite | relURL }}">Zur Gemeinde</a>
+          {{- with $b.logos }}
+            <div class="footer-logos">
+              {{- range . }}
+                {{- /* Den Eintrag festhalten: In "with $res" zeigt der Punkt
+                       auf die Bilddatei, nicht mehr auf das Logo. */ -}}
+                {{- $logo := . -}}
+                {{- $res := resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" $logo.bild)) }}
+                {{- with $res }}
+                  <img class="footer-logo" src="{{ .RelPermalink }}" alt="{{ $logo.alt | default "" }}"
+                       loading="lazy" decoding="async">
+                {{- end }}
+              {{- end }}
+            </div>
+          {{- end }}
+
+          <div class="footer-col-title">{{ $b.titel }}</div>
+          {{- with $b.zusatz }}<strong>{{ . }}</strong>{{ end }}
+          {{- with $b.strasse }}<span>{{ . }}</span>{{ end }}
+          {{- with $b.ort }}<span>{{ . }}</span>{{ end }}
+
+          {{- with $b.telefon }}
+            <a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ $b.telefonAnzeige | default . }}</a>
+          {{- end }}
+          {{- with $b.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+          {{- with $b.webseite }}
+            <a href="{{ . }}" rel="noopener">{{ $b.webseiteText | default . }}</a>
+          {{- end }}
+
+          {{- with $b.oeffnung }}<span class="footer-zeiten">{{ . }}</span>{{ end }}
+
+          {{- with $b.socials }}
+            <div class="footer-socials">
+              {{- range . }}
+                <a href="{{ .ziel }}" rel="noopener" target="_blank" aria-label="{{ .name }}">
+                  {{ partial "social-symbol.html" .art }}
+                </a>
+              {{- end }}
+            </div>
+          {{- end }}
         </div>
       {{- end }}
 
       {{- /* Was man lesen, bestellen und geben kann */ -}}
-      <div class="footer-col">
+      <div class="footer-col" data-g="follow">
         <div class="footer-col-title">{{ site.Params.fussLetzteSpalte | default "Folgen und lesen" }}</div>
 
         {{- with site.Params.magazin }}
-          <span class="footer-label">Magazin</span>
+          <strong>Magazin</strong>
           <a href="{{ .ziel | default "/besonderes/" }}">{{ .text | default "Sünndag · jede Ausgabe" }}</a>
         {{- end }}
 
         {{- with site.Params.newsletter }}
-          <span class="footer-label">Newsletter</span>
+          <strong>Newsletter</strong>
           <a href="{{ .ziel }}">{{ .text | default "Per Mail bestellen" }}</a>
         {{- end }}
 
         {{- with site.Params.spenden }}
-          <span class="footer-label">Spenden</span>
-          <span>{{ .iban }}</span>
+          <strong>Spenden</strong>
+          <span class="footer-iban">{{ .iban }}</span>
           {{ with .hinweis }}<span>{{ . }}</span>{{ end }}
-        {{- end }}
-
-        {{- with site.Params.socials }}
-          <div class="footer-socials">
-            {{- range . }}
-              <a href="{{ .ziel }}" rel="noopener" aria-label="{{ .name }}">{{ .name }}</a>
-            {{- end }}
-          </div>
         {{- end }}
       </div>
 

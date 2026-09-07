@@ -1,0 +1,74 @@
+# Die Büros in der Fußzeile.
+#
+# Warum Büros und nicht Gemeinden: Wesselburen und Neuenkirchen teilen sich
+# ein Büro in der Marktstraße — im bisherigen Auftritt stehen sie deshalb in
+# EINER Spalte, mit beiden Logos nebeneinander. Eine Spalte je Gemeinde
+# hätte dieselbe Anschrift zweimal gezeigt.
+#
+# "gemeinden" entscheidet über die Sichtbarkeit: Ein Büro erscheint, solange
+# mindestens eine der genannten Gemeinden aktiv ist (data/gemeinden.yaml).
+# Ruht Büsum, verschwindet seine Spalte — ohne dass hier etwas zu ändern
+# wäre; kommt es zurück, ist sie wieder da.
+#
+# Alle Angaben stammen aus dem bisherigen Auftritt (index.html, Fußzeile).
+
+- slug: wesselburen
+  titel: Kirchenbüro Wesselburen & Neuenkirchen
+  zusatz: St. Bartholomäus · St. Jacobi
+  gemeinden: [wessel, neuen]
+  strasse: Marktstraße 2
+  ort: 25764 Wesselburen
+  telefon: "+494833428600"
+  telefonAnzeige: 04833 · 42 860
+  email: wesselburen@kirche-dithmarschen.de
+  oeffnung: Di–Fr · 10–12 Uhr
+  logos:
+    - bild: /images/logos/wesselburen.svg
+      alt: St. Bartholomäus Wesselburen
+    - bild: /images/logos/neuenkirchen.png
+      alt: St. Jacobi Neuenkirchen
+  socials:
+    - art: facebook
+      ziel: https://facebook.com/kirchewesselburen
+      name: Facebook Wesselburen
+    - art: instagram
+      ziel: https://instagram.com/kirchewesselburen
+      name: Instagram Wesselburen
+    - art: instagram
+      ziel: https://instagram.com/kircheneuenkirchen
+      name: Instagram Neuenkirchen
+    - art: whatsapp
+      ziel: https://whatsapp.com/channel/kirchewesselburen
+      name: WhatsApp-Kanal Wesselburen
+
+- slug: buesum
+  titel: Gemeindebüro Büsum
+  zusatz: St. Clemens
+  gemeinden: [buesum]
+  strasse: Kirchenstraße 13
+  ort: 25761 Büsum
+  telefon: "+49483493410"
+  telefonAnzeige: 04834 · 93 410
+  email: buesum@kirche-dithmarschen.de
+  oeffnung: Mo, Di, Do, Fr · 10–12 Uhr
+  logos:
+    - bild: /images/logos/buesum.png
+      alt: St. Clemens Büsum
+  socials:
+    - art: facebook
+      ziel: https://facebook.com/kirchebuesum
+      name: Facebook Büsum
+
+- slug: urlauberseelsorge
+  titel: Urlauberseelsorge Büsum
+  zusatz: am Meer · saisonal
+  gemeinden: [urlauber]
+  strasse: Kirchenstraße 13
+  ort: 25761 Büsum
+  # Eigene Website statt Durchwahl — so steht es im bisherigen Auftritt.
+  webseite: https://urlauberseelsorge-buesum.de
+  webseiteText: urlauberseelsorge-buesum.de
+  oeffnung: "Saison: Mai bis September"
+  logos:
+    - bild: /images/logos/urlauberseelsorge.png
+      alt: Urlauberseelsorge Büsum
