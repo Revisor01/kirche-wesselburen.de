@@ -132,7 +132,7 @@
   {{- /* Termine aus ChurchDesk, gefiltert nach Kategorie oder Gemeinde.
          Ohne Treffer verschwindet der Abschnitt, sofern gewünscht — ein
          Kasten mit "keine Termine" hilft niemandem weiter. */ -}}
-  <section class="kasu-section"{{ if ne $b.zeigenWennLeer true }} data-verbergen-wenn-leer{{ end }}>
+  <section class="kasu-section"{{ with $b.anker }} id="{{ . }}"{{ end }}{{ if ne $b.zeigenWennLeer true }} data-verbergen-wenn-leer{{ end }}>
     <div class="container-x">
       <div class="kasu-section-head">
         <div>
@@ -141,12 +141,46 @@
         </div>
         {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
       </div>
-      <div class="event-grid" data-termine
-           {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
-           {{ with $b.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
-           data-anzahl="{{ $b.anzahl | default 4 }}">
-        <p class="cd-lade">Termine werden geladen …</p>
-      </div>
+      {{- /* Ortsfilter wie im bisherigen Auftritt: Alle Orte, dann je
+             aktiver Gemeinde ein Knopf. Nur sinnvoll, wenn mehr als eine
+             Gemeinde aktiv ist. */ -}}
+      {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+      {{- if and (eq $b.ortsfilter true) (gt (len $aktive) 1) }}
+        <div class="gem-filter" role="group" aria-label="Nach Ort filtern">
+          <button class="pill active" data-gem="all" type="button">Alle Orte</button>
+          {{- range $aktive }}
+            <button class="pill" data-gem="{{ .slug }}" type="button"
+                    style="--gc: {{ .farbe }}">{{ .name }}</button>
+          {{- end }}
+        </div>
+      {{- end }}
+
+      {{- /* Als Reihe zum Wischen statt als Raster — für die Konzerte
+             auf der Musikseite. Ohne das Skript bleibt es eine Reihe, die
+             sich seitlich scrollen lässt; alle Termine sind also auch
+             dann erreichbar. */ -}}
+      {{- if eq $b.anordnung "reihe" }}
+        <div class="konzert-bahn" data-termine data-ansicht="reihe"
+             {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
+             {{ with $b.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
+             {{ if eq $b.nurKonzerte true }}data-nur="konzerte"{{ end }}
+             data-anzahl="{{ $b.anzahl | default 12 }}">
+          <p class="cd-lade">Termine werden geladen …</p>
+        </div>
+        <div class="bilder__steuerung konzert-steuerung" hidden>
+          <button class="bilder__knopf" data-richtung="-1" type="button" aria-label="Zurück">‹</button>
+          <button class="bilder__knopf" data-richtung="1" type="button" aria-label="Weiter">›</button>
+          <span class="bilder__stand" aria-live="polite"></span>
+        </div>
+      {{- else }}
+        <div class="event-grid" data-termine
+             {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
+             {{ with $b.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
+             {{ if eq $b.nurKonzerte true }}data-nur="konzerte"{{ end }}
+             data-anzahl="{{ $b.anzahl | default 4 }}">
+          <p class="cd-lade">Termine werden geladen …</p>
+        </div>
+      {{- end }}
     </div>
   </section>
 

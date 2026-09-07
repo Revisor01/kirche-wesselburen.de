@@ -7,6 +7,36 @@
      besonderen Termine verdrängen. */
   var REGELMAESSIG = /kinderchor|kantorei|gospelchor|fl(ö|oe)te|pfadfinder|probe/i;
 
+  /* Konzerte erkennen.
+
+     Die Kategorie "Konzert" allein reicht nicht: In zwölf Monaten trägt
+     sie genau EIN Termin (Adventssingen, 06.12.2026). Die tatsächlichen
+     Konzerte stehen unter anderen Kategorien — die "Musikalische
+     Mittagspause" unter Andacht, "Wort und Musik im Advent" unter
+     Gottesdienst. Ein Filter nur nach Kategorie zeigte eine fast leere
+     Seite. (Gemessen am 07.09.2026 über 240 Termine.)
+
+     Deshalb: Kategorie ODER Titel — und die wöchentlichen Proben raus,
+     die sonst jede Konzertliste überschwemmen (67 von 240 Terminen). */
+  var KONZERT_TITEL = /konzert|musikalische mittagspause|wort und musik|orgelsommer|matinee|adventssingen|musikfestival|marienvesper|requiem|kantate/i;
+  /* Christvesper und Christmette sind Gottesdienste, keine Konzerte —
+     "vesper" allein hätte sie mitgenommen (geprüft: zwei Christvespern
+     am 24.12. standen in der Konzertliste). Die Marienvesper von
+     Monteverdi dagegen ist eins, deshalb steht sie oben ausdrücklich. */
+  var KEIN_KONZERT = /christvesper|christmette|krippenspiel/i;
+  var KONZERT_KATEGORIE = /konzert|musik/i;
+
+  function istKonzert(t) {
+    if (REGELMAESSIG.test(t.titel)) return false;
+    if (KEIN_KONZERT.test(t.titel)) return false;
+    if (KONZERT_TITEL.test(t.titel)) return true;
+    return (t.kategorien || []).some(function (k) {
+      /* "Musikalische Probe" fällt schon oben raus; hier zählt nur noch,
+         ob die Kategorie überhaupt musikalisch ist. */
+      return KONZERT_KATEGORIE.test(k || '') && !/probe/i.test(k || '');
+    });
+  }
+
   var WOCHENTAG = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   var MONAT = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sept','Okt','Nov','Dez'];
 
@@ -196,6 +226,136 @@
     });
   }
 
+  /* --- Reihe zum Wischen (Konzerte auf der Musikseite) --------------
+     Dieselben Karten wie im Raster, nur nebeneinander. Die Steuerung
+     arbeitet wie beim Bilder-Karussell: Sie rechnet aus, welche Karte der
+     Mitte am nächsten ist, und springt zur nächsten. Ohne das Skript
+     bleibt es eine Reihe, die sich seitlich scrollen lässt — alle Termine
+     sind also auch dann erreichbar. */
+  function alsReihe(behaelter, liste) {
+    var abschnitt = behaelter.closest('section');
+    var steuerung = abschnitt && abschnitt.querySelector('.konzert-steuerung');
+
+    behaelter.innerHTML = '';
+    if (steuerung) steuerung.hidden = true;
+
+    if (!liste.length) {
+      /* Steht überhaupt nichts an, verschwindet der ganze Abschnitt.
+         Hat dagegen nur der gewählte Ort nichts, muss er stehen bleiben:
+         Sonst verschwänden mit ihm die Filterknöpfe, und niemand käme
+         zurück zu "Alle Orte". */
+      var gefiltert = !!behaelter.dataset.gemeinde;
+      var huelle = behaelter.closest('[data-verbergen-wenn-leer]');
+      if (huelle && !gefiltert) { huelle.hidden = true; return; }
+      if (huelle) huelle.hidden = false;
+      behaelter.innerHTML = '<p class="cd-leer">' + (gefiltert
+        ? 'Für diesen Ort steht zurzeit kein Konzert an.'
+        : 'Zurzeit sind keine Konzerte eingetragen.') + '</p>';
+      return;
+    }
+
+    /* Nach dem Zurückschalten auf "Alle Orte" wieder einblenden. */
+    var huelleAn = behaelter.closest('[data-verbergen-wenn-leer]');
+    if (huelleAn) huelleAn.hidden = false;
+
+    liste.forEach(function (t) {
+      var k = kachel(t);
+      k.classList.add('konzert-karte');
+      behaelter.appendChild(k);
+    });
+
+    if (!steuerung) return;
+    if (liste.length < 2) { steuerung.hidden = true; return; }
+    steuerung.hidden = false;
+
+    var knoepfe = [].slice.call(steuerung.querySelectorAll('.bilder__knopf'));
+    var stand = steuerung.querySelector('.bilder__stand');
+
+    /* Die Karten werden bei jedem Ortswechsel neu erzeugt. Die Steuerung
+       liest sie deshalb bei jedem Zugriff frisch aus dem DOM — hielte sie
+       eine Liste fest, zeigte sie nach dem Filtern auf verschwundene
+       Karten. */
+    function karten() {
+      return [].slice.call(behaelter.querySelectorAll('.event-card'));
+    }
+
+    /* Der Abstand einer Karte vom linken Rand der Bahn — in deren
+       eigenem Koordinatensystem.
+
+       Nicht offsetLeft nehmen: Das misst gegen offsetParent, und der ist
+       hier <body>, nicht die Bahn. Die Rechnung mischte dadurch zwei
+       Bezugssysteme, und die Steuerung stand still. */
+    function versatz(karte) {
+      return karte.getBoundingClientRect().left
+           - behaelter.getBoundingClientRect().left
+           + behaelter.scrollLeft;
+    }
+
+    /* Die erste sichtbare Karte, nicht die mittlere: In einer Bahn, die
+       drei Karten breit ist, liegt die zweite der Mitte am nächsten — die
+       Anzeige sprang deshalb auf "2 von 5", und ein Klick auf Weiter
+       übersprang eine Karte. */
+    function aktuelles() {
+      var k = karten();
+      for (var i = 0; i < k.length; i++) {
+        /* Ein paar Pixel Toleranz, damit Rundungen beim sanften Scrollen
+           nicht eine Karte zu früh weiterzählen. */
+        if (versatz(k[i]) + k[i].offsetWidth > behaelter.scrollLeft + 4) return i;
+      }
+      return Math.max(0, k.length - 1);
+    }
+
+    function anzeigen() {
+      var k = karten();
+      var i = aktuelles();
+      if (stand) {
+        /* Auf breiten Bildschirmen stehen mehrere Karten nebeneinander.
+           "2 von 5" wäre dann falsch, wenn 3, 4 und 5 zu sehen sind —
+           deshalb die Spanne, sobald mehr als eine sichtbar ist. */
+        var letzte = i;
+        for (var j = i; j < k.length; j++) {
+          if (versatz(k[j]) + k[j].offsetWidth <= behaelter.scrollLeft + behaelter.clientWidth + 4) letzte = j;
+        }
+        stand.textContent = (letzte > i)
+          ? (i + 1) + '–' + (letzte + 1) + ' von ' + k.length
+          : (i + 1) + ' von ' + k.length;
+      }
+      /* Ganz rechts angekommen? Dann ist die letzte Karte vollständig zu
+         sehen — weiter geht es dann nicht mehr. */
+      var amEnde = behaelter.scrollLeft + behaelter.clientWidth >= behaelter.scrollWidth - 4;
+      knoepfe.forEach(function (b) {
+        var r = parseInt(b.dataset.richtung, 10);
+        b.disabled = (r < 0 && i === 0) || (r > 0 && amEnde);
+      });
+    }
+
+    /* Beim Neufüllen (Ortsfilter) nicht ein zweites Mal anmelden. */
+    if (!steuerung.dataset.bereit) {
+      steuerung.dataset.bereit = '1';
+      knoepfe.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = karten();
+          var ziel = k[aktuelles() + parseInt(b.dataset.richtung, 10)];
+          if (!ziel) return;
+          /* Linksbündig statt zentriert: So wandert die Reihe um genau
+             eine Karte weiter, unabhängig davon, wie viele nebeneinander
+             passen. */
+          behaelter.scrollTo({ left: versatz(ziel), behavior: 'smooth' });
+        });
+      });
+      var wartet = false;
+      behaelter.addEventListener('scroll', function () {
+        if (wartet) return;
+        wartet = true;
+        window.requestAnimationFrame(function () { anzeigen(); wartet = false; });
+      }, { passive: true });
+      window.addEventListener('resize', anzeigen);
+    }
+
+    behaelter.scrollLeft = 0;
+    anzeigen();
+  }
+
   function fuellen(behaelter, alle) {
     var anzahl = parseInt(behaelter.dataset.anzahl, 10) || 6;
     var zeitraum = behaelter.dataset.zeitraum;
@@ -217,6 +377,9 @@
     if (nurArt === 'gottesdienst') {
       liste = liste.filter(function (t) { return t.istGottesdienst; });
     }
+    if (behaelter.dataset.nur === 'konzerte') {
+      liste = liste.filter(istKonzert);
+    }
     /* Ein Zeitraum wird nur begrenzt, wenn er ausdrücklich gesetzt ist.
        Ohne Begrenzung stehen einfach die nächsten Termine da — sonst
        bleiben in ruhigen Wochen zu wenige übrig. */
@@ -227,6 +390,7 @@
     liste = liste.slice(0, anzahl);
 
     if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste); return; }
+    if (behaelter.dataset.ansicht === 'reihe') { alsReihe(behaelter, liste); return; }
 
     behaelter.innerHTML = '';
     if (!liste.length) {
