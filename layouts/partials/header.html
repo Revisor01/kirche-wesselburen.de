@@ -75,6 +75,30 @@
         </div>
       </span>
 
+      {{- /* Musik steht nur da, wenn es die Seite gibt — sonst zeigte
+             das Menü ins Leere, sobald jemand sie entfernt. */ -}}
+      {{- with site.GetPage "/musik" }}
+        <span class="nav-dropdown">
+          <a href="{{ .RelPermalink }}">Musik</a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-dropdown-menu-title">Musik im Kirchspiel</div>
+            <a href="{{ .RelPermalink }}#konzerte">
+              <span class="dd-main">Konzerte</span>
+              <span class="dd-sub">was demnächst erklingt</span>
+            </a>
+            {{- range where site.RegularPages "Type" "projekt" }}
+              {{- if and (in (slice "orgelsommer" "kinderkonzerte" "musikfestival") .File.ContentBaseName)
+                         (or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde)) }}
+                <a href="{{ .RelPermalink }}">
+                  <span class="dd-main">{{ .Title }}</span>
+                  {{ with .Params.rhythmus }}<span class="dd-sub">{{ . }}</span>{{ end }}
+                </a>
+              {{- end }}
+            {{- end }}
+          </div>
+        </span>
+      {{- end }}
+
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
 
       {{- if $projekteNav }}

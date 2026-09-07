@@ -1,0 +1,49 @@
+/* ============================================================
+   KONZERTE ALS REIHE
+
+   Die Konzerte auf der Musikseite stehen nebeneinander zum
+   Wischen, nicht im Raster: Es sind wenige, besondere Termine —
+   in einer Reihe bekommt jeder einzelne mehr Gewicht als in
+   einem Raster, in dem er zur Kachel unter vielen wird.
+
+   Aufbau wie beim Bilder-Karussell (sektion-bilder.css), damit
+   sich beides gleich anfühlt und dieselbe Steuerung greift.
+   Ohne JavaScript bleibt es eine seitlich scrollbare Reihe —
+   alle Konzerte sind also auch dann erreichbar.
+   ============================================================ */
+
+.konzert-bahn {
+  display: flex;
+  gap: 1.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: .5rem;
+  /* Damit der Schatten der angehobenen Karte nicht abgeschnitten wird. */
+  margin: 0 -.5rem;
+  padding-inline: .5rem;
+}
+
+.konzert-bahn::-webkit-scrollbar { display: none; }
+
+.konzert-bahn .event-card {
+  /* Auf schmalen Geräten eine Karte, auf breiten knapp drei —
+     die angeschnittene vierte zeigt, dass es weitergeht. */
+  flex: 0 0 min(82%, 22rem);
+  /* Am linken Rand einrasten, nicht mittig: Bei "center" schob der
+     Browser die Reihe schon beim Laden um eine halbe Bahnbreite nach
+     rechts (gemessen 288 px), damit die erste Karte in der Mitte steht.
+     Die Anzeige begann dann bei der zweiten Karte, und der Weiter-Knopf
+     sprang ins Leere. */
+  scroll-snap-align: start;
+}
+
+/* Im Raster stellt das Grid die Spalten; in der Reihe nicht. */
+.konzert-bahn .event-card.feature { flex-basis: min(82%, 22rem); }
+
+.konzert-steuerung { justify-content: flex-end; }
+
+/* Ein Hinweis, solange nichts geladen ist oder nichts ansteht. */
+.konzert-bahn .cd-lade,
+.konzert-bahn .cd-leer { flex: 1 1 auto; }

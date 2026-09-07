@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Eine Musikseite mit allen Konzerten: Was in den nächsten Monaten erklingt, steht als Reihe zum Durchblättern, filterbar nach Ort. Dazu die Klapmeyer-Orgel, die Chöre und die Ansprechperson.
 - Die Gemeindeseiten zeigen jetzt den ganzen Ort: die Kirche mit ihrer Geschichte, die Markenzeichen der Gemeinde, die nächsten Termine, die Menschen vor Ort und zum Schluss Anschrift, Öffnungszeiten und Anreise.
 - Bilder lassen sich als Collage, Karussell oder Raster anordnen — wählbar je Abschnitt.
 - Das Mohltied-Magazin lässt sich auf der Seite durchblättern — 36 Seiten, ohne die Seite zu verlassen.

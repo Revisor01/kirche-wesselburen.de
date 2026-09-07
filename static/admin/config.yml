@@ -122,6 +122,13 @@ collections:
     label: Bildnachweis Kachelbild
     widget: string
     required: false
+  - name: stichworte
+    label: Weitere Namen für dieses Angebot
+    widget: list
+    required: false
+    hint: 'Damit Termine ohne eigenes Foto das Bild dieses Angebots bekommen. Der Name oben zählt
+      immer mit; hier stehen zusätzliche Schreibweisen, wie sie in ChurchDesk im Termintitel
+      auftauchen — etwa "Vesperkirche" für Mohltied. Mindestens vier Buchstaben.'
   - name: intro
     label: Einleitung
     widget: text
@@ -313,6 +320,12 @@ collections:
       summary: 'Termine: {{fields.kategorie}}'
       fields:
       - {name: typ, widget: hidden, default: termine}
+      - name: anker
+        label: Sprungmarke
+        widget: string
+        required: false
+        hint: 'Kurzes Wort ohne Leerzeichen, etwa "konzerte". Damit lässt sich aus dem Menü direkt
+          auf diesen Abschnitt verlinken (/musik/#konzerte).'
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: intro, label: Einleitung, widget: text, required: false}
@@ -330,6 +343,30 @@ collections:
         - {label: Wesselburen, value: wessel}
         - {label: Neuenkirchen, value: neuen}
       - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20}
+      - name: nurKonzerte
+        label: Nur Konzerte zeigen
+        widget: boolean
+        required: false
+        default: false
+        hint: 'Sucht Konzerte in Titel und Kategorie. Nötig, weil in ChurchDesk kaum ein Konzert die
+          Kategorie "Konzert" trägt — die Musikalische Mittagspause steht unter Andacht, Wort und Musik
+          unter Gottesdienst. Proben bleiben immer draußen.'
+      - name: anordnung
+        label: Wie die Termine stehen
+        widget: select
+        required: false
+        default: raster
+        options:
+        - label: Raster — Kacheln nebeneinander in Reihen
+          value: raster
+        - label: Reihe — zum Wischen, mit Knöpfen
+          value: reihe
+      - name: ortsfilter
+        label: Knöpfe zum Filtern nach Ort
+        widget: boolean
+        required: false
+        default: false
+        hint: Zeigt „Alle Orte" und je einen Knopf pro Gemeinde. Erscheint nur, wenn mehr als eine Gemeinde aktiv ist.
 
     - name: formular
       label: Formular aus ChurchDesk
