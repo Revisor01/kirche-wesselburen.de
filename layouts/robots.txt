@@ -1,0 +1,12 @@
+{{- /* Die Testumgebung (wesselburen.godsapp.de) wird für Suchmaschinen
+       gesperrt: sonst steht der Probestand im Index und macht der späteren
+       Live-Domain Konkurrenz. Maßgeblich ist die baseURL des Builds. */ -}}
+{{- if strings.Contains site.BaseURL "godsapp.de" -}}
+User-agent: *
+Disallow: /
+{{- else -}}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- end }}
