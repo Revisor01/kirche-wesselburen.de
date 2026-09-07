@@ -39,7 +39,7 @@
   /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
      Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
      noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v3';
+  var ABRUF_VERSION = 'v4';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -134,10 +134,16 @@
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
-      /* Die Redaktion trägt Beteiligte als "PERSONEN:"-Zeile im Text ein. */
+      /* Wer mitwirkt.
+
+         ChurchDesk führt dafür ein eigenes Feld ("contributor"); es ist
+         bei 7 von 20 Terminen gefüllt (geprüft 07.09.2026). Zusätzlich
+         kann die Redaktion eine "PERSONEN:"-Zeile in den Text schreiben —
+         die geht vor, weil sie ausdrücklich für die Website gedacht ist. */
       personen: (function () {
         var m = (roh.summary || '').match(/PERSONEN:\s*([^<\n]+)/i);
-        return m ? m[1].trim() : '';
+        if (m) return m[1].trim();
+        return (roh.contributor || '').trim();
       })(),
       beschreibung: ohneMarker(roh.summary)
     };

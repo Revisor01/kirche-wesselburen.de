@@ -38,6 +38,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Auf dem Telefon stand die erste, große Terminkachel als einzige mit Bild links und Text rechts — auf 390 px blieben dem Bild 121 px. Sie zeigt das Bild jetzt über dem Text, wie alle anderen.
+- Die Kacheln der Markenzeichen schnitten auf dem Telefon oben ab: Bei langem Text fehlte die Kleinzeile über der Überschrift, und das Bild schrumpfte auf einen Streifen. Sie richten sich jetzt nach ihrem Inhalt, mit dem Bild oben.
+- Auf den Terminkacheln stehen jetzt die Mitwirkenden — ChurchDesk führt sie in einem eigenen Feld, das bisher nicht ausgelesen wurde (bei sechs von sieben Terminen gefüllt).
 - Im Menü auf dem Telefon brachen die Unterzeilen auf bis zu vier Zeilen um; sie stehen jetzt einzeilig unter dem Namen.
 - Der Knopf „Alle Gemeinden" hatte dasselbe Schwarz wie die dunklen Abschnitte darunter — beim Scrollen war nicht mehr zu sehen, wo der Knopf endet.
 - Auf dem Telefon klebte die Zeile „Was zeigen wir?" am linken Bildschirmrand.
