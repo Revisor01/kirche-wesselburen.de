@@ -1,0 +1,34 @@
+{{- /*
+  Eine Kachel für eine Geschichte.
+
+  Wird an drei Stellen genutzt: in der Übersicht, auf der Startseite und
+  unter einer Geschichte als "Weiterlesen". Ein Ort für das Aussehen —
+  sonst driften die drei auseinander.
+
+  Aufruf: {{ partial "geschichte-karte.html" . }} mit der Seite.
+*/ -}}
+{{- $g := partial "gemeinde.html" .Params.gemeinde -}}
+<a class="gesch-karte" href="{{ .RelPermalink }}"
+   {{ with $g }}data-gem="{{ .slug }}" style="--c-gesch: {{ .farbe }}"{{ end }}>
+  <div class="gesch-karte-bild">
+    {{- with .Params.bild }}
+      {{ partial "bild.html" (dict "src" . "alt" ($.Params.bildAlt | default "")
+           "variante" "kachel" "credit" ($.Params.bildCredit | default "")
+           "seite" $.File.Path) }}
+    {{- else }}
+      {{- /* Ohne Bild die Farbe der Gemeinde — besser als ein leeres Feld,
+             und die Geschichte bleibt trotzdem erkennbar zugeordnet. */ -}}
+      <div class="gesch-karte-bild--leer"></div>
+    {{- end }}
+  </div>
+  <div class="gesch-karte-text">
+    <div class="gesch-karte-label">
+      {{ with .Params.anlass }}{{ . }}{{ else }}Eine Geschichte{{ end }}
+      {{- with $g }} · {{ .name }}{{ end }}
+    </div>
+    <h3 class="gesch-karte-titel">{{ .Title | markdownify }}</h3>
+    {{- with .Params.vorspann }}
+      <p class="gesch-karte-anriss">{{ . | plainify | truncate 150 }}</p>
+    {{- end }}
+  </div>
+</a>

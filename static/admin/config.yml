@@ -656,6 +656,112 @@ collections:
     required: false
     default: false
     hint: Entwürfe erscheinen nicht auf der Website.
+- name: geschichten
+  label: 📖 Geschichten
+  label_singular: Geschichte
+  folder: content/geschichten
+  create: true
+  slug: '{{slug}}'
+  summary: '{{title}} — {{anlass}}'
+  sortable_fields: [date, title]
+  description: 'Was Kirche bewirkt, zeigt sich an einzelnen Menschen und einzelnen Tagen. Zwei
+    Geschichten pro Woche sind das Ziel. Wichtig: Wer vorkommt, muss einverstanden sein — bei
+    Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig.
+    Im Zweifel anonym erzählen.'
+  fields:
+  - name: title
+    label: Überschrift
+    widget: string
+    hint: 'Macht neugierig, verrät die Pointe nicht. Kursiver Teil mit Sternchen: Und dann fing es *an
+      zu regnen.*'
+  - name: date
+    label: Wann war das?
+    widget: datetime
+    date_format: DD.MM.YYYY
+    time_format: false
+    hint: Bestimmt die Reihenfolge. Das Datum steht nicht auf der Seite — eine gute Geschichte veraltet nicht.
+  - name: anlass
+    label: Worum geht es?
+    widget: string
+    required: false
+    hint: 'Steht klein über der Überschrift. Etwa: Eine Trauung · Ein Abschied · Aus der Konfizeit'
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
+    required: false
+    hint: Bestimmt die Farbe. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: vorspann
+    label: Anriss
+    widget: text
+    required: false
+    hint: Zwei, drei Sätze, die neugierig machen — ohne zu verraten, wie es ausgeht. Steht groß unter
+      der Überschrift und auf der Kachel.
+  - name: bild
+    label: Bild
+    widget: image
+    required: false
+    hint: 'Achtung: Erkennbare Menschen nur mit deren Einverständnis. Bei Trauerfeiern und beim Mohltied
+      besser ein Bild ohne Gesichter.'
+  - name: bildCredit
+    label: Bildnachweis
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Pflicht, sobald ein Bild gewählt ist.
+  - name: bildAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: body
+    label: Die Geschichte
+    widget: markdown
+    hint: 'Erst der Moment, dann die Wendung, dann was bleibt. Erzählen statt erklären: Was hätte man
+      gesehen, wenn man dabei gewesen wäre? Ein hervorgehobener Satz mit > am Zeilenanfang.'
+  - name: aufgeschriebenVon
+    label: Aufgeschrieben von
+    widget: string
+    required: false
+    hint: Steht klein unter der Geschichte. Leer = keine Nennung.
+  - name: namensform
+    label: Wie werden die Beteiligten genannt?
+    widget: select
+    default: vorname
+    hint: 'Der Text muss dazu passen — das prüft niemand automatisch. Im Zweifel anonym: Eine Geschichte
+      wirkt auch ohne Nachnamen.'
+    options:
+    - label: Nur Vorname
+      value: vorname
+    - label: Voller Name (nur mit ausdrücklicher Zustimmung)
+      value: klarname
+    - label: Anonym (keine Namen)
+      value: anonym
+  - name: socialText
+    label: Text für Instagram und Facebook
+    widget: text
+    required: false
+    hint: Wird von Hand gepostet, nicht automatisch. Ein Satz, der neugierig macht, dann der Link auf
+      die Geschichte.
+  - name: socialBild
+    label: Bild für Instagram (quadratisch)
+    widget: image
+    required: false
+    hint: Leer = das Bild oben wird genommen.
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: true
+    hint: Entwürfe erscheinen nicht auf der Website. Erst ausschalten, wenn die Einwilligung der
+      Beteiligten vorliegt.
+
+
 - name: gemeinden
   label: ⛪ Gemeinden
   label_singular: Gemeinde

@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{- /* Alle Geschichten, die jüngste zuerst. Ein Raster, kein Archiv nach
+       Jahrgängen: Geschichten werden gelesen, weil sie interessieren,
+       nicht weil sie aus einem bestimmten Jahr stammen. */ -}}
+<article class="seite">
+  <header class="seite-hero">
+    <div class="container-x">
+      <div class="section-label">{{ .Params.overline | default "Aus dem Kirchspiel" }}</div>
+      <h1 class="week-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
+      {{- with .Params.lead }}<p class="seite-intro">{{ . | markdownify }}</p>{{ end }}
+    </div>
+  </header>
+
+  <div class="container-x">
+    {{- $alle := .Pages.ByDate.Reverse }}
+    {{- $aktive := where hugo.Data.gemeinden "aktiv" true }}
+
+    {{- /* Der Filter lohnt erst, wenn mehr als eine Gemeinde aktiv ist. */ -}}
+    {{- if gt (len $aktive) 1 }}
+      <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern">
+        <button class="pill active" data-gesch="" type="button">Alle</button>
+        {{- range $aktive }}
+          <button class="pill" data-gesch="{{ .slug }}" type="button"
+                  style="--gc: {{ .farbe }}">{{ .name }}</button>
+        {{- end }}
+      </div>
+    {{- end }}
+
+    {{- if $alle }}
+      <div class="gesch-raster">
+        {{- range $alle }}
+          {{ partial "geschichte-karte.html" . }}
+        {{- end }}
+      </div>
+    {{- else }}
+      <p class="cd-leer">Hier stehen bald die ersten Geschichten.</p>
+    {{- end }}
+  </div>
+</article>
+{{ end }}
