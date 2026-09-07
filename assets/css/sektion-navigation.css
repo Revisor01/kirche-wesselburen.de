@@ -2,7 +2,10 @@
    Media-Blöcke aufsteigend sortiert. */
 
 .nav.scrolled ~ .switcher-section,
-body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
+/* 4,6 rem statt 3,4: Die zusammengeschobene Kopfzeile ist bis zu 67 px
+   hoch, die Leiste rutschte sonst darunter. Siehe
+   sektion-switcher.css. */
+body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 /* ============================ */
 /* Navigation                   */
