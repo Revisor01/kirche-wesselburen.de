@@ -94,6 +94,11 @@
   </div>
 </section>
 
+{{- /* Die Geschichten stehen direkt hinter den Terminen: Was ansteht,
+       zieht die Leute auf die Seite — was geschehen ist, zeigt ihnen,
+       warum es sich lohnt. Erst danach die Markenzeichen. */ -}}
+{{ partial "geschichten-start.html" . }}
+
 {{- /* Was uns besonders macht — aus den Projekt-Seiten */}}
 {{ $projekte := where site.RegularPages "Type" "projekt" }}
 {{ $aufStart := slice }}
@@ -119,8 +124,6 @@
     </div>
   </section>
 {{ end }}
-
-{{ partial "geschichten-start.html" . }}
 
 {{ partial "aktuelles.html" . }}
 

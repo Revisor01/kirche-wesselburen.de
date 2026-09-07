@@ -1,0 +1,37 @@
+{{- /*
+  Der vollflächige Farbkopf — ein Ort für sein Aussehen.
+
+  Kommt von den Lebensfesten (layouts/segen/single.html) und gilt jetzt
+  auch für Musik, Predigten und die Übersicht der Markenzeichen: derselbe
+  Aufbau, nur eine andere Farbe. Das CSS steht in
+  sektion-kasualien-seite.css und liest ausschließlich --c-this.
+
+  Die Farbe muss als --c-<name> in basis.css stehen (musik, taufe, konfi,
+  seelsorge …). Fehlt sie, greift --fg — dunkel statt bunt, aber nie
+  kaputt.
+
+  Aufruf:
+    {{ partial "farbkopf.html" (dict "seite" . "farbe" "musik") }}
+
+  seite    die Seite (für Titel, Anriss, overline)
+  farbe    Name der Farbwelt; ohne Angabe der Dateiname
+  meta     überschreibt die kleine Zeile oben
+*/ -}}
+{{- $s := .seite -}}
+{{- $farbe := .farbe | default $s.File.ContentBaseName -}}
+{{- $meta := .meta | default $s.Params.overline -}}
+
+<section class="kasu-hero" data-farbwelt="{{ $farbe }}"
+         style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
+  <div class="container-x">
+    {{- with $meta }}
+      <div class="kasu-hero-meta"><span>{{ . }}</span></div>
+    {{- end }}
+    <h1 class="kasu-title">{{ ($s.Params.kachelTitel | default $s.Title) | markdownify }}</h1>
+    {{- if not .ohneLead }}
+      {{- with ($s.Params.lead | default $s.Params.subtitle) }}
+        <p class="kasu-lead">{{ . | markdownify }}</p>
+      {{- end }}
+    {{- end }}
+  </div>
+</section>

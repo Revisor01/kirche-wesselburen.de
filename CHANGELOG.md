@@ -38,6 +38,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Der Satz „Von der Taufe bis zum Abschied" auf der Segen-Übersicht sah aus wie vergessener Fließtext; er steht jetzt als Anriss.
+- Auf der Predigtseite stand „Zum Nachlesen" zweimal im Kopf.
 - Die Durchwahlen der Mitarbeitenden stehen jetzt auch auf der Startseite an der Personenkarte — sechs von sieben Personen haben eine, sichtbar war sie dort keine.
 - Orte und regionale Angebote (Meersegen, Am Deich, Wohnzimmerkirche) erscheinen jetzt tatsächlich auf der Website. Der Schalter „Auf der Website zeigen" in der Redaktionsoberfläche hatte bisher keine Wirkung.
 - Überschriften mit Kursivem zeigten im Reiter des Browsers und in geteilten Links die Sternchen der Textauszeichnung.
@@ -54,6 +56,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Die Geschichten stehen auf der Startseite jetzt direkt hinter den Terminen: Was ansteht, zieht die Leute auf die Seite — was geschehen ist, zeigt ihnen, warum es sich lohnt.
+- Musik, Predigten und die Übersicht der Markenzeichen haben jetzt einen farbigen Kopf wie die Lebensfeste — Musik in Lila, Predigten in Blau, Markenzeichen in Gold.
+- Auf der Übersicht der Markenzeichen stehen die Kacheln jetzt so groß da wie auf der Startseite; im engen Raster wurden Überschriften abgeschnitten.
 - Das Menü „Besonderes" steht jetzt zweispaltig und nach Gemeinden sortiert — bei neun Angeboten war die einspaltige Liste eine Wand.
 - Jugendreise, Konfi-Zeit und Meersegen gehören dem ganzen Kirchspiel, nicht einer einzelnen Gemeinde. Meersegen verschwand dadurch bisher mit der ruhenden Gemeinde Büsum, obwohl es weiterläuft.
 - Die Probeausgabe der Website bittet Suchmaschinen, sie nicht aufzunehmen — damit sie der späteren Adresse keine Konkurrenz macht.

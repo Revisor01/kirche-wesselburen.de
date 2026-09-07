@@ -1120,6 +1120,51 @@ collections:
       value: neuen
     - label: Ganzes Kirchspiel
       value: ''
+  - name: kopf
+    label: Wie der Kopf aussieht
+    widget: select
+    required: false
+    default: bild
+    hint: 'Farbig heißt: vollflächige Farbe wie bei den Lebensfesten, ohne Bild.'
+    options:
+    - label: Mit Bild
+      value: bild
+    - label: Farbig
+      value: farbe
+  - name: kopffarbe
+    label: Farbe des Kopfes
+    widget: select
+    required: false
+    hint: Nur wirksam, wenn der Kopf farbig ist.
+    options:
+    - label: Musik (lila)
+      value: musik
+    - label: Predigten (blau)
+      value: predigt
+    - label: Markenzeichen (gold)
+      value: besonderes
+    - label: Taufe (petrol)
+      value: taufe
+    - label: Konfi (gelb)
+      value: konfi
+    - label: Seelsorge (violett)
+      value: seelsorge
+    - label: Rituale (sand)
+      value: rituale
+  - name: overline
+    label: Kleine Zeile über der Überschrift
+    widget: string
+    required: false
+  - name: kachelTitel
+    label: Große Überschrift
+    widget: string
+    required: false
+    hint: 'Kursiver Teil mit Sternchen: Wo es *klingt.* Leer = der Titel wird genommen.'
+  - name: lead
+    label: Anriss im Kopf
+    widget: text
+    required: false
+    hint: Zwei bis drei Sätze, groß unter der Überschrift.
   - name: hero
     label: Kopfbild
     widget: image
