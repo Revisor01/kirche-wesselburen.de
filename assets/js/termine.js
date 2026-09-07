@@ -28,9 +28,63 @@
     return o.replace(/\s*\|\s*/g, ' · ');
   }
 
-  function kuerzel(t) {
-    var w = (t.titel || '').replace(/["„"]/g, '').split(/[\s:]+/).filter(Boolean);
-    return (w[0] || '').slice(0, 1).toUpperCase() + (w[1] ? w[1].slice(0, 1).toUpperCase() : '');
+  /* --- Ein Bild für jeden Termin -------------------------------------
+     Nur 15 % der Termine tragen in ChurchDesk ein Foto. Vorher stand für
+     den Rest eine farbige Fläche mit den Anfangsbuchstaben des Titels da
+     ("B", "GB") — eine Kachel, die nichts zeigt und nichts erzählt.
+
+     Gesucht wird der Reihe nach:
+       1. das Bild des Termins selbst,
+       2. das Motiv des Angebots, das im Titel steckt (Mohltied,
+          Wohnzimmerkirche, Orgelsommer …),
+       3. die Kirche der Gemeinde, in der der Termin stattfindet.
+
+     Erst wenn auch das fehlt, bleibt die Farbfläche — dann aber ohne
+     Buchstaben, weil zwei Großbuchstaben in einem großen Feld eher nach
+     Fehler aussehen als nach Gestaltung. */
+  var MOTIVE = window.CD_MOTIVE || [];
+  var KIRCHEN = window.CD_KIRCHEN || {};
+
+  function motivFuer(t) {
+    var titel = (t.titel || '').toLowerCase();
+    for (var i = 0; i < MOTIVE.length; i++) {
+      var stichworte = MOTIVE[i].stichworte || [];
+      for (var j = 0; j < stichworte.length; j++) {
+        var wort = (stichworte[j] || '').toLowerCase().trim();
+        /* Kurze Wörter würden zu oft zufällig treffen ("Ball" in
+           "Fußball"), deshalb erst ab vier Zeichen. */
+        if (wort.length >= 4 && titel.indexOf(wort) !== -1) return MOTIVE[i];
+      }
+    }
+    return null;
+  }
+
+  function bildFuer(t) {
+    if (t.bild) return { bild: t.bild, credit: t.bildNachweis || '', art: 'termin' };
+    var m = motivFuer(t);
+    if (m) return { bild: m.bild, credit: m.credit || '', art: 'angebot' };
+    var k = t.gemeinde && KIRCHEN[t.gemeinde.slug];
+    if (k) return { bild: k.bild, credit: k.credit || '', art: 'kirche' };
+    return null;
+  }
+
+  /* Der Anriss aus ChurchDesk taugt nur, wenn er einen ganzen Gedanken
+     trägt. Ein abgeschnittener Halbsatz ("Wir laden herzlich ein zum
+     gemeinsamen …") sieht nach Fehler aus. Deshalb: unter 25 Zeichen gar
+     nicht zeigen, sonst am letzten Satzende vor 150 Zeichen kappen —
+     notfalls an der letzten Wortgrenze, nie mitten im Wort. */
+  function anriss(t) {
+    var text = (t.beschreibung || '').replace(/\s+/g, ' ').trim();
+    if (text.length < 25) return '';
+    if (text.length <= 150) return text;
+
+    var stueck = text.slice(0, 150);
+    var satz = Math.max(stueck.lastIndexOf('. '), stueck.lastIndexOf('! '),
+                        stueck.lastIndexOf('? '));
+    if (satz > 60) return stueck.slice(0, satz + 1);
+
+    var wort = stueck.lastIndexOf(' ');
+    return (wort > 60 ? stueck.slice(0, wort) : stueck) + ' …';
   }
 
   function kachel(t) {
@@ -42,11 +96,13 @@
       a.dataset.gem = t.gemeinde.slug;
     }
 
-    /* Ohne Bild: Farbfläche der Gemeinde mit den Initialen des Titels —
-       besser als ein schwarzer Block. Nur 15 % der Termine haben ein Bild. */
-    var bild = t.bild
-      ? '<div class="event-img"><img src="' + t.bild + '" alt="" loading="lazy" decoding="async"></div>'
-      : '<div class="event-img event-img--leer"><span>' + kuerzel(t) + '</span></div>';
+    var q = bildFuer(t);
+    var bild = q
+      ? '<div class="event-img" data-bildart="' + q.art + '">' +
+          '<img src="' + q.bild + '" alt="" loading="lazy" decoding="async">' +
+          (q.credit ? '<span class="event-credit">Foto: ' + q.credit + '</span>' : '') +
+        '</div>'
+      : '<div class="event-img event-img--leer"></div>';
 
     a.innerHTML =
       bild +
@@ -61,8 +117,7 @@
           (t.gemeinde ? '<span class="event-ort">' + t.gemeinde.name + '</span>' : '') +
           (raum(t) ? '<span class="event-raum"> · ' + raum(t) + '</span>' : '') +
         '</div>' +
-        (t.beschreibung ? '<p class="event-anriss">' + t.beschreibung.slice(0, 110) +
-                          (t.beschreibung.length > 110 ? ' …' : '') + '</p>' : '') +
+        (anriss(t) ? '<p class="event-anriss">' + anriss(t) + '</p>' : '') +
         (t.personen ? '<span class="event-person">' + t.personen + '</span>' : '') +
       '</div>';
     return a;

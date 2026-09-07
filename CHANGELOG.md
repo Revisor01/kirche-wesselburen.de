@@ -35,6 +35,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Termine ohne eigenes Foto zeigen jetzt ein Bild statt einer leeren Farbfläche mit zwei Buchstaben: das Motiv des passenden Angebots, sonst die Kirche der Gemeinde. Der Bildnachweis steht dabei.
+- Anrisse unter Terminen brechen nicht mehr mitten im Wort ab; zu kurze Fragmente bleiben ganz weg.
 - Die Redaktionsoberfläche ließ sich nicht mehr öffnen: Ein Komma in der Beschriftung der Bildanordnung („Collage — ungleich große Felder, versetzt") zerlegte die Einstellungen, woraufhin die Oberfläche sie vollständig verwarf.
 - Die Gemeindeseiten lassen sich jetzt vollständig über die Redaktionsoberfläche pflegen: Überschrift, Text, Zitat und Bild des Kirchen-Abschnitts sowie die Bausteine der Seite waren dort bisher nicht eingerichtet und nur im Quelltext änderbar.
 - Das Foto von St. Jacobi trägt jetzt seinen Bildnachweis: Christine Raczka.

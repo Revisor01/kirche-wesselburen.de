@@ -316,21 +316,28 @@
   .hero-text { transition: none; }
 }
 
-/* Termine ohne Bild ---------------------------------------------- */
-/* Nur etwa jeder siebte Termin hat ein Bild. Statt einer leeren Fläche
-   steht dort die Farbe der Gemeinde mit den Initialen des Titels. */
+/* Termine ohne eigenes Foto -------------------------------------- */
+/* Nur etwa jeder siebte Termin bringt aus ChurchDesk ein Bild mit. Früher
+   stand dort die Farbe der Gemeinde mit den Anfangsbuchstaben des Titels
+   ("B", "GB") — das sah nach Platzhalter aus, nicht nach Gestaltung.
+   Jetzt sucht termine.js ein Motiv: erst das Bild des Termins, dann das
+   des passenden Angebots, zuletzt die Kirche der Gemeinde. Diese Fläche
+   greift nur noch, wenn es zu einem Termin gar kein Motiv gibt. */
 .event-img--leer {
-  display: grid;
-  place-items: center;
   background: var(--c-event, var(--fg));
   aspect-ratio: 16/10;
 }
-.event-img--leer span {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 300;
-  color: rgba(252,250,245,.75);
-  letter-spacing: -.02em;
+
+/* Der Bildnachweis steht klein in der Ecke des Bildes. Er gehört dorthin,
+   wo das Bild ist — nicht in die Bildunterschrift, die hier den Titel
+   trägt. Bei geliehenen Motiven ist die Nennung Pflicht. */
+.event-credit {
+  position: absolute; right: .5rem; bottom: .5rem; z-index: 2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(252,250,245,.82);
+  text-shadow: 0 1px 3px rgba(0,0,0,.55);
+  pointer-events: none;
 }
 .event-raum { color: var(--muted); }
 .cd-leer { color: var(--muted); font-size: .9rem; }
