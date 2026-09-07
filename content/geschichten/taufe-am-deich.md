@@ -1,7 +1,7 @@
 ---
 title: "Getauft, wo das *Wasser hingehört.*"
 date: 2026-08-28
-draft: true
+draft: false
 anlass: Eine Taufe
 gemeinde: ""
 vorspann: |

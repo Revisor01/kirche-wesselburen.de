@@ -1,7 +1,7 @@
 ---
 title: "Drei Wochen lang *ein gedeckter Tisch.*"
 date: 2026-08-20
-draft: true
+draft: false
 anlass: Beim Mohltied
 gemeinde: wessel
 vorspann: |

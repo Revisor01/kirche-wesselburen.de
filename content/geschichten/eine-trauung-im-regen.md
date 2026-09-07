@@ -1,7 +1,7 @@
 ---
 title: "Und dann fing es *an zu regnen.*"
 date: 2026-09-07
-draft: true
+draft: false
 anlass: Eine Trauung
 gemeinde: wessel
 vorspann: |
