@@ -23,6 +23,12 @@
   --c-rituale:  #B08D5C;
   /* Themen-Farben */
   --c-musik:    #6B4E8C;
+  /* Predigten: ein tiefes Blau. Nicht das Taufblau (#0B5C73), sonst
+     sähen zwei Farbköpfe gleich aus; dunkler, weil das Archiv ruhiger
+     wirken soll als ein Lebensfest. */
+  --c-predigt:  #1F3A52;
+  /* Markenzeichen: das Gold der Übersicht, wie bei den Lebensfesten. */
+  --c-besonderes: #B08D5C;
 
   color-scheme: light;
 }

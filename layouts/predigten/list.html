@@ -3,14 +3,12 @@
        Inhalte im Repo, nicht als Abruf zur Laufzeit: Die öffentliche
        ChurchDesk-Schnittstelle liefert nur die 20 jüngsten Beiträge, davon
        drei Predigten — das Archiv wäre darüber nicht erreichbar. */ -}}
-<article class="seite">
-  <header class="seite-hero">
-    <div class="container-x">
-      <div class="section-label">Zum Nachlesen</div>
-      <h1 class="week-title">{{ .Title }}</h1>
-      {{ with .Content }}<div class="seite-intro">{{ . }}</div>{{ end }}
-    </div>
-  </header>
+<article class="seite kasu" style="--c-this: var(--c-predigt, var(--c-seelsorge))">
+  {{- /* Der Untertitel der Seite ist "Zum Nachlesen" — als kleine Zeile
+         oben gesetzt, damit er nicht zweimal im Kopf steht. */ -}}
+  {{ partial "farbkopf.html" (dict "seite" . "farbe" "predigt"
+       "meta" (.Params.subtitle | default "Zum Nachlesen") "ohneLead" true) }}
+  {{ with .Content }}<div class="container-x seite-intro">{{ . }}</div>{{ end }}
 
   <div class="container-x">
     {{- $alle := .Pages.ByDate.Reverse }}

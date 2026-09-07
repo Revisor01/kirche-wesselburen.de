@@ -88,9 +88,26 @@
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
+/* Der Satz zwischen Kopf und Karten führt in die sechs Lebensfeste ein.
+   Er stand als nackter Fließtext da — die Klasse regelte nur den Abstand,
+   die Typografie erbte er vom Grundtext und sah dadurch vergessen aus.
+   Jetzt wie ein Anriss: größer, ruhiger, in der Serifenschrift. */
 .ka-picker-head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 46rem;
 }
+
+.ka-picker-head p {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  color: var(--fg);
+  margin: 0;
+}
+
+.ka-picker-head p + p { margin-top: .8em; }
 .ka-picker-grid {
   display: grid;
   grid-template-columns: 1fr;

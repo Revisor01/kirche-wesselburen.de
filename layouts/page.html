@@ -1,7 +1,24 @@
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 {{ $g := partial "gemeinde.html" .Params.gemeinde }}
-<article class="seite"{{ with $g }} style="--seiten-farbe: {{ .farbe }}"{{ end }}>
+
+{{- /* "kopf: farbe" gibt der Seite denselben vollflächigen Farbkopf wie
+       den Lebensfesten (layouts/segen/single.html): --c-this trägt die
+       Farbe, .kasu-hero das Aussehen. Die Farbe kommt aus "kopffarbe" und
+       muss als --c-<name> in basis.css stehen (musik, taufe, konfi …).
+       Ohne die Angabe bleibt es beim hellen Kopf mit Bild. */ -}}
+{{- $farbkopf := eq .Params.kopf "farbe" -}}
+{{- $farbwelt := .Params.kopffarbe | default .File.ContentBaseName -}}
+
+{{- /* Die Klasse "kasu" färbt auch die Abschnitte darunter mit —
+       Überschriften, Linien, Knöpfe lesen --c-this. */ -}}
+<article class="seite{{ if $farbkopf }} kasu{{ end }}"
+  {{- if $farbkopf }} style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))"
+  {{- else }}{{ with $g }} style="--seiten-farbe: {{ .farbe }}"{{ end }}{{ end }}>
+
+  {{- if $farbkopf }}
+    {{ partial "farbkopf.html" (dict "seite" . "farbe" $farbwelt) }}
+  {{- else }}
   <header class="seite-hero">
     {{ with .Params.hero }}
       {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
@@ -13,6 +30,7 @@
       {{ with .Params.subtitle }}<p class="seite-sub">{{ . }}</p>{{ end }}
     </div>
   </header>
+  {{- end }}
   {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
 
   {{- /* Bausteine wie bei den Projekten und Lebensfesten — damit auch
