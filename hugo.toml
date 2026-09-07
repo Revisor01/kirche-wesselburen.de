@@ -21,7 +21,10 @@ disableKinds = ["taxonomy", "term"]
 
   # Fußzeile: Überschrift, Magazin, Newsletter und Spenden.
   # Die Spalten der Gemeinden entstehen aus data/gemeinden.yaml.
-  fussTitel = "Zwei Orte.<em>Ein Glaube.</em>"
+  # Leer lassen: Dann zählt die Fußzeile die aktiven Gemeinden selbst
+  # ("Zwei Orte", "Vier Orte"). Ein fester Text bliebe stehen, wenn Büsum
+  # zurückkommt — und behauptete weiter zwei Orte bei vieren.
+  fussTitel = ""
   fussLetzteSpalte = "Folgen und lesen"
 
   [params.magazin]

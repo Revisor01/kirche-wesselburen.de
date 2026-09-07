@@ -1270,6 +1270,86 @@ collections:
         widget: text
         required: false
         hint: Erscheint groß unter dem Namen, wenn diese Gemeinde im Bildwechsel dran ist.
+  - name: bueros
+    label: Büros in der Fußzeile
+    file: data/bueros.yaml
+    description: 'Eine Spalte je Büro, nicht je Gemeinde: Wesselburen und Neuenkirchen teilen sich das
+      Büro in der Marktstraße und stehen deshalb zusammen in einer Spalte, mit beiden Logos. Ein Büro
+      erscheint, solange mindestens eine der zugeordneten Gemeinden eingeschaltet ist — ruht Büsum,
+      verschwindet seine Spalte von selbst.'
+    fields:
+    - name: bueros
+      label: Büros
+      label_singular: Büro
+      widget: list
+      summary: '{{fields.titel}}'
+      fields:
+      - {name: slug, label: Kurzname, widget: string}
+      - {name: titel, label: Name des Büros, widget: string}
+      - name: zusatz
+        label: Zeile darunter
+        widget: string
+        required: false
+        hint: 'Etwa die Kirchen, für die das Büro zuständig ist.'
+      - name: gemeinden
+        label: Für welche Gemeinden?
+        widget: select
+        multiple: true
+        hint: Bestimmt, ob die Spalte erscheint. Ruht die letzte dieser Gemeinden, verschwindet sie.
+        options:
+        - {label: Wesselburen, value: wessel}
+        - {label: Neuenkirchen, value: neuen}
+        - {label: Büsum, value: buesum}
+        - {label: Urlauberseelsorge, value: urlauber}
+      - {name: strasse, label: Straße, widget: string, required: false}
+      - {name: ort, label: PLZ und Ort, widget: string, required: false}
+      - name: telefon
+        label: Telefonnummer zum Wählen
+        widget: string
+        required: false
+        hint: 'Ohne Leerzeichen, mit Vorwahl: +494833428600'
+      - name: telefonAnzeige
+        label: Telefonnummer, wie sie dasteht
+        widget: string
+        required: false
+        hint: 'Etwa: 04833 · 42 860'
+      - {name: email, label: E-Mail, widget: string, required: false}
+      - name: webseite
+        label: Eigene Website
+        widget: string
+        required: false
+        hint: Nur wenn das Büro eine eigene Adresse hat, wie die Urlauberseelsorge.
+      - {name: webseiteText, label: 'Website: Beschriftung', widget: string, required: false}
+      - name: oeffnung
+        label: Öffnungszeiten
+        widget: string
+        required: false
+      - name: logos
+        label: Logos
+        widget: list
+        required: false
+        summary: '{{fields.alt}}'
+        hint: Stehen über der Anschrift. Auf dem dunklen Grund werden sie weiß dargestellt.
+        fields:
+        - {name: bild, label: Logo, widget: image}
+        - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false}
+      - name: socials
+        label: Kanäle
+        widget: list
+        required: false
+        summary: '{{fields.name}}'
+        fields:
+        - name: art
+          label: Welcher Dienst?
+          widget: select
+          options:
+          - {label: Facebook, value: facebook}
+          - {label: Instagram, value: instagram}
+          - {label: WhatsApp, value: whatsapp}
+          - {label: YouTube, value: youtube}
+        - {name: ziel, label: Adresse, widget: string}
+        - {name: name, label: Beschriftung (für Screenreader), widget: string}
+
   - name: orte
     label: Orte und regionale Angebote
     file: data/orte.yaml

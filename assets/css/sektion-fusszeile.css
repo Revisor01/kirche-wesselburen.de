@@ -59,6 +59,12 @@
   font-size: .85rem;
   line-height: 1.65;
   opacity: .92;
+  /* Die Angaben stehen untereinander: Logo, Bürotitel, Anschrift,
+     Durchwahl, Zeiten, Kanäle. Ohne Flex klebten <span> und <a> in einer
+     Zeile aneinander. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .footer-col-title {
   font-family:'JetBrains Mono', monospace;
@@ -96,14 +102,59 @@
   opacity: 1;
   margin-bottom: .2rem;
 }
+
+/* In der letzten Spalte trennen die Zwischenüberschriften drei Themen
+   (Magazin, Newsletter, Spenden). Ohne Abstand liefen sie zu einem Block
+   zusammen. Die erste braucht ihn nicht — darüber steht schon der
+   Spaltentitel. */
+.footer-col strong + a,
+.footer-col strong + span { margin-bottom: .1rem; }
+.footer-col a + strong,
+.footer-col span + strong { margin-top: 1.1rem; }
+/* Die Logos stehen über der Anschrift, wie im bisherigen Auftritt. Das
+   Büro Wesselburen führt zwei nebeneinander — St. Bartholomäus und
+   St. Jacobi teilen sich das Büro in der Marktstraße. */
+.footer-logos {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  min-height: 56px;
+}
+
 .footer-logo {
   display: block;
   height: 56px;
   width: auto;
   max-width: 130px;
   object-fit: contain;
+  /* Die Logos liegen in ihren Originalfarben vor. Auf dem dunklen Grund
+     der Fußzeile werden sie weiß gerechnet — sonst stünde ein bunter
+     Fleck in einer ansonsten ruhigen Fläche. */
   filter: brightness(0) invert(1);
   opacity: .9;
+}
+
+/* Öffnungszeiten stehen kleiner und zurückgenommen: Sie sind eine
+   Randinformation, keine Kontaktmöglichkeit. */
+.footer-zeiten {
+  opacity: .55;
+  font-size: .8rem;
+  margin-top: .4rem;
+}
+
+/* Die IBAN wird abgetippt — Ziffern in gleicher Breite lesen sich dabei
+   deutlich sicherer. */
+.footer-iban {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: .72rem;
+  letter-spacing: .04em;
+  opacity: .8;
+}
+.footer-socials {
+  display: flex;
+  gap: .9rem;
+  margin-top: 1.1rem;
 }
 .footer-socials a {
   display: inline-flex;
@@ -167,7 +218,11 @@
 
 @media(min-width: 1000px){
 .footer-cols {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.5rem;
+  /* Nicht starr vier Spalten: Ruhen Büsum und die Urlauberseelsorge,
+     bleiben zwei übrig — die hingen dann links in einem Raster, das für
+     vier gedacht war. So werden die Spalten so breit, wie es die Zahl
+     der Büros hergibt, und laufen nicht auseinander. */
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2.5rem 3rem;
 }
 }

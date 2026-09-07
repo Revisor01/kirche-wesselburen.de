@@ -57,6 +57,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Die Fußzeile zeigt jetzt wieder die Logos der Gemeinden, die vollständigen Anschriften mit Öffnungszeiten und die Kanäle bei Facebook, Instagram und WhatsApp — wie im bisherigen Auftritt. Kommen Büsum oder die Urlauberseelsorge zurück, erscheinen ihre Büros mitsamt Logo von selbst.
+- Die Überschrift der Fußzeile zählt die Gemeinden jetzt selbst („Zwei Orte", „Vier Orte") statt fest zu stehen.
 - Die Geschichten stehen auf der Startseite jetzt direkt hinter den Terminen: Was ansteht, zieht die Leute auf die Seite — was geschehen ist, zeigt ihnen, warum es sich lohnt.
 - Musik, Predigten und die Übersicht der Markenzeichen haben jetzt einen farbigen Kopf wie die Lebensfeste — Musik in Lila, Predigten in Blau, Markenzeichen in Gold.
 - Auf der Übersicht der Markenzeichen stehen die Kacheln jetzt so groß da wie auf der Startseite; im engen Raster wurden Überschriften abgeschnitten.
