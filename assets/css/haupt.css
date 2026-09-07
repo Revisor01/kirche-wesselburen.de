@@ -817,21 +817,6 @@
     grid-template-rows: auto 1fr;
   }
 
-  /* Die Kachel läuft über die volle Breite des Bildschirms.
-
-     Der Seitenabstand kommt von .container-x (24 px links und rechts).
-     Bei einer Kachel, deren Bild die halbe Fläche trägt, wirkt dieser
-     Rand wie ein Fehler — das Motiv ist beschnitten, ohne dass etwas
-     dabei gewonnen wäre. Die Termin- und Geschichten-Kacheln behalten
-     ihren Rand: Sie stehen zu dritt nebeneinander und brauchen die
-     Trennung.
-
-     Der negative Rand hebt den Abstand des Containers auf, ohne dass
-     die Sektion selbst etwas davon wissen muss. */
-  .usps-grid {
-    margin-inline: calc(-1 * var(--rand, 24px));
-  }
-
   /* Bild zuerst — es zeigt, worum es geht, bevor der Text es erklärt.
      Dieselbe Ordnung wie bei den Terminkacheln darüber. */
   .usp-image {
