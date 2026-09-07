@@ -38,6 +38,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Auf dem Telefon gab es kein Menü: Die beiden Gemeindenamen sind breiter als ein Handydisplay und schoben den Menüknopf aus dem Bild. Im Hochformat war er gar nicht zu sehen, im Querformat ohne Wirkung. Die Kopfleiste zeigt auf schmalen Geräten jetzt „Kirchspiel West", und das Menü öffnet sich.
 - Der Satz „Von der Taufe bis zum Abschied" auf der Segen-Übersicht sah aus wie vergessener Fließtext; er steht jetzt als Anriss.
 - Auf der Predigtseite stand „Zum Nachlesen" zweimal im Kopf.
 - Die Durchwahlen der Mitarbeitenden stehen jetzt auch auf der Startseite an der Personenkarte — sechs von sieben Personen haben eine, sichtbar war sie dort keine.

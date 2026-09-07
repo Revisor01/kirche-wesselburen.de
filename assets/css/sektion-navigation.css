@@ -474,7 +474,17 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
 
 @media (max-width: 700px) { .nav-dropdown-menu.cols { width: 100% !important; } }
 
-@media (max-width: 1023px) {
+/* Umschaltpunkt zur Burger-Navigation.
+
+   Die Kopfleiste braucht 452 px für die beiden Gemeindenamen und 757 px
+   für die sieben Menüpunkte — zusammen 1290 px. Bei 1024 px stand
+   "Besonderes" deshalb außerhalb des Fensters. Gemessen am 07.09.2026,
+   nachdem Musik und Geschichten dazugekommen sind.
+
+   Wer hier einen Menüpunkt ergänzt, misst nach: In der Konsole
+   document.querySelector('.nav-inner').scrollWidth — bleibt der Wert
+   unter der Grenze, passt es. */
+@media (max-width: 1319px) {
   /* Burger sichtbar, Desktop-Nav-Links versteckt — Burger sitzt sicher in der Nav-Bar */
   .nav-burger { display: block; }
   .nav-live { display: none !important; }
@@ -607,8 +617,23 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
   .mobile-nav-sub a[data-g="rituale"]    { --c-mn: var(--c-rituale); }
 
   body.nav-open { overflow: hidden; }
+
+  /* Ohne JavaScript wird das Menü nie gebaut — ein Burger, der nichts
+     tut, ist schlimmer als keiner. Dann steht die Kopfleiste eben
+     umgebrochen da: unschön, aber jede Seite bleibt erreichbar. */
+  html.kein-js .nav-burger { display: none; }
+  html.kein-js .nav-links {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: .8rem 1.2rem;
+    padding: .6rem 0 .2rem;
+  }
+  html.kein-js .nav-inner { flex-wrap: wrap; }
+  html.kein-js .nav-dropdown-menu { display: none; }
 }
 
-@media (min-width: 900px) { .nav-links { display:flex; } }
+/* Muss zur Grenze oben passen: Sonst gäbe es einen Bereich, in dem
+   weder Burger noch Kopfleiste sichtbar sind. */
+@media (min-width: 1320px) { .nav-links { display:flex; } }
 
 @media (min-width: 900px) { .nav-mega-inner { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
