@@ -368,6 +368,20 @@ collections:
         default: false
         hint: Zeigt „Alle Orte" und je einen Knopf pro Gemeinde. Erscheint nur, wenn mehr als eine Gemeinde aktiv ist.
 
+    - name: orte
+      label: Orte und regionale Angebote
+      summary: 'Orte: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: orte}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: titel, label: Überschrift, widget: string, required: false}
+      - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: hinweis
+        label: Woher die Orte kommen
+        widget: hidden
+        default: 'Gepflegt unter Verwaltung → Orte und regionale Angebote. Dort steuert der Schalter
+          "Auf der Website zeigen", was hier erscheint.'
+
     - name: formular
       label: Formular aus ChurchDesk
       summary: 'Formular: {{fields.titel}}'

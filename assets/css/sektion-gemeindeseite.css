@@ -132,8 +132,10 @@
   justify-content: start;
 }
 
-/* Auf der Gemeindeseite steht die Durchwahl direkt an der Karte — hier
-   sucht man sie, nicht in der Fußzeile. */
+/* Die Durchwahl steht direkt an der Karte — dort sucht man sie, nicht in
+   der Fußzeile. Gilt überall, wo eine Personenkarte steht: Startseite,
+   Gemeindeseite, Angebote. Sie alle rendern über
+   partials/person-karte.html, damit es nur eine Fassung gibt. */
 .member-tel {
   display: block;
   margin-top: .5rem;
