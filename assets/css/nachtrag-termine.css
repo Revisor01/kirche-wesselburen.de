@@ -13,19 +13,29 @@
      Neubau   alle:     417x608, span 4, Titel 25,92px
    ===== */
 
-.event-card.feature {
-  grid-column: span 12;
-  grid-template-columns: 1.4fr 1fr;
-  min-height: 460px;
+/* Erst ab 700 px zweispaltig — Bild links, Text rechts.
+
+   Darunter würde die Karte gequetscht: Auf einem Telefon blieben 121 px
+   fürs Bild und 218 px für den Text, während alle anderen Karten das
+   Bild über dem Text zeigen. Die erste Kachel sah dadurch aus, als
+   gehöre sie nicht dazu. Gemessen bei 390 px am 07.09.2026. */
+@media (min-width: 700px) {
+  .event-card.feature {
+    grid-column: span 12;
+    grid-template-columns: 1.4fr 1fr;
+    min-height: 460px;
+  }
+
+  .event-card.feature .event-img { aspect-ratio: auto; }
+
+  .event-card.feature .event-body {
+    padding: 2rem 2.2rem;
+    justify-content: flex-end;
+  }
 }
 
-.event-card.feature .event-img { aspect-ratio: auto; }
-
-.event-card.feature .event-body {
-  padding: 2rem 2.2rem;
-  justify-content: flex-end;
-}
-
+/* Der große Titel bleibt in jeder Breite — er ist der Grund, warum diese
+   Karte hervorgehoben ist. */
 .event-card.feature .event-title {
   font-size: clamp(2.2rem, 4vw, 3.3rem);
 }

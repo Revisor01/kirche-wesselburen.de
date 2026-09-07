@@ -793,3 +793,40 @@
   object-fit: cover;
   display: block;
 }
+
+/* ---- Markenzeichen auf schmalen Geräten ------------------------ */
+/* Die Karte richtet sich nach ihrem Inhalt statt nach festen Höhen.
+
+   Vorher galten min-height: 460px und max-height: 600px auch auf dem
+   Telefon. Bei einem langen Vorspann brauchte der Text allein 507 px,
+   das Bild kam mit 227 px dazu — zusammen 734 px in einer Karte, die
+   bei 600 px abschnitt. Weggeschnitten wurde oben: Die Kleinzeile
+   "Vesperkirche · Eine Idee von Pastorin Ina Brinkmann" war nur halb
+   zu sehen, das Bild blieb ein Streifen am unteren Rand.
+
+   Die Regel steht hier und nicht in sektion-usps.css, weil dieselben
+   Höhen in vier Dateien stehen (basis.css, sektion-usps.css zweimal,
+   nachtrag-termine.css). haupt.css wird zuletzt geladen und gewinnt.
+
+   Ab 800 px bleibt alles beim Zuschnitt des bisherigen Auftritts:
+   Text links, Bild rechts, feste Höhe. */
+@media (max-width: 799px) {
+  .usp-card {
+    min-height: 0;
+    max-height: none;
+    grid-template-rows: auto 1fr;
+  }
+
+  /* Bild zuerst — es zeigt, worum es geht, bevor der Text es erklärt.
+     Dieselbe Ordnung wie bei den Terminkacheln darüber. */
+  .usp-image {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  .usp-content { padding: 1.6rem 1.4rem 1.8rem; gap: 1.1rem; }
+
+  /* Die Kleinzeile darf umbrechen, statt aus der Karte zu laufen. */
+  .usp-overline { flex-wrap: wrap; }
+}

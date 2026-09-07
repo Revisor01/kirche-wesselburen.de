@@ -64,8 +64,15 @@
   background: var(--fg);
 }
 
+/* Auf schmalen Geräten verhält sich die große Karte wie jede andere:
+   Bild oben, Text darunter, quadratisches Bild. Erst ab 700 px stellt
+   die Medienabfrage weiter unten auf zwei Spalten um. */
+.event-card.feature { grid-template-columns: 1fr; }
+
 /* index.html:242 */
-.event-card.feature .event-img { aspect-ratio: auto; }
+@media (min-width: 700px) {
+  .event-card.feature .event-img { aspect-ratio: auto; }
+}
 
 /* index.html:243 */
 .event-img img {
@@ -182,7 +189,11 @@
   /* index.html:229 */
   .event-card { grid-column: span 6; }
 
-  /* index.html:230 */
+  /* Erst ab hier steht die große Karte zweispaltig — Bild links, Text
+     rechts. Darunter würde sie gequetscht: Auf einem Telefon blieben
+     121 px fürs Bild und 218 px für den Text, während alle anderen
+     Karten das Bild über dem Text zeigen. Die erste Kachel sah dadurch
+     aus, als gehöre sie nicht dazu. */
   .event-card.feature { grid-column: span 12; grid-template-columns: 1.4fr 1fr; min-height: 460px; }
 
 }
