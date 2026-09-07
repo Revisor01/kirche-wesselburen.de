@@ -35,6 +35,16 @@ bausteine:
       oft einer der schönsten Momente des Jahres.
     ziel: /segen/konfirmation/
     zielText: Zur Konfizeit
+# Die Orte kommen aus data/orte.yaml — dieselbe Quelle, die auch der
+# Schalter in der Redaktionsoberfläche steuert. Das Tauffest am Deich
+# gehört der Region, nicht der Gemeinde Büsum, und bleibt deshalb
+# stehen, auch wenn die Gemeinde ruht.
+- typ: orte
+  label: Wo das geht
+  titel: "Orte, an denen wir *taufen.*"
+  intro: Manche davon gehören zur Region, nicht zu einer einzelnen Gemeinde — sie
+    bleiben, auch wenn sich anderes ändert.
+
 - typ: text
   text: |
     {{< fragen >}}

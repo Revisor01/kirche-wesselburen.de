@@ -198,3 +198,66 @@
 @media (min-width: 700px) {
   .gesch-weiter-liste { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ============================================================
+   ORTE UND REGIONALE ANGEBOTE
+
+   Kleiner gehalten als die Karten der Angebote: Ein Ort ist eine
+   Angabe, kein Format. Er beantwortet "wo geht das?", nicht
+   "was ist das?" — und soll den Blick nicht von den Inhalten
+   ziehen, neben denen er steht.
+   ============================================================ */
+
+.orte-raster {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 560px) {
+  .orte-raster { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+}
+
+.ort-karte {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+}
+
+.ort-art {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+}
+
+.ort-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+
+/* Nur Orte mit eigener Website sind anklickbar — das muss man sehen. */
+.ort-karte--extern { transition: border-color .3s, transform .3s; }
+
+.ort-karte--extern:hover {
+  border-color: var(--fg);
+  transform: translateY(-2px);
+}
+
+.ort-mehr {
+  margin-top: .3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .1em;
+  color: var(--c-urlauber);
+}

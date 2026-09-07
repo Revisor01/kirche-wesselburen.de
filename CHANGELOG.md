@@ -38,6 +38,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
 
 ### Behoben
+- Die Durchwahlen der Mitarbeitenden stehen jetzt auch auf der Startseite an der Personenkarte — sechs von sieben Personen haben eine, sichtbar war sie dort keine.
+- Orte und regionale Angebote (Meersegen, Am Deich, Wohnzimmerkirche) erscheinen jetzt tatsächlich auf der Website. Der Schalter „Auf der Website zeigen" in der Redaktionsoberfläche hatte bisher keine Wirkung.
 - Überschriften mit Kursivem zeigten im Reiter des Browsers und in geteilten Links die Sternchen der Textauszeichnung.
 - Die Fußzeile setzt sich jetzt sichtbar vom Rest der Seite ab. Zuvor lief sie mit der Gemeindeübersicht darüber zu einer einzigen dunklen Fläche zusammen.
 - Termine ohne eigenes Foto zeigen jetzt ein Bild statt einer leeren Farbfläche mit zwei Buchstaben: das Motiv des passenden Angebots, sonst die Kirche der Gemeinde. Der Bildnachweis steht dabei.

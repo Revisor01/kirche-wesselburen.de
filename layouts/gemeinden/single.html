@@ -199,23 +199,9 @@
 
         <div class="team-grid">
           {{ range $person := . }}
-            <article class="member-card" style="--member-c: {{ $farbe }}">
-              <div class="member-img">
-                {{ with $person.bild }}
-                  {{ partial "bild.html" (dict "src" . "alt" $person.name "variante" "portrait"
-                       "credit" ($person.bildCredit | default "") "ohneNachweis" true) }}
-                {{ end }}
-              </div>
-              <div class="member-body">
-                <div class="member-role">{{ $person.rolle }}</div>
-                <div class="member-name">{{ $person.name }}</div>
-                {{ with $person.fokus }}<p class="member-focus">{{ . }}</p>{{ end }}
-                {{ with $person.telefon }}
-                  <a class="member-tel" href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>
-                {{ end }}
-                {{ with $person.email }}<a class="member-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-              </div>
-            </article>
+            {{- /* Auf der Seite einer Gemeinde ohne Ortsschilder: Dass
+                   jemand hierher gehört, sagt schon die Seite. */ -}}
+            {{ partial "person-karte.html" (dict "person" $person "farbe" $farbe "orte" false) }}
           {{ end }}
         </div>
       </div>

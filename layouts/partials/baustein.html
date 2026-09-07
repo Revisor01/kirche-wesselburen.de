@@ -184,6 +184,47 @@
     </div>
   </section>
 
+{{- else if eq $art "orte" -}}
+  {{- /* Orte und regionale Angebote aus data/orte.yaml.
+
+         Warum als eigener Baustein: Die Datei wurde bis hierher von
+         keinem Layout gelesen. README und Redaktionsoberfläche
+         versprachen aber beide, dass sie steuert, was auf der Website
+         steht — samt Schalter "Auf der Website zeigen". Wer ihn umlegte,
+         änderte nichts.
+
+         Orte sind keine Gemeinden: Das Tauffest am Deich liegt in Büsum,
+         ist aber ein Angebot der Region. Es bleibt deshalb stehen, auch
+         wenn die Gemeinde ruht. Genau dafür gibt es die Datei. */ -}}
+  {{- $orte := where hugo.Data.orte "sichtbar" true -}}
+  {{- with $orte }}
+  <section class="kasu-section orte-abschnitt">
+    <div class="container-x">
+      <div class="kasu-section-head">
+        <div>
+          <div class="kasu-section-label">{{ $b.label | default "Wo das geht" }}</div>
+          <h2 class="kasu-section-title">{{ ($b.titel | default "Orte") | markdownify }}</h2>
+        </div>
+        {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+      </div>
+
+      <div class="orte-raster">
+        {{- range . }}
+          {{- $inhalt := printf `<div class="ort-art">%s</div><h3 class="ort-name">%s</h3>` .art .name | safeHTML -}}
+          {{- if .extern }}
+            <a class="ort-karte ort-karte--extern" href="{{ .extern }}" rel="noopener">
+              {{ $inhalt }}
+              <span class="ort-mehr">{{ replaceRE `^https?://(www\.)?` "" .extern }}</span>
+            </a>
+          {{- else }}
+            <div class="ort-karte">{{ $inhalt }}</div>
+          {{- end }}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
 {{- else if eq $art "formular" -}}
   {{- /* Ein Formular aus ChurchDesk, eingebettet.
 
