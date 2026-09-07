@@ -51,10 +51,16 @@ a { color: inherit; text-decoration: none; }
 .font-display { font-family: 'Fraunces', serif; font-variation-settings:"SOFT" 20; letter-spacing: -0.035em; font-weight: 300; }
 .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; }
 
-.container-x { max-width: 1600px; margin-inline: auto; padding-inline: 24px; }
-@media (min-width: 600px)  { .container-x { padding-inline: 36px; } }
-@media (min-width: 900px)  { .container-x { padding-inline: 50px; } }
-@media (min-width: 1400px) { .container-x { padding-inline: clamp(50px, 5vw, 96px); } }
+/* Der Seitenabstand steht als Variable, damit ein Element ihn wieder
+   aufheben kann (negativer Rand) und dabei nie danebenliegt — die Werte
+   ändern sich an vier Stellen. */
+:root { --rand: 24px; }
+@media (min-width: 600px)  { :root { --rand: 36px; } }
+@media (min-width: 900px)  { :root { --rand: 50px; } }
+@media (min-width: 1400px) { :root { --rand: clamp(50px, 5vw, 96px); } }
+@media (max-width: 380px)  { :root { --rand: 18px; } }
+
+.container-x { max-width: 1600px; margin-inline: auto; padding-inline: var(--rand); }
 
 /* ============================ */
 /* Grain                        */
@@ -1631,10 +1637,8 @@ a { color: inherit; text-decoration: none; }
   .b-section-title, .kw-story-headline { font-size: clamp(1.9rem, 7vw, 3rem) !important; }
 }
 
-/* === Container-Inner Padding extra für sehr kleine Screens === */
-@media (max-width: 380px) {
-  .container-x { padding-inline: 18px !important; }
-}
+/* Der Abstand für sehr kleine Bildschirme steht jetzt oben bei --rand,
+   damit negative Ränder ihn treffen. */
 
 /* === KW.FILTER FEEDBACK === */
 /* Sanfter Fade beim Filtern. card.style.display = 'none' / '' bleibt — wir blenden Cards die NICHT 'none' sind sanft ein. */
