@@ -39,7 +39,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Behoben
 - Die Gemeindeauswahl nimmt auf dem Telefon nur noch eine Zeile ein — vorher stand die Knopfreihe untereinander und belegte fast ein Fünftel des Bildschirms.
-- Unter der Gemeindeauswahl beginnt der Inhalt jetzt mit Abstand; auf dem Telefon saß die Überschrift direkt auf der Leiste.
+- Die Gemeindeauswahl rutschte beim Blättern unter die Kopfzeile — „Was zeigen wir?" klebte an deren Unterkante. Sie hält jetzt Abstand, oben wie unten. Dasselbe galt für die Filterleiste auf der Terminseite.
 - Auf dem Telefon stand die erste, große Terminkachel als einzige mit Bild links und Text rechts — auf 390 px blieben dem Bild 121 px. Sie zeigt das Bild jetzt über dem Text, wie alle anderen.
 - Die Kacheln der Markenzeichen schnitten auf dem Telefon oben ab: Bei langem Text fehlte die Kleinzeile über der Überschrift, und das Bild schrumpfte auf einen Streifen. Sie richten sich jetzt nach ihrem Inhalt, mit dem Bild oben.
 - Auf den Terminkacheln stehen jetzt die Mitwirkenden — ChurchDesk führt sie in einem eigenen Feld, das bisher nicht ausgelesen wurde (bei sechs von sieben Terminen gefüllt).

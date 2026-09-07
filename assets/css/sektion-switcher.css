@@ -18,7 +18,19 @@
 }
 
 .nav.scrolled ~ .switcher-section,
-body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
+/* Die Leiste rutschte beim Blättern unter die Kopfzeile: Sie klebte bei
+   3,4 rem (54 px), die zusammengeschobene Kopfzeile ist aber 67 px hoch
+   (Telefon und Tablet) bzw. 58 px (Desktop) — bis zu 13 px Überlappung.
+   "Was zeigen wir?" saß dadurch auf der Unterkante der Kopfzeile, ohne
+   Luft nach oben.
+
+   Gemessen am 07.09.2026 bei 390, 700 und 1440 px. 4,6 rem (73,6 px)
+   deckt alle drei ab und lässt etwas Abstand. Wer die Höhe der
+   Kopfzeile ändert, misst hier nach. */
+body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
+
+/* Ein Schatten setzt die Leiste vom durchlaufenden Inhalt ab. */
+.switcher-section { box-shadow: 0 6px 16px -12px rgba(20, 25, 28, .35); }
 
 .switcher-section.scrolled {
   background: rgba(244,241,234,.92);
@@ -164,15 +176,6 @@ body:has(.nav.scrolled) .switcher-section { top: 3.4rem; }
     align-items: center !important;
     gap: .8rem;
     padding: .6rem var(--rand, 24px);
-  }
-
-  /* Die Leiste klebt beim Blättern unter der Kopfzeile. Ohne Abstand
-     schiebt sich der Inhalt bis an ihre Unterkante — "Was ansteht" saß
-     direkt auf der Linie und wirkte, als hinge es an der Leiste.
-     Ein Schatten setzt sie zusätzlich vom Inhalt ab, sobald etwas
-     darunter durchläuft. */
-  .switcher-section {
-    box-shadow: 0 6px 16px -12px rgba(20, 25, 28, .35);
   }
 
   /* Der Abstand gehört an den Inhalt, nicht an die Leiste: Sie ist
