@@ -10,6 +10,26 @@
 <section class="switcher-section" id="switcher">
   <div class="container-x switcher-inner">
     <div class="switcher-label">Was zeigen wir?</div>
+
+    {{- /* Auf schmalen Geräten eine Auswahlliste statt der Knopfreihe:
+           Die drei Knöpfe brauchten dort 156 px, fast ein Fünftel des
+           Bildschirms — zusammen mit der Kopfleiste waren 238 px weg,
+           bevor der erste Inhalt kam. Die Liste braucht eine Zeile.
+
+           Beide Bedienelemente stehen im Markup; das Stylesheet zeigt
+           je nach Breite nur eines. Der Zustand wird in beiden
+           gespiegelt (assets/js/haupt.js), damit nach einem Drehen des
+           Geräts nicht plötzlich etwas anderes ausgewählt scheint. */ -}}
+    <label class="switcher-auswahl">
+      <span class="visually-hidden">Gemeinde wählen</span>
+      <select id="gemeindeAuswahl">
+        <option value="all">Alle Gemeinden</option>
+        {{- range $aktive }}
+          <option value="{{ .slug }}">{{ .name }}</option>
+        {{- end }}
+      </select>
+    </label>
+
     <div class="switcher-pills" role="group" aria-label="Gemeinde wählen">
       <button class="pill active" data-gem="all" type="button">Alle Gemeinden</button>
       {{- range $aktive }}
