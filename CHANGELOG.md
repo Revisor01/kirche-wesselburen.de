@@ -67,6 +67,15 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bildunterschriften zeigten das falsche Motiv: Was als Emporen beschrieben war, ist die Außenansicht mit dem Zwiebelturm.
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
+- Die Abstände zwischen den Abschnitten fielen auf null, wodurch Termine und Aktuelles aneinanderklebten.
+- Porträts auf den Personenkarten wurden in die Breite gezogen; sie stehen jetzt im Hochformat und werden sauber beschnitten.
+- Die Markenzeichen-Kacheln erschienen doppelt, eine davon leer.
+- Abschnitte mit Terminen blieben als leerer Kasten stehen, wenn gerade nichts anstand.
+- Auf farbigen Flächen war die Schrift teils zu blass zum Lesen.
+- Seiten ruhender Gemeinden standen in der Sitemap und wären von Suchmaschinen aufgenommen worden.
+- Die Seiten zu Taufe, Trauung, Abschied, Konfirmation, Seelsorge und Ritualen enthielten nur einen Satz; jetzt stehen dort Ablauf, Orte und die häufigsten Fragen.
+- Auf Terminkarten war gelegentlich die redaktionelle Zeile „KAT: …" zu lesen.
+- Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 ### Geändert
 - Die erste Geschichte ist fertig erzählt: „Und dann fing es an zu regnen" — eine Trauung unter freiem Himmel, neunzig durchnässte Gäste und ein Brautpaar im Trockenen. An der Stelle des Gerüsts steht jetzt der ganze Text.
 - St. Bartholomäus ist täglich von 10 bis 16 Uhr geöffnet — das steht jetzt oben auf der Gemeindeseite und im Kontaktblock. Bisher fehlte die Angabe, weil sie nicht bestätigt war.
@@ -87,17 +96,6 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Unterseiten sehen aus wie die Startseite: Bildkopf, große Überschriften, aufklappbare Fragen, ein Rhythmus aus hellen und dunklen Flächen.
 - Die Personenkarten sind farblich abgesetzt und haben einen schmalen Rahmen.
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
-
-### Behoben
-- Die Abstände zwischen den Abschnitten fielen auf null, wodurch Termine und Aktuelles aneinanderklebten.
-- Porträts auf den Personenkarten wurden in die Breite gezogen; sie stehen jetzt im Hochformat und werden sauber beschnitten.
-- Die Markenzeichen-Kacheln erschienen doppelt, eine davon leer.
-- Abschnitte mit Terminen blieben als leerer Kasten stehen, wenn gerade nichts anstand.
-- Auf farbigen Flächen war die Schrift teils zu blass zum Lesen.
-- Seiten ruhender Gemeinden standen in der Sitemap und wären von Suchmaschinen aufgenommen worden.
-- Die Seiten zu Taufe, Trauung, Abschied, Konfirmation, Seelsorge und Ritualen enthielten nur einen Satz; jetzt stehen dort Ablauf, Orte und die häufigsten Fragen.
-- Auf Terminkarten war gelegentlich die redaktionelle Zeile „KAT: …" zu lesen.
-- Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Sonstiges
 - Für alle, die an der Website mitarbeiten, steht jetzt an einer Stelle, wie das Projekt gestartet wird, wie die Seiten aus Bausteinen entstehen und welche Regeln für Änderungen gelten.
