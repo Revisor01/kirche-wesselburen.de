@@ -66,6 +66,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Oben auf den Gemeindeseiten stehen jetzt alle Pastor:innen und die Kirchenmusik des Ortes statt einer einzelnen Ansprechperson — in Wesselburen also beide Pastor:innen und der Kirchenmusikdirektor. Die Namen kommen aus derselben Liste wie die Mitarbeitenden weiter unten und bleiben dadurch von selbst aktuell.
 - „Aktuelles aus den Gemeinden" auf der Startseite zeigt jetzt die Geschichten und Berichte des Kirchspiels statt der Beiträge aus ChurchDesk. Sie werden in der Redaktionsoberfläche geschrieben, bleiben dauerhaft erhalten und lassen sich nach Gemeinde filtern — die alten Beiträge verschwanden nach den zwanzig jüngsten aus der Schnittstelle.
 - Jede Geschichte kann auf ihren Beitrag bei Instagram und Facebook verweisen.
 - Die Fußzeile zeigt jetzt wieder die Logos der Gemeinden, die vollständigen Anschriften mit Öffnungszeiten und die Kanäle bei Facebook, Instagram und WhatsApp — wie im bisherigen Auftritt. Kommen Büsum oder die Urlauberseelsorge zurück, erscheinen ihre Büros mitsamt Logo von selbst.
