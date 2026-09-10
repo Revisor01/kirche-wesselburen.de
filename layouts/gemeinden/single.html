@@ -96,11 +96,39 @@
         <div class="m-info-item">Kirche<br><b>{{ $g.kirche }}</b></div>
         {{ with $g.adresse }}<div class="m-info-item">Wo<br><b>{{ . }}</b></div>{{ end }}
         {{ with $g.oeffnung }}<div class="m-info-item">Geöffnet<br><b>{{ . }}</b></div>{{ end }}
-        {{ with .Params.kontaktName }}
-          <div class="m-info-item">{{ $.Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ . }}</b></div>
+        {{- /* Die Menschen vor Ort — wie im Vorbild nach Aufgabe gebündelt:
+               "Pastor:innen: Simon Luthe · Ina Brinkmann", darunter die
+               Kirchenmusik. Gepflegt wird das in data/personen.yaml, wo es
+               ohnehin für die Team-Sektion steht; eine zweite Liste im Kopf
+               der Seite liefe sonst mit der Zeit auseinander.
+
+               Wer im Seitenkopf ausdrücklich eine Ansprechperson nennt
+               (kontaktName), behält Vorrang — sonst verschwände eine
+               bewusste Zuweisung hinter der Automatik. */ -}}
+        {{ if .Params.kontaktName }}
+          <div class="m-info-item">{{ .Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ .Params.kontaktName }}</b></div>
         {{ else }}
-          {{ with hugo.Data.kontakt.telefonAnzeige }}
-            <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
+          {{- $pastorinnen := slice }}
+          {{- $musik := slice }}
+          {{- range hugo.Data.personen }}
+            {{- if in (.gemeinden | default slice) $g.slug }}
+              {{- if hasPrefix .rolle "Pastor" }}
+                {{- $pastorinnen = $pastorinnen | append .name }}
+              {{- else if hasPrefix .rolle "Kirchenmusik" }}
+                {{- $musik = $musik | append .name }}
+              {{- end }}
+            {{- end }}
+          {{- end }}
+          {{ with $pastorinnen }}
+            <div class="m-info-item">{{ cond (gt (len .) 1) "Pastor:innen" "Pastor:in" }}<br><b>{{ delimit . " · " }}</b></div>
+          {{ end }}
+          {{ with $musik }}
+            <div class="m-info-item">Kirchenmusik<br><b>{{ delimit . " · " }}</b></div>
+          {{ end }}
+          {{ if and (not $pastorinnen) (not $musik) }}
+            {{ with hugo.Data.kontakt.telefonAnzeige }}
+              <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
+            {{ end }}
           {{ end }}
         {{ end }}
       </div>
