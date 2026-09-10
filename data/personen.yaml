@@ -11,7 +11,7 @@
   email: simon.luthe@kirche-dithmarschen.de
   telefon: "04833 · 42 862"
   bild: /images/personen/simon-luthe.webp
-  bildCredit: ""
+  bildCredit: Christine Raczka
 
 - name: Ina Brinkmann
   rolle: Pastorin
@@ -20,7 +20,7 @@
   email: pastorin.brinkmann@kirche-dithmarschen.de
   telefon: "04833 · 42 861"
   bild: /images/personen/ina-brinkmann.webp
-  bildCredit: ""
+  bildCredit: Christine Raczka
 
 - name: Christian Verwold
   rolle: Pastor
@@ -29,7 +29,7 @@
   email: christian.verwold@kirche-dithmarschen.de
   telefon: "04834 · 93 412"
   bild: /images/personen/christian-verwold.jpg
-  bildCredit: ""
+  bildCredit: Christine Raczka
 
 - name: Ulrike Verwold
   rolle: Pastorin
@@ -38,7 +38,7 @@
   email: ulrike.verwold@kirche-dithmarschen.de
   telefon: "04834 · 3954"
   bild: /images/personen/ulrike-verwold.jpg
-  bildCredit: ""
+  bildCredit: Christine Raczka
 
 - name: Malte Jericke
   rolle: Pastor
@@ -47,7 +47,7 @@
   email: malte.jericke@kirche-dithmarschen.de
   telefon: "04834 · 96 05 946"
   bild: /images/personen/malte-jericke.jpg
-  bildCredit: ""
+  bildCredit: Christine Raczka
 
 - name: Gunnar Sundebo
   rolle: Kirchenmusikdirektor
@@ -56,11 +56,11 @@
   email: gunnar.sundebo@gmx.de
   telefon: "04833 · 42 47 50"
   bild: /images/personen/gunnar-sundebo.jpg
-  bildCredit: ""
+  bildCredit: Christine Raczka
 
 - name: Fabio Paiano
   rolle: Kirchenmusiker
   gemeinden: [buesum]
   fokus: "Pop · Rock · Klassik"
   bild: /images/personen/fabio-paiano.jpg
-  bildCredit: ""
+  bildCredit: Christine Raczka
