@@ -19,10 +19,8 @@
   # Anschrift des Kirchenbüros — die einzige, die in den Quellen steht.
   # Eine eigene Straßenangabe für die Kirche ist nicht belegt.
   adresse: Marktstraße 2, 25764 Wesselburen
-  # "oeffnung" bleibt leer, solange die Öffnungszeiten der Kirche nicht
-  # bestätigt sind. Die Infozeile lässt das Feld dann weg — besser, als
-  # Besucher auf eine Zusage zu schicken, die niemand geprüft hat.
-  oeffnung: ""
+  # Von der Gemeinde bestätigt (10.09.2026).
+  oeffnung: Täglich · 10–16 Uhr
   anreise: |
     Die Kirche steht am Marktplatz, mitten im Ort.
     Parken am Hebbel-Museum, von dort zwei Minuten zu Fuß.
