@@ -66,6 +66,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Anschriften und Öffnungszeiten, die nirgends belegt waren, stehen nicht mehr auf den Seiten.
 
 ### Geändert
+- Die erste Geschichte ist fertig erzählt: „Und dann fing es an zu regnen" — eine Trauung unter freiem Himmel, neunzig durchnässte Gäste und ein Brautpaar im Trockenen. An der Stelle des Gerüsts steht jetzt der ganze Text.
 - St. Bartholomäus ist täglich von 10 bis 16 Uhr geöffnet — das steht jetzt oben auf der Gemeindeseite und im Kontaktblock. Bisher fehlte die Angabe, weil sie nicht bestätigt war.
 - Oben auf den Gemeindeseiten stehen jetzt alle Pastor:innen und die Kirchenmusik des Ortes statt einer einzelnen Ansprechperson — in Wesselburen also beide Pastor:innen und der Kirchenmusikdirektor. Die Namen kommen aus derselben Liste wie die Mitarbeitenden weiter unten und bleiben dadurch von selbst aktuell.
 - „Aktuelles aus den Gemeinden" auf der Startseite zeigt jetzt die Geschichten und Berichte des Kirchspiels statt der Beiträge aus ChurchDesk. Sie werden in der Redaktionsoberfläche geschrieben, bleiben dauerhaft erhalten und lassen sich nach Gemeinde filtern — die alten Beiträge verschwanden nach den zwanzig jüngsten aus der Schnittstelle.

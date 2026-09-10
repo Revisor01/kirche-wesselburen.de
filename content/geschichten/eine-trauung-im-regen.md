@@ -7,39 +7,37 @@ gemeinde: wessel
 vorspann: |
   Alles war für draußen geplant. Am Morgen zog es zu. Was dann geschah,
   hätte niemand so bestellt — und keiner der Gäste hat es vergessen.
-aufgeschriebenVon: ""
-namensform: vorname
+aufgeschriebenVon: Simon Luthe
+namensform: anonym
 # Adresse des konkreten Beitrags eintragen, sobald er gepostet ist.
 instagram: ""
 facebook: ""
 socialText: |
-  [Ein Satz, der neugierig macht — der erste Satz der Geschichte tut es oft.]
+  Neunzig Gäste, alles perfekt vorbereitet — und dann kam der Regen aus
+  vollen Kübeln. Nur drei blieben trocken.
 
   Die ganze Geschichte auf kirche-wesselburen.de/geschichten
 socialBild: ""
 ---
 
-<!-- ENTWURF — Gerüst, kein fertiger Text.
+Die Musik spielt. Neunzig Gäste sitzen unter freiem Himmel, jeder Stuhl an
+seinem Platz, jede Blume dort, wo sie hingehört. Und dann fängt es an zu
+regnen. Nicht ein bisschen. Aus vollen Kübeln.
 
-     Die Struktur unten hat sich für solche Geschichten bewährt:
-     erst der Moment, dann die Wendung, dann was bleibt.
-     Ersetze die Klammern durch das, was wirklich war.
+Vorbereitet war alles. Durchdacht, abgestimmt, genau so, wie es sein
+sollte. Perfekt — und, das merkte man erst später, für alle ziemlich
+anstrengend. Für die Gäste. Für die Braut. Für den Bräutigam.
 
-     Vor dem Veröffentlichen: Einwilligung der Beteiligten einholen
-     und "draft: true" oben entfernen. -->
+Binnen Sekunden war die ganze Gesellschaft nass. Alle. Bis auf drei:
+Braut, Bräutigam und Pastor. Irgendjemand hatte es geahnt und genau für
+diese drei einen Pavillon aufgestellt. Einen einzigen.
 
-[Der Moment, mit dem es losgeht. Zwei, drei Sätze, mitten hinein — nicht
-"Am 12. Juni fand in St. Bartholomäus eine Trauung statt", sondern das,
-was man gesehen hätte, wenn man dabeigewesen wäre.]
+> Neunzig durchnässte Gäste. Und mittendrin ein Brautpaar im Trockenen.
 
-[Was geplant war. Kurz. Wer, was, wie lange vorbereitet.]
+Da war der Druck weg. Perfekt konnte es jetzt ohnehin nicht mehr werden,
+also musste es auch nicht mehr. Es durfte einfach sein. Wir haben getraut,
+kürzer als geplant — selbstverständlich —, und schöner, als es geplant je
+hätte werden können.
 
-> [Der Satz, um den sich alles dreht. Etwas, das jemand gesagt hat, oder
-> der eine Moment, an dem es kippte.]
-
-[Die Wendung: Was schiefging — und was daraus wurde. Hier steckt die
-Geschichte. Nicht erklären, erzählen: Was haben die Leute gemacht? Was
-hat jemand gesagt? Wer hat angefangen zu lachen?]
-
-[Was bleibt. Ein, zwei Sätze. Keine Moral, keine Deutung — das Bild
-reicht. Wer die Geschichte gelesen hat, zieht seinen Schluss selbst.]
+Am Ende hatten alle dasselbe Styling. Und eine Geschichte, die sie sich in
+zwanzig Jahren noch erzählen.
