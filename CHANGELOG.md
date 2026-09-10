@@ -36,6 +36,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Angebote der Region wie Meersegen und das Tauffest am Deich sind von den Gemeinden getrennt. Sie bleiben bestehen, auch wenn eine Gemeinde vorübergehend nicht auf der Website erscheint.
 - Beim Bearbeiten wird gemeldet, wenn im Text einer Seite noch eine Gemeinde vorkommt, die gerade nicht angezeigt wird.
 - Die Kirche St. Bartholomäus ist erstmals mit einer eigenen Fotostrecke vertreten — bisher gab es von Wesselburen kein einziges Innenbild.
+- Mehr Antworten bei den häufigen Fragen: Taufzeug:innen und Anmeldung bei der Taufe, Trauorte und Trauzeugen bei der Trauung, Aussegnung noch vor dem Bestatter, Bestattungsformen, Trauercafé und der Ablauf des Trauergesprächs beim Abschied.
 - Die Fotos der Mitarbeitenden tragen jetzt ihren Bildnachweis.
 
 ### Behoben

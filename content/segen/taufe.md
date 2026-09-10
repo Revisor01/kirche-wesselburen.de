@@ -68,6 +68,19 @@ bausteine:
     Etwa drei Monate vorher ist gut, dann lässt sich der Termin in Ruhe finden.
     Kurzfristiger geht meistens auch — fragt einfach nach.
     {{< /frage >}}
+
+    {{< frage titel="Was sind Taufzeug:innen?" >}}
+    Mindestens eine Person muss Pat:in sein und Mitglied einer christlichen Kirche.
+    Christliche Begleitpersonen, die nicht in der Kirche sind, nennen wir
+    Taufzeug:innen — sie sind selbstverständlich dabei und können eine wichtige
+    Rolle im Leben eures Kindes spielen, bekommen aber keine offizielle
+    Pat:innen-Urkunde.
+    {{< /frage >}}
+
+    {{< frage titel="Wie melden wir uns an?" >}}
+    Über das Formular unten. Wir melden uns innerhalb weniger Tage zurück. Den
+    Taufspruch könnt ihr im Formular gleich mit angeben.
+    {{< /frage >}}
     {{< /fragen >}}
   titel: Häufige Fragen zur Taufe
   label: Gut zu wissen

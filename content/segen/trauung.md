@@ -78,6 +78,26 @@ bausteine:
 
     {{< /frage >}}
 
+
+    {{< frage titel="Wo könnt ihr uns trauen?" >}}
+
+    In St. Bartholomäus Wesselburen oder St. Jacobi Neuenkirchen. Wir trauen aber
+
+    auch im Wesselburener Koog am Wattenmeer, in eurem Garten oder an einem anderen
+
+    für euch wichtigen Ort — sagt uns einfach, wo es für euch passt.
+
+    {{< /frage >}}
+
+
+    {{< frage titel="Brauchen wir Trauzeugen?" >}}
+
+    Trauzeugen sind kein Muss, aber schön. Es ist gut, wenn sie in der Kirche sind —
+
+    aber auch das ist eure Entscheidung. Wie viele es sein sollen, hängt ganz an euch.
+
+    {{< /frage >}}
+
     {{< /fragen >}}
 
     '

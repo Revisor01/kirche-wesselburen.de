@@ -74,6 +74,46 @@ bausteine:
 
     {{< /frage >}}
 
+
+    {{< frage titel="Aussegnung — wir kommen schon vor dem Bestatter" >}}
+
+    Wenn ein Mensch zu Hause oder im Pflegeheim verstorben ist, kommen wir gern zur
+
+    Aussegnung — noch bevor der Bestatter da ist. Ein kurzer, würdiger Moment des
+
+    Abschieds: ein Gebet, ein Segen, Stille. Rufen Sie uns einfach an.
+
+    {{< /frage >}}
+
+
+    {{< frage titel="Welche Bestattungsformen sind möglich?" >}}
+
+    Erdbestattung, Urnenbeisetzung, Seebestattung im Wattenmeer, Friedwald — wir
+
+    begleiten alle Formen mit einer würdigen Trauerfeier.
+
+    {{< /frage >}}
+
+
+    {{< frage titel="Gibt es ein Trauercafé?" >}}
+
+    Ja. In unserem Trauercafé finden Sie gemeinsam mit anderen Trauernden Trost.
+
+    Die Termine stehen im Gemeindebrief und auf der Startseite.
+
+    {{< /frage >}}
+
+
+    {{< frage titel="Was passiert im Trauergespräch?" >}}
+
+    Wir kommen zu Ihnen oder treffen uns im Pastorat. In Ruhe sprechen wir über das
+
+    Leben der verstorbenen Person, über Glaubensfragen, über Lieder, Bibelworte und
+
+    den Ablauf.
+
+    {{< /frage >}}
+
     {{< /fragen >}}
 
     '
