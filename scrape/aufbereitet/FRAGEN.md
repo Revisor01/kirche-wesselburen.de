@@ -172,10 +172,15 @@ Bei den 49 gepflegten Credits stehen dieselben Urheber unter verschiedenen Namen
 | `JC` | 1 |
 
 **Zusammenzuführen wären:** `SL` + `Simon Luthe` (dieselbe Person, 24 Beiträge zusammen)
-und `GraphicStock` + `Graphic Stock`. Unklar bleiben die Kürzel **`BP`**, **`JC`** und
-**`Crystal`** — die kann ich nicht auflösen, ohne zu raten.
-(`BP` könnte Brigitte Petersen sein, die auch ausgeschrieben vorkommt — aber das ist
-eine Vermutung, keine Feststellung.)
+und `GraphicStock` + `Graphic Stock`.
+
+**Aufgelöst am 10.09.2026:**
+- `JC` → **Jan Ole Klausen**
+- `Crystal` → **Propst Dr. Andreas Crystall** (so die Schreibweise im übrigen Repo:
+  mit C und zwei l; er steht dort als Gastprediger mit einer Predigt)
+
+**Weiterhin offen:** **`BP`**. Die Vermutung Brigitte Petersen ist nicht bestätigt —
+sie kommt auch ausgeschrieben vor, was dagegen sprechen kann.
 
 **Frage:** Vor der Migration vereinheitlichen? Wenn Bildnachweis Pflichtfeld mit fester
 Auswahlliste wird, müssen die Kürzel ohnehin aufgelöst werden.
