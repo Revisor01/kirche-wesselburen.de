@@ -93,3 +93,6 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Seiten zu Taufe, Trauung, Abschied, Konfirmation, Seelsorge und Ritualen enthielten nur einen Satz; jetzt stehen dort Ablauf, Orte und die häufigsten Fragen.
 - Auf Terminkarten war gelegentlich die redaktionelle Zeile „KAT: …" zu lesen.
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
+
+### Sonstiges
+- Für alle, die an der Website mitarbeiten, steht jetzt an einer Stelle, wie das Projekt gestartet wird, wie die Seiten aus Bausteinen entstehen und welche Regeln für Änderungen gelten.
