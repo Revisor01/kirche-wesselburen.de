@@ -1,14 +1,4 @@
-{{- /*
-  Begleitung durchs Leben — Taufe, Konfirmation, Trauung, Abschied,
-  Seelsorge, Rituale.
-
-  Die Karten entstehen aus den Seiten unter content/segen/. Wer dort eine
-  Seite anlegt, bekommt automatisch eine Karte samt fortlaufender Nummer.
-
-  Jede Karte trägt einen gesetzten Namen mit kursivem Teil ("Ein *Anfang*.")
-  und eine eigene Farbe. Beides ist im CMS pflegbar: "kachelTitel" und
-  "farbwelt" am jeweiligen Seiteneintrag.
-*/ -}}
+{{- /* Begleitung durchs Leben: je Seite unter content/segen/ eine Karte; kachelTitel und farbwelt im CMS. */ -}}
 {{- $segen := site.GetPage "/segen" -}}
 {{- with $segen }}
   {{- $seiten := .Pages.ByWeight }}

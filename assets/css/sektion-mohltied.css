@@ -1,13 +1,4 @@
-/* ============================================================
-   MOHLTIED — VESPERKIRCHE
-
-   Extrahiert am 28.08.2026 aus mohltied.html der bisherigen
-   Website. Gestaltet die Seite des Projekts: farbiger Kopf,
-   Datenleiste, zweispaltiger Erzählteil mit dem Magazin daneben,
-   Terminliste und der Kasten mit den Wegen zu helfen.
-
-   Die Farbe der Gemeinde steht als --c-this am Artikel.
-   ============================================================ */
+/* Mohltied (Vesperkirche): Projektseite; Gemeindefarbe als --c-this am Artikel. */
 .m-hero {
   position: relative;
   padding: clamp(4.5rem, 11vw, 9.0rem) 0 clamp(2.5rem, 6vw, 4.0rem);
@@ -562,15 +553,7 @@
 }
 
 
-/* ------------------------------------------------------------
-   Magazin zum Blättern
-
-   Die Regeln oben stammen aus der Zeit, als hier ein einzelnes
-   Titelbild stand: 460px breit, als Flex-Spalte gesetzt. Der
-   Blätterer bringt sein eigenes Layout mit und wurde davon auf
-   205px zusammengedrückt. Deshalb setzen die Regeln hier beides
-   zurück, sobald tatsächlich geblättert wird.
-   ------------------------------------------------------------ */
+/* Setzt die Titelbild-Regeln oben zurück, sonst drücken sie den Blätterer auf 205px zusammen. */
 
 .m-magazine-wrap:has(._df_book) {
   max-width: none;
@@ -606,14 +589,7 @@
 }
 
 
-/* ------------------------------------------------------------
-   Wege zu helfen — Titel und Text untereinander
-
-   Im bisherigen Auftritt trugen diese Elemente eigene Klassen mit
-   festem Umbruch. Hier stehen sie in einem gemeinsamen Block und
-   liefen deshalb in einer Zeile zusammen ("Zeit spendenService,
-   Küche …").
-   ------------------------------------------------------------ */
+/* Wege zu helfen: untereinander, sonst laufen Titel und Text in einer Zeile zusammen. */
 
 .m-help-item {
   display: flex;
@@ -645,13 +621,7 @@
 .m-help-text { opacity: .88; line-height: 1.6; margin-top: 1rem; }
 
 
-/* ------------------------------------------------------------
-   Claim im Kopf
-
-   Ein Satz direkt unter dem Namen, der sagt, worum es geht.
-   Größer als der Anriss und kursiv — er ist die Losung der
-   Seite, nicht ihre Beschreibung.
-   ------------------------------------------------------------ */
+/* Claim im Kopf: größer als der Anriss und kursiv, er ist die Losung der Seite. */
 
 .m-claim {
   font-family: 'Fraunces', Georgia, serif;
@@ -666,13 +636,7 @@
 }
 
 
-/* ------------------------------------------------------------
-   Bild neben dem Text
-
-   Steht rechts in der Erzählung, wo sonst das Magazin läge.
-   Ohne diese Regel blieb es auf Vorschaugröße und wirkte
-   verloren neben der breiten Textspalte.
-   ------------------------------------------------------------ */
+/* Bild neben dem Text: ohne diese Regel blieb es auf Vorschaugröße. */
 
 .m-story-bild {
   align-self: start;
@@ -695,13 +659,7 @@
 }
 
 
-/* ------------------------------------------------------------
-   Anriss im Bildkopf
-
-   Steht unter dem Claim, auf dem Bild. Etwas kleiner als der
-   Claim und in der Grundschrift — er erklärt, während der Claim
-   die Losung ist.
-   ------------------------------------------------------------ */
+/* Anriss im Bildkopf: kleiner als der Claim und in der Grundschrift, weil er erklärt. */
 
 .projekt-anriss {
   max-width: 46ch;

@@ -1,16 +1,4 @@
-/* ============================================================
-   KONZERTE ALS REIHE
-
-   Die Konzerte auf der Musikseite stehen nebeneinander zum
-   Wischen, nicht im Raster: Es sind wenige, besondere Termine —
-   in einer Reihe bekommt jeder einzelne mehr Gewicht als in
-   einem Raster, in dem er zur Kachel unter vielen wird.
-
-   Aufbau wie beim Bilder-Karussell (sektion-bilder.css), damit
-   sich beides gleich anfühlt und dieselbe Steuerung greift.
-   Ohne JavaScript bleibt es eine seitlich scrollbare Reihe —
-   alle Konzerte sind also auch dann erreichbar.
-   ============================================================ */
+/* Wischreihe gibt wenigen Konzerten mehr Gewicht; Aufbau wie sektion-bilder.css für dieselbe Steuerung. */
 
 .konzert-bahn {
   display: flex;
@@ -28,14 +16,9 @@
 .konzert-bahn::-webkit-scrollbar { display: none; }
 
 .konzert-bahn .event-card {
-  /* Auf schmalen Geräten eine Karte, auf breiten knapp drei —
-     die angeschnittene vierte zeigt, dass es weitergeht. */
+  /* Angeschnittene Karte zeigt, dass es weitergeht. */
   flex: 0 0 min(82%, 22rem);
-  /* Am linken Rand einrasten, nicht mittig: Bei "center" schob der
-     Browser die Reihe schon beim Laden um eine halbe Bahnbreite nach
-     rechts (gemessen 288 px), damit die erste Karte in der Mitte steht.
-     Die Anzeige begann dann bei der zweiten Karte, und der Weiter-Knopf
-     sprang ins Leere. */
+  /* Links einrasten: bei center schob der Browser die Reihe beim Laden um eine halbe Bahn. */
   scroll-snap-align: start;
 }
 

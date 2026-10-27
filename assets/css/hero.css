@@ -1,6 +1,4 @@
-/* Hero-Bereich der Startseite.
-   Aus dem Inline-CSS der bisherigen index.html übernommen — dort lag es in
-   der Seite selbst und war nirgends wiederverwendbar. */
+/* Hero-Bereich der Startseite. */
 
 @media (min-width: 800px) { .hero-bg { grid-template-columns: 1fr 1fr 1fr; } }
 

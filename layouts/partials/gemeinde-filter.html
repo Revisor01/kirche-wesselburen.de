@@ -1,10 +1,4 @@
-{{- /*
-  Gemeinde-Filter über der Terminliste.
-
-  Die Knöpfe entstehen aus data/gemeinden.yaml — eine abgeschaltete Gemeinde
-  erscheint hier gar nicht erst. Bei nur einer aktiven Gemeinde entfällt der
-  Filter, weil es dann nichts zu filtern gibt.
-*/ -}}
+{{- /* Gemeinde-Filter über der Terminliste; bei nur einer aktiven Gemeinde entfällt er. */ -}}
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
 {{- if gt (len $aktive) 1 }}
 <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern">

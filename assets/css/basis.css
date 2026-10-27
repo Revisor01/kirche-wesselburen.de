@@ -1,6 +1,4 @@
-/* ======================================================
-   KIRCHSPIEL WEST — SHARED STYLES
-   ====================================================== */
+/* Gemeinsame Grundstile des Kirchspiels West. */
 
 :root {
   --bg:        #F4F1EA;
@@ -23,9 +21,7 @@
   --c-rituale:  #B08D5C;
   /* Themen-Farben */
   --c-musik:    #6B4E8C;
-  /* Predigten: ein tiefes Blau. Nicht das Taufblau (#0B5C73), sonst
-     sähen zwei Farbköpfe gleich aus; dunkler, weil das Archiv ruhiger
-     wirken soll als ein Lebensfest. */
+  /* Predigten: tiefes Blau, dunkler als das Taufblau, damit sich die Farbköpfe unterscheiden. */
   --c-predigt:  #1F3A52;
   /* Markenzeichen: das Gold der Übersicht, wie bei den Lebensfesten. */
   --c-besonderes: #B08D5C;
@@ -51,9 +47,7 @@ a { color: inherit; text-decoration: none; }
 .font-display { font-family: 'Fraunces', serif; font-variation-settings:"SOFT" 20; letter-spacing: -0.035em; font-weight: 300; }
 .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; }
 
-/* Der Seitenabstand steht als Variable, damit ein Element ihn wieder
-   aufheben kann (negativer Rand) und dabei nie danebenliegt — die Werte
-   ändern sich an vier Stellen. */
+/* Seitenabstand als Variable, damit negative Ränder ihn genau aufheben. */
 :root { --rand: 24px; }
 @media (min-width: 600px)  { :root { --rand: 36px; } }
 @media (min-width: 900px)  { :root { --rand: 50px; } }
@@ -110,8 +104,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-logo span { font-style: italic; font-weight: 300; }
 .nav-links { display:none; gap:2rem; font-size:.92rem; align-items: center; }
-/* Der Umschaltpunkt steht in sektion-navigation.css (1320 px). Hier lag
-   er ein zweites Mal bei 900 px und holte die Kopfleiste zu früh zurück. */
+/* Umschaltpunkt der Kopfleiste steht nur in sektion-navigation.css (1320 px). */
 .nav-links > a, .nav-links > .nav-dropdown > a {
   position: relative; padding: .4rem 0;
   color: inherit;
@@ -240,8 +233,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-dropdown-menu.cols .dd-col { display: flex; flex-direction: column; min-width: 0; }
 .nav-dropdown-menu.cols .dd-col .nav-dropdown-menu-group:first-child { padding-top: .85rem; }
-/* In der Cols-Variante (Highlights):
-   Main-Titel in eigene Zeile (kein Umbruch), Sub-Titel rechtsbündig darunter */
+/* Cols-Variante: Haupttitel ohne Umbruch, Untertitel rechtsbündig darunter. */
 .nav-dropdown-menu.cols { width: 52rem; }
 @media (max-width: 700px) { .nav-dropdown-menu.cols { width: 100% !important; } }
 .nav-dropdown-menu.cols .dd-col a,
@@ -299,9 +291,7 @@ a { color: inherit; text-decoration: none; }
 .nav-dropdown-menu a + .nav-dropdown-menu-group { margin-top: .15rem; }
 
 /* ============== MEGA-MENU (Variante für Highlights) ============== */
-/* Damit der Mega-Container die volle Viewport-Breite einnehmen kann,
-   braucht der Trigger position: static (nicht relative). Wir scopen das
-   per .mega-trigger nur dort, wo's gewollt ist. */
+/* Trigger static statt relative, damit das Mega-Panel die volle Viewport-Breite nimmt. */
 .nav-dropdown.mega-trigger { position: static; }
 .nav-dropdown.mega-trigger::after {
   /* die Brücke breiter machen, damit der Hover-Weg bis zum Mega-Panel reicht */
@@ -923,8 +913,7 @@ a { color: inherit; text-decoration: none; }
 .pill[data-gem="wessel"]   { --pill-c: var(--c-wessel); }
 .pill[data-gem="neuen"]    { --pill-c: var(--c-neuen); }
 .pill[data-gem="urlauber"] { --pill-c: var(--c-urlauber); }
-/* Anthrazit statt --fg: siehe sektion-switcher.css — im selben
-   Schwarz wie die dunklen Sektionen verschwand der Knopf. */
+/* Anthrazit statt --fg: im Schwarz der dunklen Sektionen verschwand der Knopf. */
 .pill[data-gem="all"]      { --pill-c: #3E4A52; }
 .pill[data-cat="all"]      { --pill-c: #3E4A52; }
 
@@ -1200,12 +1189,7 @@ a { color: inherit; text-decoration: none; }
   .sub-back svg { width: 14px; height: 14px; margin-left: 15px; }
 }
 
-/* ============================================================
-   ============== KW DESIGN-SYSTEM (konsolidiert) =============
-   ============================================================
-   Drei Page-Typen + wiederverwendbare Komponenten.
-   Jede Subseite setzt :root { --c-this: var(--c-XYZ); } und nutzt diese Klassen.
-   ============================================================ */
+/* KW-Design-System: jede Unterseite setzt --c-this und nutzt diese Klassen. */
 
 /* === KW.HERO (Magazin/Highlights — solid color hero) === */
 .kw-hero {
@@ -1581,14 +1565,7 @@ a { color: inherit; text-decoration: none; }
 .nav-burger.open .nav-burger-bar:nth-child(2) { opacity: 0; }
 .nav-burger.open .nav-burger-bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
-/* Die Mobilnavigation stand hier ein zweites Mal — mit denselben
-   fünfzehn Selektoren wie in sektion-navigation.css, aber mit
-   "display: none !important" auf .nav-links und der alten Grenze von
-   1023 px. Da basis.css zuerst geladen wird und die Regel !important
-   trägt, gewann sie gegen die neuere Fassung: Der Burger blieb auf dem
-   Telefon unsichtbar, obwohl das neue Stylesheet ihn zeigte.
-
-   Maßgeblich ist jetzt allein sektion-navigation.css. */
+/* Mobilnavigation steht nur in sektion-navigation.css; eine zweite Fassung hier überstimmte sie. */
 
 /* Auf großen Screens Mobile-Nav explizit weg */
 @media (min-width: 1024px) {
@@ -1637,8 +1614,6 @@ a { color: inherit; text-decoration: none; }
   .b-section-title, .kw-story-headline { font-size: clamp(1.9rem, 7vw, 3rem) !important; }
 }
 
-/* Der Abstand für sehr kleine Bildschirme steht jetzt oben bei --rand,
-   damit negative Ränder ihn treffen. */
 
 /* === KW.FILTER FEEDBACK === */
 /* Sanfter Fade beim Filtern. card.style.display = 'none' / '' bleibt — wir blenden Cards die NICHT 'none' sind sanft ein. */

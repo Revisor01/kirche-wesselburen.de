@@ -25,54 +25,38 @@ hugo server
 
 ## Prüfungen
 
-Zwei Skripte laufen bei jedem Deploy und lassen sich lokal aufrufen:
+Beide laufen bei jedem Deploy:
 
 ```bash
 python3 scripts/pruefe-cms-felder.py         # jedes Layout-Feld im CMS pflegbar?
 python3 scripts/pruefe-ruhende-gemeinden.py  # abgeschaltete Gemeinde im HTML?
 ```
 
-Das erste stellt sicher, dass jedes Feld, das ein Layout auswertet, in der
-Redaktionsoberfläche ein Eingabefeld hat; sonst ließe es sich nicht pflegen
-(etwa Bildnachweise). Das zweite bricht den Deploy ab, wenn eine ruhende
-Gemeinde doch im HTML steht.
-
 ## Gemeinden an- und abschalten
 
-Alles steht in `data/gemeinden.yaml`. `aktiv: false` nimmt eine Gemeinde
-vollständig von der Website (Navigation, Übersicht, Terminfilter, Fußzeile),
-ohne Inhalte zu löschen. Zurückschalten: `aktiv: true`.
+`aktiv: false` in `data/gemeinden.yaml` nimmt eine Gemeinde überall von der
+Website, ohne Inhalte zu löschen. Fließtext, der sie nennt, muss ein Mensch
+umschreiben; Hugo meldet solche Stellen beim lokalen Bauen.
 
-**Was der Schalter nicht kann:** Sätze im Fließtext („Taufen in St. Clemens
-Büsum, St. Bartholomäus Wesselburen …“) muss ein Mensch umschreiben. Beim
-lokalen Bauen meldet Hugo solche Stellen mit Seite und Gemeindename.
-
-**Orte sind keine Gemeinden.** Meersegen und das Tauffest am Deich liegen zwar
-in Büsum, sind aber Angebote der Region. Sie stehen in `data/orte.yaml` und
-haben einen eigenen Schalter (`sichtbar`), damit sie beim Ruhen der Gemeinde
-nicht mitverschwinden.
+Orte wie Meersegen und das Tauffest am Deich sind Angebote der Region, keine
+Gemeinden: eigener Schalter `sichtbar` in `data/orte.yaml`.
 
 ## Markenzeichen
 
-Seiten unter `content/besonderes/` bekommen automatisch den Typ `projekt`.
-Aus einer Pflege entstehen drei Dinge: die Seite selbst, die Kachel auf der
-Startseite (`aufStartseite: false` unterdrückt sie) und der Eintrag in der
-Navigation (`inNavigation: false` unterdrückt ihn).
+Seiten unter `content/besonderes/` haben den Typ `projekt` und erscheinen als
+Seite, Kachel auf der Startseite (`aufStartseite: false`) und Eintrag in der
+Navigation (`inNavigation: false`).
 
 ## Betrieb
 
-Jeder Merge auf `main` baut die Seite mit Hugo und überträgt sie per rsync
-über SSH auf den Webserver. Das erledigt der gemeinsame Baustein `website.yml`
-aus `Revisor01/workflows` (aufgerufen in `.github/workflows/deploy.yml`), mit
-beiden Prüfskripten, einer Kontrolle auf Startseite und Sitemap und einem
-Trockenlauf vor jeder Übertragung. Von Hand lässt sich der Workflow mit der
-Option „Nur Trockenlauf“ starten. Schlüssel und Ziel stehen als
-Repository-Secrets (`DEPLOY_SSH_KEY_B64`, `DEPLOY_ZIEL`).
+Jeder Merge auf `main` baut die Seite und überträgt sie per rsync
+(`.github/workflows/deploy.yml` mit `website.yml` aus `Revisor01/workflows`,
+samt Prüfskripten und Trockenlauf; von Hand auch „Nur Trockenlauf“). Schlüssel
+und Ziel: Secrets `DEPLOY_SSH_KEY_B64`, `DEPLOY_ZIEL`.
 
-Die Redaktionsoberfläche ist Sveltia CMS unter `/admin` mit GitHub als
-Backend und deutschen Beschriftungen. Der ChurchDesk-Partner-Token in
-`hugo.toml` ist ein öffentlicher Lesezugriff und kein Geheimnis; beim Bauen
-kann ihn die Umgebungsvariable `CHURCHDESK_PARTNER_TOKEN_WEST` ersetzen.
+Redaktion: Sveltia CMS unter `/admin` mit GitHub als Backend. Der
+ChurchDesk-Partner-Token in `hugo.toml` ist ein öffentlicher Lesezugriff;
+`CHURCHDESK_PARTNER_TOKEN_WEST` kann ihn beim Bauen ersetzen.
 
 ## Aufbau
 

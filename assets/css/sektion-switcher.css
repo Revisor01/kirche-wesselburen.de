@@ -1,9 +1,4 @@
-/* Gemeindeauswahl — klebende Leiste unter der Kopfzeile.
-   Aus dem bisherigen Auftritt übernommen. Die Farben der einzelnen
-   Gemeinden werden nicht hier festgelegt, sondern aus data/gemeinden.yaml
-   erzeugt (siehe partials/gemeinde-farben.html) — sonst müsste man für
-   eine neue Gemeinde das Stylesheet anfassen.
-   Media-Blöcke aufsteigend sortiert. */
+/* Gemeindeauswahl als klebende Leiste; Farben aus data/gemeinden.yaml via partials/gemeinde-farben.html. */
 
 /* ============================ */
 /* GLOBAL PARISH SWITCHER       */
@@ -18,15 +13,8 @@
 }
 
 .nav.scrolled ~ .switcher-section,
-/* Die Leiste rutschte beim Blättern unter die Kopfzeile: Sie klebte bei
-   3,4 rem (54 px), die zusammengeschobene Kopfzeile ist aber 67 px hoch
-   (Telefon und Tablet) bzw. 58 px (Desktop) — bis zu 13 px Überlappung.
-   "Was zeigen wir?" saß dadurch auf der Unterkante der Kopfzeile, ohne
-   Luft nach oben.
-
-   Gemessen am 07.09.2026 bei 390, 700 und 1440 px. 4,6 rem (73,6 px)
-   deckt alle drei ab und lässt etwas Abstand. Wer die Höhe der
-   Kopfzeile ändert, misst hier nach. */
+/* 4,6 rem: die zusammengeschobene Kopfzeile ist bis zu 67 px hoch, bei 3,4 rem lag die Leiste darunter.
+   Wer die Höhe der Kopfzeile ändert, misst hier nach. */
 body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 /* Ein Schatten setzt die Leiste vom durchlaufenden Inhalt ab. */
@@ -106,12 +94,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 .pill.active::before { background: var(--surface); }
 
-/* "Alle Gemeinden" trug --fg (#14191C) — dasselbe Schwarz wie die
-   Gemeindesektion und die Fußzeile. Scrollte die klebende Leiste über
-   eine dunkle Fläche, verschwand die Grenze zwischen Knopf und
-   Hintergrund. Ein wärmeres Anthrazit setzt sich von beidem ab und
-   bleibt trotzdem ruhig genug, um die Gemeindefarben daneben nicht zu
-   überstrahlen. */
+/* Wärmeres Anthrazit statt --fg: davor verschwand der Knopf vor den gleich dunklen Flächen. */
 .pill[data-gem="all"]      { --pill-c: #3E4A52; }
 
 .pill[data-cat="all"]      { --pill-c: #3E4A52; }
@@ -119,8 +102,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 .pill[data-pred=""]        { --pill-c: #3E4A52; }
 .pill[data-gesch=""]       { --pill-c: #3E4A52; }
 
-/* Nur für Screenreader — die Auswahlliste braucht eine Beschriftung,
-   sichtbar steht sie schon daneben ("Was zeigen wir?"). */
+/* Nur für Screenreader: sichtbar steht die Beschriftung schon daneben. */
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
@@ -130,9 +112,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   white-space: nowrap;
 }
 
-/* Die Auswahlliste ersetzt auf schmalen Geräten die Knopfreihe. Auf
-   breiten bleibt es bei den Knöpfen — dort ist Platz genug, und sie
-   zeigen die Gemeindefarben. */
+/* Auswahlliste nur schmal; breit zeigen die Knöpfe die Gemeindefarben. */
 .switcher-auswahl { display: none; }
 
 .switcher-auswahl select {
@@ -148,8 +128,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   font-size: .68rem;
   letter-spacing: .12em;
   text-transform: uppercase;
-  /* Pfeil als Hintergrundbild, damit kein zusätzliches Element nötig
-     ist. Die Farbe steckt im SVG und folgt dem Text. */
+  /* Pfeil als Hintergrundbild, damit kein zusätzliches Element nötig ist. */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314191C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right .8rem center;
@@ -162,15 +141,11 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 }
 
 @media (max-width: 600px) {
-  /* Eine Zeile statt drei Knöpfen: Die Reihe brauchte 156 px, fast ein
-     Fünftel des Bildschirms. */
+  /* Eine Zeile statt Knopfreihe: die brauchte 156 px, fast ein Fünftel des Bildschirms. */
   .switcher-auswahl { display: block; }
   .switcher-pills { display: none; }
 
-  /* Beschriftung und Auswahl nebeneinander in einer Zeile — das ist der
-     eigentliche Gewinn: aus 156 px werden rund 50. Der Seitenabstand
-     steht hier, weil .container-x ihn auf dieser Breite nicht mitbringt;
-     ohne ihn klebte "Was zeigen wir?" am Rand. */
+  /* Seitenabstand hier, weil .container-x ihn auf dieser Breite nicht mitbringt. */
   .switcher-inner {
     flex-direction: row;
     align-items: center !important;
@@ -178,21 +153,12 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
     padding: .6rem var(--rand, 24px);
   }
 
-  /* Der Abstand gehört an den Inhalt, nicht an die Leiste: Sie ist
-     klebend, ihr eigener Rand würde mitwandern und beim Blättern eine
-     wachsende Lücke erzeugen.
-
-     scroll-margin-top sorgt dafür, dass beim Blättern nichts unter der
-     Leiste verschwindet: Die Kopfzeile ist 3,4 rem hoch, die Leiste
-     etwa 3,2 rem — zusammen gut 7 rem, plus etwas Luft. */
+  /* Abstand am Inhalt, nicht an der klebenden Leiste, sonst wandert eine wachsende Lücke mit. */
   .week, .gesch-start, .usps, .kasu-section, .team {
     scroll-margin-top: 8rem;
   }
 
-  /* Die erste Überschrift unter der Leiste braucht Luft nach oben. Das
-     Innenabstands-Maß der Sektion reicht nicht: Die Überschrift beginnt
-     optisch weiter oben als ihr Kasten, weil die Schrift wenig
-     Oberlänge über den Versalien lässt. */
+  /* Die Schrift lässt wenig Oberlänge, daher beginnt die Überschrift optisch über ihrem Kasten. */
   .switcher-section + .week .week-head,
   .switcher-section + section .section-label:first-child {
     padding-top: 1.2rem;

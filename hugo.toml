@@ -8,22 +8,16 @@ disableKinds = ["taxonomy", "term"]
 [params]
   description = "Die Ev.-luth. Kirchengemeinden Wesselburen und Neuenkirchen an der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
   churchdeskOrgId = 2729
-  # Public-Read Partner-Token (kein Schreibrecht) – bewusst clientseitig nutzbar
-  # Lese-Token, bewusst öffentlich — keine Schreibrechte.
+  # Lese-Token, bewusst öffentlich: keine Schreibrechte.
   churchdeskToken = "ENTFERNT"
   churchdeskEventsApi = "https://api2.churchdesk.com/api/v3.0.0"
   churchdeskBlogsApi = "https://api.churchdesk.com/v3.0.0"
-  # Reichweitenmessung (Umami, eigener Server). Leere umamiWebsiteId
-  # schaltet die Zählung ab — etwa für die Testumgebung.
+  # Leere umamiWebsiteId schaltet die Zählung ab, etwa für die Testumgebung.
   umamiSkript = "https://t.godsapp.de/script.js"
   umamiWebsiteId = ""
   googleVerification = ""
 
-  # Fußzeile: Überschrift, Magazin, Newsletter und Spenden.
-  # Die Spalten der Gemeinden entstehen aus data/gemeinden.yaml.
-  # Leer lassen: Dann zählt die Fußzeile die aktiven Gemeinden selbst
-  # ("Zwei Orte", "Vier Orte"). Ein fester Text bliebe stehen, wenn Büsum
-  # zurückkommt — und behauptete weiter zwei Orte bei vieren.
+  # Leerer fussTitel zählt die aktiven Gemeinden; fester Text bliebe falsch, wenn Büsum zurückkommt.
   fussTitel = ""
   fussLetzteSpalte = "Folgen und lesen"
 
@@ -63,11 +57,8 @@ disableKinds = ["taxonomy", "term"]
 
 [minify]
   minifyOutput = true
-  # CSS bleibt unverdichtet: Hugos Minifier entfernt in Kurzschreibweisen
-  # das Leerzeichen zwischen einer clamp()-Klammer und der folgenden Zahl
-  # ("clamp(...)0 clamp(...)"). Der Wert wird dadurch ungültig und der
-  # Browser verwirft die ganze Regel — projektweit fielen so die
-  # Abstände sämtlicher Sektionen auf null.
+  # CSS unverdichtet: Hugos Minifier macht aus "clamp(...) 0" ein ungültiges "clamp(...)0",
+  # der Browser verwirft die Regel und alle Sektionsabstände fallen auf null.
   disableCSS = true
 
 [menus]

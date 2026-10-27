@@ -1,26 +1,9 @@
-{{- /*
-  Die Karte einer Person — ein Ort für ihr Aussehen.
-
-  Bis hierher gab es drei Fassungen: eine auf der Startseite (ohne
-  Telefonnummer), eine auf den Gemeindeseiten (mit, aber ohne
-  Gemeinde-Schilder) und das Partial person.html für Angebote. Wer etwas
-  ergänzte, ergänzte es an einer Stelle — die anderen zwei blieben zurück.
-  Sechs von sieben Personen haben eine Durchwahl; auf der Startseite stand
-  sie nirgends.
-
-  Aufruf:
-    {{ partial "person-karte.html" (dict "person" $p "farbe" "#C9461F") }}
-
-  person   Datensatz aus data/personen.yaml
-  farbe    Akzentfarbe; ohne Angabe die der ersten Gemeinde
-  orte     Gemeinde-Schilder zeigen (Standard: ja)
-*/ -}}
+{{- /* Karte einer Person, ein Ort für ihr Aussehen.
+   Aufruf: {{ partial "person-karte.html" (dict "person" $p "farbe" "#C9461F") }} */ -}}
 {{- $p := .person -}}
 {{- $orte := true -}}
 {{- if isset . "orte" }}{{ $orte = .orte }}{{ end -}}
 
-{{- /* Ohne ausdrückliche Farbe die der ersten Gemeinde, der jemand
-       zugeordnet ist. */ -}}
 {{- $farbe := .farbe -}}
 {{- if not $farbe -}}
   {{- with index ($p.gemeinden | default slice) 0 -}}
@@ -31,8 +14,7 @@
 <article class="member-card" style="--member-c: {{ $farbe | default "var(--fg)" }}">
   <div class="member-img">
     {{- with $p.bild }}
-      {{- /* Porträts tragen ihren Nachweis im Datensatz, nicht als
-             Einblendung am Bild — dort verdeckt er das Gesicht. */ -}}
+      {{- /* Nachweis im Datensatz statt am Bild, dort verdeckte er das Gesicht. */ -}}
       {{ partial "bild.html" (dict "src" . "alt" $p.name "variante" "portrait"
            "credit" ($p.bildCredit | default "") "ohneNachweis" true
            "seite" (printf "personen.yaml → %s" $p.name)) }}

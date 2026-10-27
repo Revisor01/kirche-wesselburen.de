@@ -1,11 +1,6 @@
-/* Ergänzungen zum Design-System. basis.css wird von head.html
-   davorgestellt — siehe dort. */
+/* Ergänzungen zum Design-System; head.html stellt basis.css davor. */
 
-/* ------------------------------------------------------------------
-   Bausteine, die mit dem CMS dazugekommen sind.
-   Die Gemeindefarben stehen in data/gemeinden.yaml und werden von dort
-   gesetzt — hier nur die Bausteine, die sie verwenden.
-   ------------------------------------------------------------------ */
+/* Bausteine aus dem CMS; die Gemeindefarben kommen aus data/gemeinden.yaml. */
 
 /* Bildnachweis -------------------------------------------------- */
 .bildnachweis {
@@ -29,10 +24,7 @@
   margin-top: .5rem;
 }
 
-/* Signature-Projekt ---------------------------------------------
-   Die Gestaltung der Unterseiten steht in sektion-unterseite.css.
-   Hier stand ein Provisorium: Überschriften in Inter statt Fraunces,
-   Text in einer schmalen Spalte, kein Bild, kein Rhythmus. */
+/* Signature-Projekt: Gestaltung der Unterseiten steht in sektion-unterseite.css. */
 
 /* Projekt-Kachel ------------------------------------------------ */
 .projekt-raster {
@@ -119,9 +111,7 @@
 }
 
 /* Häufige Fragen ------------------------------------------------ */
-/* Häufige Fragen: die Gestaltung steht in sektion-kasualien-seite.css.
-   Hier stand eine schlichtere Fassung, die dort mitsamt Aufklapp-Bewegung
-   und farbiger Markierung abgelöst wurde. */
+/* Gestaltung steht in sektion-kasualien-seite.css. */
 
 /* Abschnitte ---------------------------------------------------- */
 .sektion { padding: 4rem 0; }
@@ -129,17 +119,13 @@
 .sektion h2 { margin-top: 0; margin-bottom: 1.5rem; }
 .start-intro { padding: 3rem 0 0; max-width: 62ch; }
 
-/* Links im Fuß und in Karten: erben die Textfarbe statt weiß zu bleiben.
-   Das globale CSS färbt Links hell, weil es sie über dunklen Bildern
-   erwartet — im Fuß steht der Text jedoch auf hellem Grund. */
+/* Links im Fuß erben die Textfarbe: das globale CSS färbt Links hell für dunkle Bilder. */
 .footer a,
 .footer a { text-decoration: underline; text-underline-offset: .2em; }
 .footer a:hover { color: var(--c-wessel, var(--fg)); }
 .footer-col span { color: var(--muted); }
 
-/* Der Platz für die feststehende Navigation steht bei den Kopfbereichen
-   in sektion-unterseite.css — dort, wo auch alles andere zu den
-   Unterseiten geregelt ist. */
+/* Platz für die feststehende Navigation steht in sektion-unterseite.css. */
 
 /* Abstand vor der Fußzeile, damit der Inhalt nicht daran klebt. */
 .footer { margin-top: 5rem; border-top: 1px solid var(--border); }
@@ -222,9 +208,7 @@
 }
 
 /* Hero-Folgen ---------------------------------------------------- */
-/* Ein Bild je Gemeinde, nacheinander. Die Folgen liegen übereinander;
-   sichtbar ist immer genau eine. Kommt eine Gemeinde dazu, entsteht ihre
-   Folge von selbst — am CSS ist nichts zu ändern. */
+/* Ein Bild je Gemeinde; eine neue Gemeinde bekommt ihre Folge ohne CSS-Änderung. */
 .hero-bg[data-slider] {
   display: block;
   position: absolute;
@@ -291,9 +275,7 @@
 }
 
 /* Wechselnde Hero-Texte ------------------------------------------ */
-/* Die Texte liegen übereinander; sichtbar ist der zur laufenden Folie.
-   Die Höhe richtet sich nach dem längsten, damit beim Wechsel nichts
-   springt. */
+/* Texte liegen übereinander, damit die Höhe dem längsten folgt und beim Wechsel nichts springt. */
 .hero-mitte { position: relative; display: grid; }
 .hero-text {
   grid-area: 1 / 1;
@@ -317,20 +299,13 @@
 }
 
 /* Termine ohne eigenes Foto -------------------------------------- */
-/* Nur etwa jeder siebte Termin bringt aus ChurchDesk ein Bild mit. Früher
-   stand dort die Farbe der Gemeinde mit den Anfangsbuchstaben des Titels
-   ("B", "GB") — das sah nach Platzhalter aus, nicht nach Gestaltung.
-   Jetzt sucht termine.js ein Motiv: erst das Bild des Termins, dann das
-   des passenden Angebots, zuletzt die Kirche der Gemeinde. Diese Fläche
-   greift nur noch, wenn es zu einem Termin gar kein Motiv gibt. */
+/* Nur wenn termine.js zu einem Termin gar kein Motiv findet. */
 .event-img--leer {
   background: var(--c-event, var(--fg));
   aspect-ratio: 16/10;
 }
 
-/* Der Bildnachweis steht klein in der Ecke des Bildes. Er gehört dorthin,
-   wo das Bild ist — nicht in die Bildunterschrift, die hier den Titel
-   trägt. Bei geliehenen Motiven ist die Nennung Pflicht. */
+/* Bildnachweis im Bild, weil die Unterschrift den Titel trägt; bei geliehenen Motiven Pflicht. */
 .event-credit {
   position: absolute; right: .5rem; bottom: .5rem; z-index: 2;
   font-family: 'JetBrains Mono', monospace;
@@ -342,8 +317,7 @@
 .event-raum { color: var(--muted); }
 .cd-leer { color: var(--muted); font-size: .9rem; }
 
-/* Gemeindekarten. Das übernommene Raster ist auf drei Gemeinden ausgelegt;
-   bei zweien würden die Karten sonst schmal und die Namen umbrechen. */
+/* Das Raster ist auf drei Gemeinden ausgelegt; bei zweien würden die Namen umbrechen. */
 .gem-grid { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
 @media (max-width: 46rem) { .gem-grid { grid-template-columns: 1fr; } }
 
@@ -428,22 +402,18 @@
 
 .event-anriss { font-size: .85rem; color: var(--muted); line-height: 1.55; margin: .4rem 0 0; }
 
-/* Gleichmäßiger Abstand zwischen den Abschnitten der Startseite.
-   Die übernommenen Sektions-Regeln bringen unterschiedliche Werte mit;
-   ohne Angleichung kleben Team und Gemeinden aneinander. */
+/* Übernommene Sektionen haben ungleiche Abstände; ohne Angleichung kleben Team und Gemeinden aneinander. */
 .team, .gem-section, .sermon { padding: clamp(3.5rem, 8vw, 7rem) 0; }
 .team + .gem-section { padding-top: 0; }
 
 /* ---- Zuschnitt der Raster -------------------------------------- */
 
-/* Das übernommene Raster hat zwölf Spalten; jede Karte belegt vier, also
-   drei nebeneinander. Nicht überschreiben — nur die Bilder quadratisch. */
+/* Zwölf Spalten, je Karte vier: nicht überschreiben, nur die Bilder quadratisch. */
 .event-img,
 .event-img--leer { aspect-ratio: 1 / 1; }
 .event-img img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Porträts im Hochformat 3:4 — Format und Zuschnitt stehen weiter unten
-   bei der Personen-Karte, damit es nur eine Quelle dafür gibt. */
+/* Format der Porträts steht nur bei der Personen-Karte weiter unten. */
 .member-img img { width: 100%; height: 100%; object-fit: cover; }
 
 .team-grid {
@@ -465,26 +435,20 @@
   .zieht-auf { opacity: 1; transform: none; transition: none; }
 }
 
-/* Termine: immer drei nebeneinander, sobald Platz ist.
-   Das übernommene Raster stellt erst ab 1100px auf drei um und setzt
-   darunter zwei — auf üblichen Bildschirmen sah man deshalb nur zwei. */
+/* Das übernommene Raster stellt erst ab 1100px auf drei um; darunter sah man nur zwei. */
 @media (min-width: 62rem) {
   .event-card,
   .event-card.feature,
   .event-card.feature + .event-card { grid-column: span 4; }
 }
 
-/* Ab 1100px ist Platz genug für den Zuschnitt des bisherigen Auftritts:
-   die erste Karte doppelt so breit, die zweite daneben. Darunter bleibt es
-   bei drei gleich breiten Karten — sonst wird die große Karte gequetscht. */
+/* Breite erste Karte erst ab 1100px, sonst wird sie gequetscht. */
 @media (min-width: 1100px) {
   .event-grid[data-erste="gross"] .event-card.feature { grid-column: span 8; }
   .event-grid[data-erste="gross"] .event-card.feature + .event-card { grid-column: span 4; }
 }
 
-/* Die mitlaufende Kopfleiste braucht einen eigenen Grund, sobald sie den
-   Hero verlassen hat — sonst steht heller Text ohne Hintergrund über dem
-   Inhalt. */
+/* Eigener Grund, sonst steht heller Text ohne Hintergrund über dem Inhalt. */
 .nav.scrolled {
   background: rgba(244, 241, 234, .94);
   backdrop-filter: blur(24px);
@@ -498,10 +462,7 @@
 .nav.scrolled .nav-logo__text { color: var(--fg); }
 .nav.scrolled .logo-mark { color: var(--c-wessel); }
 
-/* Untermenüs am rechten Rand -------------------------------------
-   Die Menüs öffnen linksbündig unter ihrem Eintrag. Bei den letzten
-   Einträgen liefen sie dadurch über den Fensterrand hinaus. Sie richten
-   sich dort jetzt am rechten Rand ihres Eintrags aus. */
+/* Letzte Untermenüs rechtsbündig, sonst laufen sie über den Fensterrand. */
 .nav-links > .nav-dropdown:nth-last-child(-n+2) .nav-dropdown-menu {
   left: auto;
   right: -1.2rem;
@@ -528,15 +489,11 @@
 .event-card:hover .event-cta svg { transform: translateX(3px); }
 .event-cta svg { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 
-/* Die Predigt hat jetzt eine Abschnitts-Überschrift; ihr Titel rückt
-   darunter eine Stufe zurück. */
+/* Der Predigttitel steht unter der Abschnitts-Überschrift und rückt eine Stufe zurück. */
 .sermon .week-title { margin-bottom: 1.5rem; }
 .sermon-title { margin-top: 0; }
 
-/* ---- Rhythmus der Abschnitte ----------------------------------
-   Das Original wechselt zwischen hellen und dunklen Flächen. Ohne
-   diesen Wechsel wirkt die Seite als eine durchgehende Fläche —
-   das war der auffälligste Unterschied zur Vorlage. */
+/* Rhythmus wie im Original hell/dunkel, sonst wirkt die Seite als eine Fläche. */
 
 .sermon,
 .gem-section {
@@ -563,13 +520,11 @@
 
 /* Nachbesserungen ----------------------------------------------- */
 
-/* Die Gemeindekarten stehen auf dunklem Grund; ihre Bilder waren dort
-   von einer Farbfläche überdeckt. */
+/* Auf dunklem Grund verdeckte eine Farbfläche die Bilder der Gemeindekarten. */
 .gem-section .gem-card { background: transparent; }
 .gem-section .gem-card img { opacity: 1; }
 
-/* Beitragskacheln ohne Bild: helle statt schwarzer Fläche, sonst
-   dominieren sie die ruhige Sektion. */
+/* Kacheln ohne Bild hell, sonst dominieren sie die ruhige Sektion. */
 .event-img--leer { background: var(--c-event, var(--border)); }
 
 /* Auf dunklem Grund muss auch das erste Bild lesbar bleiben. */
@@ -578,8 +533,7 @@
 
 /* ---- Markenzeichen: Rhythmus und Ansprechperson ----------------- */
 
-/* Der Zeitraum steht oben bei der Rubrik, nicht unten bei der
-   Ansprechperson — dort las er sich wie deren Zusatz. */
+/* Zeitraum bei der Rubrik: bei der Ansprechperson las er sich wie deren Zusatz. */
 .usp-rhythmus {
   display: inline-block;
   margin-left: .6rem;
@@ -625,8 +579,7 @@
   opacity: .75;
 }
 
-/* ---- Abwechselnde Flächen --------------------------------------
-   Jede Sektion hebt sich von der vorigen ab: hell, gebrochen, dunkel. */
+/* Abwechselnde Flächen: jede Sektion hebt sich von der vorigen ab. */
 .week          { background: var(--bg); }
 .usps          { background: var(--bg); }
 .week#blog     { background: var(--bg); }
@@ -668,15 +621,7 @@
 }
 
 /* ---- Kopfleiste auf schmalen Geräten ---------------------------- */
-/* Beide Gemeindenamen stehen auf "nowrap" und brauchen zusammen 452 px.
-   Auf einem Telefon (390 px) schoben sie den Burger aus dem Bild — er
-   saß bei x=508 und war auf 0 px zusammengedrückt, also unerreichbar.
-   Gemessen am 07.09.2026 auf 390×844.
-
-   Deshalb hier statt der zwei vollen Namen die kurze Wortmarke. Sie
-   steht nur in dieser Ansicht; ab 700 px erscheinen wieder beide
-   Gemeinden, wie es sich für eine Seite zweier eigenständiger
-   Kirchengemeinden gehört. */
+/* Schmal nur die Wortmarke: beide Namen (nowrap, 452 px) schoben den Burger aus dem Bild. */
 @media (max-width: 699px) {
   .nav-logo__gemeinde,
   .nav-logo__trenner { display: none; }
@@ -690,8 +635,7 @@
     white-space: nowrap;
   }
 
-  /* Der Burger darf nie gequetscht werden — er ist die einzige
-     Navigation auf dem Telefon. */
+  /* Den Burger nie quetschen: er ist die einzige Navigation auf dem Telefon. */
   .nav-burger { flex: none; }
 
   .nav-inner { gap: 1rem; }
@@ -731,10 +675,7 @@
 .usps-head { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
 .sektion-sub { margin-top: -.5rem; margin-bottom: 1.5rem; }
 
-/* ---- Porträts --------------------------------------------------
-   Quadratisch mit Rahmen. Das Bild füllt den Rahmen und wird dabei
-   beschnitten, nie in die Breite gezogen; der Zuschnitt setzt oberhalb
-   der Mitte an, wo bei Porträts das Gesicht sitzt. */
+/* Porträts quadratisch; object-fit: cover beschneidet statt zu verzerren. */
 .member-card {
   background: var(--surface, #FCFAF5);
   border: 1px solid var(--border);
@@ -763,9 +704,7 @@
   display: block;
 }
 
-/* ---- Markenzeichen-Karte --------------------------------------
-   Zwei Spalten: links der Text, rechts das Bild. Ohne feste Höhe
-   stapelten sich zwei getrennte Farbflächen übereinander. */
+/* Feste Höhe, sonst stapeln sich Text und Bild als zwei getrennte Farbflächen. */
 .usp-card {
   display: grid;
   grid-template-columns: 1fr;
@@ -795,21 +734,8 @@
 }
 
 /* ---- Markenzeichen auf schmalen Geräten ------------------------ */
-/* Die Karte richtet sich nach ihrem Inhalt statt nach festen Höhen.
-
-   Vorher galten min-height: 460px und max-height: 600px auch auf dem
-   Telefon. Bei einem langen Vorspann brauchte der Text allein 507 px,
-   das Bild kam mit 227 px dazu — zusammen 734 px in einer Karte, die
-   bei 600 px abschnitt. Weggeschnitten wurde oben: Die Kleinzeile
-   "Vesperkirche · Eine Idee von Pastorin Ina Brinkmann" war nur halb
-   zu sehen, das Bild blieb ein Streifen am unteren Rand.
-
-   Die Regel steht hier und nicht in sektion-usps.css, weil dieselben
-   Höhen in vier Dateien stehen (basis.css, sektion-usps.css zweimal,
-   nachtrag-termine.css). haupt.css wird zuletzt geladen und gewinnt.
-
-   Ab 800 px bleibt alles beim Zuschnitt des bisherigen Auftritts:
-   Text links, Bild rechts, feste Höhe. */
+/* Schmal richtet sich die Karte nach dem Inhalt: feste Höhen schnitten langen Text ab.
+   Steht hier, weil dieselben Höhen in vier Dateien stehen und haupt.css zuletzt lädt. */
 @media (max-width: 799px) {
   .usp-card {
     min-height: 0;
@@ -817,16 +743,13 @@
     grid-template-rows: auto 1fr;
   }
 
-  /* Bild zuerst — es zeigt, worum es geht, bevor der Text es erklärt.
-     Dieselbe Ordnung wie bei den Terminkacheln darüber. */
+  /* Bild zuerst, wie bei den Terminkacheln darüber. */
   .usp-image {
     order: -1;
     min-height: 0;
     aspect-ratio: 3 / 2;
   }
 
-  /* Der Text behält seinen Abstand zum Rand, auch wenn das Bild ihn
-     nicht mehr hat. */
   .usp-content { padding: 1.6rem 1.5rem 1.8rem; gap: 1.1rem; }
 
   /* Die Kleinzeile darf umbrechen, statt aus der Karte zu laufen. */

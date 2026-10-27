@@ -1,18 +1,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-{{- /* Kreuz in der Farbe Wesselburens auf dunklem Grund. SVG für heutige
-       Browser, ICO als Rückfall, PNG für den Startbildschirm auf iOS. */ -}}
+{{- /* Kreuz in Wesselburens Farbe; SVG, ICO als Rückfall, PNG für den iOS-Startbildschirm. */ -}}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#14191C">
 
-{{- /* Überschriften dürfen Sternchen für Kursives tragen ("Und dann fing
-       es *an zu regnen.*"). Im Reiter des Browsers und in geteilten Links
-       haben sie nichts zu suchen — dort stünde die Rohfassung mit
-       Sternchen. markdownify macht daraus <em>, plainify nimmt das wieder
-       weg; übrig bleibt der reine Text. */ -}}
+{{- /* Sternchen für Kursives gehören nicht in Reiter und geteilte Links: markdownify, dann plainify. */ -}}
 {{- $reinerTitel := .Title | markdownify | plainify | htmlUnescape }}
 {{- $titel := cond .IsHome site.Title (printf "%s — %s" $reinerTitel site.Title) }}
 <title>{{ $titel }}</title>
@@ -21,8 +16,7 @@
 <meta name="description" content="{{ $beschreibung | plainify | truncate 160 }}">
 
 
-{{- /* Schriften wie im bisherigen Auftritt: Fraunces für Überschriften,
-       Inter für Fließtext, JetBrains Mono für Marginalien. */ -}}
+{{- /* Schriften wie im bisherigen Auftritt: Fraunces, Inter, JetBrains Mono. */ -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -36,8 +30,7 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="{{ site.Title }}">
-{{- /* Vorschaubild für geteilte Links: erst das Bild der Seite, sonst das
-       der ersten aktiven Gemeinde — ein Link ohne Bild wirkt leer. */ -}}
+{{- /* Vorschaubild für geteilte Links: ein Link ohne Bild wirkt leer. */ -}}
 {{- $vorschau := "" }}
 {{- with (.Params.hero | default .Params.kachelBild) }}
   {{- with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}
@@ -57,8 +50,7 @@
 <meta name="twitter:card" content="summary_large_image">
 {{- end }}
 
-{{- /* Das übernommene Design-System und die Ergänzungen werden zu einer
-       Datei zusammengefügt — ein Stylesheet statt zweier Abrufe. */ -}}
+{{- /* Alles zu einer Datei zusammengefügt: ein Stylesheet statt vieler Abrufe. */ -}}
 {{- /* Reihenfolge zählt: Grundlagen, dann Sektionen, dann Ergänzungen. */ -}}
 {{- $teile := slice (resources.Get "css/basis.css") (resources.Get "css/hero.css") }}
 {{- range (slice "navigation" "switcher" "week" "sermon" "team" "gem-section" "jk-section" "kasualien" "kalender" "usps" "unterseite" "kasualien-seite" "lebensfeste" "mohltied" "fusszeile" "bilder" "gemeindeseite" "konzerte" "geschichten") }}
@@ -68,15 +60,13 @@
   {{- with resources.Get (printf "css/%s.css" .) }}{{ $teile = $teile | append . }}{{ end }}
 {{- end }}
 {{- $teile = $teile | append (resources.Get "css/haupt.css") }}
-{{- /* Ohne resources.Minify: siehe [minify] in hugo.toml — der Minifier
-       macht clamp()-Kurzschreibweisen ungültig. */ -}}
+{{- /* Ohne resources.Minify: der Minifier macht clamp()-Kurzschreibweisen ungültig (siehe hugo.toml). */ -}}
 {{- $css := $teile | resources.Concat "css/seite.css" | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 
 
-{{- /* Strukturierte Daten für eine Predigt — damit Suchmaschinen Datum,
-       Verfasser:in und Bibelstelle erkennen. */ -}}
+{{- /* Strukturierte Daten, damit Suchmaschinen Datum, Verfasser:in und Bibelstelle erkennen. */ -}}
 {{- if eq .Type "predigt" }}
 <script type="application/ld+json">
 {{ dict
@@ -92,8 +82,7 @@
 </script>
 {{- end }}
 
-{{- /* Strukturierte Daten: Häufige Fragen — damit Suchmaschinen sie als
-       Frage-Antwort-Paare erkennen. Nur wenn die Seite den Baustein nutzt. */ -}}
+{{- /* Häufige Fragen als strukturierte Daten, nur wenn die Seite den Baustein nutzt. */ -}}
 {{- if .IsPage }}
   {{- $f := findRE `<summary>[^<]*</summary>` .Content }}
   {{- $a := findRE `<div class="frage__antwort">[\s\S]*?</div>` .Content }}

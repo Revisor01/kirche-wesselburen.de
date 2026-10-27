@@ -1,24 +1,13 @@
-/* ===== gemeindeseite =====
-   Die Abschnitte einer Gemeindeseite, die es sonst nirgends gibt:
-   die Kontaktleiste am Fuß und ein paar Anpassungen an Abschnitten,
-   die hier anders sitzen als auf den Projektseiten.
-
-   Übernommen aus kirche-wesselburen-buesum.de am 28.08.2026
-   (wesselburen.html, Zeilen 159–171 — die Kontaktleiste).
-
-   Achtung, zwei Fallen des Projekts gelten auch hier:
-   keine verschachtelten Kommentare, und clamp() bleibt unminifiziert.
-   ===== */
+/* Gemeindeseite: Kontaktleiste und Anpassungen, die es nur hier gibt.
+   Keine verschachtelten Kommentare, CSS nicht minifizieren (clamp() bricht). */
 
 /* ---------- Kontaktleiste ---------- */
-/* wesselburen.html:160 */
 .b-contact-bar {
   background: var(--c-this);
   color: var(--surface);
   padding: clamp(3.5rem, 8vw, 5rem) 0;
 }
 
-/* wesselburen.html:164 */
 .b-contact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -26,7 +15,6 @@
   align-items: end;
 }
 
-/* wesselburen.html:166 */
 .b-contact-title {
   font-family: 'Fraunces', serif;
   font-weight: 300;
@@ -35,10 +23,8 @@
   letter-spacing: -0.04em;
 }
 
-/* wesselburen.html:167 */
 .b-contact-title em { font-style: italic; color: var(--bg); }
 
-/* wesselburen.html:168 */
 .b-contact-col {
   font-family: 'JetBrains Mono', monospace;
   font-size: .82rem;
@@ -46,7 +32,6 @@
   opacity: .95;
 }
 
-/* wesselburen.html:169 */
 .b-contact-col strong {
   display: block;
   font-family: 'JetBrains Mono', monospace;
@@ -61,19 +46,15 @@
 /* Absätze aus markdownify sollen die Leiste nicht aufreißen */
 .b-contact-col p { margin: 0 0 .6rem; }
 
-/* wesselburen.html:170 */
 .b-contact-col a {
   border-bottom: 1px solid rgba(252, 250, 245, .4);
   padding-bottom: .1em;
 }
 
-/* wesselburen.html:171 */
 .b-contact-col a:hover { border-color: var(--bg); }
 
 /* ---------- Die Kirche ---------- */
-/* Der Abschnitt steht dunkel, wie im bisherigen Auftritt (wesselburen.html:124):
-   die Geschichte des Ortes hebt sich damit von den hellen Abschnitten davor
-   und danach ab. .m-story allein ist hell — das ist die Mohltied-Fassung. */
+/* Dunkel, damit sich die Ortsgeschichte abhebt; .m-story allein ist die helle Mohltied-Fassung. */
 .gemeinde-story {
   background: var(--fg);
   color: var(--surface);
@@ -90,8 +71,7 @@
   color: var(--surface);
 }
 
-/* Die Quelle steht unter dem Zitat, kleiner und aufrecht — sie ist
-   der Beleg, nicht Teil der Aussage. */
+/* Quelle kleiner und aufrecht: sie ist Beleg, nicht Teil der Aussage. */
 .gemeinde-story .m-story-pull cite {
   display: block;
   margin-top: .9rem;
@@ -103,8 +83,7 @@
   color: var(--c-this);
 }
 
-/* Die Farben der Überschriften und Links kommen aus .seite-body und wären
-   auf dunklem Grund nicht zu lesen. */
+/* Farben aus .seite-body wären auf dunklem Grund nicht lesbar. */
 .gemeinde-story .seite-body h2,
 .gemeinde-story .seite-body h3 { color: var(--surface); }
 
@@ -113,8 +92,7 @@
 
 .gemeinde-story .seite-body a { color: var(--surface); }
 
-/* Ist der Text lang, stünde das Bild oben und ließe darunter eine große
-   leere Fläche. Es läuft deshalb mit, solange der Text neben ihm scrollt. */
+/* Bild läuft mit, sonst bliebe neben langem Text eine große leere Fläche. */
 @media (min-width: 900px) {
   .gemeinde-story .m-story-bild {
     position: sticky;
@@ -123,19 +101,13 @@
 }
 
 /* ---------- Menschen ---------- */
-/* In einer kleinen Gemeinde arbeiten wenige Menschen. Ohne Begrenzung
-   zöge eine einzelne Karte sich über die ganze Breite und stünde da wie
-   ein Aushang. Die Spalten behalten deshalb ihr Maß, auch wenn nur eine
-   oder zwei besetzt sind. */
+/* Spalten behalten ihr Maß, sonst zieht sich eine einzelne Karte wie ein Aushang über die Breite. */
 .gemeinde-team .team-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 17rem));
   justify-content: start;
 }
 
-/* Die Durchwahl steht direkt an der Karte — dort sucht man sie, nicht in
-   der Fußzeile. Gilt überall, wo eine Personenkarte steht: Startseite,
-   Gemeindeseite, Angebote. Sie alle rendern über
-   partials/person-karte.html, damit es nur eine Fassung gibt. */
+/* Durchwahl an der Karte, wo man sie sucht; einzige Fassung in partials/person-karte.html. */
 .member-tel {
   display: block;
   margin-top: .5rem;
@@ -149,6 +121,5 @@
 .gemeinde-termine-mehr { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 
 @media (min-width: 900px) {
-  /* wesselburen.html:165 */
   .b-contact-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }

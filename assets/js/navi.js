@@ -1,15 +1,4 @@
-/* Mobile Navigation.
- *
- * Baut aus der vorhandenen Kopfleiste (.nav-links) ein Vollbild-Menü und
- * hängt es an <body>. Das CSS dafür steht seit Beginn in
- * sektion-navigation.css — nur der Bau fehlte, weshalb der Burger auf
- * jedem Telefon ins Leere klickte.
- *
- * Warum aus dem DOM gebaut und nicht in Hugo geschrieben: Die Einträge
- * der Kopfleiste entstehen aus Gemeinden, Angeboten und Lebensfesten.
- * Ein zweiter Satz Markup wäre eine zweite Quelle, die beim nächsten
- * neuen Menüpunkt zurückbleibt.
- */
+/* Mobile Navigation aus der Kopfleiste gebaut: eigenes Markup wäre eine zweite Quelle. */
 (function () {
   'use strict';
 
@@ -29,9 +18,7 @@
     var kopf = document.createElement('div');
     kopf.className = 'mobile-nav-header';
 
-    /* Im Menü steht nur "Kirchspiel West" statt beider Gemeindenamen:
-       Die zwei vollen Namen sind auf einem Telefon breiter als das
-       Gerät. */
+    /* Nur "Kirchspiel West": beide vollen Namen sind breiter als ein Telefon. */
     var logo = document.createElement('a');
     logo.className = 'mobile-nav-logo';
     logo.href = '/';
@@ -56,8 +43,7 @@
 
     function untermenueFuellen(ziel, menue) {
       [].slice.call(menue.children).forEach(function (knoten) {
-        /* Die Überschrift des Aufklappmenüs wiederholt nur den
-           Menüpunkt darüber. */
+        /* Die Überschrift wiederholt nur den Menüpunkt darüber. */
         if (knoten.classList.contains('nav-dropdown-menu-title')) return;
 
         if (knoten.classList.contains('nav-dropdown-menu-group')) {
@@ -68,9 +54,7 @@
           return;
         }
 
-        /* Das Mega-Menü steht in Spalten (.dd-col). Auf dem Telefon
-           gibt es keine Spalten — der Inhalt wird eingeebnet, die
-           Gruppenüberschriften bleiben. */
+        /* Auf dem Telefon keine Spalten: Mega-Menü einebnen, Gruppenüberschriften bleiben. */
         if (knoten.classList.contains('dd-col')) {
           untermenueFuellen(ziel, knoten);
           return;
@@ -81,8 +65,7 @@
     }
 
     [].slice.call(kopfleiste.children).forEach(function (kind) {
-      /* Der Knopf mit dem nächsten Gottesdienst gehört nicht ins Menü —
-         er wird auf schmalen Geräten ohnehin ausgeblendet. */
+      /* Der Gottesdienst-Knopf ist schmal ohnehin ausgeblendet. */
       if (kind.classList.contains('nav-live')) return;
 
       var eintrag = document.createElement('div');
@@ -112,9 +95,7 @@
 
         if (menue) untermenueFuellen(innen, menue);
 
-        /* Die Übersichtsseite selbst muss erreichbar bleiben: Der
-           Menüpunkt darüber klappt nur auf. Das Mega-Menü bringt schon
-           einen solchen Eintrag mit — dann keinen zweiten anlegen. */
+        /* Der Menüpunkt klappt nur auf; die Übersichtsseite braucht einen eigenen Eintrag, aber nur einen. */
         var hatUebersicht = false;
         [].slice.call(innen.querySelectorAll('a')).forEach(function (a) {
           if (oben && a.getAttribute('href') === oben.getAttribute('href')) hatUebersicht = true;
@@ -167,8 +148,7 @@
 
     schliessen.addEventListener('click', function () { setzen(false); });
 
-    /* Ein Klick auf einen Link schließt das Menü — sonst bliebe es auf
-       der neuen Seite offen, wenn nur ein Anker angesprungen wird. */
+    /* Sonst bliebe das Menü offen, wenn nur ein Anker angesprungen wird. */
     overlay.addEventListener('click', function (e) {
       if (e.target.closest('a')) setzen(false);
     });
@@ -177,10 +157,7 @@
       if (e.key === 'Escape' && overlay.classList.contains('open')) setzen(false);
     });
 
-    /* Wird das Fenster breit genug für die normale Kopfleiste, muss das
-       Menü weg — sonst bliebe eine unsichtbare Fläche über der Seite
-       liegen, die jeden Klick schluckt. Genau das passiert beim Drehen
-       eines Telefons ins Querformat. */
+    /* Sonst schluckt eine unsichtbare Fläche jeden Klick, etwa nach dem Drehen ins Querformat. */
     window.addEventListener('resize', function () {
       if (window.innerWidth >= 1024 && overlay.classList.contains('open')) setzen(false);
     });

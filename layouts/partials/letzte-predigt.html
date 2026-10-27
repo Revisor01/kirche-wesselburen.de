@@ -1,10 +1,4 @@
-{{- /*
-  Die jüngste Predigt auf der Startseite.
-
-  Sie kommt aus dem Archiv unter content/predigten/ — nicht aus einem Abruf
-  zur Laufzeit. Die bisherige Seite hatte hier einen fest eingetragenen Text,
-  der ein Jahr alt war; so bleibt er von selbst aktuell.
-*/ -}}
+{{- /* Jüngste Predigt aus content/predigten/, damit sie ohne Pflege aktuell bleibt. */ -}}
 {{- $letzte := index (where site.RegularPages "Type" "predigt").ByDate.Reverse 0 -}}
 {{- with $letzte }}
 <section class="sermon" id="predigt">

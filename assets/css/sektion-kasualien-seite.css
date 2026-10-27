@@ -1,33 +1,9 @@
-/* ============================================================
-   KASUALIEN — UNTERSEITE
-   Extrahiert am 27.08.2026 aus dem style-Block von
-   kirche-wesselburen-buesum.de/taufe.html.
-
-   Zweck: Layout der einzelnen Kasualien-Unterseiten (Taufe,
-   Konfirmation, Trauung, Abschied, Seelsorge, Rituale) —
-   Hero, Textsektionen, Highlight-Karten, Formular-Embed,
-   Kontaktkarten, Resource-Box und Querverweis-Footer.
-
-   Abgrenzung zu sektion-kasualien.css: dort liegt die
-   Uebersichts-Kachel auf der Startseite (.kasualien, .kasu-card).
-   Hier liegen ausschliesslich die Unterseiten-Bausteine.
-
-   Achtung Namenskollision: .kasu-hero und .kasu-title sind auch
-   in basis.css und sektion-kasualien.css referenziert. Diese
-   Datei muss daher NACH basis.css und sektion-kasualien.css
-   eingebunden werden, sonst gewinnt die kleinere Schriftgroesse
-   der Uebersichtsseite.
-
-   Farbsteuerung: jede Unterseite setzt :root { --c-this: ... }
-   im HTML; alle Akzente hier lesen nur --c-this.
-   ============================================================ */
+/* Kasualien-Unterseiten; die Kachel der Startseite steht in sektion-kasualien.css.
+   Nach basis.css und sektion-kasualien.css einbinden, sonst gewinnt deren kleinere Titelschrift. */
 
 /* ---------- Hero ---------- */
 
-/* Der Hero traegt die Seitenfarbe vollflaechig, damit die
-   Kasualie schon vor dem ersten Wort erkennbar ist. isolate
-   haelt den Verlauf im ::after auf z-index -1 unter dem Text,
-   ohne dass er hinter die Seite durchfaellt. */
+/* Seitenfarbe vollflaechig, Kasualie sofort erkennbar; isolate haelt den ::after-Verlauf unter dem Text. */
 .kasu-hero {
   padding: clamp(4.5rem, 11vw, 9.0rem) 0 clamp(2.5rem, 6vw, 5.0rem);
   position: relative; overflow: hidden; isolation: isolate;
@@ -61,8 +37,7 @@
 }
 .kasu-title em { font-style: italic; color: var(--surface); opacity: .85; }
 
-/* Motto und Lead teilen sich die Optik; getrennte Namen nur,
-   weil manche Seiten ein Bibelwort, andere einen Vorspann fuehren. */
+/* Getrennte Namen nur, weil manche Seiten ein Bibelwort, andere einen Vorspann fuehren. */
 .kasu-motto, .kasu-lead {
   font-family:'Fraunces', serif; font-weight: 300; font-style: italic;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4;
@@ -78,8 +53,7 @@
   padding: 5rem 0;
   border-top: 1px solid var(--border);
 }
-/* alt wechselt auf den helleren Untergrund, damit aufeinander
-   folgende Sektionen sich ohne zusaetzliche Linie absetzen. */
+/* Hellerer Untergrund, damit aufeinander folgende Sektionen sich ohne Linie absetzen. */
 .kasu-section.alt { background: var(--surface); }
 
 .kasu-section-head {
@@ -129,8 +103,7 @@
 }
 .kasu-hl-title em { font-style: italic; }
 .kasu-hl-text { color: var(--muted); line-height: 1.55; font-size: .98rem; }
-/* margin-top auto haelt den Link am Kartenboden, damit
-   unterschiedlich lange Texte die Links nicht versetzen. */
+/* Link am Kartenboden, damit unterschiedlich lange Texte ihn nicht versetzen. */
 .kasu-hl-link {
   margin-top: auto; font-family:'JetBrains Mono', monospace;
   font-size:.7rem; text-transform: uppercase; letter-spacing:.14em;
@@ -155,17 +128,8 @@
   font-family:'JetBrains Mono', monospace; font-size:.65rem;
   text-transform: uppercase; letter-spacing:.14em; color: var(--muted);
 }
-/* Feste Höhe, weil die eingebettete Seite ihre Inhaltshöhe nicht meldet
-   (kein postMessage, kein Resizer).
-
-   Gemessen am 27.08.2026 an der Taufanfrage (47 Felder): 4302px bei
-   1200px Breite, 4662px bei 390px. Die Vorlage hatte hier 2400px stehen —
-   damit war der Absenden-Knopf nicht erreichbar, weil scrolling="no" gilt.
-   Der Wert liegt bewusst über der Messung: Bei der Ortsauswahl klappt ein
-   weiteres Feld auf.
-
-   Der Wert lässt sich je Baustein überschreiben; die Höhe steht dann als
-   style am iframe. Trauung braucht rund 3300px, die Konfi-Anmeldung 4900px. */
+/* Feste Höhe, weil die eingebettete Seite ihre Höhe nicht meldet und scrolling="no" gilt.
+   Zu knapp, und der Absenden-Knopf ist unerreichbar; je Baustein per --form-h überschreibbar. */
 .kasu-form-iframe {
   width: 100%;
   height: var(--form-h, 4400px);
@@ -244,8 +208,7 @@
 /* ---------- Querverweis-Footer ---------- */
 
 .kasu-xref { padding: 5rem 0; border-top: 1px solid var(--border); background: var(--bg); }
-/* gap 1px auf farbigem Grid-Hintergrund erzeugt die Trennlinien
-   zwischen den Karten, ohne pro Karte einen Border zu setzen. */
+/* gap 1px auf farbigem Grid-Hintergrund ergibt die Trennlinien ohne Border je Karte. */
 .kasu-xref-grid {
   display: grid; gap: 1px;
   grid-template-columns: 1fr 1fr 1fr;
@@ -259,9 +222,7 @@
   position: relative; overflow: hidden;
   transition: background .4s;
 }
-/* Die Fuellung faehrt beim Hover von unten ein. --xc setzt das
-   HTML pro Karte auf die Farbe der verlinkten Kasualie; ohne
-   Angabe bleibt es beim neutralen Dunkelton. */
+/* --xc setzt das HTML je Karte auf die Farbe der verlinkten Kasualie. */
 .kasu-xref-card::before {
   content:""; position:absolute; inset:0; background: var(--xc, var(--fg));
   transform: translateY(101%); transition: transform .5s cubic-bezier(.7,0,.2,1); z-index: 0;
@@ -275,15 +236,8 @@
 .kasu-xref-name { font-family:'Fraunces', serif; font-size: 1.5rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
 .kasu-xref-name em { font-style: italic; }
 
-/* ============================================================
-   MEDIA-QUERIES
-   min-width aufsteigend, danach max-width absteigend. In der
-   Vorlage standen sie gemischt; dort ueberschrieb die schmalere
-   Regel teilweise die breitere.
-   ============================================================ */
+/* Media-Queries: min-width aufsteigend, dann max-width absteigend, sonst gewinnt die schmalere. */
 
-/* Ab Tablet zwei Spalten fuer Highlights und Kontakte; die
-   Resource-Box stellt Text und Button nebeneinander. */
 @media (min-width: 800px) {
   .kasu-highlights { grid-template-columns: repeat(2, 1fr); }
   .kasu-contact-grid { grid-template-columns: repeat(2, 1fr); }
@@ -302,13 +256,8 @@
   .kasu-contact-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Ab hier: schmale Geraete. Das Formular-iframe braucht mehr
-   Hoehe, weil die Felder untereinander rutschen. */
 @media (max-width: 768px) {
-  /* Auf schmalen Geräten brechen die Felder um. Wieviel mehr, hängt vom
-     Formular ab — die Anmeldung zur Jugendreise wächst von 4231 auf
-     5434px, also um ein Viertel. Deshalb ist der Wert einzeln setzbar;
-     ohne Angabe zehn Prozent mehr. */
+  /* Der Zuwachs hängt vom Formular ab; daher einzeln setzbar, ohne Angabe zehn Prozent mehr. */
   .kasu-form-iframe { height: var(--form-h-schmal, calc(var(--form-h, 4400px) * 1.1)); }
 }
 
@@ -321,13 +270,7 @@
 }
 
 
-/* ------------------------------------------------------------
-   Fließtext einer Kasualien-Seite
-
-   Alles, was nicht in die Module passt: häufige Fragen, Hinweise
-   zur Anmeldung. Nimmt die Typografie der Sektionsköpfe auf,
-   damit der Textblock nicht wie ein Fremdkörper wirkt.
-   ------------------------------------------------------------ */
+/* Fließtext einer Kasualien-Seite: Typografie der Sektionsköpfe, damit er kein Fremdkörper ist. */
 
 .kasu-body > * { max-width: 62ch; }
 
@@ -365,20 +308,7 @@
   text-decoration-thickness: 1px;
 }
 
-/* ------------------------------------------------------------
-   Häufige Fragen
-
-   Ein Akkordeon ohne Kasten: die Fragen stehen als Zeilen
-   untereinander, getrennt durch feine Linien. Beim Aufklappen
-   fährt die Antwort auf, das Pluszeichen dreht sich zum Minus,
-   und links wächst ein farbiger Strich mit — das Zeichen dafür,
-   welche Frage gerade offen ist.
-
-   details/summary kann das ohne Skript. Die Aufklapp-Bewegung
-   braucht allerdings interpolate-size; wo der Browser das nicht
-   kennt, erscheint die Antwort ohne Übergang. Das ist kein
-   Mangel, nur weniger geschmeidig.
-   ------------------------------------------------------------ */
+/* Häufige Fragen: details/summary ohne Skript; ohne interpolate-size erscheint die Antwort ohne Übergang. */
 
 :root { interpolate-size: allow-keywords; }
 
@@ -448,9 +378,7 @@
   outline-offset: 3px;
 }
 
-/* Das Zeichen rechts: ein Plus, das sich beim Öffnen zum Minus dreht.
-   Zwei Striche statt eines Schriftzeichens — so ist die Drehung ruhig
-   und die Strichstärke bleibt gleich. */
+/* Zwei Striche statt Schriftzeichen: ruhige Drehung, gleiche Strichstärke. */
 .frage__zeichen {
   position: relative;
   flex: none;
@@ -477,8 +405,7 @@
 .frage[open] .frage__zeichen { transform: rotate(180deg); }
 .frage[open] .frage__zeichen::after { opacity: 0; transform: translate(-50%, -50%) scaleY(0); }
 
-/* Die Antwort fährt auf. ::details-content ist der Weg, das ohne
-   Skript zu bewegen; ohne Unterstützung erscheint sie schlicht. */
+/* ::details-content bewegt ohne Skript; ohne Unterstützung erscheint die Antwort schlicht. */
 .frage::details-content {
   block-size: 0;
   overflow: hidden;

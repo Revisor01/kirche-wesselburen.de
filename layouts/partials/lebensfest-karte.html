@@ -1,21 +1,5 @@
-{{- /*
-  Karte eines Lebensfests.
-
-  Ein Baustein, der an mehreren Stellen dasselbe zeigt: auf der Übersicht
-  unter /segen/, in Bausteinen anderer Seiten, künftig überall dort, wo auf
-  ein Lebensfest verwiesen wird. Wer die Karte ändert, ändert sie überall.
-
-  Beim Überfahren fährt die Farbe des Lebensfests von unten herein; deshalb
-  liegt der Inhalt auf einer eigenen Ebene (siehe sektion-lebensfeste.css).
-
-  Aufruf:
-    {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" 1) }}
-
-  Angaben:
-    seite    die Seite unter content/segen/  (Pflicht)
-    nummer   fortlaufende Zahl vor dem Namen (ohne: keine Zeile)
-    cta      andere Beschriftung des Verweises
-*/ -}}
+{{- /* Karte eines Lebensfests, ein Ort für alle Verwendungen.
+   Aufruf: {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" 1) }} */ -}}
 {{- $s := .seite -}}
 {{- with $s }}
   <a class="ka-card" href="{{ .RelPermalink }}"

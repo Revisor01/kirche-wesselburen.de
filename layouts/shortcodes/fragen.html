@@ -1,18 +1,4 @@
-{{- /*
-  Häufige Fragen — aufklappbar, ohne Skript.
-
-  Im Text:
-      fragen (öffnend)
-        frage titel="Wer kann getauft werden?"  … Antwort …  (schließend)
-      fragen (schließend)
-
-  Die Überschrift steht im Regelfall im Kopf des Bausteins, nicht hier —
-  dort ist sie groß gesetzt und trägt die kleine Zeile darüber. Wer den
-  Baustein mitten im Text braucht, kann trotzdem einen Titel mitgeben.
-
-  Jede Frage steht als eigener Abschnitt im Quelltext, damit Suchmaschinen
-  sie finden. Aufgeklappt wird ohne JavaScript.
-*/ -}}
+{{- /* Häufige Fragen ohne Skript; jede Frage eigener Abschnitt im Quelltext, damit Suchmaschinen sie finden. */ -}}
 <div class="fragen">
   {{ with .Get "titel" }}<h2 class="fragen__titel">{{ . }}</h2>{{ end }}
   {{ .Inner }}

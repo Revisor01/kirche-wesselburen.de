@@ -1,8 +1,5 @@
 <!doctype html>
-{{- /* "kein-js" steht fest im Markup; assets/js/navi.js entfernt die
-       Klasse beim Laden. Ist JavaScript aus, bleibt sie stehen — dann
-       zeigt das Stylesheet die Kopfleiste umgebrochen statt eines
-       Burgers, der ohne Skript nichts täte. */ -}}
+{{- /* navi.js entfernt kein-js; ohne JavaScript zeigt das CSS die umgebrochene Kopfleiste statt Burger. */ -}}
 <html lang="de" class="kein-js">
 <head>
   {{ partial "head.html" . }}

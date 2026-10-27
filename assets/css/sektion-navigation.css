@@ -1,10 +1,7 @@
-/* Kopfleiste und Navigation, aus dem bisherigen Auftritt übernommen.
-   Media-Blöcke aufsteigend sortiert. */
+/* Kopfleiste und Navigation; Media-Blöcke aufsteigend sortiert. */
 
 .nav.scrolled ~ .switcher-section,
-/* 4,6 rem statt 3,4: Die zusammengeschobene Kopfzeile ist bis zu 67 px
-   hoch, die Leiste rutschte sonst darunter. Siehe
-   sektion-switcher.css. */
+/* 4,6 rem: die zusammengeschobene Kopfzeile ist bis zu 67 px hoch, siehe sektion-switcher.css. */
 body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 /* ============================ */
@@ -204,8 +201,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 .nav-dropdown-menu.cols .dd-col .nav-dropdown-menu-group:first-child { padding-top: .85rem; }
 
-/* In der Cols-Variante (Highlights):
-   Main-Titel in eigene Zeile (kein Umbruch), Sub-Titel rechtsbündig darunter */
+/* Cols-Variante: Haupttitel ohne Umbruch, Untertitel rechtsbündig darunter. */
 .nav-dropdown-menu.cols { width: 52rem; }
 
 .nav-dropdown-menu.cols .dd-col a,
@@ -272,9 +268,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 .nav-dropdown-menu a + .nav-dropdown-menu-group { margin-top: .15rem; }
 
 /* ============== MEGA-MENU (Variante für Highlights) ============== */
-/* Damit der Mega-Container die volle Viewport-Breite einnehmen kann,
-   braucht der Trigger position: static (nicht relative). Wir scopen das
-   per .mega-trigger nur dort, wo's gewollt ist. */
+/* Trigger static statt relative, damit das Mega-Panel die volle Viewport-Breite nimmt. */
 .nav-dropdown.mega-trigger { position: static; }
 
 .nav-dropdown.mega-trigger::after {
@@ -477,16 +471,8 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 @media (max-width: 700px) { .nav-dropdown-menu.cols { width: 100% !important; } }
 
-/* Umschaltpunkt zur Burger-Navigation.
-
-   Die Kopfleiste braucht 452 px für die beiden Gemeindenamen und 757 px
-   für die sieben Menüpunkte — zusammen 1290 px. Bei 1024 px stand
-   "Besonderes" deshalb außerhalb des Fensters. Gemessen am 07.09.2026,
-   nachdem Musik und Geschichten dazugekommen sind.
-
-   Wer hier einen Menüpunkt ergänzt, misst nach: In der Konsole
-   document.querySelector('.nav-inner').scrollWidth — bleibt der Wert
-   unter der Grenze, passt es. */
+/* Umschaltpunkt zur Burger-Navigation: Namen und Menü brauchen zusammen 1290 px.
+   Neuer Menüpunkt: document.querySelector('.nav-inner').scrollWidth muss darunter bleiben. */
 @media (max-width: 1319px) {
   /* Burger sichtbar, Desktop-Nav-Links versteckt — Burger sitzt sicher in der Nav-Bar */
   .nav-burger { display: block; }
@@ -598,9 +584,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
     padding-left: 1.1rem;
   }
   .mobile-nav-sub a:hover::before, .mobile-nav-sub a:active::before { transform: scale(1.25); }
-  /* Zwei Zeilen in der rechten Spalte: Titel oben, Untertitel darunter.
-     Ohne die Zuweisung landete der Untertitel in der 8px schmalen
-     Punktspalte und blieb als einzelnes Zeichen übrig ("ü."). */
+  /* Untertitel in die rechte Spalte, sonst landet er in der 8px schmalen Punktspalte. */
   .mobile-nav-sub a {
     grid-template-rows: auto auto;
     row-gap: 0;
@@ -611,11 +595,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
     grid-column: 2; grid-row: 1;
     font-weight: 500; line-height: 1.2;
   }
-  /* Der Untertitel bleibt einzeilig. In der Kopfleiste steht er neben
-     einem breiten Menü; im schmalen Overlay brach "Übersicht auf der
-     Startseite" auf vier Zeilen um und machte aus einer Liste eine
-     Wand. Was nicht passt, wird abgeschnitten — der Haupttitel darüber
-     sagt ohnehin, wohin der Weg führt. */
+  /* Einzeilig: im schmalen Overlay brach der Untertitel auf vier Zeilen um. */
   .mobile-nav-sub a .dd-sub  {
     grid-column: 2; grid-row: 2;
     font-family:'JetBrains Mono', monospace; font-size: .6rem;
@@ -642,9 +622,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
   body.nav-open { overflow: hidden; }
 
-  /* Ohne JavaScript wird das Menü nie gebaut — ein Burger, der nichts
-     tut, ist schlimmer als keiner. Dann steht die Kopfleiste eben
-     umgebrochen da: unschön, aber jede Seite bleibt erreichbar. */
+  /* Ohne JS wird das Menü nie gebaut: lieber umgebrochene Kopfleiste als ein toter Burger. */
   html.kein-js .nav-burger { display: none; }
   html.kein-js .nav-links {
     display: flex !important;
@@ -656,8 +634,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   html.kein-js .nav-dropdown-menu { display: none; }
 }
 
-/* Muss zur Grenze oben passen: Sonst gäbe es einen Bereich, in dem
-   weder Burger noch Kopfleiste sichtbar sind. */
+/* Muss zur Grenze oben passen, sonst ist dazwischen weder Burger noch Kopfleiste sichtbar. */
 @media (min-width: 1320px) { .nav-links { display:flex; } }
 
 @media (min-width: 900px) { .nav-mega-inner { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }

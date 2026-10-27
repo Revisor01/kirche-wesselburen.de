@@ -1,15 +1,4 @@
-/* ===== NACHTRAG: Porträts — Seitenverhältnis und Bewegung =====
-   Aus kirche-wesselburen-buesum.de/index.html, inline <style>.
-
-   Gemessen bei 1440px:
-     Original: .member-img 300x400, aspect-ratio 3/4
-     Neubau:   .member-img 411x411, quadratisch
-
-   Der Neubau hat die Porträts bewusst quadratisch gemacht. Das ist eine
-   Abweichung vom Original — falls gewollt, diese Datei ignorieren.
-   Sie enthält zusätzlich zwei Bewegungen, die im Neubau fehlen:
-   den Farbverlauf beim Überfahren und den langsamen Bildzoom.
-   ===== */
+/* Nachtrag Porträts: Farbverlauf beim Überfahren und langsamer Bildzoom. */
 
 .member-img {
   position: relative;

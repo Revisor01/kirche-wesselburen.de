@@ -1,22 +1,5 @@
-{{- /*
-  Der vollflächige Farbkopf — ein Ort für sein Aussehen.
-
-  Kommt von den Lebensfesten (layouts/segen/single.html) und gilt jetzt
-  auch für Musik, Predigten und die Übersicht der Markenzeichen: derselbe
-  Aufbau, nur eine andere Farbe. Das CSS steht in
-  sektion-kasualien-seite.css und liest ausschließlich --c-this.
-
-  Die Farbe muss als --c-<name> in basis.css stehen (musik, taufe, konfi,
-  seelsorge …). Fehlt sie, greift --fg — dunkel statt bunt, aber nie
-  kaputt.
-
-  Aufruf:
-    {{ partial "farbkopf.html" (dict "seite" . "farbe" "musik") }}
-
-  seite    die Seite (für Titel, Anriss, overline)
-  farbe    Name der Farbwelt; ohne Angabe der Dateiname
-  meta     überschreibt die kleine Zeile oben
-*/ -}}
+{{- /* Vollflächiger Farbkopf; die Farbe muss als --c-<name> in basis.css stehen, sonst greift --fg.
+   Aufruf: {{ partial "farbkopf.html" (dict "seite" . "farbe" "musik") }} */ -}}
 {{- $s := .seite -}}
 {{- $farbe := .farbe | default $s.File.ContentBaseName -}}
 {{- $meta := .meta | default $s.Params.overline -}}

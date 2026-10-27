@@ -1,19 +1,4 @@
-{{- /*
-  Übersicht der Lebensfeste.
-
-  Aufbau wie im bisherigen Auftritt: ein farbiger Kopf, der alle sechs
-  Namen nennt, darunter die sechs Karten nebeneinander, unten der
-  Anruf-Kasten für alle, denen ein Telefonat lieber ist.
-
-  Die Karten entstehen aus den Seiten unter content/segen/ — wer dort
-  eine anlegt, bekommt automatisch eine Karte samt Nummer und Farbe.
-
-  Gepflegt wird im CMS:
-    kachelTitel   Überschrift im Kopf, Sternchen für den kursiven Teil
-    lead          Anriss darunter
-    anrufTitel    Überschrift des Anruf-Kastens
-    anrufText     Text daneben
-*/ -}}
+{{- /* Übersicht der Lebensfeste: je Seite unter content/segen/ eine Karte samt Nummer und Farbe. */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 

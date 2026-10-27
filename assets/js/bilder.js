@@ -1,8 +1,4 @@
-/* Karussell: Knöpfe und Standanzeige.
-
-   Ohne dieses Skript bleibt das Karussell eine Reihe zum seitlichen
-   Scrollen — die Bilder sind also auch dann alle erreichbar. Das Skript
-   blendet nur die Knöpfe ein und sagt, wo man gerade ist. */
+/* Karussell: Knöpfe und Standanzeige; ohne Skript bleibt eine seitlich scrollbare Reihe. */
 (function () {
   'use strict';
 
