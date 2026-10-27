@@ -3,22 +3,12 @@
 /resources/_gen/
 .hugo_build.lock
 
-# Scrape-Arbeitsplatz (nicht Teil der Website).
-#
-# Die Quellen der alten Seite bleiben im Repo: Texte, Rohdaten und die
-# Inventare sind der Beleg dafür, woher die Angaben auf den Seiten stammen.
-# Ohne sie ist später nicht mehr nachvollziehbar, was gesichert ist und was
-# jemand frei formuliert hat.
-#
-# Draußen bleiben nur die schweren Bildbestände — sie sind Rohmaterial,
-# kein Beleg, und liegen zusammen bei rund 290 MB.
+# Scrape-Quellen bleiben als Beleg der Seitenangaben im Repo; draußen nur die Bildbestände.
 /scrape/aufbereitet/bilder-neu/
 /scrape/screens/
 /scrape/assets/
 
-# Draußen bleiben außerdem drei Dateien, in denen der API-Schlüssel des
-# Losungs-Dienstes steht. Er stand im Quelltext der alten Live-Seite und ist
-# damit ohnehin öffentlich — in einem Repo hat er trotzdem nichts verloren.
+# Diese Dateien enthalten den API-Schlüssel des Losungs-Dienstes.
 /scrape/meta/api-calls.json
 /scrape/html/index.html
 /scrape/html/index.rendered.html
@@ -27,13 +17,7 @@ wesselburen-api.txt
 package.json
 package-lock.json
 /.playwright-mcp/
-# Bildschirmfotos aus der Arbeit am Projekt landen im
-# Repo-Wurzelverzeichnis und gehören nicht hinein. Bilder unter assets/
-# und static/ sind dagegen Inhalt.
-#
-# Vorher stand hier "*.png" für alles. Folge: Die Logos der Gemeinden
-# wären nach dem Deploy gefehlt, und /apple-touch-icon.png lieferte auf
-# der Testausgabe seit jeher 404 — obwohl der Seitenkopf es verlinkt.
+# Nur Bildschirmfotos im Wurzelverzeichnis; Bilder unter assets/ und static/ sind Inhalt.
 /*.png
 
 # Lokales

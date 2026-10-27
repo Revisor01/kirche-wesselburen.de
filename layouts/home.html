@@ -1,18 +1,9 @@
 {{ define "main" }}
 {{ $aktive := where hugo.Data.gemeinden "aktiv" true }}
 
-{{- /* HERO — ein Bild je Gemeinde als Folge, Ortsname unten in der Ecke.
-       Darüber die Überschrift zeilenweise eingeblendet, darunter ein
-       Laufband mit den nächsten Terminen aus ChurchDesk. */ -}}
+{{- /* HERO: Bild je Gemeinde als Folge, darunter Laufband mit den nächsten Terminen. */ -}}
 <section class="hero">
-  {{- /* Folien: zuerst je eine je Gemeinde, danach die nächsten Termine aus
-         ChurchDesk. Jede Folie bringt ihren eigenen Text mit — Überschrift
-         und Unterzeile wechseln also mit dem Bild.
-
-         Die Gemeindefolien entstehen aus data/gemeinden.yaml: kommt Büsum
-         zurück, erscheint seine Folie von selbst. Die Terminfolien hängt
-         das Skript zur Laufzeit an. Ohne JavaScript bleibt die erste
-         Gemeindefolie stehen — die Seite ist dann vollständig lesbar. */ -}}
+  {{- /* Gemeindefolien aus data/gemeinden.yaml; ohne JavaScript bleibt die erste stehen, die Seite lesbar. */ -}}
   <div class="hero-bg" aria-hidden="true" data-slider>
     {{- range $i, $g := $aktive }}
       <div class="hero-folie{{ if eq $i 0 }} ist-aktiv{{ end }}"
@@ -33,8 +24,6 @@
     </div>
 
     <div class="hero-mitte">
-      {{- /* Texte je Gemeindefolie. Das Skript blendet sie mit dem Bild um
-             und hängt die Terminfolien hinten an. */ -}}
       {{- range $i, $g := $aktive }}
         <div class="hero-text{{ if eq $i 0 }} ist-aktiv{{ end }}" data-hero-text="{{ $i }}">
           <h1 class="hero-title">
@@ -94,18 +83,14 @@
   </div>
 </section>
 
-{{- /* Die Geschichten stehen direkt hinter den Terminen: Was ansteht,
-       zieht die Leute auf die Seite — was geschehen ist, zeigt ihnen,
-       warum es sich lohnt. Erst danach die Markenzeichen. */ -}}
+{{- /* Geschichten direkt nach den Terminen: was ansteht, zieht an; was geschah, zeigt, warum es lohnt. */ -}}
 {{ partial "geschichten-start.html" . }}
 
 {{- /* Was uns besonders macht — aus den Projekt-Seiten */}}
 {{ $projekte := where site.RegularPages "Type" "projekt" }}
 {{ $aufStart := slice }}
 {{ range $projekte }}
-  {{- /* Projekte ruhender Gemeinden bleiben liegen: partial "gemeinde.html"
-         liefert für sie nichts zurück. Ohne Gemeindeangabe zählt das Projekt
-         zum Kirchspiel und wird immer gezeigt. */ -}}
+  {{- /* Projekte ruhender Gemeinden bleiben liegen; ohne Gemeinde zählt ein Projekt zum Kirchspiel. */ -}}
   {{ $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) }}
   {{ if and $sichtbar (ne .Params.aufStartseite false) }}{{ $aufStart = $aufStart | append . }}{{ end }}
 {{ end }}

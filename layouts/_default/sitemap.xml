@@ -1,10 +1,4 @@
-{{- /*
-  Wie die Standard-Sitemap von Hugo, aber ohne die Seiten ruhender
-  Gemeinden. Sie werden weiterhin gebaut und bleiben erreichbar — sie
-  sollen nur nicht bei Suchmaschinen auftauchen, solange die Gemeinde
-  nicht auf der Website steht. Wird sie eingeschaltet, sind sie sofort
-  wieder dabei.
-*/ -}}
+{{- /* Standard-Sitemap ohne Seiten ruhender Gemeinden: gebaut ja, bei Suchmaschinen nicht. */ -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}

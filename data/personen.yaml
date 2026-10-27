@@ -1,8 +1,4 @@
-# Menschen im Kirchenbüro und in den Gemeinden.
-#
-# "gemeinden" bestimmt, wo jemand erscheint. Wer nur zu ruhenden Gemeinden
-# gehört, wird nicht angezeigt — ohne dass der Eintrag gelöscht werden muss.
-# Kommt die Gemeinde zurück, ist auch die Person wieder da.
+# Menschen in Büro und Gemeinden; wer nur zu ruhenden Gemeinden gehört, erscheint nicht.
 
 - name: Simon Luthe
   rolle: Pastor

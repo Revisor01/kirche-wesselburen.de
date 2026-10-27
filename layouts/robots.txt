@@ -1,6 +1,4 @@
-{{- /* Die Testumgebung (wesselburen.godsapp.de) wird für Suchmaschinen
-       gesperrt: sonst steht der Probestand im Index und macht der späteren
-       Live-Domain Konkurrenz. Maßgeblich ist die baseURL des Builds. */ -}}
+{{- /* Probestand für Suchmaschinen sperren, sonst konkurriert er im Index mit der Live-Domain. */ -}}
 {{- if strings.Contains site.BaseURL "godsapp.de" -}}
 User-agent: *
 Disallow: /

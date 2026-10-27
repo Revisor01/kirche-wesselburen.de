@@ -1,7 +1,4 @@
-/* Terminübersicht als Tagesliste.
-   Aus kalender.html des bisherigen Auftritts übernommen: links das Datum,
-   rechts die Termine des Tages untereinander.
-   Media-Blöcke aufsteigend sortiert. */
+/* Terminübersicht als Tagesliste: links das Datum, rechts die Termine des Tages. */
 
 .k-hero {
   padding: clamp(4.5rem, 11vw, 8.0rem) 0 clamp(2.5rem, 6vw, 3.5rem);
@@ -55,9 +52,7 @@
 }
 
 .nav.scrolled ~ .k-filter-section,
-/* 4,6 rem statt 3,4: Die zusammengeschobene Kopfzeile ist bis zu 67 px
-   hoch, die Leiste rutschte sonst darunter. Siehe
-   sektion-switcher.css. */
+/* 4,6 rem: die zusammengeschobene Kopfzeile ist bis zu 67 px hoch, siehe sektion-switcher.css. */
 body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 
 .k-filter-inner {

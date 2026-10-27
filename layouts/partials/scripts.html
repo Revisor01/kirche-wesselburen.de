@@ -1,5 +1,4 @@
-{{- /* Zugangsdaten und Gemeindeliste für die ChurchDesk-Anbindung.
-       Der Lese-Token ist bewusst öffentlich — er hat keine Schreibrechte. */ -}}
+{{- /* Der Lese-Token ist bewusst öffentlich: keine Schreibrechte. */ -}}
 <script>
   window.CD_ORG = {{ site.Params.churchdeskOrgId }};
   window.CD_TOKEN = "{{ getenv "CHURCHDESK_PARTNER_TOKEN_WEST" | default site.Params.churchdeskToken }}";

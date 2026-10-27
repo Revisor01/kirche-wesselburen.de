@@ -1,31 +1,5 @@
-{{- /*
-  Zentrale Bildausgabe: rendert responsives WebP mit JPEG-Rückfall.
-
-  Aufruf:
-    {{ partial "bild.html" (dict "src" "/images/…" "alt" "" "variante" "hero") }}
-
-  Parameter:
-    src      Pfad wie im Content gepflegt (/images/…) – wird gegen assets/ aufgelöst
-    alt      Alternativtext
-    variante hero | kachel | portrait | inhalt  (bestimmt Breiten & Ladeverhalten)
-    lazy     überschreibt das Ladeverhalten der Variante (true/false)
-    credit   Bildnachweis, klein in die Ecke gesetzt (z.B. "Simon Luthe")
-
-             Woher die Namen stammen: Die Nachweise der Fotos aus der alten
-             Seite sind aus den Dateinamen der Uploads abgeleitet
-             ("…_ChristineRaczka…"), nicht aus einer Angabe der Gemeinde —
-             dort wurde nie ein Nachweis angezeigt. Die Zuordnung ist damit
-             belastbar, aber ob eine Nutzungsvereinbarung besteht und wie
-             die Nennung lauten soll, ist offen.
-
-             Ausnahme: Das Foto von St. Jacobi liegt in keinem Dateinamen
-             ausgezeichnet vor — die Urheberin hat die Gemeinde selbst
-             bestätigt (31.08.2026).
-
-    class    zusätzliche CSS-Klassen
-    style    Inline-Style (z.B. object-position)
-    sizes    überschreibt das sizes-Attribut der Variante
-*/ -}}
+{{- /* Zentrale Bildausgabe: responsives WebP mit JPEG-Rückfall.
+   Aufruf: {{ partial "bild.html" (dict "src" "/images/…" "alt" "" "variante" "hero") }} */ -}}
 {{- $src := .src -}}
 {{- $alt := .alt | default "" -}}
 {{- $variante := .variante | default "inhalt" -}}
@@ -50,10 +24,7 @@
   {{- $breiten = slice 400 600 900 1200 -}}
   {{- $sizes = "(min-width: 900px) 30vw, (min-width: 600px) 45vw, 90vw" -}}
 {{- else if eq $variante "portrait" -}}
-  {{- /* Quadratisch, aus der Mitte beschnitten: rundherum wird
-         weggeschnitten, nie gestaucht. Die Porträts liegen teils im Quer-,
-         teils im Hochformat vor — ein fester Zuschnitt aus der Mitte ist
-         das einzige, was bei beiden ruhig aussieht. */ -}}
+  {{- /* Quadratisch aus der Mitte: Porträts liegen quer und hoch vor, nur das wirkt bei beiden ruhig. */ -}}
   {{- $breiten = slice 240 360 480 720 -}}
   {{- $sizes = "(min-width: 600px) 360px, 45vw" -}}
   {{- $quadrat = true -}}
@@ -112,8 +83,7 @@
        {{ with $class }}class="{{ . }}" {{ end }}{{ with $style }}style="{{ . }}"{{ end }}>
 </picture>
 {{- if .ohneNachweis -}}
-  {{- /* Bild trägt seinen Nachweis an anderer Stelle (etwa im Datensatz
-         der Gemeinde), deshalb hier keine Einblendung. */ -}}
+  {{- /* Der Nachweis steht an anderer Stelle, etwa im Datensatz der Gemeinde. */ -}}
 {{- else if $credit -}}
   <span class="bildnachweis">Foto: {{ $credit }}</span>
 {{- else if hugo.IsDevelopment -}}

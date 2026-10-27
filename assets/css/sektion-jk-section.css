@@ -1,14 +1,5 @@
-/* ===== jk-section =====
-   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
-   23 Regeln inline aus index.html (Zeilen 506–549)
-   2 Regeln aus shared.css
-
-   HINWEIS Variablen: --c-jk wird per JS je Karte gesetzt (Z. 2228 index.html)
-   und hat den Fallback var(--c-urlauber). Ohne JS greift der Fallback.
-
-   BÜSUM/URLAUBERSEELSORGE: mit  [BUESUM]  markiert.
-   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
-   ===== */
+/* Jugend und Kinder; --c-jk setzt JS je Karte, ohne JS greift var(--c-urlauber).
+   Mit [BUESUM] markierte Regeln bleiben für die Rückkehr von Büsum. */
 
 /* index.html:506 */
 /* ============================ */

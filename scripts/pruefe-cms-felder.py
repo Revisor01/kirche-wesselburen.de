@@ -35,11 +35,8 @@ for sammlung in konfig['collections']:
         for feld in datei.get('fields', []):
             cms.add(feld['name'])
 
-# Kurzform mit Komma im Text: {label: A, B, value: c} zerfaellt in YAML an
-# jedem Komma. Aus dem Rest des Labels wird ein eigenes, leeres Feld — die
-# Redaktionsoberflaeche verwirft daraufhin die gesamte Konfiguration und
-# laesst sich nicht mehr oeffnen. Konkret passiert mit
-# "Collage — ungleich grosse Felder, versetzt".
+# Kurzform {label: A, B, value: c} zerfaellt in YAML am Komma; das leere Restfeld
+# laesst die Redaktionsoberflaeche die ganze Konfiguration verwerfen.
 ERLAUBT = {'label', 'value'}
 kaputt = []
 

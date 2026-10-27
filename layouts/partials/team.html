@@ -1,11 +1,4 @@
-{{- /*
-  Die Menschen hinter den Gemeinden.
-
-  Gezeigt wird, wer mindestens einer aktiven Gemeinde zugeordnet ist. Wer
-  ausschließlich zu ruhenden Gemeinden gehört, erscheint nicht — der Eintrag
-  in data/personen.yaml bleibt aber bestehen und kehrt mit der Gemeinde
-  zurück. Auch die Ortsschilder zeigen nur aktive Gemeinden.
-*/ -}}
+{{- /* Team: nur wer einer aktiven Gemeinde zugeordnet ist; der Eintrag bleibt für die Rückkehr bestehen. */ -}}
 {{- $aktiveSlugs := apply (where hugo.Data.gemeinden "aktiv" true) "index" "." "slug" -}}
 {{- $zeigen := slice -}}
 {{- range $p := hugo.Data.personen -}}

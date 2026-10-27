@@ -1,28 +1,5 @@
-{{- /*
-  Ein Magazin zum Blättern.
-
-  Nutzt DearFlip (Lite, CC BY-NC-ND), übernommen aus kirche-hennstedt.de.
-  Die Bibliothek liegt vollständig unter static/blaetterer/ — kein Abruf
-  von fremden Servern.
-
-  Ohne JavaScript bleibt der Verweis auf die Datei stehen; das Heft ist
-  also auch dann erreichbar.
-
-  Aufruf:
-    {{ partial "magazin.html" (dict "m" $magazin "seite" $seite) }}
-
-  Angaben (im CMS gepflegt):
-    datei     die PDF-Datei          (Pflicht)
-    titel     Name der Ausgabe
-    hoehe     Höhe des Blätterers in Pixeln (ohne Angabe 620)
-    ladenText Beschriftung des Verweises zum Herunterladen
-
-  Nicht übernommen: die Zeichensätze für ostasiatische Schriften und eine
-  zweite Kopie von pdf.js. Beides braucht ein deutschsprachiges Heft nicht
-  und hätte die Bibliothek von 2,5 auf 7,5 MB gebracht. Wer ein Heft mit
-  japanischen oder chinesischen Zeichen einbindet, muss libs/cmaps/ aus
-  dem Quellprojekt nachholen.
-*/ -}}
+{{- /* Magazin zum Blättern mit DearFlip (Lite, CC BY-NC-ND), vollständig unter static/blaetterer/.
+   Aufruf: {{ partial "magazin.html" (dict "m" $magazin "seite" $seite) }} */ -}}
 {{- $m := .m -}}
 {{- $seite := .seite -}}
 
@@ -55,8 +32,7 @@
   <script src="/blaetterer/js/libs/jquery.min.js"></script>
   <script src="/blaetterer/js/dflip.min.js"></script>
   <script>
-    /* Die Bedienelemente auf Deutsch. Ohne das stehen dort englische
-       Bezeichnungen, die niemand hier erwartet. */
+    /* Bedienelemente auf Deutsch statt der englischen Vorgaben. */
     window.DFLIP = window.DFLIP || {};
     DFLIP.defaults = DFLIP.defaults || {};
     DFLIP.defaults.enableDownload = false;

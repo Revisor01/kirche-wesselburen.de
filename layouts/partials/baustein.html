@@ -1,17 +1,5 @@
-{{- /*
-  Ein Baustein einer Seite.
-
-  Seiten entstehen aus einer Liste von Bausteinen, die im CMS gewählt und
-  sortiert werden. Jeder Baustein kennt seine eigene Gestalt; die Farbe der
-  Seite steht als --c-this am umgebenden Artikel.
-
-  Aufruf:  {{ partial "baustein.html" (dict "b" $baustein "seite" .) }}
-
-  Wer einen neuen Baustein ergänzt, braucht zwei Stellen:
-    1. hier einen Zweig
-    2. in static/admin/config.yml einen Typ in der Liste "bausteine"
-  Sonst lässt er sich nicht pflegen.
-*/ -}}
+{{- /* Ein Baustein einer Seite. Aufruf: {{ partial "baustein.html" (dict "b" $baustein "seite" .) }}
+   Neuer Baustein braucht auch einen Typ in static/admin/config.yml, sonst ist er nicht pflegbar. */ -}}
 
 {{- $b := .b -}}
 {{- $seite := .seite -}}
@@ -70,8 +58,7 @@
           {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
         </div>
       {{- end }}
-      {{- /* RenderString statt markdownify: nur so werden Bausteine im Text
-             (etwa die häufigen Fragen) mitgerendert. */ -}}
+      {{- /* RenderString statt markdownify: nur so werden Shortcodes im Text (etwa häufige Fragen) gerendert. */ -}}
       {{- with $b.text }}<div class="kasu-body">{{ $seite.RenderString (dict "display" "block") . }}</div>{{ end }}
     </div>
   </section>
@@ -129,9 +116,7 @@
   {{- end }}
 
 {{- else if eq $art "termine" -}}
-  {{- /* Termine aus ChurchDesk, gefiltert nach Kategorie oder Gemeinde.
-         Ohne Treffer verschwindet der Abschnitt, sofern gewünscht — ein
-         Kasten mit "keine Termine" hilft niemandem weiter. */ -}}
+  {{- /* Ohne Treffer verschwindet der Abschnitt, sofern gewünscht: "keine Termine" hilft niemandem. */ -}}
   <section class="kasu-section"{{ with $b.anker }} id="{{ . }}"{{ end }}{{ if ne $b.zeigenWennLeer true }} data-verbergen-wenn-leer{{ end }}>
     <div class="container-x">
       <div class="kasu-section-head">
@@ -141,9 +126,7 @@
         </div>
         {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
       </div>
-      {{- /* Ortsfilter wie im bisherigen Auftritt: Alle Orte, dann je
-             aktiver Gemeinde ein Knopf. Nur sinnvoll, wenn mehr als eine
-             Gemeinde aktiv ist. */ -}}
+      {{- /* Ortsfilter nur, wenn mehr als eine Gemeinde aktiv ist. */ -}}
       {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
       {{- if and (eq $b.ortsfilter true) (gt (len $aktive) 1) }}
         <div class="gem-filter" role="group" aria-label="Nach Ort filtern">
@@ -155,10 +138,7 @@
         </div>
       {{- end }}
 
-      {{- /* Als Reihe zum Wischen statt als Raster — für die Konzerte
-             auf der Musikseite. Ohne das Skript bleibt es eine Reihe, die
-             sich seitlich scrollen lässt; alle Termine sind also auch
-             dann erreichbar. */ -}}
+      {{- /* Wischreihe für die Konzerte; ohne Skript seitlich scrollbar, alle Termine erreichbar. */ -}}
       {{- if eq $b.anordnung "reihe" }}
         <div class="konzert-bahn" data-termine data-ansicht="reihe"
              {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
@@ -185,17 +165,7 @@
   </section>
 
 {{- else if eq $art "orte" -}}
-  {{- /* Orte und regionale Angebote aus data/orte.yaml.
-
-         Warum als eigener Baustein: Die Datei wurde bis hierher von
-         keinem Layout gelesen. README und Redaktionsoberfläche
-         versprachen aber beide, dass sie steuert, was auf der Website
-         steht — samt Schalter "Auf der Website zeigen". Wer ihn umlegte,
-         änderte nichts.
-
-         Orte sind keine Gemeinden: Das Tauffest am Deich liegt in Büsum,
-         ist aber ein Angebot der Region. Es bleibt deshalb stehen, auch
-         wenn die Gemeinde ruht. Genau dafür gibt es die Datei. */ -}}
+  {{- /* Regionale Angebote aus data/orte.yaml bleiben stehen, auch wenn ihre Gemeinde ruht. */ -}}
   {{- $orte := where hugo.Data.orte "sichtbar" true -}}
   {{- with $orte }}
   <section class="kasu-section orte-abschnitt">
@@ -226,14 +196,8 @@
   {{- end }}
 
 {{- else if eq $art "formular" -}}
-  {{- /* Ein Formular aus ChurchDesk, eingebettet.
-
-         Die eingebettete Seite meldet ihre Höhe nicht (kein postMessage,
-         kein Resizer) — deshalb steht sie fest. Gemessen wurde: Taufe
-         4326px, Konfi 4883px, Trauung 3266px, auf schmalen Geräten je
-         rund 400px mehr. Die Vorlage hatte 2400px stehen; damit war der
-         Absenden-Knopf nicht erreichbar. Wer ein Feld ergänzt, muss die
-         Höhe hier nachziehen. */ -}}
+  {{- /* ChurchDesk-Formular mit fester Höhe: die eingebettete Seite meldet ihre Höhe nicht.
+     Wer ein Feld ergänzt, zieht die Höhe nach, sonst ist der Absenden-Knopf unerreichbar. */ -}}
   {{- with $b.adresse }}
     <section class="kasu-section">
       <div class="container-x">
@@ -267,15 +231,12 @@
   {{- end }}
 
 {{- else if eq $art "datenleiste" -}}
-  {{- /* Vier Angaben quer über die Seite: wann, wo, Auftakt, Abschluss.
-         Die wichtigsten Daten auf einen Blick, direkt unter dem Kopf. */ -}}
+  {{- /* Datenleiste: die wichtigsten Daten auf einen Blick direkt unter dem Kopf. */ -}}
   {{- with $b.angaben }}
     <section class="m-info-strip">
       <div class="container-x m-info-grid">
         {{- range . }}
-          {{- /* Der Wert steht in <b>: so erwartet es das übernommene CSS,
-                 das ihn in Fraunces setzt. Eigene Klassen dafür blieben
-                 ohne Wirkung — die Leiste sah dadurch blass aus. */ -}}
+          {{- /* Wert in <b>, weil das übernommene CSS nur dort Fraunces setzt. */ -}}
           <div class="m-info-item">
             {{ .label }}<br><b>{{ .wert }}</b>
           </div>
@@ -285,8 +246,6 @@
   {{- end }}
 
 {{- else if eq $art "erzaehlung" -}}
-  {{- /* Zweispaltig: links der Text mit hervorgehobenem Zitat, rechts
-         Platz für ein Bild oder das Magazin. */ -}}
   <section class="m-story"{{ if $b.magazin }} id="magazin"{{ end }}>
     <div class="container-x m-story-grid">
       <div>
@@ -317,8 +276,6 @@
   </section>
 
 {{- else if eq $art "helfen" -}}
-  {{- /* Farbiger Kasten mit den Wegen zu helfen — Zeit, Sachen, Geld —
-         und den Menschen, die dahinterstehen. */ -}}
   <section class="m-help" id="helfen">
     <div class="container-x">
       <div class="m-help-card">
@@ -359,9 +316,7 @@
   </section>
 
 {{- else if eq $art "anruf" -}}
-  {{- /* Kasten in der Farbe der Seite mit den Durchwahlen — für alle,
-         denen ein Telefonat lieber ist als ein Formular. Steht dort, wo
-         es kein Formular gibt: bei Abschied und Seelsorge. */ -}}
+  {{- /* Für alle, denen ein Telefonat lieber ist; steht dort, wo es kein Formular gibt. */ -}}
   <section class="ka-call">
     <div class="container-x">
       <div class="ka-call-card">
@@ -399,17 +354,7 @@
   </section>
 
 {{- else if eq $art "bilder" -}}
-  {{- /* Mehrere Bilder in einer von drei Anordnungen:
-
-         collage   ungleich große Felder, versetzt — für Bilder, die
-                   zusammen eine Stimmung ergeben
-         karussell nebeneinander zum Wischen, eines nach dem anderen
-         raster    gleich große Felder in Reihen
-
-         Die Anordnung steht als data-anordnung an der Liste; das CSS
-         macht daraus das jeweilige Layout. Ohne Skript bleibt es beim
-         Karussell bei einer Reihe zum seitlichen Scrollen — bedienbar
-         ist es also auch dann. */ -}}
+  {{- /* Ohne Skript bleibt das Karussell eine seitlich scrollbare Reihe. */ -}}
   {{- with $b.bilder }}
     <section class="kasu-section bilder-abschnitt">
       <div class="container-x">

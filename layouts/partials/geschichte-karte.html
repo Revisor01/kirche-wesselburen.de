@@ -1,12 +1,5 @@
-{{- /*
-  Eine Kachel für eine Geschichte.
-
-  Wird an drei Stellen genutzt: in der Übersicht, auf der Startseite und
-  unter einer Geschichte als "Weiterlesen". Ein Ort für das Aussehen —
-  sonst driften die drei auseinander.
-
-  Aufruf: {{ partial "geschichte-karte.html" . }} mit der Seite.
-*/ -}}
+{{- /* Kachel einer Geschichte; ein Ort für alle drei Verwendungen, sonst driften sie auseinander.
+   Aufruf: {{ partial "geschichte-karte.html" . }} mit der Seite. */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
 <a class="gesch-karte" href="{{ .RelPermalink }}"
    {{ with $g }}data-gem="{{ .slug }}" style="--c-gesch: {{ .farbe }}"{{ end }}>
@@ -16,8 +9,7 @@
            "variante" "kachel" "credit" ($.Params.bildCredit | default "")
            "seite" $.File.Path) }}
     {{- else }}
-      {{- /* Ohne Bild die Farbe der Gemeinde — besser als ein leeres Feld,
-             und die Geschichte bleibt trotzdem erkennbar zugeordnet. */ -}}
+      {{- /* Ohne Bild die Gemeindefarbe: besser als ein leeres Feld, und die Zuordnung bleibt. */ -}}
       <div class="gesch-karte-bild--leer"></div>
     {{- end }}
   </div>

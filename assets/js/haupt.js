@@ -1,6 +1,4 @@
-/* Kleine Bewegungen der Startseite.
-   Alles hier ist Beiwerk: Ohne JavaScript bleibt die Seite vollständig
-   lesbar, nur ohne Einblendungen. */
+/* Kleine Bewegungen der Startseite; ohne JavaScript bleibt alles lesbar. */
 (function () {
   'use strict';
 
@@ -18,10 +16,7 @@
   }
 
 
-  /* --- Hero-Folgen ----------------------------------------------
-     Zuerst je eine Folie pro Gemeinde, danach die nächsten Termine.
-     Bild und Text wechseln gemeinsam. Die Terminfolien entstehen erst,
-     wenn die Daten da sind — vorher laufen nur die Gemeindefolien. */
+  /* Hero-Folgen: erst je Gemeinde, dann Termine, sobald deren Daten da sind. */
   function heroFolgen() {
     var buehne = document.querySelector('.hero-bg[data-slider]');
     var mitte  = document.querySelector('.hero-mitte');
@@ -115,9 +110,7 @@
     starten();
   }
 
-  /* --- Karten beim Scrollen einblenden --------------------------
-     Der Beobachter bleibt bestehen, damit auch Karten erfasst werden,
-     die erst später entstehen (Termine kommen nachgeladen). */
+  /* Beobachter bleibt bestehen, weil Terminkarten erst später nachgeladen werden. */
   var einblendBeobachter = null;
 
   function beimScrollenEinblenden() {
@@ -137,9 +130,7 @@
         if (el.classList.contains('blendet-ein')) return;
         el.classList.add('blendet-ein');
         einblendBeobachter.observe(el);
-        /* Sicherheitsnetz: Was nach zwei Sekunden noch unsichtbar ist,
-           wird gezeigt — eine unsichtbare Karte ist schlimmer als eine
-           ohne Einblendung. */
+        /* Sicherheitsnetz: eine unsichtbare Karte ist schlimmer als eine ohne Einblendung. */
         setTimeout(function () { el.classList.add('ist-sichtbar'); }, 2000);
       });
     };
@@ -159,10 +150,7 @@
     pruefen();
   }
 
-  /* --- Gemeinde-Umschalter ---------------------------------------
-     Wirkt auf die ganze Seite: Termine, Beiträge und Überschriften.
-     Die Wahl bleibt beim Blättern erhalten, damit man nicht bei jedem
-     Seitenwechsel neu wählen muss. */
+  /* Gemeinde-Umschalter: die Wahl bleibt beim Blättern erhalten, damit man nicht neu wählen muss. */
   function umschalter() {
     var knoepfe = document.querySelectorAll('.switcher-pills .pill');
     if (!knoepfe.length) return;
@@ -179,8 +167,7 @@
     function anwenden(wahl, merken) {
       document.documentElement.dataset.gemeinde = wahl;
 
-      /* Beide Bedienelemente auf denselben Stand bringen: Wer das Gerät
-         dreht, soll nicht plötzlich eine andere Auswahl sehen. */
+      /* Beide Bedienelemente gleich stellen, sonst zeigt das gedrehte Gerät eine andere Auswahl. */
       var liste = document.getElementById('gemeindeAuswahl');
       if (liste && liste.value !== wahl) liste.value = wahl;
       knoepfe.forEach(function (k) { k.classList.toggle('active', k.dataset.gem === wahl); });
@@ -197,17 +184,12 @@
       });
       if (typeof window.listenNeuFuellen === 'function') window.listenNeuFuellen();
 
-      /* Die Geschichten stehen als fertige Karten im HTML — sie werden
-         nicht nachgeladen, sondern ein- und ausgeblendet. Karten ohne
-         Gemeinde gehören dem ganzen Kirchspiel und bleiben immer
-         stehen. */
+      /* Karten ohne Gemeinde gehören dem ganzen Kirchspiel und bleiben stehen. */
       document.querySelectorAll('.gesch-raster .gesch-karte').forEach(function (k) {
         var gem = k.dataset.gem;
         k.hidden = !(wahl === 'all' || !gem || gem === wahl);
       });
-      /* Bleibt bei einer Gemeinde nichts übrig, verschwindet der ganze
-         Abschnitt — eine Überschrift über einer leeren Fläche hilft
-         niemandem. */
+      /* Eine Überschrift über leerer Fläche hilft niemandem. */
       document.querySelectorAll('.gesch-start').forEach(function (a) {
         var sichtbar = a.querySelectorAll('.gesch-karte:not([hidden])').length;
         a.hidden = sichtbar === 0;
@@ -222,9 +204,7 @@
       k.addEventListener('click', function () { anwenden(k.dataset.gem || 'all', true); });
     });
 
-    /* Auf schmalen Geräten steht statt der Knopfreihe eine Auswahlliste
-       (siehe partials/gemeinde-switcher.html). Beide bedienen dieselbe
-       Funktion; welche zu sehen ist, entscheidet das Stylesheet. */
+    /* Schmal steht eine Auswahlliste statt der Knöpfe; welche sichtbar ist, entscheidet das Stylesheet. */
     var auswahl = document.getElementById('gemeindeAuswahl');
     if (auswahl) {
       auswahl.addEventListener('change', function () {
@@ -261,10 +241,7 @@
   }
 
 
-  /* --- Überschriften der Abschnitte beim Erscheinen aufziehen -----
-     Im Hero laufen die Zeilen beim Laden hoch; weiter unten sollen sie
-     erst kommen, wenn man dort ist. Ohne Bewegung wirkt die Seite tot,
-     mit Dauerbewegung unruhig — also einmal je Überschrift. */
+  /* Überschriften einmal beim Erscheinen aufziehen: ohne Bewegung tot, mit Dauerbewegung unruhig. */
   function ueberschriftenAufziehen() {
     if (ruhig || !('IntersectionObserver' in window)) return;
     var titel = document.querySelectorAll('.week-title, .usps-title, .sermon-title, .section-label');

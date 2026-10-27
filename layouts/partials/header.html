@@ -1,13 +1,4 @@
-{{- /*
-  Kopfleiste und Navigation.
-
-  Beide Gemeinden stehen gleichberechtigt nebeneinander, jede mit ihrer
-  Kirche darunter — sie sind eigenständige Kirchengemeinden, kein
-  gemeinsamer Name. Die Liste kommt aus data/gemeinden.yaml: Kommt Büsum
-  zurück, erscheint es hier von selbst.
-
-  Rechts der nächste Gottesdienst, nachgeladen aus ChurchDesk.
-*/ -}}
+{{- /* Beide Gemeinden gleichberechtigt: eigenständige Kirchengemeinden, kein gemeinsamer Name. */ -}}
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
 {{- $projekte := where site.RegularPages "Type" "projekt" -}}
 {{- $projekteNav := slice -}}
@@ -75,8 +66,7 @@
         </div>
       </span>
 
-      {{- /* Musik steht nur da, wenn es die Seite gibt — sonst zeigte
-             das Menü ins Leere, sobald jemand sie entfernt. */ -}}
+      {{- /* Musik nur, wenn es die Seite gibt, sonst zeigte das Menü ins Leere. */ -}}
       {{- with site.GetPage "/musik" }}
         <span class="nav-dropdown">
           <a href="{{ .RelPermalink }}">Musik</a>
@@ -99,8 +89,7 @@
         </span>
       {{- end }}
 
-      {{- /* Geschichten stehen nur im Menü, wenn es welche gibt —
-             Entwürfe zählen nicht mit. */ -}}
+      {{- /* Geschichten nur im Menü, wenn es veröffentlichte gibt. */ -}}
       {{- with where site.RegularPages "Type" "geschichte" }}
         <a href="{{ "/geschichten" | relURL }}">Geschichten</a>
       {{- end }}
@@ -108,20 +97,7 @@
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
 
       {{- if $projekteNav }}
-        {{- /* Die Markenzeichen sind das Herz des Auftritts — bei neun
-               Einträgen wird eine einspaltige Liste zur Wand. Deshalb wie
-               im bisherigen Auftritt zwei Spalten, nach Gemeinde
-               gruppiert: Man sieht auf einen Blick, was zu welchem Ort
-               gehört und was dem ganzen Kirchspiel.
-
-               Die Gruppen entstehen aus den aktiven Gemeinden. Kommt
-               Büsum zurück, erscheint seine Gruppe von selbst; was keiner
-               Gemeinde zugeordnet ist, sammelt sich unter
-               "Im ganzen Kirchspiel".
-
-               Aufgeteilt wird nicht nach Gemeindezahl, sondern nach
-               Einträgen: Die Spalten sollen ähnlich lang sein, sonst
-               steht rechts eine halbe leere Spalte. */ -}}
+        {{- /* Zwei Spalten nach Gemeinde, sonst wird die Liste der Markenzeichen zur Wand. */ -}}
         {{- $gruppen := slice -}}
         {{- range $aktive -}}
           {{- $g := . -}}
@@ -130,9 +106,7 @@
             {{- $gruppen = $gruppen | append (dict "titel" $g.name "slug" $g.slug "seiten" .) -}}
           {{- end -}}
         {{- end -}}
-        {{- /* Ohne Gemeinde heißt: dem ganzen Kirchspiel zugeordnet. Das
-               Feld kann fehlen (nil) oder leer sein ("") — beides zählt,
-               sonst fallen diese Angebote lautlos aus dem Menü. */ -}}
+        {{- /* Fehlendes und leeres Feld zählen beide, sonst fallen diese Angebote lautlos aus dem Menü. */ -}}
         {{- $ohne := slice -}}
         {{- range $projekteNav -}}
           {{- if not (.Params.gemeinde | default "") }}{{ $ohne = $ohne | append . }}{{ end -}}
@@ -141,11 +115,7 @@
           {{- $gruppen = $gruppen | append (dict "titel" "Im ganzen Kirchspiel" "slug" "kirchspiel" "seiten" .) -}}
         {{- end -}}
 
-        {{- /* Umbruchstelle: die Gruppe, ab der die zweite Spalte beginnt.
-               Gesucht ist die Stelle, an der die linke Spalte der Hälfte
-               aller Einträge am nächsten kommt — sonst steht bei einer
-               großen und einer kleinen Gemeinde rechts fast nichts.
-               Eine Gruppe wird dabei nie zerrissen. */ -}}
+        {{- /* Umbruch dort, wo die linke Spalte der Hälfte am nächsten kommt; Gruppen werden nie zerrissen. */ -}}
         {{- $gesamt := len $projekteNav -}}
         {{- $umbruch := 1 -}}
         {{- $besteAbweichung := $gesamt -}}

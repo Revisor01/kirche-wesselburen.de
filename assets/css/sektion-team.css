@@ -1,14 +1,5 @@
-/* ===== team =====
-   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
-   28 Regeln inline aus index.html (Zeilen 579–649)
-   21 Regeln aus shared.css
-
-   HINWEIS Variablen: --member-c wird je Karte im Markup gesetzt
-   (style="--member-c: var(--c-wessel)"), nicht in :root.
-
-   BÜSUM/URLAUBERSEELSORGE: mit  [BUESUM]  markiert.
-   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
-   ===== */
+/* Team-Abschnitt; --member-c setzt das Markup je Karte.
+   Mit [BUESUM] markierte Regeln bleiben für die Rückkehr von Büsum. */
 
 /* index.html:579 */
 /* ============================ */

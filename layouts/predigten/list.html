@@ -1,11 +1,7 @@
 {{ define "main" }}
-{{- /* Predigtarchiv, nach Jahrgang gruppiert. Die Predigten liegen als
-       Inhalte im Repo, nicht als Abruf zur Laufzeit: Die öffentliche
-       ChurchDesk-Schnittstelle liefert nur die 20 jüngsten Beiträge, davon
-       drei Predigten — das Archiv wäre darüber nicht erreichbar. */ -}}
+{{- /* Predigtarchiv im Repo: die ChurchDesk-Schnittstelle liefert nur die 20 jüngsten Beiträge. */ -}}
 <article class="seite kasu" style="--c-this: var(--c-predigt, var(--c-seelsorge))">
-  {{- /* Der Untertitel der Seite ist "Zum Nachlesen" — als kleine Zeile
-         oben gesetzt, damit er nicht zweimal im Kopf steht. */ -}}
+  {{- /* Untertitel als kleine Zeile oben, damit er nicht zweimal im Kopf steht. */ -}}
   {{ partial "farbkopf.html" (dict "seite" . "farbe" "predigt"
        "meta" (.Params.subtitle | default "Zum Nachlesen") "ohneLead" true) }}
   {{ with .Content }}<div class="container-x seite-intro">{{ . }}</div>{{ end }}
@@ -13,9 +9,7 @@
   <div class="container-x">
     {{- $alle := .Pages.ByDate.Reverse }}
 
-    {{- /* Nur wer regelmäßig predigt, bekommt einen Filter-Knopf. Gäste
-           würden die Leiste sonst mit einmaligen Namen samt Funktion
-           sprengen — sie sind über "Alle" weiterhin zu finden. */ -}}
+    {{- /* Filter-Knopf nur für regelmäßig Predigende, sonst sprengen Gäste die Leiste. */ -}}
     {{- $haeufig := slice }}
     {{- range $name, $treffer := ($alle.GroupByParam "prediger") }}{{ end }}
     {{- range $alle.GroupByParam "prediger" }}

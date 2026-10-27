@@ -1,7 +1,4 @@
-{{- /* Erzeugt die CSS-Variablen der aktiven Gemeinden aus data/gemeinden.yaml,
-       damit die Farbe nur an einer Stelle gepflegt wird. Abgeschaltete
-       Gemeinden erscheinen auch hier nicht — sonst stünde ihr Name im
-       Quelltext, obwohl sie nicht auf der Website sind. */ -}}
+{{- /* Farben nur hier pflegen; ruhende Gemeinden fehlen, sonst stünde ihr Name im Quelltext. */ -}}
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
 <style>:root{
 {{- range $aktive }}--c-{{ .slug }}:{{ .farbe }};{{ end -}}
@@ -11,13 +8,6 @@
 [data-g="{{ .slug }}"]{--gem-farbe:{{ .farbe }}}
 .pill[data-gem="{{ .slug }}"]{--pill-c:{{ .farbe }}}
 {{- end }}
-{{- /* "Alle Gemeinden" trug --fg (#14191C) — dasselbe Schwarz wie die
-       Gemeindesektion und die Fußzeile. Scrollte die klebende Leiste über
-       eine dunkle Fläche, war der Knopf nicht mehr vom Grund zu
-       unterscheiden. Ein wärmeres Anthrazit setzt sich von beidem ab und
-       überstrahlt die Gemeindefarben daneben nicht.
-
-       Diese Regel steht bewusst hier und nicht im Stylesheet: Sie wird
-       in die Seite geschrieben und gewinnt damit gegen jede Datei. */ -}}
+{{- /* Anthrazit statt --fg (verschwand auf Dunkel); steht hier, weil es inline gegen jede Datei gewinnt. */ -}}
 .pill[data-gem="all"],.pill[data-cat="all"]{--pill-c:#3E4A52}
 </style>

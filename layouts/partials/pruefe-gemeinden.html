@@ -1,17 +1,4 @@
-{{- /*
-  Warnt beim Bauen, wenn im Text einer Seite eine ruhende Gemeinde vorkommt.
-
-  Hintergrund: Der Schalter in data/gemeinden.yaml nimmt Navigation, Übersicht
-  und Fußzeile — aber nicht Sätze wie „in St. Clemens Büsum, St. Bartholomäus
-  Wesselburen und St. Jacobi Neuenkirchen". Solche Stellen muss ein Mensch
-  umschreiben; ein Schalter kann das nicht.
-
-  Diese Prüfung findet sie und nennt Seite und Fundstelle. Sie läuft nur beim
-  lokalen Arbeiten, nicht beim Veröffentlichen.
-
-  Nicht gemeldet werden Orte aus data/orte.yaml (Meersegen, Deich): Die
-  gehören der Region, nicht der Ortsgemeinde, und bleiben bewusst stehen.
-*/ -}}
+{{- /* Warnt beim lokalen Bauen vor ruhenden Gemeinden im Fließtext, die kein Schalter umschreiben kann. */ -}}
 {{- if hugo.IsDevelopment -}}
   {{- $text := .Plain -}}
   {{- range hugo.Data.gemeinden -}}

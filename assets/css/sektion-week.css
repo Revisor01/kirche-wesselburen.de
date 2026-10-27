@@ -1,15 +1,5 @@
-/* ===== week =====
-   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
-   34 Regeln inline aus index.html (Zeilen 178–283)
-   3 Regeln aus shared.css
-
-   HINWEIS Variablen: --c-event wird NICHT in :root definiert, sondern je Kachel
-   per JS/inline gesetzt (Ortsfarbe). Fehlt sie, ist die Farbe leer — kein Fehler,
-   aber die Ortszuordnung geht optisch verloren.
-
-   BÜSUM/URLAUBERSEELSORGE: mit  [BUESUM]  markiert.
-   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
-   ===== */
+/* Termine der Woche; --c-event setzt JS je Kachel, fehlt sie, geht nur die Ortsfarbe verloren.
+   Mit [BUESUM] markierte Regeln bleiben für die Rückkehr von Büsum. */
 
 /* index.html:178 */
 /* ============================ */
@@ -64,9 +54,7 @@
   background: var(--fg);
 }
 
-/* Auf schmalen Geräten verhält sich die große Karte wie jede andere:
-   Bild oben, Text darunter, quadratisches Bild. Erst ab 700 px stellt
-   die Medienabfrage weiter unten auf zwei Spalten um. */
+/* Schmal wie jede andere Karte; zweispaltig erst ab 700 px weiter unten. */
 .event-card.feature { grid-template-columns: 1fr; }
 
 /* index.html:242 */
@@ -189,11 +177,7 @@
   /* index.html:229 */
   .event-card { grid-column: span 6; }
 
-  /* Erst ab hier steht die große Karte zweispaltig — Bild links, Text
-     rechts. Darunter würde sie gequetscht: Auf einem Telefon blieben
-     121 px fürs Bild und 218 px für den Text, während alle anderen
-     Karten das Bild über dem Text zeigen. Die erste Kachel sah dadurch
-     aus, als gehöre sie nicht dazu. */
+  /* Erst ab hier zweispaltig: schmaler wirkte die gequetschte erste Karte wie nicht zugehörig. */
   .event-card.feature { grid-column: span 12; grid-template-columns: 1.4fr 1fr; min-height: 460px; }
 
 }

@@ -1,14 +1,5 @@
-{{- /*
-  Bild im Fliesstext - mit Bildnachweis.
-
-  Ein Markdown-Bild kann keinen Nachweis mitfuehren. Deshalb steht im Text
-  dieser Baustein. Beispiel (in geschweiften Klammern mit Prozentzeichen):
-
-    bild src="/images/kirche.jpg" alt="Blick zum Altar" credit="Christine Raczka"
-
-  Angaben: src (Pflicht), alt, credit, variante (inhalt|kachel|portrait|hero),
-  breite (schmal|voll), text (Bildunterschrift).
-*/ -}}
+{{- /* Bild im Fliesstext mit Bildnachweis, den ein Markdown-Bild nicht mitfuehren kann.
+   Angaben: src (Pflicht), alt, credit, variante, breite (schmal|voll), text (Bildunterschrift). */ -}}
 {{- $src := .Get "src" -}}
 {{- $credit := .Get "credit" | default "" -}}
 {{- $text := .Get "text" | default "" -}}
