@@ -1,27 +1,8 @@
-{{- /*
-  Eine Gemeindeseite — St. Bartholomäus in Wesselburen, St. Jacobi in
-  Neuenkirchen.
-
-  Die Seite folgt derselben Ordnung wie die Signature-Projekte: erst der
-  farbige Kopf, dann die Angaben auf einen Blick, dann die Abschnitte. Was
-  eine Gemeindeseite darüber hinaus zeigt, entsteht von selbst aus dem, was
-  ohnehin gepflegt ist:
-
-    · Markenzeichen   aus content/besonderes/, gefiltert nach "gemeinde"
-    · Menschen        aus data/personen.yaml, gefiltert nach "gemeinden"
-    · Termine         aus ChurchDesk, gefiltert über die churchdeskId
-    · Anschrift       aus data/gemeinden.yaml
-
-  Ruht eine Gemeinde (aktiv: false), gibt partials/gemeinde.html nichts
-  zurück — die Seite fiele farblos aus. Deshalb wird hier auf den ganzen
-  Datensatz zurückgegriffen, die Sichtbarkeit regelt die Navigation.
-*/ -}}
+{{- /* Gemeindeseite; Markenzeichen, Menschen, Termine und Anschrift entstehen aus gepflegten Daten. */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 
-{{- /* Der Datensatz der Gemeinde, unabhängig davon, ob sie aktiv ist —
-       sonst stünde eine ruhende Gemeinde ohne Farbe und ohne Anschrift da,
-       falls jemand ihre Adresse direkt aufruft. */ -}}
+{{- /* Ganzer Datensatz, auch ruhend: sonst stünde eine direkt aufgerufene Seite ohne Farbe und Anschrift. */ -}}
 {{ $g := "" }}
 {{ range hugo.Data.gemeinden }}{{ if eq .slug $.Params.gemeinde }}{{ $g = . }}{{ end }}{{ end }}
 {{ $farbe := cond (ne $g "") (printf "%v" $g.farbe) "var(--c-kirchspiel)" }}
@@ -30,9 +11,7 @@
          data-farbwelt="{{ with $g }}{{ .slug }}{{ end }}"
          style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}">
 
-  {{- /* KOPF — die Farbe der Gemeinde großflächig, der Name sehr groß,
-         darunter der Claim. Wer ein wirklich gutes Motiv hat, setzt
-         "kopf: bild"; dann trägt das Bild den Kopf. */ -}}
+  {{- /* Kopf in Gemeindefarbe; nur ein wirklich gutes Motiv bekommt kopf: bild. */ -}}
   {{ if eq .Params.kopf "bild" }}
     <header class="projekt-hero">
       {{ with .Params.hero }}
@@ -59,8 +38,7 @@
           <div class="m-overline">{{ .Params.kicker | default "Unsere Gemeinden" }}</div>
           <h1 class="m-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
 
-          {{- /* Der Claim steht im Datensatz der Gemeinde — dieselbe Zeile
-                 trägt die Kachel auf der Startseite. Einmal gepflegt. */ -}}
+          {{- /* Claim aus dem Datensatz der Gemeinde, dieselbe Zeile wie auf der Startseiten-Kachel. */ -}}
           {{ with (.Params.motto | default (and $g $g.claim)) }}
             <p class="m-claim">{{ . }}</p>
           {{ end }}
@@ -84,9 +62,7 @@
     </section>
   {{ end }}
 
-  {{- /* ANGABEN AUF EINEN BLICK — direkt unter dem Kopf. Eine eigene
-         Datenleiste im Baustein hat Vorrang; ohne sie entsteht die Zeile
-         aus Kirche, Anschrift, Öffnung und Ansprechperson. */ -}}
+  {{- /* Eine eigene Datenleiste im Baustein hat Vorrang vor der erzeugten Zeile. */ -}}
   {{ $hatLeiste := false }}
   {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
   {{ if and (not $hatLeiste) $g }}
@@ -96,15 +72,7 @@
         <div class="m-info-item">Kirche<br><b>{{ $g.kirche }}</b></div>
         {{ with $g.adresse }}<div class="m-info-item">Wo<br><b>{{ . }}</b></div>{{ end }}
         {{ with $g.oeffnung }}<div class="m-info-item">Geöffnet<br><b>{{ . }}</b></div>{{ end }}
-        {{- /* Die Menschen vor Ort — wie im Vorbild nach Aufgabe gebündelt:
-               "Pastor:innen: Simon Luthe · Ina Brinkmann", darunter die
-               Kirchenmusik. Gepflegt wird das in data/personen.yaml, wo es
-               ohnehin für die Team-Sektion steht; eine zweite Liste im Kopf
-               der Seite liefe sonst mit der Zeit auseinander.
-
-               Wer im Seitenkopf ausdrücklich eine Ansprechperson nennt
-               (kontaktName), behält Vorrang — sonst verschwände eine
-               bewusste Zuweisung hinter der Automatik. */ -}}
+        {{- /* Aus data/personen.yaml, damit keine zweite Liste auseinanderläuft; kontaktName hat Vorrang. */ -}}
         {{ if .Params.kontaktName }}
           <div class="m-info-item">{{ .Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ .Params.kontaktName }}</b></div>
         {{ else }}
@@ -135,9 +103,7 @@
     </section>
   {{ end }}
 
-  {{- /* DIE KIRCHE — was diesen Ort ausmacht. Der Fließtext der Seite steht
-         zweispaltig neben dem Bild, wie im bisherigen Auftritt: links die
-         Geschichte, rechts das Motiv mit Bildunterschrift. */ -}}
+  {{- /* Die Kirche: Geschichte links, Motiv rechts, wie im bisherigen Auftritt. */ -}}
   {{ if .Content }}
     <section id="kirche" class="m-story gemeinde-story">
       <div class="container-x m-story-grid">
@@ -147,8 +113,7 @@
             <h2 class="m-story-headline">{{ . | markdownify }}</h2>
           {{ end }}
           <div class="m-story-text seite-body">{{ .Content }}</div>
-          {{- /* Ein Zitat ohne Urheber ist eine Behauptung. Steht eine
-                 Quelle dabei, wird sie mitgenannt. */ -}}
+          {{- /* Ein Zitat ohne Urheber ist eine Behauptung, daher die Quelle mitnennen. */ -}}
           {{ with .Params.zitat }}
             <blockquote class="m-story-pull">
               {{ . }}
@@ -174,9 +139,7 @@
     {{ partial "baustein.html" (dict "b" . "seite" $) }}
   {{ end }}
 
-  {{- /* MARKENZEICHEN — was es an diesem Ort gibt. Entsteht aus den Seiten
-         unter content/besonderes/, die dieser Gemeinde zugeordnet sind;
-         eine eigene Pflegestelle gibt es dafür nicht. */ -}}
+  {{- /* Markenzeichen aus content/besonderes/ dieser Gemeinde; eine eigene Pflegestelle gibt es nicht. */ -}}
   {{ $meine := where (where site.RegularPages "Type" "projekt") "Params.gemeinde" .Params.gemeinde }}
   {{ with $meine.ByWeight }}
     <section class="usps gemeinde-usps" id="besonderes">
@@ -211,9 +174,7 @@
     </section>
   {{ end }}
 
-  {{- /* MENSCHEN — wer hier arbeitet. Aus data/personen.yaml, gefiltert
-         auf diese Gemeinde. Wer zu mehreren gehört, steht auf mehreren
-         Seiten; die Ortsschilder zeigen nur aktive Gemeinden. */ -}}
+  {{- /* Wer zu mehreren Gemeinden gehört, steht auf mehreren Seiten. */ -}}
   {{ $slug := .Params.gemeinde }}
   {{ $team := slice }}
   {{ range hugo.Data.personen }}
@@ -227,8 +188,7 @@
 
         <div class="team-grid">
           {{ range $person := . }}
-            {{- /* Auf der Seite einer Gemeinde ohne Ortsschilder: Dass
-                   jemand hierher gehört, sagt schon die Seite. */ -}}
+            {{- /* Ohne Ortsschilder: die Seite sagt schon, wohin jemand gehört. */ -}}
             {{ partial "person-karte.html" (dict "person" $person "farbe" $farbe "orte" false) }}
           {{ end }}
         </div>
@@ -236,9 +196,7 @@
     </section>
   {{ end }}
 
-  {{- /* KONTAKTLEISTE — der Abschluss jeder Gemeindeseite: Anschrift,
-         Anreise, ein Anruf. Was hier steht, kommt aus dem Datensatz der
-         Gemeinde und dem Kirchenbüro. */ -}}
+  {{- /* Kontaktleiste aus dem Datensatz der Gemeinde und dem Kirchenbüro. */ -}}
   <section class="b-contact-bar" id="kontakt-gemeinde">
     <div class="container-x b-contact-grid">
       <h2 class="b-contact-title">Kommen Sie<br>vorbei. <em>Oder rufen Sie an.</em></h2>

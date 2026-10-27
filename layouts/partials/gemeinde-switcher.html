@@ -1,25 +1,11 @@
-{{- /*
-  Gemeinde-Umschalter. Wirkt auf die ganze Seite: Termine, Beiträge und
-  Überschriften richten sich danach. Die Wahl bleibt beim Blättern erhalten.
-
-  Die Knöpfe kommen aus data/gemeinden.yaml — kommt Büsum zurück, erscheint
-  es hier von selbst.
-*/ -}}
+{{- /* Gemeinde-Umschalter für die ganze Seite; die Knöpfe kommen aus data/gemeinden.yaml. */ -}}
 {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
 {{- if gt (len $aktive) 1 }}
 <section class="switcher-section" id="switcher">
   <div class="container-x switcher-inner">
     <div class="switcher-label">Was zeigen wir?</div>
 
-    {{- /* Auf schmalen Geräten eine Auswahlliste statt der Knopfreihe:
-           Die drei Knöpfe brauchten dort 156 px, fast ein Fünftel des
-           Bildschirms — zusammen mit der Kopfleiste waren 238 px weg,
-           bevor der erste Inhalt kam. Die Liste braucht eine Zeile.
-
-           Beide Bedienelemente stehen im Markup; das Stylesheet zeigt
-           je nach Breite nur eines. Der Zustand wird in beiden
-           gespiegelt (assets/js/haupt.js), damit nach einem Drehen des
-           Geräts nicht plötzlich etwas anderes ausgewählt scheint. */ -}}
+    {{- /* Schmal eine Auswahlliste statt der Knöpfe (156 px); assets/js/haupt.js spiegelt den Zustand in beide. */ -}}
     <label class="switcher-auswahl">
       <span class="visually-hidden">Gemeinde wählen</span>
       <select id="gemeindeAuswahl">

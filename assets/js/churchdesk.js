@@ -1,20 +1,5 @@
-/* Termine und Beiträge aus ChurchDesk.
- *
- * Die öffentliche Schnittstelle hat drei Eigenheiten, die hier berücksichtigt
- * sind — alle am 27.08.2026 gegen die Live-Daten geprüft:
- *
- *   1. Nach Gemeinde lässt sich nicht abfragen. Es kommt immer alles, gefiltert
- *      wird hier. Die Zuordnung steht in parishes[].id — churchIds und churches
- *      sind bei allen geprüften Terminen leer.
- *   2. Pro Abruf kommen höchstens 100 Termine, auch wenn man mehr anfordert —
- *      ohne Fehlermeldung. Bei genau 100 Treffern wird der Zeitraum deshalb
- *      halbiert und erneut geholt, sonst fehlen still Termine.
- *   3. Zwischenspeichern über HTTP geht nicht (die Kennung ändert sich bei
- *      jedem Abruf). Deshalb liegt das Ergebnis im Sitzungsspeicher.
- *
- * Wichtig: Alles wird EINMAL geholt und geteilt. Die bisherige Seite fragte
- * sechsmal unabhängig an — 2,94 MB statt 0,92 MB.
- */
+/* Termine und Beiträge aus ChurchDesk, einmal geholt und geteilt; geprüft gegen Live-Daten am 27.08.2026.
+   API: kein Gemeindefilter (Zuordnung in parishes[].id), höchstens 100 Termine je Abruf, kein HTTP-Cache. */
 (function () {
   'use strict';
 
@@ -24,21 +9,10 @@
   var GEMEINDEN = window.CD_GEMEINDEN || [];
   var KAT_GOTTESDIENST = 71542;
 
-  /* Wiederkehrende Proben und Gruppenstunden erscheinen nicht im Kalender:
-   * Kinderflöten, Pfadfinder, Kinderchor, Kantorei, Gospelchor. Sie finden
-   * wöchentlich statt und würden die Terminliste sonst überdecken — im
-   * geprüften Zeitraum 65 von 200 Terminen, also fast ein Drittel.
-   *
-   * Gefiltert wird über die Kategorie, nicht über den Titel: So greift die
-   * Regel auch, wenn ein Termin umbenannt wird. Beide Kategorien enthalten
-   * ausschließlich diese Gruppen (geprüft für Aug 2026 bis Mär 2027).
-   * Kommt eine Probe hinzu, verschwindet sie automatisch mit.
-   */
 
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
-  /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
-     Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
-     noch tagelang das Ergebnis der vorigen Fassung. */
+  /* Teil des Speicherschlüssels: bei geänderter Abruflogik hochzählen,
+     sonst liefert der Sitzungsspeicher noch das Ergebnis der vorigen Fassung. */
   var ABRUF_VERSION = 'v4';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
@@ -85,16 +59,14 @@
 
   /* ---------- Termine ---------------------------------------------- */
 
-  /* Holt einen Zeitraum. Kommen genau 100 Termine zurück, ist die Grenze
-     erreicht und es fehlen vermutlich welche — dann wird geteilt. */
+  /* Genau 100 Treffer heißt Grenze erreicht, es fehlen still Termine: dann teilen. */
   function zeitraumHolen(von, bis, tiefe) {
     return holen('/events', {
       itemsNumber: '100',
       startDate: von.toISOString(),
       endDate: bis.toISOString()
     }).then(function (seite) {
-      /* Sechs Halbierungen reichen: Aus sieben Monaten werden Fenster
-         von rund drei Tagen, in denen nie 100 Termine liegen. */
+      /* Sechs Halbierungen reichen: so kleine Fenster erreichen nie 100 Termine. */
       if (seite.length < 100 || tiefe >= 6) return seite;
       var mitte = new Date((von.getTime() + bis.getTime()) / 2);
       return Promise.all([
@@ -134,12 +106,7 @@
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
-      /* Wer mitwirkt.
-
-         ChurchDesk führt dafür ein eigenes Feld ("contributor"); es ist
-         bei 7 von 20 Terminen gefüllt (geprüft 07.09.2026). Zusätzlich
-         kann die Redaktion eine "PERSONEN:"-Zeile in den Text schreiben —
-         die geht vor, weil sie ausdrücklich für die Website gedacht ist. */
+      /* Eine PERSONEN:-Zeile der Redaktion geht vor, weil sie ausdrücklich für die Website gedacht ist. */
       personen: (function () {
         var m = (roh.summary || '').match(/PERSONEN:\s*([^<\n]+)/i);
         if (m) return m[1].trim();
@@ -163,10 +130,7 @@
       return laufend;
     }
 
-    /* In Monatsfenstern holen statt in einem großen Zeitraum. Grund: Pro
-       Abruf kommen höchstens 100 Termine zurück, ohne Fehlermeldung — bei
-       sieben Monaten am Stück fielen die wöchentlichen Gruppen (Kinderflöte,
-       Kantorei) still heraus. Ein Monat liegt sicher darunter. */
+    /* Monatsfenster: mehr als 100 Termine je Abruf schneidet ChurchDesk still ab. */
     var start = new Date(Date.now() - 2 * 3600 * 1000);
     var fenster = [];
     for (var m = 0; m < 7; m++) {
@@ -201,17 +165,12 @@
   }
 
 
-  /* ---------- Beiträge ---------------------------------------------
-     Achtung: Öffentlich sind nur die 20 jüngsten Beiträge erreichbar —
-     ohne Paginierung und ohne Datumsfilter. Für Aktuelles reicht das;
-     das Predigtarchiv liegt deshalb als Inhalt im Repo. */
+  /* ---------- Beiträge ----------
+     Öffentlich nur die 20 jüngsten Beiträge, ohne Paginierung; das Predigtarchiv liegt daher im Repo. */
 
   var laufendBlogs = null;
 
-  /* Die Redaktionsmarker stehen mal in einem eigenen Absatz, mal als reiner
-     Text mit Zeilenumbruch — bei Terminen fast immer als Text. Ein Filter,
-     der nur <p>-Absätze kennt, lässt "KAT: Infoscreen, Slider …" stehen und
-     es landet sichtbar auf der Karte. Deshalb beides abräumen. */
+  /* Marker stehen als <p> oder als Text mit Umbruch; beides abräumen, sonst stehen sie auf der Karte. */
   var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT';
 
   function ohneMarker(roh) {
@@ -224,10 +183,7 @@
       .trim();
   }
 
-  /* Die Rubrik steht nicht in einem eigenen Feld, sondern als "KAT:"-Zeile
-     im Anrisstext. Ein echtes Kategorie-Feld gibt es nicht: ChurchDesk
-     erlaubt pro Beitrag genau eine Kategorie, und die ist für den Ort
-     vergeben. */
+  /* Rubrik als KAT:-Zeile, weil ChurchDesk nur eine Kategorie je Beitrag erlaubt und der Ort sie belegt. */
   function kategorienAusText(text) {
     if (!text) return [];
     var i = text.indexOf('KAT:');

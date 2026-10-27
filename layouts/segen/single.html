@@ -1,16 +1,4 @@
-{{- /*
-  Lebensfest — Taufe, Konfi, Trauung, Abschied, Seelsorge, Rituale.
-
-  Der Kopf steht fest: farbiger Banner in der Farbe des Lebensfests, große
-  Überschrift, Anriss. Alles darunter entsteht aus Bausteinen, die im CMS
-  gewählt und sortiert werden — Karten, Text, Hinweiskasten, Personen,
-  Termine, Bild. Jeder Baustein rendert in partials/baustein.html.
-
-  Die Verweise auf die anderen Lebensfeste stehen immer am Schluss; sie
-  halten die sechs Seiten zusammen und müssen nicht gepflegt werden.
-
-  Die Farbe kommt aus "farbwelt" und steht als --c-this am Artikel.
-*/ -}}
+{{- /* Lebensfest: fester Farbkopf, darunter Bausteine; die Verweise auf die anderen stehen immer am Schluss. */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 

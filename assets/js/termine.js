@@ -2,27 +2,12 @@
 (function () {
   'use strict';
 
-  /* Wiederkehrende Proben und Gruppenstunden. Sie stehen im vollen
-     Kalender, aber nicht auf der Startseite — dort würden sie die
-     besonderen Termine verdrängen. */
+  /* Im vollen Kalender ja, auf der Startseite nicht: dort verdrängen sie die besonderen Termine. */
   var REGELMAESSIG = /kinderchor|kantorei|gospelchor|fl(ö|oe)te|pfadfinder|probe/i;
 
-  /* Konzerte erkennen.
-
-     Die Kategorie "Konzert" allein reicht nicht: In zwölf Monaten trägt
-     sie genau EIN Termin (Adventssingen, 06.12.2026). Die tatsächlichen
-     Konzerte stehen unter anderen Kategorien — die "Musikalische
-     Mittagspause" unter Andacht, "Wort und Musik im Advent" unter
-     Gottesdienst. Ein Filter nur nach Kategorie zeigte eine fast leere
-     Seite. (Gemessen am 07.09.2026 über 240 Termine.)
-
-     Deshalb: Kategorie ODER Titel — und die wöchentlichen Proben raus,
-     die sonst jede Konzertliste überschwemmen (67 von 240 Terminen). */
+  /* Konzerte nach Kategorie ODER Titel: die Kategorie Konzert trägt fast kein echtes Konzert. */
   var KONZERT_TITEL = /konzert|musikalische mittagspause|wort und musik|orgelsommer|matinee|adventssingen|musikfestival|marienvesper|requiem|kantate/i;
-  /* Christvesper und Christmette sind Gottesdienste, keine Konzerte —
-     "vesper" allein hätte sie mitgenommen (geprüft: zwei Christvespern
-     am 24.12. standen in der Konzertliste). Die Marienvesper von
-     Monteverdi dagegen ist eins, deshalb steht sie oben ausdrücklich. */
+  /* Christvesper und -mette sind Gottesdienste; die Marienvesper steht deshalb oben ausdrücklich. */
   var KEIN_KONZERT = /christvesper|christmette|krippenspiel/i;
   var KONZERT_KATEGORIE = /konzert|musik/i;
 
@@ -31,8 +16,7 @@
     if (KEIN_KONZERT.test(t.titel)) return false;
     if (KONZERT_TITEL.test(t.titel)) return true;
     return (t.kategorien || []).some(function (k) {
-      /* "Musikalische Probe" fällt schon oben raus; hier zählt nur noch,
-         ob die Kategorie überhaupt musikalisch ist. */
+      /* Proben fallen schon oben raus; hier zählt nur, ob die Kategorie musikalisch ist. */
       return KONZERT_KATEGORIE.test(k || '') && !/probe/i.test(k || '');
     });
   }
@@ -45,9 +29,7 @@
            d.getMinutes().toString().padStart(2,'0') + ' Uhr';
   }
 
-  /* Der Ortsname aus ChurchDesk enthält oft schon die Gemeinde
-     ("Wesselburen | Gemeindehaus - Clubraum"). Doppelt genannt wirkt es
-     ungepflegt, also wird der Gemeindeteil abgeschnitten. */
+  /* ChurchDesk-Ortsnamen enthalten oft schon die Gemeinde; doppelt genannt wirkt es ungepflegt. */
   function raum(t) {
     var o = (t.ort || '').trim();
     if (!o) return '';
@@ -58,20 +40,7 @@
     return o.replace(/\s*\|\s*/g, ' · ');
   }
 
-  /* --- Ein Bild für jeden Termin -------------------------------------
-     Nur 15 % der Termine tragen in ChurchDesk ein Foto. Vorher stand für
-     den Rest eine farbige Fläche mit den Anfangsbuchstaben des Titels da
-     ("B", "GB") — eine Kachel, die nichts zeigt und nichts erzählt.
-
-     Gesucht wird der Reihe nach:
-       1. das Bild des Termins selbst,
-       2. das Motiv des Angebots, das im Titel steckt (Mohltied,
-          Wohnzimmerkirche, Orgelsommer …),
-       3. die Kirche der Gemeinde, in der der Termin stattfindet.
-
-     Erst wenn auch das fehlt, bleibt die Farbfläche — dann aber ohne
-     Buchstaben, weil zwei Großbuchstaben in einem großen Feld eher nach
-     Fehler aussehen als nach Gestaltung. */
+  /* Bild je Termin: eigenes Bild, dann Motiv des Angebots im Titel, dann die Kirche der Gemeinde. */
   var MOTIVE = window.CD_MOTIVE || [];
   var KIRCHEN = window.CD_KIRCHEN || {};
 
@@ -81,8 +50,7 @@
       var stichworte = MOTIVE[i].stichworte || [];
       for (var j = 0; j < stichworte.length; j++) {
         var wort = (stichworte[j] || '').toLowerCase().trim();
-        /* Kurze Wörter würden zu oft zufällig treffen ("Ball" in
-           "Fußball"), deshalb erst ab vier Zeichen. */
+        /* Erst ab vier Zeichen, sonst treffen kurze Wörter zufällig ("Ball" in "Fußball"). */
         if (wort.length >= 4 && titel.indexOf(wort) !== -1) return MOTIVE[i];
       }
     }
@@ -98,11 +66,7 @@
     return null;
   }
 
-  /* Der Anriss aus ChurchDesk taugt nur, wenn er einen ganzen Gedanken
-     trägt. Ein abgeschnittener Halbsatz ("Wir laden herzlich ein zum
-     gemeinsamen …") sieht nach Fehler aus. Deshalb: unter 25 Zeichen gar
-     nicht zeigen, sonst am letzten Satzende vor 150 Zeichen kappen —
-     notfalls an der letzten Wortgrenze, nie mitten im Wort. */
+  /* Halbsätze wirken wie Fehler: unter 25 Zeichen nichts, sonst am Satzende vor 150 Zeichen kappen. */
   function anriss(t) {
     var text = (t.beschreibung || '').replace(/\s+/g, ' ').trim();
     if (text.length < 25) return '';
@@ -154,9 +118,7 @@
   }
 
 
-  /* --- Tagesliste für die Terminübersicht -----------------------
-     Links das Datum, rechts die Termine des Tages untereinander —
-     bei vielen Terminen lesbarer als ein Kachelraster. */
+  /* Tagesliste: bei vielen Terminen lesbarer als ein Kachelraster. */
   var WOCHENTAG_LANG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 
   function tagesSchluessel(d) {
@@ -226,12 +188,7 @@
     });
   }
 
-  /* --- Reihe zum Wischen (Konzerte auf der Musikseite) --------------
-     Dieselben Karten wie im Raster, nur nebeneinander. Die Steuerung
-     arbeitet wie beim Bilder-Karussell: Sie rechnet aus, welche Karte der
-     Mitte am nächsten ist, und springt zur nächsten. Ohne das Skript
-     bleibt es eine Reihe, die sich seitlich scrollen lässt — alle Termine
-     sind also auch dann erreichbar. */
+  /* Wischreihe für Konzerte; Steuerung wie beim Bilder-Karussell, ohne Skript seitlich scrollbar. */
   function alsReihe(behaelter, liste) {
     var abschnitt = behaelter.closest('section');
     var steuerung = abschnitt && abschnitt.querySelector('.konzert-steuerung');
@@ -240,10 +197,7 @@
     if (steuerung) steuerung.hidden = true;
 
     if (!liste.length) {
-      /* Steht überhaupt nichts an, verschwindet der ganze Abschnitt.
-         Hat dagegen nur der gewählte Ort nichts, muss er stehen bleiben:
-         Sonst verschwänden mit ihm die Filterknöpfe, und niemand käme
-         zurück zu "Alle Orte". */
+      /* Hat nur der gewählte Ort nichts, bleibt der Abschnitt: sonst verschwänden die Filterknöpfe mit. */
       var gefiltert = !!behaelter.dataset.gemeinde;
       var huelle = behaelter.closest('[data-verbergen-wenn-leer]');
       if (huelle && !gefiltert) { huelle.hidden = true; return; }
@@ -271,35 +225,23 @@
     var knoepfe = [].slice.call(steuerung.querySelectorAll('.bilder__knopf'));
     var stand = steuerung.querySelector('.bilder__stand');
 
-    /* Die Karten werden bei jedem Ortswechsel neu erzeugt. Die Steuerung
-       liest sie deshalb bei jedem Zugriff frisch aus dem DOM — hielte sie
-       eine Liste fest, zeigte sie nach dem Filtern auf verschwundene
-       Karten. */
+    /* Karten bei jedem Zugriff frisch lesen: sie entstehen bei jedem Ortswechsel neu. */
     function karten() {
       return [].slice.call(behaelter.querySelectorAll('.event-card'));
     }
 
-    /* Der Abstand einer Karte vom linken Rand der Bahn — in deren
-       eigenem Koordinatensystem.
-
-       Nicht offsetLeft nehmen: Das misst gegen offsetParent, und der ist
-       hier <body>, nicht die Bahn. Die Rechnung mischte dadurch zwei
-       Bezugssysteme, und die Steuerung stand still. */
+    /* Nicht offsetLeft: das misst gegen <body> statt gegen die Bahn, und die Steuerung stand still. */
     function versatz(karte) {
       return karte.getBoundingClientRect().left
            - behaelter.getBoundingClientRect().left
            + behaelter.scrollLeft;
     }
 
-    /* Die erste sichtbare Karte, nicht die mittlere: In einer Bahn, die
-       drei Karten breit ist, liegt die zweite der Mitte am nächsten — die
-       Anzeige sprang deshalb auf "2 von 5", und ein Klick auf Weiter
-       übersprang eine Karte. */
+    /* Die erste sichtbare Karte, nicht die mittlere, sonst überspringt Weiter eine Karte. */
     function aktuelles() {
       var k = karten();
       for (var i = 0; i < k.length; i++) {
-        /* Ein paar Pixel Toleranz, damit Rundungen beim sanften Scrollen
-           nicht eine Karte zu früh weiterzählen. */
+        /* Toleranz, damit Rundungen beim sanften Scrollen nicht zu früh weiterzählen. */
         if (versatz(k[i]) + k[i].offsetWidth > behaelter.scrollLeft + 4) return i;
       }
       return Math.max(0, k.length - 1);
@@ -309,9 +251,7 @@
       var k = karten();
       var i = aktuelles();
       if (stand) {
-        /* Auf breiten Bildschirmen stehen mehrere Karten nebeneinander.
-           "2 von 5" wäre dann falsch, wenn 3, 4 und 5 zu sehen sind —
-           deshalb die Spanne, sobald mehr als eine sichtbar ist. */
+        /* Spanne, sobald mehrere Karten sichtbar sind; "2 von 5" wäre dann falsch. */
         var letzte = i;
         for (var j = i; j < k.length; j++) {
           if (versatz(k[j]) + k[j].offsetWidth <= behaelter.scrollLeft + behaelter.clientWidth + 4) letzte = j;
@@ -320,8 +260,6 @@
           ? (i + 1) + '–' + (letzte + 1) + ' von ' + k.length
           : (i + 1) + ' von ' + k.length;
       }
-      /* Ganz rechts angekommen? Dann ist die letzte Karte vollständig zu
-         sehen — weiter geht es dann nicht mehr. */
       var amEnde = behaelter.scrollLeft + behaelter.clientWidth >= behaelter.scrollWidth - 4;
       knoepfe.forEach(function (b) {
         var r = parseInt(b.dataset.richtung, 10);
@@ -337,9 +275,7 @@
           var k = karten();
           var ziel = k[aktuelles() + parseInt(b.dataset.richtung, 10)];
           if (!ziel) return;
-          /* Linksbündig statt zentriert: So wandert die Reihe um genau
-             eine Karte weiter, unabhängig davon, wie viele nebeneinander
-             passen. */
+          /* Linksbündig, damit die Reihe um genau eine Karte weiterwandert. */
           behaelter.scrollTo({ left: versatz(ziel), behavior: 'smooth' });
         });
       });
@@ -380,9 +316,7 @@
     if (behaelter.dataset.nur === 'konzerte') {
       liste = liste.filter(istKonzert);
     }
-    /* Ein Zeitraum wird nur begrenzt, wenn er ausdrücklich gesetzt ist.
-       Ohne Begrenzung stehen einfach die nächsten Termine da — sonst
-       bleiben in ruhigen Wochen zu wenige übrig. */
+    /* Nur ausdrücklich gesetzte Zeiträume begrenzen, sonst bleiben in ruhigen Wochen zu wenige. */
     if (zeitraum === 'woche') {
       var grenze = new Date(Date.now() + 21 * 24 * 3600 * 1000);
       liste = liste.filter(function (t) { return t.beginn <= grenze; });
@@ -394,19 +328,14 @@
 
     behaelter.innerHTML = '';
     if (!liste.length) {
-      /* Ein Abschnitt, der nur sagt, dass nichts da ist, hilft niemandem.
-         Trägt der Behälter data-verbergen-wenn-leer, verschwindet er samt
-         Überschrift — etwa bei einem Projekt, das nur im Januar läuft. */
+      /* Ein Abschnitt, der nur Leere meldet, hilft niemandem; data-verbergen-wenn-leer blendet ihn aus. */
       var huelle = behaelter.closest('[data-verbergen-wenn-leer]')
                 || (behaelter.dataset.verbergenWennLeer !== undefined ? behaelter : null);
       if (huelle) { huelle.hidden = true; return; }
       behaelter.innerHTML = '<p class="cd-leer">Zurzeit sind keine Termine eingetragen.</p>';
       return;
     }
-    /* Wie im bisherigen Auftritt: Die erste Karte steht doppelt so breit da
-       und trägt die Überschrift größer. Nur dort, wo der Behälter es
-       ausdrücklich verlangt (data-erste="gross") — die Terminseite bleibt
-       gleichmäßig. */
+    /* Breite erste Karte nur auf Verlangen (data-erste="gross"); die Terminseite bleibt gleichmäßig. */
     var ersteGross = behaelter.dataset.erste === 'gross';
     liste.forEach(function (t, i) {
       var k = kachel(t);

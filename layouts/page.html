@@ -2,16 +2,11 @@
 {{ partial "pruefe-gemeinden.html" . }}
 {{ $g := partial "gemeinde.html" .Params.gemeinde }}
 
-{{- /* "kopf: farbe" gibt der Seite denselben vollflächigen Farbkopf wie
-       den Lebensfesten (layouts/segen/single.html): --c-this trägt die
-       Farbe, .kasu-hero das Aussehen. Die Farbe kommt aus "kopffarbe" und
-       muss als --c-<name> in basis.css stehen (musik, taufe, konfi …).
-       Ohne die Angabe bleibt es beim hellen Kopf mit Bild. */ -}}
+{{- /* kopf: farbe wie bei den Lebensfesten; kopffarbe muss als --c-<name> in basis.css stehen. */ -}}
 {{- $farbkopf := eq .Params.kopf "farbe" -}}
 {{- $farbwelt := .Params.kopffarbe | default .File.ContentBaseName -}}
 
-{{- /* Die Klasse "kasu" färbt auch die Abschnitte darunter mit —
-       Überschriften, Linien, Knöpfe lesen --c-this. */ -}}
+{{- /* Die Klasse kasu färbt auch die Abschnitte darunter über --c-this. */ -}}
 <article class="seite{{ if $farbkopf }} kasu{{ end }}"
   {{- if $farbkopf }} style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))"
   {{- else }}{{ with $g }} style="--seiten-farbe: {{ .farbe }}"{{ end }}{{ end }}>
@@ -33,14 +28,11 @@
   {{- end }}
   {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
 
-  {{- /* Bausteine wie bei den Projekten und Lebensfesten — damit auch
-         Gemeindeseiten Karten, Bilderstrecken und Termine zeigen können. */ -}}
+  {{- /* Bausteine, damit auch Gemeindeseiten Karten, Bilderstrecken und Termine zeigen können. */ -}}
   {{ range .Params.bausteine }}
     {{ partial "baustein.html" (dict "b" . "seite" $) }}
   {{ end }}
 
-  {{- /* Termine: entweder einer Kategorie oder — auf einer Gemeindeseite —
-         die dieser Gemeinde. */ -}}
   {{ if or .Params.termineKategorie .Params.gemeinde }}
     <section class="week seite-termine">
       <div class="container-x">

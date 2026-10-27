@@ -1,13 +1,5 @@
-/* ===== gem-section =====
-   Extrahiert aus kirche-wesselburen-buesum.de am 27.08.2026
-   22 Regeln inline aus index.html (Zeilen 285–332)
-   0 Regeln aus shared.css
-
-   HINWEIS Variablen: --c-card wird je Karte im Markup gesetzt, nicht in :root.
-
-   BÜSUM/URLAUBERSEELSORGE: mit  [BUESUM]  markiert.
-   Nicht entfernen — sie werden gebraucht, wenn Büsum zurückkehrt.
-   ===== */
+/* Gemeindekarten der Startseite; --c-card setzt das Markup je Karte.
+   Mit [BUESUM] markierte Regeln bleiben für die Rückkehr von Büsum. */
 
 /* index.html:285 */
 /* ============================ */

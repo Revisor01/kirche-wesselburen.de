@@ -1,8 +1,5 @@
-# Redaktionsoberfläche Kirchspiel West
-# Anmeldung über GitHub
-#
-# Jedes Feld, das ein Layout auswertet, hat hier ein Eingabefeld —
-# sonst kann es über die Oberfläche nicht gepflegt werden.
+# Redaktionsoberfläche Kirchspiel West, Anmeldung über GitHub.
+# Jedes Feld, das ein Layout auswertet, braucht hier ein Eingabefeld, sonst ist es nicht pflegbar.
 
 backend:
   name: github

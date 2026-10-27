@@ -1,24 +1,4 @@
-{{- /*
-  Aktuelles aus dem Kirchspiel — die Geschichten.
-
-  Ersetzt den früheren Blog-Abschnitt, der die zwanzig jüngsten Beiträge
-  aus ChurchDesk zog. Der Grund: Was Kirche bewirkt, zeigt sich an
-  einzelnen Menschen und einzelnen Tagen — eine Hochzeit, ein Abschied,
-  ein Gottesdienst, den jemand nicht vergisst. Solche Texte entstehen
-  hier, nicht nebenbei in einem Kalenderwerkzeug, und sie sollen bleiben,
-  statt nach zwanzig Einträgen aus der Schnittstelle zu fallen.
-
-  Berichte gehören genauso hierher: Der Unterschied zwischen "Bericht"
-  und "Geschichte" ist der Anlass, nicht die Form.
-
-  Der Abschnitt steht direkt hinter den Terminen — was ansteht, zieht die
-  Leute auf die Seite, was geschehen ist, zeigt ihnen, warum es sich
-  lohnt.
-
-  Entwürfe erscheinen nicht. Solange keine Geschichte veröffentlicht ist,
-  verschwindet der ganze Abschnitt: Eine Überschrift ohne Inhalt hilft
-  niemandem.
-*/ -}}
+{{- /* Geschichten statt ChurchDesk-Blog: sie sollen bleiben, statt nach zwanzig Einträgen herauszufallen. */ -}}
 {{- $alle := where site.RegularPages "Type" "geschichte" -}}
 {{- with first 3 $alle.ByDate.Reverse }}
 <section class="week gesch-start" id="aktuelles">

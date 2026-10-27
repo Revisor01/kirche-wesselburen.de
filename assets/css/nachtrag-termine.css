@@ -1,24 +1,6 @@
-/* ===== NACHTRAG: Termine — hervorgehobene erste Karte =====
-   Aus kirche-wesselburen-buesum.de/index.html, inline <style>.
-   Media-Blöcke aufsteigend sortiert.
+/* Nachtrag Termine: hervorgehobene erste Karte wie im Original. */
 
-   Im Original ist die ERSTE Terminkarte doppelt so breit wie die anderen
-   (8 von 12 Spalten statt 4) und trägt einen deutlich größeren Titel.
-   Das fehlt im Neubau — dort sind alle Karten gleich, dadurch wirkt die
-   Sektion flacher als das Original.
-
-   Gemessen bei 1440px:
-     Original Karte 1:  857x655, span 8, Titel 52,8px
-     Original Karte 2+: 417x655, span 4, Titel 25,92px
-     Neubau   alle:     417x608, span 4, Titel 25,92px
-   ===== */
-
-/* Erst ab 700 px zweispaltig — Bild links, Text rechts.
-
-   Darunter würde die Karte gequetscht: Auf einem Telefon blieben 121 px
-   fürs Bild und 218 px für den Text, während alle anderen Karten das
-   Bild über dem Text zeigen. Die erste Kachel sah dadurch aus, als
-   gehöre sie nicht dazu. Gemessen bei 390 px am 07.09.2026. */
+/* Erst ab 700 px zweispaltig: schmaler wirkte die gequetschte erste Karte wie nicht zugehörig. */
 @media (min-width: 700px) {
   .event-card.feature {
     grid-column: span 12;
@@ -34,21 +16,14 @@
   }
 }
 
-/* Der große Titel bleibt in jeder Breite — er ist der Grund, warum diese
-   Karte hervorgehoben ist. */
+/* Der große Titel bleibt in jeder Breite: er begründet die Hervorhebung. */
 .event-card.feature .event-title {
   font-size: clamp(2.2rem, 4vw, 3.3rem);
 }
 
 
 
-/* ----- Bildcontainer: Zoom und Verlauf -----
-   Im Neubau sind die Terminbilder quadratisch (deine Entscheidung, im
-   Original 4/3). Unabhängig vom Seitenverhältnis fehlen zwei Effekte:
-   der Bildzoom beim Überfahren und der dunkle Verlauf über dem Bild.
-   Der Verlauf sorgt für Tiefe und hält Text auf hellen Bildern lesbar.
-
-   Falls das Quadrat bleiben soll: die aspect-ratio-Zeile weglassen. */
+/* Bildzoom beim Überfahren und dunkler Verlauf, der Text auf hellen Bildern lesbar hält. */
 
 .event-img {
   position: relative;
@@ -77,6 +52,4 @@
   background: linear-gradient(180deg, rgba(20,25,28,.05) 0%, rgba(20,25,28,.4) 100%);
 }
 
-/* Die Spaltenbreite der hervorgehobenen Karte steht in haupt.css: dort
-   gilt ab 62rem "drei gleich breit" und ab 1100px der Zuschnitt 8 + 4.
-   Hier stünde sonst eine zweite, widersprechende Quelle. */
+/* Die Spaltenbreite der hervorgehobenen Karte steht nur in haupt.css. */

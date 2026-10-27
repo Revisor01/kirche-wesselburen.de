@@ -1,13 +1,5 @@
-{{- /*
-  Liefert den Datensatz einer Gemeinde zurück — aber nur, wenn sie aktiv ist.
-
-  Aufruf:  {{ $g := partial "gemeinde.html" "wessel" }}
-           {{ with $g }}{{ .name }}{{ end }}
-
-  Ist die Gemeinde abgeschaltet (aktiv: false in data/gemeinden.yaml) oder der
-  Slug unbekannt, kommt nichts zurück. Dadurch verschwinden Ortsangaben,
-  Farben und Verweise überall dort automatisch, wo mit "with" gearbeitet wird.
-*/ -}}
+{{- /* Datensatz einer aktiven Gemeinde, sonst nichts: so verschwindet eine ruhende überall mit with.
+   Aufruf: {{ $g := partial "gemeinde.html" "wessel" }} */ -}}
 {{- $slug := . -}}
 {{- $treffer := "" -}}
 {{- range hugo.Data.gemeinden -}}

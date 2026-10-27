@@ -1,16 +1,5 @@
-# Die Büros in der Fußzeile.
-#
-# Warum Büros und nicht Gemeinden: Wesselburen und Neuenkirchen teilen sich
-# ein Büro in der Marktstraße — im bisherigen Auftritt stehen sie deshalb in
-# EINER Spalte, mit beiden Logos nebeneinander. Eine Spalte je Gemeinde
-# hätte dieselbe Anschrift zweimal gezeigt.
-#
-# "gemeinden" entscheidet über die Sichtbarkeit: Ein Büro erscheint, solange
-# mindestens eine der genannten Gemeinden aktiv ist (data/gemeinden.yaml).
-# Ruht Büsum, verschwindet seine Spalte — ohne dass hier etwas zu ändern
-# wäre; kommt es zurück, ist sie wieder da.
-#
-# Alle Angaben stammen aus dem bisherigen Auftritt (index.html, Fußzeile).
+# Büros statt Gemeinden: Wesselburen und Neuenkirchen teilen sich ein Büro.
+# Ein Büro erscheint, solange eine seiner Gemeinden aktiv ist (data/gemeinden.yaml).
 
 - slug: wesselburen
   titel: Kirchenbüro Wesselburen & Neuenkirchen

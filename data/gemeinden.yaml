@@ -1,9 +1,5 @@
 # Die Kirchengemeinden.
-#
-# "aktiv: false" nimmt eine Gemeinde vollständig von der Website: aus der
-# Navigation, aus der Übersicht, aus dem Terminfilter, aus der Fußzeile.
-# Inhalte und Bilder bleiben erhalten — es wird nichts gelöscht. Wieder
-# einschalten heißt: "aktiv: true" setzen.
+# aktiv: false nimmt eine Gemeinde überall von der Website, ohne Inhalte zu löschen.
 
 - slug: wessel
   name: Wesselburen
@@ -16,8 +12,7 @@
   hero: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
   heroCredit: Christine Raczka
   claim: Barockkirche mit dem Zwiebelturm, mitten im Ort — und die Klapmeyer-Orgel von 1741.
-  # Anschrift des Kirchenbüros — die einzige, die in den Quellen steht.
-  # Eine eigene Straßenangabe für die Kirche ist nicht belegt.
+  # Anschrift des Kirchenbüros; eine eigene Straßenangabe der Kirche ist nicht belegt.
   adresse: Marktstraße 2, 25764 Wesselburen
   # Von der Gemeinde bestätigt (10.09.2026).
   oeffnung: Täglich · 10–16 Uhr
@@ -37,9 +32,7 @@
   hero: /images/neuenkirchen/st-jacobi.webp
   heroCredit: Christine Raczka
   claim: Die Kirche in Neuenkirchen — Gottesdienst, Lebensfeste und die Wohnzimmerkirche.
-  # Für Neuenkirchen ist keine eigene Anschrift belegt; das Büro sitzt
-  # gemeinsam mit Wesselburen in der Marktstraße. Straße und Koordinaten
-  # der Kirche sind noch zu klären, deshalb steht hier nur der Ort.
+  # Keine eigene Anschrift belegt, daher nur der Ort.
   adresse: 25792 Neuenkirchen
   oeffnung: Auf Anfrage
   anreise: ""

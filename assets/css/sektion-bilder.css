@@ -1,17 +1,4 @@
-/* ============================================================
-   BILDER
-
-   Drei Anordnungen, im Redaktionswerkzeug wählbar:
-
-     collage   ungleich große Felder, versetzt gesetzt — für
-               Bilder, die zusammen eine Stimmung ergeben
-     karussell nebeneinander zum Wischen, eines nach dem anderen
-     raster    gleich große Felder in Reihen
-
-   Alle drei nutzen dasselbe Markup; nur die Anordnung wechselt.
-   Wer ein Bild hervorheben will, setzt es auf "groß" — in der
-   Collage nimmt es dann zwei Felder ein.
-   ============================================================ */
+/* Bilder: drei wählbare Anordnungen (collage, karussell, raster) auf demselben Markup. */
 
 .bilder__feld {
   margin: 0;
@@ -49,9 +36,7 @@
 }
 
 
-/* ---------- Raster ----------
-   Gleich große Felder. Die Spaltenzahl lässt sich je Abschnitt
-   setzen; ohne Angabe richtet sie sich nach dem Platz. */
+/* Raster: Spaltenzahl je Abschnitt setzbar, sonst nach Platz. */
 
 .bilder--raster {
   display: grid;
@@ -64,18 +49,7 @@
 .bilder--raster .bilder__text { position: absolute; inset: auto 0 0; display: none; }
 
 
-/* ---------- Collage ----------
-   Ungleiche Felder in einem festen Raster. Das erste und jedes
-   als "groß" markierte Bild nimmt mehr Platz ein — dadurch
-   entsteht der versetzte Eindruck, ohne dass jemand Positionen
-   von Hand setzen muss.
-
-   Ab der Breite, wo das Raster greift, schieben sich die Felder
-   ineinander und stehen leicht schief — wie hingelegte Abzüge.
-   Wer mit dem Zeiger darübergeht, holt eines nach vorn.
-
-   Schmale Geräte bekommen davon nichts ab: dort stehen die
-   Bilder untereinander, Überlappung würde nur verdecken. */
+/* Collage: große Felder ergeben den Versatz von selbst; schmal untereinander, sonst verdecken sie sich. */
 
 .bilder--collage {
   display: grid;
@@ -86,10 +60,7 @@
 .bilder--collage .bilder__feld { aspect-ratio: 4 / 3; }
 
 
-/* ---------- Karussell ----------
-   Eine Reihe zum Wischen. Ohne Skript bleibt es dabei — die
-   Bilder sind dann durch seitliches Scrollen erreichbar, die
-   Knöpfe bleiben verborgen. */
+/* Karussell: ohne Skript per seitlichem Scrollen erreichbar, die Knöpfe bleiben verborgen. */
 
 .bilder--karussell {
   display: flex;
@@ -148,18 +119,14 @@
 /* ---------- Ab hier ist Platz für mehr Spalten ---------- */
 
 @media (min-width: 40rem) {
-  /* Ein Abstand von 1,4 rem, den die Felder mit -0,7 rem Rand zur
-     Hälfte wieder aufbrauchen: sie greifen um 0,7 rem ineinander,
-     statt einander zu verdecken. Außen bekommt die Collage dieselbe
-     Luft zurück, damit ihre Ränder gerade bleiben. */
+  /* Rand -0,7 rem holt den halben Abstand zurück: Felder greifen ineinander statt sich zu verdecken. */
   .bilder--collage {
     grid-template-columns: repeat(var(--bilder-spalten, 3), 1fr);
     grid-auto-rows: 10rem;
     gap: 1.4rem;
     padding: .7rem;
 
-    /* Füllt die Lücken, die das große Feld hinterlässt — sonst
-       bleibt am Ende eine leere Ecke stehen. */
+    /* Füllt die Lücken des großen Felds, sonst bleibt eine leere Ecke. */
     grid-auto-flow: dense;
   }
 
@@ -174,17 +141,12 @@
       box-shadow .55s cubic-bezier(.2, .7, .2, 1);
   }
 
-  /* Die Drehung wechselt von Feld zu Feld die Richtung, damit kein
-     Muster entsteht. Jedes vierte bleibt gerade — sonst wirkt die
-     ganze Fläche unruhig. */
+  /* Drehrichtung wechselt gegen ein Muster; jedes vierte bleibt gerade, sonst wird es unruhig. */
   .bilder--collage .bilder__feld:nth-child(3n + 1) { transform: rotate(-1.1deg); }
   .bilder--collage .bilder__feld:nth-child(3n + 2) { transform: rotate(.8deg); }
   .bilder--collage .bilder__feld:nth-child(4n)     { transform: rotate(0); }
 
-  /* Das erste Bild und alle als groß markierten spannen sich über
-     zwei Spalten und vier Reihen: daneben stehen genau zwei
-     Nachbarn übereinander, sodass die Reihe glatt aufgeht. Sie
-     liegen zuunterst, die kleineren schieben sich darüber. */
+  /* Zwei Spalten mal vier Reihen: daneben passen genau zwei Nachbarn, die Reihe geht glatt auf. */
   .bilder--collage .bilder__feld:first-child,
   .bilder--collage .bilder__feld[data-gross="true"] {
     grid-column: span 2;
@@ -196,12 +158,7 @@
     z-index: 1;
   }
 
-  /* Beim Darüberfahren löst sich das Bild aus dem Stapel: es kommt
-     nach vorn, richtet sich auf und wirft einen weicheren Schatten.
-
-     Der Selektor trägt dieselben Ausschlüsse wie die Stapelung
-     darüber. Ohne sie wäre jene spezifischer, und das Bild bliebe
-     trotz Hervorhebung hinter seinen Nachbarn. */
+  /* Dieselben Ausschlüsse wie die Stapelung, sonst ist jene spezifischer und das Bild bleibt hinten. */
   .bilder--collage .bilder__feld:hover,
   .bilder--collage .bilder__feld:focus-within,
   .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]):hover,
@@ -225,8 +182,7 @@
   .bilder__feld img { transition: none; }
   .bilder__feld:hover img { transform: none; }
 
-  /* Die Collage behält ihren Versatz, aber sie bewegt sich nicht:
-     die Drehung bleibt, das Herauslösen entfällt. */
+  /* Die Collage behält ihre Drehung, löst sich aber nicht heraus. */
   .bilder--collage .bilder__feld { transition: none; }
 
   .bilder--collage .bilder__feld:hover,

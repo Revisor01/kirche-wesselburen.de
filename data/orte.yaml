@@ -1,11 +1,4 @@
-# Orte und Angebote, die NICHT an eine Gemeinde gebunden sind.
-#
-# Warum es diese Datei gibt: Manche Angebote gehören der Region, nicht einer
-# Ortsgemeinde. Das Tauffest am Deich oder die Perlebucht liegen zwar in Büsum,
-# sind aber Angebote des ganzen Kirchspiels. Würden sie am Schalter der
-# Gemeinde Büsum hängen, verschwänden sie mit ihr — obwohl sie weiterlaufen.
-#
-# "sichtbar: false" blendet einen Ort aus, unabhängig von den Gemeinden.
+# Angebote der Region, nicht an eine Gemeinde gebunden: sie laufen weiter, wenn eine Gemeinde ruht.
 
 - slug: meersegen
   name: Meersegen

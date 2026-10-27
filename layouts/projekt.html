@@ -1,14 +1,4 @@
-{{- /*
-  Signature-Projekt — eigenes Layout für die Dinge, die uns besonders machen:
-  Mohltied, Sünndag, Kreuz & Rüben, Wohnzimmerkirche, Konfi-Quest.
-
-  Die Seite verlangt feste Angaben (siehe static/admin/config.yml). Aus
-  denselben Angaben entstehen automatisch:
-    · diese Seite
-    · die Kachel auf der Startseite   → partials/projekt-kachel.html
-    · der Eintrag in der Navigation   → partials/header.html liest projekte
-  Einmal gepflegt, dreifach ausgespielt. Nichts wird doppelt eingetragen.
-*/ -}}
+{{- /* Signature-Projekt: aus denselben Angaben entstehen Seite, Startseiten-Kachel und Menüeintrag. */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 

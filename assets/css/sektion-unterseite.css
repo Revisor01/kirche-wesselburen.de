@@ -1,17 +1,4 @@
-/* ===== Unterseiten =====
-   Die Formensprache der Startseite, fortgesetzt auf den Seiten dahinter:
-   Markenzeichen, Kasualien, Gemeinden, Musik.
-
-   Bis hierher waren die Unterseiten ein Provisorium — Überschriften in
-   Inter statt Fraunces, Text in einer schmalen Spalte am linken Rand,
-   kein Bild, kein Rhythmus aus hellen und dunklen Flächen. Sie sahen aus
-   wie ein anderes Projekt.
-
-   Aufbau einer Unterseite:
-     Kopf (Bild + Titel)  →  Anriss  →  Fließtext  →  Termine  →  Mitmachen
-
-   Die Farbe der Gemeinde kommt als --projekt-farbe von der Seite selbst.
-   ===== */
+/* Unterseiten in der Formensprache der Startseite; die Gemeindefarbe kommt als --projekt-farbe. */
 
 
 /* ---------- Kopf ---------- */
@@ -24,8 +11,7 @@
   overflow: hidden;
 }
 
-/* Ohne Bild bleibt der Kopf hell — eine dunkle Fläche ohne Motiv
-   wirkt wie ein Fehler, nicht wie eine Gestaltung. */
+/* Ohne Bild bleibt der Kopf hell: eine dunkle Fläche ohne Motiv wirkt wie ein Fehler. */
 .projekt-hero:not(:has(picture)) {
   background: var(--bg);
   color: var(--fg);
@@ -142,9 +128,7 @@
   border-bottom: 1px solid var(--border);
 }
 
-/* markdownify liefert bei einzeiligem Anriss keinen Absatz — deshalb
-   greift die Schrift am Container selbst, nicht nur an <p>. Die Breite
-   begrenzt ein innerer Wert, damit das Container-Padding erhalten bleibt. */
+/* markdownify liefert bei einzeiligem Anriss kein <p>, daher Schrift am Container. */
 .projekt-intro .container-x {
   padding-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(3rem, 6vw, 5rem);
@@ -159,8 +143,7 @@
   letter-spacing: -0.015em;
 }
 
-/* Nur am Absatz zurücksetzen: "margin: 0" am Container würde dessen
-   margin-inline: auto aufheben und die Spalte an den linken Rand ziehen. */
+/* Nur am Absatz: margin: 0 am Container höbe margin-inline: auto auf. */
 .projekt-intro p { margin-block: 0; }
 
 .projekt-intro p { max-width: 34ch; }
@@ -355,9 +338,7 @@
 }
 
 
-/* ---------- Übergang zur Fußzeile ----------
-   Endet eine Seite auf der dunklen Mitmachen-Fläche, darf davor keine
-   helle Lücke stehen; die Fußzeile schließt direkt an. */
+/* Endet die Seite auf der dunklen Mitmachen-Fläche, schließt die Fußzeile ohne helle Lücke an. */
 
 .projekt-mitmachen + .footer,
 .projekt:has(.projekt-mitmachen) ~ .footer {
@@ -366,8 +347,7 @@
 }
 
 
-/* ---------- Terminblock auf Unterseiten ----------
-   Setzt sich als eigene Fläche vom Fließtext ab, wie auf der Startseite. */
+/* Terminblock als eigene Fläche, wie auf der Startseite. */
 
 .seite-termine {
   background: var(--surface);
@@ -406,8 +386,7 @@
 }
 
 
-/* ---------- Häufige Fragen ----------
-   Aufklappbar, ohne Rahmen um den Block: nur feine Trennlinien. */
+/* Häufige Fragen: aufklappbar, nur feine Trennlinien statt Rahmen. */
 
 .seite-body details {
   border-bottom: 1px solid var(--border);
@@ -451,9 +430,7 @@
 }
 
 
-/* ---------- Bilder im Fließtext ----------
-   Sie laufen über die Textspalte hinaus, damit sie wirken — aber nicht
-   über den ganzen Bildschirm. Der Nachweis steht darunter. */
+/* Bilder im Fließtext laufen über die Textspalte hinaus, aber nicht über den ganzen Bildschirm. */
 
 .seite-body picture,
 .projekt-body picture {

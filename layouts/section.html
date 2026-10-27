@@ -1,7 +1,5 @@
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
-{{- /* Farbkopf, wenn die Seite ihn verlangt ("kopf: farbe") — sonst wie
-       bisher mit Bild. Die Übersicht der Markenzeichen nutzt ihn. */ -}}
 {{- $farbkopf := eq .Params.kopf "farbe" -}}
 {{- $farbwelt := .Params.kopffarbe | default .File.ContentBaseName -}}
 <article class="seite{{ if $farbkopf }} kasu{{ end }}"
@@ -24,10 +22,7 @@
 
   {{ with .Pages.ByWeight }}
     <div class="container-x">
-      {{- /* Dasselbe Raster wie auf der Startseite: Die Karten sind groß
-             gebaut (min-height 460px, zweispaltig ab 800px) und stapeln
-             sich untereinander. Im engen 17rem-Raster von .projekt-raster
-             wurden Überschriften und Bilder abgeschnitten. */ -}}
+      {{- /* Raster der Startseite: im engen 17rem-Raster wurden Überschriften und Bilder abgeschnitten. */ -}}
       <div class="usps-grid">
         {{ range . }}
           {{- /* Ruhende Gemeinden: partial "gemeinde.html" liefert nichts. */ -}}

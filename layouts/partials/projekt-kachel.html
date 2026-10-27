@@ -1,12 +1,5 @@
-{{- /*
-  Karte eines Signature-Projekts — im Zuschnitt des bisherigen Auftritts:
-  große Überschrift in Fraunces, Bild daneben, Farbe der Gemeinde als Grund.
-
-  Der Titel darf einen kursiven Teil tragen. Im CMS wird er mit Sternchen
-  ausgezeichnet ("Mohl*tied.*"); ohne Auszeichnung steht er schlicht da.
-
-  Aufruf:  {{ partial "projekt-kachel.html" $seite }}
-*/ -}}
+{{- /* Karte eines Signature-Projekts; Sternchen im Titel markieren den kursiven Teil ("Mohl*tied.*").
+   Aufruf: {{ partial "projekt-kachel.html" $seite }} */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
 {{- $titel := .Params.kachelTitel | default .Title -}}
 
@@ -29,8 +22,7 @@
     </div>
 
     <div>
-      {{- /* Die Ansprechperson steht über der Trennlinie, größer gesetzt —
-             sie ist der Anknüpfungspunkt, nicht eine Fußnote. */ -}}
+      {{- /* Ansprechperson größer über der Trennlinie: sie ist der Anknüpfungspunkt, keine Fußnote. */ -}}
       {{- with .Params.kontaktName }}
         {{- $person := "" }}
         {{- range hugo.Data.personen }}{{ if eq .name $.Params.kontaktName }}{{ $person = . }}{{ end }}{{ end }}

@@ -1,38 +1,17 @@
-{{- /*
-  Signature-Projekt — eigenes Layout für die Dinge, die uns besonders machen:
-  Mohltied, Sünndag, Kreuz & Rüben, Wohnzimmerkirche, Konfi-Quest.
-
-  Die Seite verlangt feste Angaben (siehe static/admin/config.yml). Aus
-  denselben Angaben entstehen automatisch:
-    · diese Seite
-    · die Kachel auf der Startseite   → partials/projekt-kachel.html
-    · der Eintrag in der Navigation   → partials/header.html liest projekte
-  Einmal gepflegt, dreifach ausgespielt. Nichts wird doppelt eingetragen.
-*/ -}}
+{{- /* Signature-Projekt: aus denselben Angaben entstehen Seite, Startseiten-Kachel und Menüeintrag. */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 
 {{ $g := partial "gemeinde.html" .Params.gemeinde }}
 
-{{- /* Die Farbe der Gemeinde unter zwei Namen: --projekt-farbe für die
-       eigenen Regeln, --c-this für die aus dem bisherigen Auftritt
-       übernommenen Bausteine. */ -}}
+{{- /* Zwei Namen: --projekt-farbe für eigene Regeln, --c-this für die übernommenen Bausteine. */ -}}
 <article class="projekt"
          data-farbwelt="{{ with $g }}{{ .slug }}{{ end }}"
          style="--projekt-farbe: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }};
                 --c-this: {{ with $g }}{{ .farbe }}{{ else }}var(--c-kirchspiel){{ end }}">
 
-  {{- /* Der Kopf einer Unterseite: großflächig die Farbe der Gemeinde, der
-         Titel sehr groß, darunter der Claim, rechts Platz für eine
-         Auszeichnung. So steht es im bisherigen Auftritt, und so ist es
-         hier die Regel.
-
-         Wer stattdessen ein Bild im Kopf will, setzt "kopf: bild". Das
-         lohnt nur, wo ein wirklich gutes Motiv vorliegt — ein mittelmäßiges
-         Foto trägt weniger als eine ruhige Farbfläche. */ -}}
+  {{- /* Farbkopf als Regel; kopf: bild nur bei einem wirklich guten Motiv. */ -}}
   {{ if ne .Params.kopf "bild" }}
-    {{- /* Die Farbe des Kopfes: ohne Angabe die der Gemeinde, sonst die
-           gewählte Farbwelt oder ein eigener Wert. */ -}}
     {{ $kopffarbe := "" }}
     {{ with .Params.kopffarbe }}
       {{ if hasPrefix . "#" }}{{ $kopffarbe = . }}{{ else }}{{ $kopffarbe = printf "var(--c-%s)" . }}{{ end }}
@@ -43,8 +22,6 @@
           {{ with .Params.kicker }}<div class="m-overline">{{ . }}</div>{{ end }}
           <h1 class="m-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
 
-          {{- /* Der Claim steht direkt unter dem Namen, groß und kursiv —
-                 ein Satz, der sagt, worum es geht. */ -}}
           {{ with .Params.motto }}<p class="m-claim">{{ . }}</p>{{ end }}
 
           {{ with (.Params.intro | default .Params.kurzbeschreibung) }}
@@ -76,8 +53,7 @@
 
   {{ else }}
   <header class="projekt-hero">
-      {{- /* Ohne eigenes Kopfbild nimmt die Seite das Bild ihrer Kachel —
-             besser als ein leerer Kopf, und eine Pflegestelle weniger. */ -}}
+      {{- /* Ohne eigenes Kopfbild das Bild der Kachel: besser als ein leerer Kopf, eine Pflegestelle weniger. */ -}}
       {{ with (.Params.hero | default .Params.kachelBild) }}
         <div class="projekt-hero__bild">
           {{ partial "bild.html" (dict
@@ -98,8 +74,7 @@
   
         {{ with .Params.motto }}<p class="projekt-motto">{{ . }}</p>{{ end }}
 
-      {{- /* Der Anriss steht im Kopf, nicht darunter — sonst schöbe er sich
-             zwischen Kopf und die Angaben auf einen Blick. */ -}}
+      {{- /* Anriss im Kopf, sonst schöbe er sich zwischen Kopf und die Angaben auf einen Blick. */ -}}
       {{ with .Params.intro }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
   
         {{ with .Params.rhythmus }}
@@ -109,13 +84,7 @@
     </header>
   {{ end }}
 
-  {{- /* Die Angaben auf einen Blick stehen direkt unter dem Kopf — erst
-         der Kopf, dann diese Zeile, dann die Abschnitte mit Überschrift
-         und Bild. Ein Anriss dazwischen unterbricht diesen Ablauf; er
-         steht deshalb im Kopf selbst.
-
-         Ohne eigene Datenleiste entsteht eine aus dem, was ohnehin
-         gepflegt ist: Rhythmus, Ort, Ansprechperson. */ -}}
+  {{- /* Ohne eigene Datenleiste entsteht eine aus Rhythmus, Ort und Ansprechperson. */ -}}
   {{ $hatLeiste := false }}
   {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
   {{ if and (not $hatLeiste) (or .Params.rhythmus $g .Params.kontaktName) }}
@@ -134,8 +103,6 @@
     </section>
   {{ end }}
 
-  {{- /* Die Bausteine, in der Reihenfolge, in der sie gepflegt sind.
-         Dieselbe Mechanik wie bei den Lebensfesten. */ -}}
   {{ range .Params.bausteine }}
     {{ partial "baustein.html" (dict "b" . "seite" $) }}
   {{ end }}
@@ -158,8 +125,7 @@
   {{ end }}
 
   {{- /* Mitmachen — der eine klare nächste Schritt */ -}}
-  {{- /* Entfällt, wenn ein Baustein "helfen" schon sagt, wie man mitmacht —
-         sonst stünde dieselbe Person zweimal auf der Seite. */ -}}
+  {{- /* Entfällt, wenn ein Baustein schon sagt, wie man mitmacht, sonst stünde die Person zweimal da. */ -}}
   {{ $hatHelfen := false }}
   {{ range .Params.bausteine }}{{ if in (slice "helfen" "personen" "anruf" "formular") .typ }}{{ $hatHelfen = true }}{{ end }}{{ end }}
   {{ if and (not $hatHelfen) (or .Params.kontaktName .Params.anmeldung) }}
