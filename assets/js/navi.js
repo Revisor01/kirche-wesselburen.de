@@ -157,9 +157,9 @@
       if (e.key === 'Escape' && overlay.classList.contains('open')) setzen(false);
     });
 
-    /* Sonst schluckt eine unsichtbare Fläche jeden Klick, etwa nach dem Drehen ins Querformat. */
+    /* Offen, aber unsichtbar schluckte es jeden Klick; die Breite dafür steht nur im CSS. */
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 1024 && overlay.classList.contains('open')) setzen(false);
+      if (overlay.classList.contains('open') && getComputedStyle(burger).display === 'none') setzen(false);
     });
   }
 
