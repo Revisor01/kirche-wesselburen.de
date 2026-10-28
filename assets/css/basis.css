@@ -1567,11 +1567,6 @@ a { color: inherit; text-decoration: none; }
 
 /* Mobilnavigation steht nur in sektion-navigation.css; eine zweite Fassung hier überstimmte sie. */
 
-/* Auf großen Screens Mobile-Nav explizit weg */
-@media (min-width: 1024px) {
-  .mobile-nav { display: none; }
-}
-
 /* Hero-/Switcher-Tweaks für Mobile */
 @media (max-width: 600px) {
   .switcher-inner { flex-direction: column; gap: .8rem; align-items: flex-start !important; padding: .8rem 0; }
