@@ -61,6 +61,17 @@
   kirche: St. Nicolai
   aktiv: false
   farbe: "#8B5E83"
-  churchdeskId: 0
+  churchdeskId: 36066
+  churchdeskOrg: 2934
+  gottesdienstKategorie: 77440
   blogSiteId: 0
   seite: /gemeinden/helgoland
+  hero: /images/helgoland/panorama.jpg
+  teaserBild: /images/helgoland/kirchturm.jpg
+  claim: Die Inselkirche auf dem Oberland, mitten in der Nordsee. Wieder aufgebaut 1959, mit Votivschiffen unter der Decke.
+  adresse: Schulweg 648, 27498 Helgoland
+  oeffnung: ""
+  anreise: |
+    Die Kirche steht mitten auf dem Oberland, immer der Kirchturmspitze nach.
+    Das Gemeindehaus liegt nordwestlich der Kirche an der Friedhofsmauer.
+  karte: https://www.openstreetmap.org/?mlat=54.18305&mlon=7.88481#map=17/54.18305/7.88481

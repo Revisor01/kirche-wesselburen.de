@@ -2,7 +2,7 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}
-    {{- $ruht := and .Params.gemeinde (not (partial "gemeinde.html" .Params.gemeinde)) }}
+    {{- $ruht := not (partial "sichtbar.html" .) }}
     {{- if not $ruht }}
   <url>
     <loc>{{ .Permalink }}</loc>

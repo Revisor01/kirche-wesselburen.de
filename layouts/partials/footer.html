@@ -74,7 +74,8 @@
         </div>
       {{- end }}
 
-      {{- /* Was man lesen, bestellen und geben kann */ -}}
+      {{- /* Was man lesen, bestellen und geben kann; ohne Inhalt keine Spalte. */ -}}
+      {{- if or site.Params.magazin site.Params.newsletter site.Params.spenden }}
       <div class="footer-col" data-g="follow">
         <div class="footer-col-title">{{ site.Params.fussLetzteSpalte | default "Folgen und lesen" }}</div>
 
@@ -94,6 +95,7 @@
           {{ with .hinweis }}<span>{{ . }}</span>{{ end }}
         {{- end }}
       </div>
+      {{- end }}
 
     </div>
 

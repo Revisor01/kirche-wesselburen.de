@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Konfi
 subtitle: Ein Schritt
 weight: 20

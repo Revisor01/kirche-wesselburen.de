@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Jugendreise
 kachelTitel: Jugend*reise.*
 kachelBild: /images/uploads/unsplash-reise-1530541930.jpg

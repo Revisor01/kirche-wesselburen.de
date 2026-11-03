@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Seelsorge
 subtitle: Ein Gespräch
 weight: 50

@@ -8,12 +8,14 @@
   var TOKEN = window.CD_TOKEN || '';
   var GEMEINDEN = window.CD_GEMEINDEN || [];
   var KAT_GOTTESDIENST = 71542;
+  var WIDGET_KALENDER = 'https://api2.churchdesk.com/collaboration/calendar-view';
 
 
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
-  /* Teil des Speicherschlüssels: bei geänderter Abruflogik hochzählen,
-     sonst liefert der Sitzungsspeicher noch das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v4';
+  /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
+     Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
+     noch tagelang das Ergebnis der vorigen Fassung. */
+  var ABRUF_VERSION = 'v5';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -102,7 +104,7 @@
       ganztags: !!roh.allDay,
       ort: roh.locationName || (orte[0] && orte[0].title) || '',
       gemeinde: gemeinde,
-      istGottesdienst: kategorien.indexOf(KAT_GOTTESDIENST) !== -1,
+      istGottesdienst: kategorien.indexOf(gemeinde && gemeinde.gottesdienstKategorie || KAT_GOTTESDIENST) !== -1,
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
@@ -116,21 +118,49 @@
     };
   }
 
-  /* Alle Termine der nächsten Monate — einmal geholt, überall verwendet. */
-  function termine() {
-    if (laufend) return laufend;
+  /* Gemeinden in einer anderen ChurchDesk-Organisation haben keinen
+     Partner-Token; sie kommen über den öffentlichen Kalender der Widgets. */
+  function orgVon(g) { return g.churchdeskOrg || ORG; }
 
-    var zwischen = ausSpeicher('cd-termine-v2');
-    if (zwischen) {
-      laufend = Promise.resolve(zwischen.map(function (t) {
-        t.beginn = t.beginn ? new Date(t.beginn) : null;
-        t.ende = t.ende ? new Date(t.ende) : null;
-        return t;
-      }));
-      return laufend;
-    }
+  function widgetZuRoh(e) {
+    var ort = String(e.locationName || '').split('|');
+    return {
+      id: e.id,
+      title: e.title,
+      startDate: e.startDate,
+      endDate: e.endDate,
+      allDay: e.allDay,
+      locationName: ort[ort.length - 1].trim(),
+      parishes: (e.churches || []).map(function (c) { return { id: c.id, title: c.name }; }),
+      categories: (e.eventCategories || []).map(function (k) { return { id: k.id, name: k.title }; }),
+      image: typeof e.image === 'string' && e.image ? { 'span4_16-9': e.image } : null,
+      contributor: e.contributor,
+      summary: e.summary || e.description || ''
+    };
+  }
 
-    /* Monatsfenster: mehr als 100 Termine je Abruf schneidet ChurchDesk still ab. */
+  function widgetHolen(org, offset, bisher) {
+    var u = new URL(WIDGET_KALENDER);
+    u.searchParams.set('limit', '100');
+    u.searchParams.set('offset', String(offset));
+    u.searchParams.set('imageFormat', 'span4 16-9');
+    u.searchParams.set('filters[0][organizationId]', String(org));
+    return fetch(u.toString(), { headers: { Accept: 'application/json' } })
+      .then(function (a) {
+        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
+        return a.json();
+      })
+      .then(function (d) {
+        var items = (d.items || []).map(widgetZuRoh);
+        var alle = bisher.concat(items);
+        if (items.length === 100 && alle.length < (d.totalCount || 0) && offset < 1000) {
+          return widgetHolen(org, offset + 100, alle);
+        }
+        return alle;
+      });
+  }
+
+  function partnerTermine() {
     var start = new Date(Date.now() - 2 * 3600 * 1000);
     var fenster = [];
     for (var m = 0; m < 7; m++) {
@@ -140,8 +170,38 @@
       b.setMonth(b.getMonth() + m + 1);
       fenster.push([a, b]);
     }
+    return Promise.all(fenster.map(function (f) { return zeitraumHolen(f[0], f[1], 0); }))
+      .then(function (teile) { return [].concat.apply([], teile); });
+  }
 
-    laufend = Promise.all(fenster.map(function (f) { return zeitraumHolen(f[0], f[1], 0); }))
+  /* Alle Termine der nächsten Monate — einmal geholt, überall verwendet. */
+  function termine() {
+    if (laufend) return laufend;
+
+    var zwischen = ausSpeicher('cd-termine-' + ABRUF_VERSION);
+    if (zwischen) {
+      laufend = Promise.resolve(zwischen.map(function (t) {
+        t.beginn = t.beginn ? new Date(t.beginn) : null;
+        t.ende = t.ende ? new Date(t.ende) : null;
+        return t;
+      }));
+      return laufend;
+    }
+
+    /* West über den Partner-Token in Monatsfenstern (höchstens 100 je Abruf),
+       andere Organisationen über den Widget-Kalender. */
+    var quellen = [];
+    var orgs = {};
+    GEMEINDEN.forEach(function (g) { orgs[orgVon(g)] = true; });
+    Object.keys(orgs).forEach(function (org) {
+      var anfrage = Number(org) === ORG && TOKEN ? partnerTermine() : widgetHolen(org, 0, []);
+      quellen.push(anfrage.catch(function (fehler) {
+        console.warn('[ChurchDesk] Termine von ' + org + ' fehlen:', fehler);
+        return [];
+      }));
+    });
+
+    laufend = Promise.all(quellen)
       .then(function (teile) {
         var gesehen = {}, rohdaten = [];
         teile.forEach(function (seite) {
@@ -153,7 +213,7 @@
           .map(terminAufbereiten)
           .filter(function (t) { return t.beginn && t.gemeinde; })   /* ruhende Gemeinden fallen hier heraus */
           .sort(function (a, b) { return a.beginn - b.beginn; });
-        inSpeicher('cd-termine-v2', alle);
+        inSpeicher('cd-termine-' + ABRUF_VERSION, alle);
         return alle;
       })
       .catch(function (fehler) {
@@ -263,4 +323,7 @@
   }
 
   window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId };
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten };
+  }
 })();

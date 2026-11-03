@@ -755,3 +755,28 @@
   /* Die Kleinzeile darf umbrechen, statt aus der Karte zu laufen. */
   .usp-overline { flex-wrap: wrap; }
 }
+
+/* Terminliste außerhalb der Terminseite */
+.k-liste { display: block; }
+.k-liste .k-day-block:first-child { border-top: 0; }
+
+/* Startseite mit nur einer Gemeinde */
+.gem-einzeln__raster { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+@media (min-width: 900px) { .gem-einzeln__raster { grid-template-columns: 7fr 5fr; } }
+.gem-einzeln__bild { display: block; overflow: hidden; border-radius: 4px; aspect-ratio: 4 / 3; }
+.gem-einzeln__bild img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.gem-einzeln__bild:hover img { transform: scale(1.04); }
+.gem-einzeln__text .week-title em { color: var(--c-card); font-style: normal; }
+.gem-einzeln__claim { font-size: 1.15rem; line-height: 1.55; opacity: .9; max-width: 32rem; margin: 1.2rem 0; }
+.gem-einzeln__ort { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin: 0 0 2rem; }
+
+/* Ansprechperson eines Angebots als Personenkarte */
+.projekt-person { max-width: 22rem; margin-top: 1.5rem; grid-template-columns: 1fr !important; }
+
+/* Lebensfeste: so viele Spalten wie Karten, damit keine leere Zelle bleibt */
+@media (min-width: 900px) {
+  .ka-picker-grid[style*="--anzahl"], .kasu-grid[style*="--anzahl"] { grid-template-columns: repeat(var(--anzahl-mitte), 1fr); }
+}
+@media (min-width: 1400px) {
+  .ka-picker-grid[style*="--anzahl"], .kasu-grid[style*="--anzahl"] { grid-template-columns: repeat(var(--anzahl), 1fr); }
+}

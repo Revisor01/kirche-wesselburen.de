@@ -2,7 +2,7 @@
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 
-{{ $seiten := .Pages.ByWeight }}
+{{ $seiten := partial "sichtbare.html" .Pages.ByWeight }}
 
 <article class="lebensfeste" data-farbwelt="konfi" style="--c-this: var(--c-konfi, #E8A33D)">
 
@@ -29,7 +29,7 @@
         <div class="ka-picker-head">{{ . }}</div>
       {{- end }}
 
-      <div class="ka-picker-grid">
+      <div class="ka-picker-grid" style="--anzahl: {{ len $seiten }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
         {{- range $i, $s := $seiten }}
           {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
         {{- end }}
