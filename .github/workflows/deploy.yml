@@ -39,6 +39,7 @@ jobs:
         [ "$n" -ge 5 ] || { echo "Nur $n Seiten gebaut"; exit 1; }
         echo "$n Seiten gebaut"
         python3 scripts/pruefe-ruhende-gemeinden.py
+        python3 scripts/pruefe-verweise.py public
         sed -i "s#__CMS_AUTH_URL__#${CMS_AUTH_URL}#; s#__BASIS_URL__#${BASIS_URL}#" public/admin/config.yml
         ! grep -q '__[A-Z_]*__' public/admin/config.yml || { echo "CMS-Konfiguration unvollständig"; exit 1; }
       ausschluesse: |
@@ -70,6 +71,7 @@ jobs:
         [ "$n" -ge 5 ] || { echo "Nur $n Seiten gebaut"; exit 1; }
         echo "$n Seiten gebaut"
         python3 scripts/pruefe-ruhende-gemeinden.py
+        python3 scripts/pruefe-verweise.py public
         sed -i "s#__CMS_AUTH_URL__#${CMS_AUTH_URL}#; s#__BASIS_URL__#${BASIS_URL}#" public/admin/config.yml
         ! grep -q '__[A-Z_]*__' public/admin/config.yml || { echo "CMS-Konfiguration unvollständig"; exit 1; }
       ausschluesse: |

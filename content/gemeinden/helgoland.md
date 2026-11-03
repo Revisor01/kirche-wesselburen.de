@@ -98,3 +98,7 @@ Seefahrer. Am Nikolaustag haben die Helgoländer Kinder schulfrei. Unter der
 Decke hängen Votivschiffe, Modelle echter Boote, von Kapitänen gestiftet als
 Dank für die Rettung aus Seenot. Wird der Kirche ein solches Schiff geschenkt,
 geschieht das mit einer Kommandoübergabe an die Pastorin oder den Pastor.
+
+Die Gemeinde hat ein Schutzkonzept gegen sexualisierte Gewalt. Es gilt für
+alle, die bei uns haupt- oder ehrenamtlich mitarbeiten:
+[Schutzkonzept der Kirchengemeinde Helgoland (PDF)](/dokumente/helgoland/schutzkonzept-2025.pdf).
