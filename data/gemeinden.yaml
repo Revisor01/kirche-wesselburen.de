@@ -5,6 +5,7 @@
   name: Wesselburen
   kirche: St. Bartholomäus
   aktiv: true
+  logo: /images/logos/wesselburen.svg
   farbe: "#123B38"
   akzent: "#B8432A"
   churchdeskId: 78941
@@ -26,6 +27,7 @@
   name: Neuenkirchen
   kirche: St. Jacobi
   aktiv: true
+  logo: /images/logos/neuenkirchen.png
   farbe: "#1F3A5C"
   akzent: "#A8761E"
   churchdeskId: 85154
@@ -44,6 +46,7 @@
   name: Büsum
   kirche: St. Clemens
   aktiv: false
+  logo: /images/logos/buesum.png
   farbe: "#0B5C73"
   akzent: "#B08D5C"
   churchdeskId: 35997
@@ -54,6 +57,7 @@
   name: Urlauberseelsorge
   kirche: am Meer · saisonal
   aktiv: false
+  logo: /images/logos/urlauberseelsorge.png
   farbe: "#E8A33D"
   churchdeskId: 36433
   blogSiteId: 187568
@@ -63,6 +67,7 @@
   name: Helgoland
   kirche: St. Nicolai
   aktiv: false
+  logo: /images/logos/helgoland.png
   farbe: "#8B5E83"
   akzent: "#3E8E7E"
   churchdeskId: 36066

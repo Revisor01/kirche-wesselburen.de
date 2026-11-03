@@ -1280,6 +1280,18 @@ collections:
 - name: verwaltung
   label: ⚙️ Verwaltung
   files:
+  - name: einstellungen
+    label: Kopf der Website
+    file: data/einstellungen.yaml
+    fields:
+    - name: kopf
+      label: Was oben links steht
+      widget: select
+      default: gemeinden
+      hint: Gilt nur, wenn mehr als eine Gemeinde eingeschaltet ist.
+      options:
+      - {label: Jede Gemeinde einzeln, value: gemeinden}
+      - {label: Wortmarke Kirchspiel West, value: kirchspiel}
   - name: gemeinden
     label: Gemeinden an- und abschalten
     file: data/gemeinden.yaml
@@ -1308,6 +1320,11 @@ collections:
         label: Auf der Website zeigen
         widget: boolean
         default: true
+      - name: logo
+        label: Zeichen der Gemeinde
+        widget: image
+        required: false
+        hint: Erscheint im Kopf, wenn dort die Wortmarke Kirchspiel West steht.
       - name: farbe
         label: Farbe
         widget: color

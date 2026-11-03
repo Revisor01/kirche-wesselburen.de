@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Der Kopf lässt sich in der Redaktionsoberfläche umschalten: jede Gemeinde einzeln oder die Wortmarke Kirchspiel West mit den Orten und den Zeichen der Gemeinden; dazu farbige Akzente im Fuß.
 - Aus derselben Seite entsteht auch die Website der Kirchengemeinde Helgoland: nur Helgoland eingeschaltet, mit eigenem Titel, Kirchenbüro, Fußzeile, Impressum und Datenschutz.
 - Helgoland zeigt im Seitenfuß das Zeichen von St. Nicolai, sobald die Gemeinde eingeschaltet ist.
 - Gemeinden und einzelne Seiten lassen sich in der Redaktionsoberfläche gezielt einer oder mehreren Gemeinden zuordnen; solange keine davon eingeschaltet ist, verschwindet die Seite ganz.
@@ -46,6 +47,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf dem Telefon stand bei nur einer Gemeinde (Helgoland) im Kopf „Kirchspiel West“ statt des Gemeindenamens.
 - Auf der Helgoland-Seite fehlten die Anmeldeformulare, die Bräuche als PDF und das Glockengeläut; das Schutzkonzept ist wieder verlinkt.
 - Auf Tablets und schmalen Fenstern zwischen 1024 und 1319 px Breite klappte das Menü hinter dem Burger wieder zu, sobald sich die Fenstergröße auch nur leicht änderte, etwa wenn die Browserleiste ein- oder ausfährt. Es bleibt jetzt offen, bis es geschlossen wird oder die volle Kopfleiste Platz hat.
 - Die Gemeindeauswahl nimmt auf dem Telefon nur noch eine Zeile ein — vorher stand die Knopfreihe untereinander und belegte fast ein Fünftel des Bildschirms.
