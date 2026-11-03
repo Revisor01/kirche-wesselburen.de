@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Helgoland zeigt im Seitenfuß das Zeichen von St. Nicolai, sobald die Gemeinde eingeschaltet ist.
 - Gemeinden und einzelne Seiten lassen sich in der Redaktionsoberfläche gezielt einer oder mehreren Gemeinden zuordnen; solange keine davon eingeschaltet ist, verschwindet die Seite ganz.
 - Termine einer Gemeinde aus einer anderen ChurchDesk-Organisation erscheinen mit, etwa die von Helgoland.
 - Ist nur eine Gemeinde eingeschaltet, zeigt die Startseite statt eines Rasters einen großen Hinweis auf ihre Kirche.
@@ -82,6 +83,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Website trägt jetzt das Erscheinungsbild des ganzen Kirchspiels, wie Briefe und Drucksachen: neue Schriften und für jede Gemeinde ein Farbpaar, Wesselburen in Petrol und Backstein, Neuenkirchen in Nachtblau und Ocker, Büsum in Meerblau und Sand, Helgoland in Malve und Seegrün.
+- Auf den Gemeindeseiten leuchten Überschrift und Zitat im dunklen Abschnitt über die Kirche in der Akzentfarbe der Gemeinde und bleiben so gut lesbar.
 - Bildergruppen stehen als ruhiges Raster statt als schräg gelegte Collage; bei jeder Bildzahl ohne Lücke, Bildunterschriften im Bild.
 - Die Lebensfeste verteilen sich über die volle Breite, egal ob vier, fünf oder sechs Karten.
 - Die Spalte „Folgen und lesen“ in der Fußzeile erscheint nur, wenn es dort etwas gibt.
