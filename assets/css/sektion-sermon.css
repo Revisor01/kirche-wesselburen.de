@@ -11,11 +11,11 @@
 .sermon-grid { display:grid; grid-template-columns: 1fr; gap:3rem; }
 
 /* index.html:340 */
-.sermon-meta { font-family:'JetBrains Mono', monospace; font-size:.78rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); margin-bottom: 1.5rem; }
+.sermon-meta { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.78rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); margin-bottom: 1.5rem; }
 
 /* index.html:341 */
 .sermon-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(2.6rem, 6.5vw, 5.4rem); line-height: .95; letter-spacing: -0.04em;
   margin: 0 0 1.5rem;
 }
@@ -42,7 +42,7 @@
 .sermon-img-wrap::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, transparent 40%, rgba(20,25,28,.55) 100%); }
 
 /* index.html:353 */
-.sermon-img-foot { position: absolute; bottom: 1.2rem; left: 1.2rem; right: 1.2rem; color: var(--surface); font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase; letter-spacing:.14em; display:flex; justify-content:space-between; }
+.sermon-img-foot { position: absolute; bottom: 1.2rem; left: 1.2rem; right: 1.2rem; color: var(--surface); font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem; text-transform: uppercase; letter-spacing:.14em; display:flex; justify-content:space-between; }
 
 
 @media (min-width: 900px) {

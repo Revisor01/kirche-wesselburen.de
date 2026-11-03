@@ -15,7 +15,7 @@
   gap: 3rem;
 }
 .footer-headline {
-  font-family: 'Fraunces', serif;
+  font-family: 'Spectral', serif;
   font-size: clamp(2.4rem, 5vw, 4.5rem);
   font-weight: 300;
   letter-spacing: -0.035em;
@@ -32,7 +32,7 @@
   gap: 2rem;
 }
 .footer-col {
-  font-family:'Inter', system-ui, sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .85rem;
   line-height: 1.65;
   opacity: .92;
@@ -42,7 +42,7 @@
   align-items: flex-start;
 }
 .footer-col-title {
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .65rem;
   text-transform: uppercase;
   letter-spacing: .16em;
@@ -112,7 +112,7 @@
 
 /* Die IBAN wird abgetippt; gleich breite Ziffern lesen sich sicherer. */
 .footer-iban {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .72rem;
   letter-spacing: .04em;
   opacity: .8;
@@ -169,7 +169,7 @@
   gap:1rem;
   justify-content:space-between;
   align-items: center;
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .68rem;
   opacity:.55;
   text-transform: uppercase;

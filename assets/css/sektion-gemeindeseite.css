@@ -16,7 +16,7 @@
 }
 
 .b-contact-title {
-  font-family: 'Fraunces', serif;
+  font-family: 'Spectral', serif;
   font-weight: 300;
   font-size: clamp(2.4rem, 5.5vw, 4.5rem);
   line-height: .95;
@@ -26,7 +26,7 @@
 .b-contact-title em { font-style: italic; color: var(--bg); }
 
 .b-contact-col {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .82rem;
   line-height: 1.7;
   opacity: .95;
@@ -34,7 +34,7 @@
 
 .b-contact-col strong {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-weight: 500;
   font-size: 1rem;
   text-transform: uppercase;
@@ -75,7 +75,7 @@
 .gemeinde-story .m-story-pull cite {
   display: block;
   margin-top: .9rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-style: normal;
   font-size: .7rem;
   letter-spacing: .1em;
@@ -111,7 +111,7 @@
 .member-tel {
   display: block;
   margin-top: .5rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .78rem;
   letter-spacing: .04em;
   color: var(--member-c, var(--fg));
