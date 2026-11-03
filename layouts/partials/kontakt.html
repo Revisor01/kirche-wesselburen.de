@@ -1,0 +1,2 @@
+{{- /* Kirchenbüro der Ausgabe: params.buero einer Standort-Ausgabe geht vor data/kontakt.yaml. */ -}}
+{{- return (site.Params.buero | default hugo.Data.kontakt) -}}

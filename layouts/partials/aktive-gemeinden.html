@@ -1,0 +1,11 @@
+{{- /* Aktive Gemeinden: mit params.nurGemeinden genau diese (eine Standort-Ausgabe), sonst laut data/gemeinden.yaml. */ -}}
+{{- $nur := site.Params.nurGemeinden -}}
+{{- $aus := slice -}}
+{{- range hugo.Data.gemeinden -}}
+  {{- if $nur -}}
+    {{- if in $nur .slug }}{{ $aus = $aus | append (merge . (dict "aktiv" true)) }}{{ end -}}
+  {{- else if .aktiv -}}
+    {{- $aus = $aus | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $aus -}}

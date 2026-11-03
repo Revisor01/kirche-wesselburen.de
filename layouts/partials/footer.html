@@ -1,5 +1,5 @@
 {{- /* Fußzeile: eine Spalte je Büro aus data/bueros.yaml, die letzte Spalte aus hugo.toml. */ -}}
-{{- $aktive := apply (where hugo.Data.gemeinden "aktiv" true) "index" "." "slug" -}}
+{{- $aktive := apply (partialCached "aktive-gemeinden.html" "alle") "index" "." "slug" -}}
 
 {{- /* Nur Büros zeigen, die zu einer aktiven Gemeinde gehören. */ -}}
 {{- $bueros := slice -}}
@@ -75,25 +75,25 @@
       {{- end }}
 
       {{- /* Was man lesen, bestellen und geben kann; ohne Inhalt keine Spalte. */ -}}
-      {{- if or site.Params.magazin site.Params.newsletter site.Params.spenden }}
+      {{- if or site.Params.magazin.text site.Params.newsletter.ziel site.Params.spenden.iban }}
       <div class="footer-col" data-g="follow">
         <div class="footer-col-title">{{ site.Params.fussLetzteSpalte | default "Folgen und lesen" }}</div>
 
-        {{- with site.Params.magazin }}
+        {{- with site.Params.magazin }}{{ if .text }}
           <strong>Magazin</strong>
           <a href="{{ .ziel | default "/besonderes/" }}">{{ .text | default "Sünndag · jede Ausgabe" }}</a>
-        {{- end }}
+        {{- end }}{{ end }}
 
         {{- with site.Params.newsletter }}
           <strong>Newsletter</strong>
           <a href="{{ .ziel }}">{{ .text | default "Per Mail bestellen" }}</a>
         {{- end }}
 
-        {{- with site.Params.spenden }}
+        {{- with site.Params.spenden }}{{ if .iban }}
           <strong>Spenden</strong>
           <span class="footer-iban">{{ .iban }}</span>
           {{ with .hinweis }}<span>{{ . }}</span>{{ end }}
-        {{- end }}
+        {{- end }}{{ end }}
       </div>
       {{- end }}
 

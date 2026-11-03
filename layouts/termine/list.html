@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="seite">
-  {{- $erste := index (where hugo.Data.gemeinden "aktiv" true) 0 -}}
+  {{- $erste := index (partialCached "aktive-gemeinden.html" "alle") 0 -}}
   <header class="k-hero" style="--c-this: {{ $erste.farbe }}">
     <div class="container-x">
       <div class="section-label">Was ansteht</div>
@@ -15,7 +15,7 @@
         <span class="k-filter-label">Gemeinde</span>
         <div class="k-filters">
           <button class="pill active" data-gem="" type="button">Alle</button>
-          {{- range where hugo.Data.gemeinden "aktiv" true }}
+          {{- range partialCached "aktive-gemeinden.html" "alle" }}
             <button class="pill" data-gem="{{ .slug }}" type="button"
                     style="--pill-farbe: {{ .farbe }}">{{ .name }}</button>
           {{- end }}

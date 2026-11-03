@@ -38,7 +38,7 @@
   </section>
 
   {{- /* Für alle, denen ein Telefonat lieber ist als ein Formular */ -}}
-  {{ $kontakt := hugo.Data.kontakt }}
+  {{ $kontakt := partial "kontakt.html" . }}
   {{ with $kontakt }}
     <section class="ka-call">
       <div class="container-x">

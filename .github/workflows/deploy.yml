@@ -47,3 +47,34 @@ jobs:
       ssh-key-b64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
       ssh-ziel: ${{ secrets.DEPLOY_ZIEL }}
       build-env: ${{ secrets.BUILD_ENV }}
+
+  # Standort-Ausgabe Helgoland: gleicher Code, HUGO_ENVIRONMENT=helgoland aus BUILD_ENV_HELGOLAND.
+  helgoland:
+    uses: Revisor01/workflows/.github/workflows/website.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    with:
+      probe: ${{ github.event_name == 'pull_request' || inputs.probe == true }}
+      generator: hugo
+      hugo-version: "0.165.0"
+      max-loeschungen: 300
+      cache-pfad: resources/_gen
+      cache-dateien: assets/images/**
+      build-befehl: |
+        node --test
+        pip install --quiet pyyaml
+        python3 scripts/pruefe-cms-felder.py
+        python3 scripts/pruefe-umschaltpunkt.py
+        hugo build --baseURL "$BASIS_URL" --minify
+        test -f public/index.html || { echo "Startseite fehlt"; exit 1; }
+        test -f public/sitemap.xml || { echo "sitemap.xml fehlt"; exit 1; }
+        n=$(find public -name index.html | wc -l)
+        [ "$n" -ge 5 ] || { echo "Nur $n Seiten gebaut"; exit 1; }
+        echo "$n Seiten gebaut"
+        python3 scripts/pruefe-ruhende-gemeinden.py
+        sed -i "s#__CMS_AUTH_URL__#${CMS_AUTH_URL}#; s#__BASIS_URL__#${BASIS_URL}#" public/admin/config.yml
+        ! grep -q '__[A-Z_]*__' public/admin/config.yml || { echo "CMS-Konfiguration unvollständig"; exit 1; }
+      ausschluesse: |
+        .DS_Store
+    secrets:
+      ssh-key-b64: ${{ secrets.DEPLOY_SSH_KEY_B64_HELGOLAND }}
+      ssh-ziel: ${{ secrets.DEPLOY_ZIEL_HELGOLAND }}
+      build-env: ${{ secrets.BUILD_ENV_HELGOLAND }}

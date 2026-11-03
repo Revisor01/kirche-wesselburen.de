@@ -3,7 +3,7 @@
   window.CD_ORG = {{ site.Params.churchdeskOrgId }};
   window.CD_TOKEN = "{{ getenv "CHURCHDESK_PARTNER_TOKEN_WEST" | default site.Params.churchdeskToken }}";
   window.CD_LISTE = {{ site.Params.termineAlsListe | default false }};
-  window.CD_GEMEINDEN = {{ where hugo.Data.gemeinden "aktiv" true | jsonify | safeJS }};
+  window.CD_GEMEINDEN = {{ partialCached "aktive-gemeinden.html" "alle" | jsonify | safeJS }};
 
   {{- /* Bilder für Termine ohne eigenes Foto.
 
@@ -38,7 +38,7 @@
 
   {{- /* Die Kirche der Gemeinde als letzter Rückfall. */ -}}
   {{- $kirchen := dict -}}
-  {{- range where hugo.Data.gemeinden "aktiv" true -}}
+  {{- range partialCached "aktive-gemeinden.html" "alle" -}}
     {{- $g := . -}}
     {{- with $g.hero -}}
       {{- $res := resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) -}}
