@@ -127,7 +127,7 @@
         {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
       </div>
       {{- /* Ortsfilter nur, wenn mehr als eine Gemeinde aktiv ist. */ -}}
-      {{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+      {{- $aktive := partialCached "aktive-gemeinden.html" "alle" -}}
       {{- if and (eq $b.ortsfilter true) (gt (len $aktive) 1) }}
         <div class="gem-filter" role="group" aria-label="Nach Ort filtern">
           <button class="pill active" data-gem="all" type="button">Alle Orte</button>
@@ -328,7 +328,7 @@
         </div>
 
         <div class="ka-call-rows">
-          {{- with hugo.Data.kontakt.telefon }}
+          {{- with (partial "kontakt.html" .).telefon }}
             <div class="ka-call-row">
               <span class="ka-call-row-label">Kirchenbüro</span>
               <span class="ka-call-row-tel">

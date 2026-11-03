@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Aus derselben Seite entsteht auch die Website der Kirchengemeinde Helgoland: nur Helgoland eingeschaltet, mit eigenem Titel, Kirchenbüro, Fußzeile, Impressum und Datenschutz.
 - Helgoland zeigt im Seitenfuß das Zeichen von St. Nicolai, sobald die Gemeinde eingeschaltet ist.
 - Gemeinden und einzelne Seiten lassen sich in der Redaktionsoberfläche gezielt einer oder mehreren Gemeinden zuordnen; solange keine davon eingeschaltet ist, verschwindet die Seite ganz.
 - Termine einer Gemeinde aus einer anderen ChurchDesk-Organisation erscheinen mit, etwa die von Helgoland.

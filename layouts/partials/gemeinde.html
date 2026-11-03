@@ -2,8 +2,8 @@
    Aufruf: {{ $g := partial "gemeinde.html" "wessel" }} */ -}}
 {{- $slug := . -}}
 {{- $treffer := "" -}}
-{{- range hugo.Data.gemeinden -}}
-  {{- if and (eq .slug $slug) .aktiv -}}
+{{- range partialCached "aktive-gemeinden.html" "alle" -}}
+  {{- if eq .slug $slug -}}
     {{- $treffer = . -}}
   {{- end -}}
 {{- end -}}

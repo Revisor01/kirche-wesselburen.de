@@ -1,0 +1,50 @@
+# Standort-Ausgabe Helgoland: gebaut mit --environment helgoland, ergänzt hugo.toml.
+baseURL = "https://kirche-helgoland.de/"
+title = "Kirchengemeinde Helgoland"
+
+[params]
+  description = "Die Ev.-Luth. Kirchengemeinde St. Nicolai auf Helgoland, mitten in der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
+  nurGemeinden = ["helgoland"]
+  fussTitel = "Eine Insel.<em>Ein Glaube.</em>"
+  termineAlsListe = true
+
+  [params.start]
+    heroOverline = "54.1823°N — 7.8853°E · Nordsee"
+    heroTopRight = "Nordkirche · Kirchenkreis Dithmarschen"
+    heroSub = "St. Nicolai auf Helgoland, mitten in der Nordsee — Gottesdienste, Musik und Begleitung durchs Leben."
+
+  # Leere Werte blenden Magazin und Spenden des Kirchspiels in der Fußzeile aus.
+  [params.magazin]
+    text = ""
+  [params.spenden]
+    iban = ""
+
+  [params.kontakt]
+    name = "Kirchenbüro Helgoland"
+    zusatz = "St. Nicolai"
+    strasse = "Schulweg 648"
+    ort = "27498 Helgoland"
+    telefon = "04725 301"
+    telefonAnzeige = "04725 · 301"
+    email = "helgoland@kirche-dithmarschen.de"
+    oeffnungszeiten = ""
+
+  [params.buero]
+    name = "Kirchenbüro Helgoland"
+    zusatz = "St. Nicolai"
+    strasse = "Schulweg 648"
+    ort = "27498 Helgoland"
+    telefon = "04725 301"
+    telefonAnzeige = "04725 · 301"
+    email = "helgoland@kirche-dithmarschen.de"
+    oeffnungszeiten = ""
+
+[menus]
+  [[menus.recht]]
+    name = "Impressum"
+    pageRef = "/impressum"
+    weight = 10
+  [[menus.recht]]
+    name = "Datenschutz"
+    pageRef = "/datenschutz"
+    weight = 20

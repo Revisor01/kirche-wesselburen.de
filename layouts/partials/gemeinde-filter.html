@@ -1,5 +1,5 @@
 {{- /* Gemeinde-Filter über der Terminliste; bei nur einer aktiven Gemeinde entfällt er. */ -}}
-{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+{{- $aktive := partialCached "aktive-gemeinden.html" "alle" -}}
 {{- if gt (len $aktive) 1 }}
 <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern">
   <button class="pill pill--aktiv" data-gem="" type="button">Alle Gemeinden</button>

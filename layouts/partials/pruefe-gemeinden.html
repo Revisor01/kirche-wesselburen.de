@@ -2,7 +2,7 @@
 {{- if hugo.IsDevelopment -}}
   {{- $text := .Plain -}}
   {{- range hugo.Data.gemeinden -}}
-    {{- if not .aktiv -}}
+    {{- if not (partial "gemeinde.html" .slug) -}}
       {{- if or (in $text .name) (in $text .kirche) -}}
         {{- warnf "Ruhende Gemeinde »%s« steht im Text von %s — bitte umschreiben (der Schalter erfasst Fließtext nicht)." .name $.File.Path -}}
       {{- end -}}

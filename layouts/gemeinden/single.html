@@ -95,7 +95,7 @@
             <div class="m-info-item">Kirchenmusik<br><b>{{ delimit . " · " }}</b></div>
           {{ end }}
           {{ if and (not $pastorinnen) (not $musik) }}
-            {{ with hugo.Data.kontakt.telefonAnzeige }}
+            {{ with (partial "kontakt.html" .).telefonAnzeige }}
               <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
             {{ end }}
           {{ end }}
@@ -210,7 +210,7 @@
 
       <div class="b-contact-col">
         <strong>Kirchenbüro</strong>
-        {{ with hugo.Data.kontakt }}
+        {{ with partial "kontakt.html" . }}
           {{ .strasse }}<br>{{ .ort }}<br>
           {{ with .oeffnungszeiten }}{{ . }}<br>{{ end }}
           <a href="mailto:{{ .email }}">{{ .email }}</a><br>

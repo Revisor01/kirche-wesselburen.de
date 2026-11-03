@@ -1,5 +1,5 @@
 {{- /* Team: nur wer einer aktiven Gemeinde zugeordnet ist; der Eintrag bleibt für die Rückkehr bestehen. */ -}}
-{{- $aktiveSlugs := apply (where hugo.Data.gemeinden "aktiv" true) "index" "." "slug" -}}
+{{- $aktiveSlugs := apply (partialCached "aktive-gemeinden.html" "alle") "index" "." "slug" -}}
 {{- $zeigen := slice -}}
 {{- range $p := hugo.Data.personen -}}
   {{- $treffer := false -}}
