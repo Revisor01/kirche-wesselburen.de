@@ -37,7 +37,7 @@
   {{- /* Verweise auf die anderen Lebensfeste */ -}}
   {{ $hier := .File.ContentBaseName }}
   {{ $andere := slice }}
-  {{ range (where site.RegularPages "Section" "segen").ByWeight }}
+  {{ range partial "sichtbare.html" (where site.RegularPages "Section" "segen").ByWeight }}
     {{ if ne .File.ContentBaseName $hier }}{{ $andere = $andere | append . }}{{ end }}
   {{ end }}
   {{ with $andere }}

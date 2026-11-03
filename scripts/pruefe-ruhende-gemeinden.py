@@ -19,6 +19,9 @@ if not ruhend:
 treffer = []
 for datei in glob.glob('public/**/*.html', recursive=True):
     text = open(datei, encoding='utf-8', errors='ignore').read()
+    # Gesperrte Seiten ruhender Gemeinden tragen nur noch ihre Adresse.
+    if 'data-ruhend' in text:
+        continue
     for name in ruhend:
         if re.search(re.escape(name), text, re.I):
             treffer.append((name, datei))

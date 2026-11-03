@@ -3,7 +3,7 @@
 {{- $projekte := where site.RegularPages "Type" "projekt" -}}
 {{- $projekteNav := slice -}}
 {{- range $projekte -}}
-  {{- $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) -}}
+  {{- $sichtbar := partial "sichtbar.html" . -}}
   {{- if and $sichtbar (ne .Params.inNavigation false) }}{{ $projekteNav = $projekteNav | append . }}{{ end -}}
 {{- end -}}
 
@@ -56,7 +56,7 @@
         <div class="nav-dropdown-menu">
           <div class="nav-dropdown-menu-title">Begleitung durchs Leben</div>
           {{- with site.GetPage "/segen" }}
-            {{- range .Pages.ByWeight }}
+            {{- range partial "sichtbare.html" .Pages.ByWeight }}
               <a href="{{ .RelPermalink }}">
                 <span class="dd-main">{{ .Title }}</span>
                 {{ with .Params.subtitle }}<span class="dd-sub">{{ . }}</span>{{ end }}
@@ -67,7 +67,7 @@
       </span>
 
       {{- /* Musik nur, wenn es die Seite gibt, sonst zeigte das Menü ins Leere. */ -}}
-      {{- with site.GetPage "/musik" }}
+      {{- with site.GetPage "/musik" }}{{ if partial "sichtbar.html" . }}
         <span class="nav-dropdown">
           <a href="{{ .RelPermalink }}">Musik</a>
           <div class="nav-dropdown-menu">
@@ -78,7 +78,7 @@
             </a>
             {{- range where site.RegularPages "Type" "projekt" }}
               {{- if and (in (slice "orgelsommer" "kinderkonzerte" "musikfestival") .File.ContentBaseName)
-                         (or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde)) }}
+                         (partial "sichtbar.html" .) }}
                 <a href="{{ .RelPermalink }}">
                   <span class="dd-main">{{ .Title }}</span>
                   {{ with .Params.rhythmus }}<span class="dd-sub">{{ . }}</span>{{ end }}
@@ -87,14 +87,16 @@
             {{- end }}
           </div>
         </span>
-      {{- end }}
+      {{- end }}{{ end }}
 
       {{- /* Geschichten nur im Menü, wenn es veröffentlichte gibt. */ -}}
-      {{- with where site.RegularPages "Type" "geschichte" }}
+      {{- with partial "sichtbare.html" (where site.RegularPages "Type" "geschichte") }}
         <a href="{{ "/geschichten" | relURL }}">Geschichten</a>
       {{- end }}
 
+      {{- with partial "sichtbare.html" (where site.RegularPages "Type" "predigt") }}
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
+      {{- end }}
 
       {{- if $projekteNav }}
         {{- /* Zwei Spalten nach Gemeinde, sonst wird die Liste der Markenzeichen zur Wand. */ -}}

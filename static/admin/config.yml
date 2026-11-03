@@ -5,11 +5,11 @@ backend:
   name: github
   repo: Revisor01/kirche-wesselburen.de
   branch: main
-  base_url: https://cms-auth.godsapp.de
+  base_url: __CMS_AUTH_URL__
 locale: de
 media_folder: assets/images/uploads
 public_folder: /images/uploads
-site_url: https://wesselburen.godsapp.de
+site_url: __BASIS_URL__
 slug:
   encoding: ascii
   clean_accents: true
@@ -75,6 +75,18 @@ collections:
 
     '
   fields:
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: title
     label: Name
     widget: string
@@ -149,6 +161,7 @@ collections:
     - {label: Farbe der Gemeinde, value: ''}
     - {label: Wesselburen (rot), value: wessel}
     - {label: Neuenkirchen (grün), value: neuen}
+    - {label: Helgoland (violett), value: helgoland}
     - {label: Taufe (blau), value: taufe}
     - {label: Konfi (gelb), value: konfi}
     - {label: Trauung (rot), value: trauung}
@@ -339,6 +352,7 @@ collections:
         - {label: Alle Gemeinden, value: ''}
         - {label: Wesselburen, value: wessel}
         - {label: Neuenkirchen, value: neuen}
+        - {label: Helgoland, value: helgoland}
       - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20}
       - name: nurKonzerte
         label: Nur Konzerte zeigen
@@ -706,6 +720,8 @@ collections:
       value: wessel
     - label: Neuenkirchen (grün)
       value: neuen
+    - label: Helgoland (violett)
+      value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
   - name: vorspann
@@ -789,6 +805,18 @@ collections:
   folder: content/gemeinden
   create: true
   fields:
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: title
     label: Name
     widget: string
@@ -806,6 +834,8 @@ collections:
       value: wessel
     - label: Neuenkirchen (grün)
       value: neuen
+    - label: Helgoland (violett)
+      value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
   - name: hero
@@ -938,6 +968,18 @@ collections:
   create: true
   description: Taufe, Trauung, Abschied, Konfirmation — Begleitung an den Wendepunkten.
   fields:
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: title
     label: Titel
     widget: string
@@ -955,6 +997,8 @@ collections:
       value: wessel
     - label: Neuenkirchen (grün)
       value: neuen
+    - label: Helgoland (violett)
+      value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
   - name: hero
@@ -1108,6 +1152,18 @@ collections:
     field: type
     value: ''
   fields:
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: title
     label: Titel
     widget: string
@@ -1125,6 +1181,8 @@ collections:
       value: wessel
     - label: Neuenkirchen (grün)
       value: neuen
+    - label: Helgoland (violett)
+      value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
   - name: kopf
@@ -1261,6 +1319,18 @@ collections:
         label: ChurchDesk-Blog-Kennung
         widget: number
         value_type: int
+      - name: churchdeskOrg
+        label: ChurchDesk-Organisation
+        widget: number
+        value_type: int
+        required: false
+        hint: Leer = Kirchspiel West. Eine andere Organisation wird über ihren öffentlichen Kalender gelesen.
+      - name: gottesdienstKategorie
+        label: ChurchDesk-Kategorie Gottesdienst
+        widget: number
+        value_type: int
+        required: false
+        hint: Leer = Kategorie des Kirchspiels West.
       - name: seite
         label: Adresse der Gemeindeseite
         widget: string
@@ -1271,6 +1341,10 @@ collections:
       - name: heroCredit
         label: Bildnachweis
         widget: string
+        required: false
+      - name: teaserBild
+        label: Bild für die Startseite, wenn nur diese Gemeinde aktiv ist
+        widget: image
         required: false
       - name: claim
         label: Satz auf der Startseite
@@ -1306,6 +1380,7 @@ collections:
         options:
         - {label: Wesselburen, value: wessel}
         - {label: Neuenkirchen, value: neuen}
+        - {label: Helgoland, value: helgoland}
         - {label: Büsum, value: buesum}
         - {label: Urlauberseelsorge, value: urlauber}
       - {name: strasse, label: Straße, widget: string, required: false}

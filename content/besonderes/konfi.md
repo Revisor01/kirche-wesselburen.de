@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Konfi-Zeit
 kachelTitel: "Konfi*zeit.*"
 kachelBild: /images/uploads/konfi-italien.jpg

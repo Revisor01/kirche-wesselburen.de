@@ -7,7 +7,8 @@
 <body class="{{ with .Params.gemeinde }}ist-{{ . }}{{ end }}">
   {{ partial "header.html" . }}
   <main id="inhalt">
-    {{ block "main" . }}{{ end }}
+    {{- /* Seiten ruhender Gemeinden werden gebaut, zeigen aber nichts davon. */ -}}
+    {{ if partial "sichtbar.html" . }}{{ block "main" . }}{{ end }}{{ else }}{{ partial "ruhend.html" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
   {{ partial "scripts.html" . }}

@@ -61,3 +61,13 @@
   logos:
     - bild: /images/logos/urlauberseelsorge.png
       alt: Urlauberseelsorge Büsum
+
+- slug: helgoland
+  titel: Kirchenbüro Helgoland
+  zusatz: St. Nicolai
+  gemeinden: [helgoland]
+  strasse: Schulweg 648
+  ort: 27498 Helgoland
+  telefon: "+494725301"
+  telefonAnzeige: 04725 · 301
+  email: helgoland@kirche-dithmarschen.de

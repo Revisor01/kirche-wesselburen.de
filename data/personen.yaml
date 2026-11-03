@@ -60,3 +60,36 @@
   fokus: "Pop · Rock · Klassik"
   bild: /images/personen/fabio-paiano.jpg
   bildCredit: Christine Raczka
+
+- name: Heiko Frubrich
+  rolle: Prädikant
+  gemeinden: [helgoland]
+  bild: /images/personen/heiko-frubrich.jpg
+  fokus: "Gottesdienste und Seelsorge auf der Insel"
+  email: heiko.frubrich@kirche-dithmarschen.de
+
+- name: Gerald Drebes
+  rolle: Inselkantor
+  gemeinden: [helgoland]
+  bild: /images/personen/gerald-drebes.jpg
+  bildCredit: Sarah Neuhaus
+  fokus: "Posaunenchor · Flötenkreis · Trommeln · Kindersingen"
+  email: kantor-helgoland@kirche-dithmarschen.de
+  telefon: "04725 · 640 98 55"
+
+- name: Axel Grünler
+  rolle: Friedhofswart
+  gemeinden: [helgoland]
+  fokus: "Friedhof · Seegrabfeld · Totengeläut"
+  email: friedhof-helgoland@kirche-dithmarschen.de
+  telefon: "04725 · 64 09 35"
+
+- name: Dagmar Domke
+  rolle: Beauftragtengremium
+  gemeinden: [helgoland]
+  email: dagmar.domke@kirche-dithmarschen.de
+
+- name: Nils Schacht
+  rolle: Beauftragtengremium
+  gemeinden: [helgoland]
+  email: nils.schacht@kirche-dithmarschen.de

@@ -135,7 +135,13 @@
       {{ with .Params.mitmachenText }}<p>{{ . }}</p>{{ end }}
 
       {{ with .Params.kontaktName }}
-        {{ partial "person.html" (dict "name" . "rolle" $.Params.kontaktRolle) }}
+        {{- $name := . }}{{ $daten := false }}
+        {{- range hugo.Data.personen }}{{ if eq .name $name }}{{ $daten = . }}{{ end }}{{ end }}
+        {{- if $daten }}
+          <div class="team-grid projekt-person">{{ partial "person-karte.html" (dict "person" $daten) }}</div>
+        {{- else }}
+          {{ partial "person.html" (dict "name" . "rolle" $.Params.kontaktRolle) }}
+        {{- end }}
       {{ end }}
 
       {{ with .Params.anmeldung }}

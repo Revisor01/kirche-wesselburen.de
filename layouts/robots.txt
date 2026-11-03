@@ -1,5 +1,5 @@
-{{- /* Probestand für Suchmaschinen sperren, sonst konkurriert er im Index mit der Live-Domain. */ -}}
-{{- if strings.Contains site.BaseURL "godsapp.de" -}}
+{{- /* Die Probeausgabe bleibt gesperrt: HUGO_PARAMS_INDEXIEREN=false in der Build-Umgebung. */ -}}
+{{- if eq (getenv "HUGO_PARAMS_INDEXIEREN") "false" -}}
 User-agent: *
 Disallow: /
 {{- else -}}

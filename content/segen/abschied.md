@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Abschied
 subtitle: Ein Trost
 weight: 40

@@ -1,0 +1,10 @@
+{{- /* Ob eine Seite erscheint: ohne Gemeindeangabe immer, sonst nur, wenn eine ihrer Gemeinden aktiv ist (gemeinde oder gemeinden, auch per cascade). */ -}}
+{{- $liste := slice -}}
+{{- with .Params.gemeinde }}{{ $liste = $liste | append . }}{{ end -}}
+{{- with .Params.gemeinden }}{{ $liste = $liste | append . }}{{ end -}}
+{{- $ok := true -}}
+{{- if $liste -}}
+  {{- $ok = false -}}
+  {{- range $liste }}{{ if partial "gemeinde.html" . }}{{ $ok = true }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $ok -}}

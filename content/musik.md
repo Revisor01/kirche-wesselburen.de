@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Musik
 subtitle: Wo es klingt
 description: Kirchenmusik in Wesselburen und Neuenkirchen — Konzerte, Chöre und die

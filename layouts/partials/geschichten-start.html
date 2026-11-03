@@ -1,5 +1,5 @@
 {{- /* Geschichten statt ChurchDesk-Blog: sie sollen bleiben, statt nach zwanzig Einträgen herauszufallen. */ -}}
-{{- $alle := where site.RegularPages "Type" "geschichte" -}}
+{{- $alle := partial "sichtbare.html" (where site.RegularPages "Type" "geschichte") -}}
 {{- with first 3 $alle.ByDate.Reverse }}
 <section class="week gesch-start" id="aktuelles">
   <div class="container-x">

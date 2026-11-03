@@ -1,0 +1,4 @@
+{{- /* Filtert eine Seitenliste auf die sichtbaren Seiten; bleibt eine Seitenliste, damit ByDate und GroupBy weiter gehen. */ -}}
+{{- $pfade := slice -}}
+{{- range . }}{{ if partial "sichtbar.html" . }}{{ $pfade = $pfade | append .RelPermalink }}{{ end }}{{ end -}}
+{{- return where . "RelPermalink" "in" $pfade -}}

@@ -324,6 +324,15 @@
     liste = liste.slice(0, anzahl);
 
     if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste); return; }
+    /* Ohne Terminbilder wirken Karten gleichförmig; die Seite kann dann überall die Liste zeigen. */
+    if (window.CD_LISTE) {
+      var huelle0 = behaelter.closest('[data-verbergen-wenn-leer]');
+      if (!liste.length && huelle0) { huelle0.hidden = true; return; }
+      behaelter.classList.remove('event-grid', 'konzert-bahn');
+      behaelter.classList.add('k-liste');
+      alsListe(behaelter, liste);
+      return;
+    }
     if (behaelter.dataset.ansicht === 'reihe') { alsReihe(behaelter, liste); return; }
 
     behaelter.innerHTML = '';

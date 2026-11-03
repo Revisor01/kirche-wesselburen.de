@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Rituale
 subtitle: Etwas Neues
 weight: 60
