@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kirchengemeinden Wesselburen und Neuenkirchen">
-  <rect width="64" height="64" fill="#14191C"/>
-  <rect x="28.5" y="12" width="7" height="40" fill="#C9461F"/>
-  <rect x="18" y="25" width="28" height="7" fill="#C9461F"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kirchspiel West">
+  <rect width="64" height="64" fill="#14211F"/>
+  <rect x="28.5" y="12" width="7" height="40" fill="#B8432A"/>
+  <rect x="18" y="25" width="28" height="7" fill="#B8432A"/>
 </svg>

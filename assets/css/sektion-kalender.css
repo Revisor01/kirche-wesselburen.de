@@ -14,7 +14,7 @@
 }
 
 .k-hero-meta {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing:.16em;
   color: rgba(252,250,245,.85);
   display: inline-flex; align-items: center; gap: 1rem;
@@ -26,7 +26,7 @@
 .k-hero-grid { display:grid; grid-template-columns: 1fr; gap: 2rem; align-items: end; }
 
 .k-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(3rem, 9vw, 8rem); line-height:.9; letter-spacing: -0.045em;
   margin: 0; color: var(--surface);
 }
@@ -34,7 +34,7 @@
 .k-title em { font-style: italic; color: var(--surface); opacity: .85; }
 
 .k-sub {
-  font-family:'Fraunces', serif; font-weight: 300; font-style: italic;
+  font-family:'Spectral', serif; font-weight: 300; font-style: italic;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4;
   max-width: 40rem; margin: 2.5rem 0 0;
   color: rgba(252,250,245,.9);
@@ -61,14 +61,14 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 }
 
 .k-filter-label {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
 }
 
 .k-filters { display:flex; gap: .4rem; flex-wrap: wrap; justify-content: center; }
 
 .k-count {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
 }
 
@@ -78,7 +78,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 .k-month-section { margin-bottom: clamp(2.5rem, 4.5vw, 5.0rem); }
 
 .k-month-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(2.5rem, 6vw, 5rem); line-height:.95; letter-spacing: -0.04em;
   margin: 0 0 2rem;
   display: flex; align-items: baseline; gap: 1rem;
@@ -87,7 +87,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 .k-month-title em { font-style: italic; color: var(--muted); font-weight: 300; }
 
 .k-month-title-year {
-  font-family:'JetBrains Mono', monospace; font-weight: 400;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 400;
   font-size: .8rem; text-transform: uppercase; letter-spacing: .18em;
   color: var(--muted);
 }
@@ -107,7 +107,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 .k-day-date {
   display: flex; flex-direction: column; gap: .35rem;
   position: sticky; top: 5rem; align-self: start;
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
 }
 
 .k-day-date strong {
@@ -117,12 +117,12 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 }
 
 .k-day-date span {
-  font-family:'JetBrains Mono', monospace; font-size: .72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .72rem;
   text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
 }
 
 .k-day-date .k-day-weekday {
-  font-family:'Fraunces', serif; font-style: italic; font-weight: 300;
+  font-family:'Spectral', serif; font-style: italic; font-weight: 300;
   font-size: 1.6rem; letter-spacing: -0.01em; color: var(--fg);
   text-transform: none; line-height: 1;
 }
@@ -142,7 +142,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 .k-event:hover { padding-left: .5rem; }
 
 .k-event-time {
-  font-family:'JetBrains Mono', monospace; font-weight: 500;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 500;
   font-size: 1rem; color: var(--fg);
   white-space: nowrap; min-width: 4rem;
 }
@@ -155,14 +155,14 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
   display:inline-flex; align-items:center; gap:.5rem;
   padding: .3rem .65rem .3rem .55rem; border-radius: 999px;
   background: rgba(0,0,0,.04);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .65rem; text-transform: uppercase; letter-spacing:.12em;
 }
 
 .k-event-cat::before { content:""; width:.5rem; height:.5rem; border-radius:99px; background: var(--cc, var(--fg)); }
 
 .k-event-gem {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .65rem; text-transform: uppercase; letter-spacing:.12em; color: var(--muted);
   display:inline-flex; align-items:center; gap:.45rem;
 }
@@ -178,7 +178,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 .k-event-gem[data-g="urlauber"] { --gc: var(--c-urlauber); }
 
 .k-event-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(1.4rem, 2vw, 1.9rem);
   line-height: 1.15; letter-spacing: -0.02em;
   margin: 0;
@@ -186,7 +186,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 
 .k-event-people {
   margin-top: .5rem;
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
 }
 
@@ -223,7 +223,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 
 .k-event-image.no-img[data-g="urlauber"] { background: var(--c-urlauber); }
 
-.k-loading { padding: 6rem 1rem; text-align: center; color: var(--muted); font-family:'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; }
+.k-loading { padding: 6rem 1rem; text-align: center; color: var(--muted); font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; }
 
 .k-empty { padding: 6rem 1rem; text-align: center; color: var(--muted); }
 

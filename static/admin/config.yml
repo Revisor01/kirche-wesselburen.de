@@ -1311,6 +1311,11 @@ collections:
       - name: farbe
         label: Farbe
         widget: color
+      - name: akzent
+        label: Akzentfarbe
+        widget: color
+        required: false
+        hint: Für Auszeichnungen auf dunklem Grund. Leer lassen nimmt die Farbe.
       - name: churchdeskId
         label: ChurchDesk-Kennung
         widget: number

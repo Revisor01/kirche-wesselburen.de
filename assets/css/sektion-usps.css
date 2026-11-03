@@ -11,7 +11,7 @@
 .usps-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 
 /* index.html:402 */
-.usps-title { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
+.usps-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
 
 /* index.html:403 */
 .usps-title em { font-style: italic; font-weight: 400; color: var(--c-konfi); }
@@ -58,7 +58,7 @@
 
 /* index.html:433 */
 .usp-overline {
-  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
   text-transform: uppercase; letter-spacing: .18em; opacity: .85;
   display: inline-flex; align-items: center; gap: .55rem;
 }
@@ -68,7 +68,7 @@
 
 /* index.html:439 */
 .usp-name {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
   margin: 1rem 0;
 }
@@ -88,7 +88,7 @@
   align-self: start;
   padding: .9rem 1.4rem;
   background: var(--surface); color: var(--c-usp);
-  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
   text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
   transition: gap .35s;
 }
@@ -107,7 +107,7 @@
 
 /* index.html:467 */
 .usp-traeger {
-  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
   text-transform: uppercase; letter-spacing: .14em;
   opacity: .85;
   display: inline-flex; align-items: center; gap: .55rem;
@@ -132,7 +132,7 @@
   margin-left: -14px;
   overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center;
-  font-family:'Fraunces', serif; font-style: italic; font-weight: 400;
+  font-family:'Spectral', serif; font-style: italic; font-weight: 400;
   font-size: 1.1rem; color: var(--c-usp, var(--fg));
   transition: transform .35s, z-index 0s;
   position: relative; z-index: 1;
@@ -173,7 +173,7 @@
 .usps-head { margin-bottom: 4rem; }
 
 /* shared.css:920 */
-.usps-title { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
+.usps-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
 
 /* shared.css:921 */
 .usps-title em { font-style: italic; font-weight: 400; }
@@ -220,7 +220,7 @@
 
 /* shared.css:949 */
 .usp-overline {
-  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
   text-transform: uppercase; letter-spacing: .18em; opacity: .85;
   display: inline-flex; align-items: center; gap: .55rem;
 }
@@ -230,7 +230,7 @@
 
 /* shared.css:955 */
 .usp-name {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
   margin: 1rem 0;
 }
@@ -250,7 +250,7 @@
   align-self: start;
   padding: .9rem 1.4rem;
   background: var(--surface); color: var(--c-usp);
-  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
   text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
   transition: gap .35s;
 }
@@ -268,7 +268,7 @@
 
 /* shared.css:981 */
 .usp-traeger {
-  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
   text-transform: uppercase; letter-spacing: .14em;
   opacity: .85;
   display: inline-flex; align-items: center; gap: .55rem;
@@ -289,7 +289,7 @@
   margin-left: -14px;
   overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center;
-  font-family:'Fraunces', serif; font-style: italic; font-weight: 400;
+  font-family:'Spectral', serif; font-style: italic; font-weight: 400;
   font-size: 1.1rem; color: var(--c-usp, var(--fg));
   transition: transform .35s, z-index 0s;
   position: relative; z-index: 1;

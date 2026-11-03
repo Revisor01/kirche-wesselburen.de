@@ -7,7 +7,7 @@
 
 .kasu-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 
-.kasu-title { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
+.kasu-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
 
 .kasu-title em { font-style: italic; font-weight: 400; }
 
@@ -34,11 +34,11 @@
 
 .kasu-card > * { position: relative; z-index: 1; }
 
-.kasu-num { font-family:'JetBrains Mono', monospace; font-size:.72rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); margin-bottom: 1rem; }
+.kasu-num { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); margin-bottom: 1rem; }
 
 .kasu-card:hover .kasu-num { color: rgba(252,250,245,.8); }
 
-.kasu-name { font-family:'Fraunces', serif; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1; letter-spacing: -0.03em; }
+.kasu-name { font-family:'Spectral', serif; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1; letter-spacing: -0.03em; }
 
 .kasu-name em { font-style: italic; font-weight: 400; }
 
@@ -46,7 +46,7 @@
 
 .kasu-card:hover .kasu-text { color: rgba(252,250,245,.85); }
 
-.kasu-cta { margin-top: auto; font-family:'JetBrains Mono', monospace; font-size:.74rem; text-transform: uppercase; letter-spacing:.14em; display:inline-flex; align-items:center; gap:.5rem; transition: gap .35s; }
+.kasu-cta { margin-top: auto; font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.74rem; text-transform: uppercase; letter-spacing:.14em; display:inline-flex; align-items:center; gap:.5rem; transition: gap .35s; }
 
 .kasu-card:hover .kasu-cta { gap: 1rem; }
 

@@ -32,7 +32,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 }
 
 .switcher-label {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing: .14em; color: var(--muted);
   white-space: nowrap;
 }
@@ -43,7 +43,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .5rem .9rem .5rem .75rem; border-radius: 999px;
   background: transparent; border: 1px solid var(--border);
-  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
   text-transform: uppercase; letter-spacing: .12em;
   cursor: pointer;
   transition: all .35s cubic-bezier(.2,.7,.2,1);
@@ -73,7 +73,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   display: inline-flex; align-items: center; gap: .5rem;
   padding: .5rem .9rem .5rem .75rem; border-radius: 999px;
   background: transparent; border: 1px solid var(--border);
-  font-family:'JetBrains Mono', monospace; font-size:.72rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
   text-transform: uppercase; letter-spacing: .12em;
   cursor: pointer; color: var(--fg);
   transition: all .35s cubic-bezier(.2,.7,.2,1);
@@ -124,7 +124,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   border-radius: 999px;
   background: var(--surface);
   color: var(--fg);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .68rem;
   letter-spacing: .12em;
   text-transform: uppercase;

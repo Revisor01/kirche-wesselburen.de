@@ -5,7 +5,8 @@
   name: Wesselburen
   kirche: St. Bartholomäus
   aktiv: true
-  farbe: "#C9461F"
+  farbe: "#123B38"
+  akzent: "#B8432A"
   churchdeskId: 78941
   blogSiteId: 187564
   seite: /gemeinden/wesselburen
@@ -25,7 +26,8 @@
   name: Neuenkirchen
   kirche: St. Jacobi
   aktiv: true
-  farbe: "#5A7A3C"
+  farbe: "#1F3A5C"
+  akzent: "#A8761E"
   churchdeskId: 85154
   blogSiteId: 187566
   seite: /gemeinden/neuenkirchen
@@ -43,6 +45,7 @@
   kirche: St. Clemens
   aktiv: false
   farbe: "#0B5C73"
+  akzent: "#B08D5C"
   churchdeskId: 35997
   blogSiteId: 187567
   seite: /gemeinden/buesum
@@ -61,6 +64,7 @@
   kirche: St. Nicolai
   aktiv: false
   farbe: "#8B5E83"
+  akzent: "#3E8E7E"
   churchdeskId: 36066
   churchdeskOrg: 2934
   gottesdienstKategorie: 77440

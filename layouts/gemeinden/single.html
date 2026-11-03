@@ -6,10 +6,11 @@
 {{ $g := "" }}
 {{ range hugo.Data.gemeinden }}{{ if eq .slug $.Params.gemeinde }}{{ $g = . }}{{ end }}{{ end }}
 {{ $farbe := cond (ne $g "") (printf "%v" $g.farbe) "var(--c-kirchspiel)" }}
+{{ $akzent := $farbe }}{{ with $g }}{{ with .akzent }}{{ $akzent = . }}{{ end }}{{ end }}
 
 <article class="projekt gemeinde-seite"
          data-farbwelt="{{ with $g }}{{ .slug }}{{ end }}"
-         style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}">
+         style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}; --a-this: {{ $akzent }}">
 
   {{- /* Kopf in Gemeindefarbe; nur ein wirklich gutes Motiv bekommt kopf: bild. */ -}}
   {{ if eq .Params.kopf "bild" }}

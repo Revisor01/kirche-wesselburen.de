@@ -18,7 +18,7 @@
 }
 
 .kasu-hero-meta {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing:.16em;
   color: rgba(252,250,245,.85);
   display:flex; align-items:center; gap: 1rem;
@@ -30,7 +30,7 @@
 .kasu-hero-meta a:hover { color: var(--surface); border-bottom: 1px solid currentColor; }
 
 .kasu-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(3.5rem, 10vw, 9rem); line-height: .9;
   letter-spacing: -0.045em; margin: 0;
   color: var(--surface);
@@ -39,7 +39,7 @@
 
 /* Getrennte Namen nur, weil manche Seiten ein Bibelwort, andere einen Vorspann fuehren. */
 .kasu-motto, .kasu-lead {
-  font-family:'Fraunces', serif; font-weight: 300; font-style: italic;
+  font-family:'Spectral', serif; font-weight: 300; font-style: italic;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4;
   max-width: 40rem; margin: 2.5rem 0 0;
   color: rgba(252,250,245,.9);
@@ -62,19 +62,19 @@
   margin-bottom: clamp(1.6rem, 3.5vw, 3.0rem);
 }
 .kasu-section-label {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing:.16em; color: var(--c-this);
   display: flex; align-items: center; gap: .75rem;
 }
 .kasu-section-label::before { content:""; width: 24px; height: 1px; background: currentColor; }
 .kasu-section-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(2.2rem, 5vw, 4rem); line-height: .95;
   letter-spacing: -0.035em; margin: 1.2rem 0 0;
 }
 .kasu-section-title em { font-style: italic; color: var(--c-this); }
 .kasu-section-intro {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: 1.15rem; line-height: 1.6;
   color: rgba(20,25,28,.85);
 }
@@ -94,18 +94,18 @@
 }
 .kasu-hl:hover { transform: translateY(-3px); border-color: var(--c-this); }
 .kasu-hl-num {
-  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem;
   text-transform: uppercase; letter-spacing:.14em; color: var(--c-this);
 }
 .kasu-hl-title {
-  font-family:'Fraunces', serif; font-weight: 400;
+  font-family:'Spectral', serif; font-weight: 400;
   font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em;
 }
 .kasu-hl-title em { font-style: italic; }
 .kasu-hl-text { color: var(--muted); line-height: 1.55; font-size: .98rem; }
 /* Link am Kartenboden, damit unterschiedlich lange Texte ihn nicht versetzen. */
 .kasu-hl-link {
-  margin-top: auto; font-family:'JetBrains Mono', monospace;
+  margin-top: auto; font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size:.7rem; text-transform: uppercase; letter-spacing:.14em;
   color: var(--c-this); display: inline-flex; gap: .5rem; align-items: center;
   transition: gap .35s;
@@ -125,7 +125,7 @@
   margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
 }
 .kasu-form-meta-label {
-  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem;
   text-transform: uppercase; letter-spacing:.14em; color: var(--muted);
 }
 /* Feste Höhe, weil die eingebettete Seite ihre Höhe nicht meldet und scrolling="no" gilt.
@@ -164,15 +164,15 @@
 }
 .kasu-contact-card:hover { transform: translateY(-2px); border-color: var(--c-this); }
 .kasu-contact-role {
-  font-family:'JetBrains Mono', monospace; font-size:.65rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem;
   text-transform: uppercase; letter-spacing:.14em; color: var(--c-this);
 }
 .kasu-contact-name {
-  font-family:'Fraunces', serif; font-size: 1.5rem; line-height: 1.1;
+  font-family:'Spectral', serif; font-size: 1.5rem; line-height: 1.1;
   letter-spacing: -0.02em;
 }
 .kasu-contact-tel {
-  font-family:'JetBrains Mono', monospace; font-size:.95rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.95rem;
   color: var(--fg);
 }
 /* break-all, weil lange Dienstadressen sonst aus der Karte laufen. */
@@ -190,7 +190,7 @@
   grid-template-columns: 1fr;
 }
 .kasu-resource-title {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05;
   letter-spacing: -0.03em;
 }
@@ -199,7 +199,7 @@
 .kasu-resource-cta {
   display: inline-flex; align-items: center; gap: .65rem;
   padding: 1rem 1.4rem; background: var(--c-this); color: var(--surface);
-  font-family:'JetBrains Mono', monospace; font-size:.75rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.75rem;
   text-transform: uppercase; letter-spacing:.14em;
   transition: gap .35s;
 }
@@ -231,9 +231,9 @@
 .kasu-xref-card:hover::before { transform: translateY(0); }
 /* Hebt den Inhalt ueber die einfahrende Fuellung. */
 .kasu-xref-card > * { position: relative; z-index: 1; }
-.kasu-xref-num { font-family:'JetBrains Mono', monospace; font-size:.65rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); }
+.kasu-xref-num { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); }
 .kasu-xref-card:hover .kasu-xref-num { color: rgba(252,250,245,.7); }
-.kasu-xref-name { font-family:'Fraunces', serif; font-size: 1.5rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+.kasu-xref-name { font-family:'Spectral', serif; font-size: 1.5rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
 .kasu-xref-name em { font-style: italic; }
 
 /* Media-Queries: min-width aufsteigend, dann max-width absteigend, sonst gewinnt die schmalere. */
@@ -275,7 +275,7 @@
 .kasu-body > * { max-width: 62ch; }
 
 .kasu-body h2 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Spectral', Georgia, serif;
   font-weight: 300;
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   line-height: 1.05;
@@ -287,7 +287,7 @@
 .kasu-body h2 em { font-style: italic; color: var(--c-this); }
 
 .kasu-body h3 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Spectral', Georgia, serif;
   font-weight: 400;
   font-size: clamp(1.2rem, 2vw, 1.55rem);
   line-height: 1.15;
@@ -319,7 +319,7 @@
 }
 
 .fragen__titel {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Spectral', Georgia, serif;
   font-weight: 300;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   line-height: 1.1;
@@ -358,7 +358,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 1.5rem;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Spectral', Georgia, serif;
   font-weight: 400;
   font-size: clamp(1.02rem, 1.6vw, 1.18rem);
   line-height: 1.35;
