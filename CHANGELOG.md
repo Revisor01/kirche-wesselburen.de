@@ -8,6 +8,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Gemeinden und einzelne Seiten lassen sich in der Redaktionsoberfläche gezielt einer oder mehreren Gemeinden zuordnen; solange keine davon eingeschaltet ist, verschwindet die Seite ganz.
+- Termine einer Gemeinde aus einer anderen ChurchDesk-Organisation erscheinen mit, etwa die von Helgoland.
+- Ist nur eine Gemeinde eingeschaltet, zeigt die Startseite statt eines Rasters einen großen Hinweis auf ihre Kirche.
+- Helgoland ist mit Gemeindeseite, Markenzeichen, Lebensfesten und Ansprechpersonen angelegt und bleibt ausgeschaltet, bis es freigegeben wird.
 - Geschichten: Was Kirche bewirkt, erzählt an einzelnen Menschen und einzelnen Tagen — Hochzeiten, Abschiede, Gottesdienste, die jemand nicht vergisst. Mit eigener Übersicht, einem Platz weit oben auf der Startseite und einem Feld für den Text, mit dem sich die Geschichte bei Instagram und Facebook teilen lässt.
 - Sechs Geschichten sind angelegt: Aufbau und Tonfall stehen, die Begebenheiten trägt die Redaktion ein. Bis dahin stehen an ihrer Stelle Platzhalter in eckigen Klammern — sichtbar für alle Besucher.
 - Eine Musikseite mit allen Konzerten: Was in den nächsten Monaten erklingt, steht als Reihe zum Durchblättern, filterbar nach Ort. Dazu die Klapmeyer-Orgel, die Chöre und die Ansprechperson.
@@ -78,6 +82,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Bildergruppen stehen als ruhiges Raster statt als schräg gelegte Collage; bei jeder Bildzahl ohne Lücke, Bildunterschriften im Bild.
+- Die Lebensfeste verteilen sich über die volle Breite, egal ob vier, fünf oder sechs Karten.
+- Die Spalte „Folgen und lesen“ in der Fußzeile erscheint nur, wenn es dort etwas gibt.
+- Schriften kommen vom eigenen Server statt von Google.
 - Die erste Geschichte ist fertig erzählt: „Und dann fing es an zu regnen" — eine Trauung unter freiem Himmel, neunzig durchnässte Gäste und ein Brautpaar im Trockenen. An der Stelle des Gerüsts steht jetzt der ganze Text.
 - St. Bartholomäus ist täglich von 10 bis 16 Uhr geöffnet — das steht jetzt oben auf der Gemeindeseite und im Kontaktblock. Bisher fehlte die Angabe, weil sie nicht bestätigt war.
 - Oben auf den Gemeindeseiten stehen jetzt alle Pastor:innen und die Kirchenmusik des Ortes statt einer einzelnen Ansprechperson — in Wesselburen also beide Pastor:innen und der Kirchenmusikdirektor. Die Namen kommen aus derselben Liste wie die Mitarbeitenden weiter unten und bleiben dadurch von selbst aktuell.
