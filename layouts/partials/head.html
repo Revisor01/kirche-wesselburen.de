@@ -42,7 +42,7 @@
 {{- end }}
 {{- with .Params.heroExtern }}{{ if not $vorschau }}{{ $vorschau = . }}{{ end }}{{ end }}
 {{- if not $vorschau }}
-  {{- with (index (where hugo.Data.gemeinden "aktiv" true) 0) }}
+  {{- with (index (partialCached "aktive-gemeinden.html" "alle") 0) }}
     {{- with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .hero)) }}
       {{- $vorschau = (.Resize "1200x jpg q82 Lanczos").Permalink }}
     {{- end }}

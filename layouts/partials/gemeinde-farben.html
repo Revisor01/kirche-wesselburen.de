@@ -1,5 +1,5 @@
 {{- /* Farben nur hier pflegen; ruhende Gemeinden fehlen, sonst stünde ihr Name im Quelltext. */ -}}
-{{- $aktive := where hugo.Data.gemeinden "aktiv" true -}}
+{{- $aktive := partialCached "aktive-gemeinden.html" "alle" -}}
 <style>:root{
 {{- range $aktive }}--c-{{ .slug }}:{{ .farbe }};{{ end -}}
 }
