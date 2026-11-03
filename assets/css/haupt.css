@@ -623,10 +623,12 @@
 /* ---- Kopfleiste auf schmalen Geräten ---------------------------- */
 /* Schmal nur die Wortmarke: beide Namen (nowrap, 452 px) schoben den Burger aus dem Bild. */
 @media (max-width: 699px) {
-  .nav-logo__gemeinde,
-  .nav-logo__trenner { display: none; }
+  .nav-logo--mehrere .nav-logo__gemeinde,
+  .nav-logo--mehrere .nav-logo__trenner,
+  .nav-logo--kirchspiel .nav-logo__kirche,
+  .nav-logo--kirchspiel .nav-logo__zeichen { display: none; }
 
-  .nav-logo::before {
+  .nav-logo--mehrere::before {
     content: 'Kirchspiel West';
     font-family: 'Spectral', Georgia, serif;
     font-size: 1.15rem;
@@ -780,3 +782,10 @@
 @media (min-width: 1400px) {
   .ka-picker-grid[style*="--anzahl"], .kasu-grid[style*="--anzahl"] { grid-template-columns: repeat(var(--anzahl), 1fr); }
 }
+
+/* Wortmarke Kirchspiel West: neutral, Farbe tragen nur die Zeichen der Gemeinden. */
+.nav-logo--kirchspiel .nav-logo__ort { font-size: 1.15rem; }
+.nav-logo__zeichen { display: inline-flex; align-items: center; gap: .55rem; }
+.nav-logo__zeichen img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+.footer-balken { display: inline-flex; gap: .3rem; vertical-align: middle; margin-right: .8rem; }
+.footer-balken i { display: block; width: 1.4rem; height: .22rem; border-radius: 1px; }

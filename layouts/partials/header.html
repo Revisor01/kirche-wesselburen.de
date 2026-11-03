@@ -1,5 +1,6 @@
-{{- /* Beide Gemeinden gleichberechtigt: eigenständige Kirchengemeinden, kein gemeinsamer Name. */ -}}
+{{- /* Gemeinden gleichberechtigt nebeneinander oder, per Schalter in data/einstellungen.yaml, die Wortmarke Kirchspiel West. */ -}}
 {{- $aktive := partialCached "aktive-gemeinden.html" "alle" -}}
+{{- $kirchspiel := and (gt (len $aktive) 1) (eq hugo.Data.einstellungen.kopf "kirchspiel") -}}
 {{- $projekte := where site.RegularPages "Type" "projekt" -}}
 {{- $projekteNav := slice -}}
 {{- range $projekte -}}
@@ -12,7 +13,19 @@
 <header class="nav" id="nav">
   <div class="container-x nav-inner">
 
-    <a href="{{ "/" | relURL }}" class="nav-logo">
+    {{- if $kirchspiel }}
+    {{- $abc := sort $aktive "name" }}
+    <a href="{{ "/" | relURL }}" class="nav-logo nav-logo--kirchspiel">
+      <span class="nav-logo__gemeinde">
+        <span class="nav-logo__ort">Kirchspiel West</span>
+        <span class="nav-logo__kirche">{{ delimit (apply $abc "index" "." "name") " · " }}</span>
+      </span>
+      <span class="nav-logo__zeichen" aria-hidden="true">
+        {{- range $abc }}{{ with .logo }}{{ with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}<img src="{{ .RelPermalink }}" alt="" width="28" height="28">{{ end }}{{ end }}{{ end -}}
+      </span>
+    </a>
+    {{- else }}
+    <a href="{{ "/" | relURL }}" class="nav-logo{{ if gt (len $aktive) 1 }} nav-logo--mehrere{{ end }}">
       {{- range $i, $g := $aktive }}
         {{- if gt $i 0 }}<span class="nav-logo__trenner" aria-hidden="true"></span>{{ end }}
         <span class="nav-logo__gemeinde">
@@ -21,6 +34,7 @@
         </span>
       {{- end }}
     </a>
+    {{- end }}
 
     <button class="nav-burger" aria-label="Menü öffnen" type="button" aria-expanded="false">
       <span class="nav-burger-bar"></span>
