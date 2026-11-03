@@ -91,7 +91,7 @@
 {{ $aufStart := slice }}
 {{ range $projekte }}
   {{- /* Projekte ruhender Gemeinden bleiben liegen; ohne Gemeinde zählt ein Projekt zum Kirchspiel. */ -}}
-  {{ $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) }}
+  {{ $sichtbar := partial "sichtbar.html" . }}
   {{ if and $sichtbar (ne .Params.aufStartseite false) }}{{ $aufStart = $aufStart | append . }}{{ end }}
 {{ end }}
 {{ with $aufStart }}
@@ -116,6 +116,30 @@
 
 {{ partial "team.html" . }}
 
+{{- if eq (len $aktive) 1 }}
+{{- /* Eine Gemeinde allein: ein Teaser statt eines Rasters mit einer Karte. */ -}}
+{{- $g := index $aktive 0 }}
+<section class="gem-section gem-einzeln" id="gemeinden" style="--c-card: {{ $g.farbe }}">
+  <div class="container-x gem-einzeln__raster">
+    <a class="gem-einzeln__bild" href="{{ $g.seite | relURL }}" tabindex="-1" aria-hidden="true">
+      {{ with ($g.teaserBild | default $g.hero) }}
+        {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel" "ohneNachweis" true
+             "sizes" "(min-width: 900px) 50vw, 100vw") }}
+      {{ end }}
+    </a>
+    <div class="gem-einzeln__text">
+      <div class="section-label">Unsere Kirche</div>
+      <h2 class="week-title">{{ $g.kirche }}<em>.</em></h2>
+      {{ with $g.claim }}<p class="gem-einzeln__claim">{{ . }}</p>{{ end }}
+      {{ with $g.adresse }}<p class="gem-einzeln__ort">{{ . }}</p>{{ end }}
+      <a href="{{ $g.seite | relURL }}" class="btn btn-solid">
+        Zur Gemeinde
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{{- else }}
 <section class="gem-section" id="gemeinden">
   <div class="container-x">
     <div class="section-label">Unsere Kirchen</div>
@@ -143,4 +167,5 @@
     </div>
   </div>
 </section>
+{{- end }}
 {{ end }}

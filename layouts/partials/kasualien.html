@@ -1,7 +1,7 @@
 {{- /* Begleitung durchs Leben: je Seite unter content/segen/ eine Karte; kachelTitel und farbwelt im CMS. */ -}}
 {{- $segen := site.GetPage "/segen" -}}
 {{- with $segen }}
-  {{- $seiten := .Pages.ByWeight }}
+  {{- $seiten := partial "sichtbare.html" .Pages.ByWeight }}
   {{- if $seiten }}
 <section class="kasualien" id="kasualien">
   <div class="container-x">
@@ -11,7 +11,7 @@
   </div>
 
   <div class="container-x">
-    <div class="kasu-grid">
+    <div class="kasu-grid" style="--anzahl: {{ len $seiten }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
       {{- range $i, $s := $seiten }}
         <a class="kasu-card" href="{{ $s.RelPermalink }}"
            data-c="{{ $s.Params.farbwelt | default ($s.File.ContentBaseName) }}">
