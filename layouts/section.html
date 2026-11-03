@@ -20,13 +20,13 @@
   {{- end }}
   {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
 
-  {{ with .Pages.ByWeight }}
+  {{ with partial "sichtbare.html" .Pages.ByWeight }}
     <div class="container-x">
       {{- /* Raster der Startseite: im engen 17rem-Raster wurden Überschriften und Bilder abgeschnitten. */ -}}
       <div class="usps-grid">
         {{ range . }}
           {{- /* Ruhende Gemeinden: partial "gemeinde.html" liefert nichts. */ -}}
-          {{ $sichtbar := or (not .Params.gemeinde) (partial "gemeinde.html" .Params.gemeinde) }}
+          {{ $sichtbar := partial "sichtbar.html" . }}
           {{ if not $sichtbar }}
           {{ else if eq .Type "projekt" }}{{ partial "projekt-kachel.html" . }}
           {{ else }}

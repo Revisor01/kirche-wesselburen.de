@@ -1,5 +1,5 @@
 {{- /* Jüngste Predigt aus content/predigten/, damit sie ohne Pflege aktuell bleibt. */ -}}
-{{- $letzte := index (where site.RegularPages "Type" "predigt").ByDate.Reverse 0 -}}
+{{- $letzte := index (partial "sichtbare.html" (where site.RegularPages "Type" "predigt").ByDate.Reverse) 0 -}}
 {{- with $letzte }}
 <section class="sermon" id="predigt">
   <div class="container-x">

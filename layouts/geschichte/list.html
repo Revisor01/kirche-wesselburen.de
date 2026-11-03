@@ -10,7 +10,7 @@
   </header>
 
   <div class="container-x">
-    {{- $alle := .Pages.ByDate.Reverse }}
+    {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
     {{- $aktive := where hugo.Data.gemeinden "aktiv" true }}
 
     {{- /* Der Filter lohnt erst, wenn mehr als eine Gemeinde aktiv ist. */ -}}

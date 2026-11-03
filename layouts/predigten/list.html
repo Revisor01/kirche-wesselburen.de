@@ -7,7 +7,7 @@
   {{ with .Content }}<div class="container-x seite-intro">{{ . }}</div>{{ end }}
 
   <div class="container-x">
-    {{- $alle := .Pages.ByDate.Reverse }}
+    {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
 
     {{- /* Filter-Knopf nur für regelmäßig Predigende, sonst sprengen Gäste die Leiste. */ -}}
     {{- $haeufig := slice }}

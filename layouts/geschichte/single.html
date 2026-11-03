@@ -53,7 +53,7 @@
   {{- end }}
 
   {{- /* Wer eine Geschichte zu Ende liest, ist der wahrscheinlichste Leser der nächsten. */ -}}
-  {{- $andere := where (where .Site.RegularPages "Type" "geschichte") "Permalink" "!=" .Permalink -}}
+  {{- $andere := partial "sichtbare.html" (where (where .Site.RegularPages "Type" "geschichte") "Permalink" "!=" .Permalink) -}}
   {{- with first 2 $andere.ByDate.Reverse }}
     <section class="gesch-weiter">
       <div class="container-x">

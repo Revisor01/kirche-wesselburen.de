@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Meersegen
 kachelTitel: "Meer*segen.*"
 kachelBild: /images/uploads/meersegen-tauffest.jpg

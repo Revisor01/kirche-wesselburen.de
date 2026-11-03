@@ -1,4 +1,5 @@
 ---
+gemeinden: [wessel, neuen, buesum, urlauber]
 title: Trauung
 subtitle: Ein Bund
 weight: 30
