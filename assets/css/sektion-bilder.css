@@ -29,7 +29,7 @@
 }
 
 .bilder__nachweis {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .6rem;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -118,7 +118,7 @@
 .bilder__knopf:disabled { opacity: .35; cursor: default; }
 
 .bilder__stand {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: .7rem;
   letter-spacing: .12em;
   color: var(--muted);

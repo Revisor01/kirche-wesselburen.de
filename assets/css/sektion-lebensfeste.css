@@ -24,7 +24,7 @@
   z-index: 1;
 }
 .ka-overline {
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size:.7rem;
   text-transform: uppercase;
   letter-spacing: .16em;
@@ -43,7 +43,7 @@
   border-radius: 0;
 }
 .ka-title {
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
   font-weight: 300;
   font-size: clamp(3rem, 9vw, 8rem);
   line-height:.9;
@@ -58,7 +58,7 @@
   font-weight: 400;
 }
 .ka-sub {
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
   font-weight: 300;
   font-style: italic;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem);
@@ -83,7 +83,7 @@
 }
 
 .ka-picker-head p {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Spectral', Georgia, serif;
   font-size: clamp(1.25rem, 2.6vw, 1.75rem);
   font-weight: 300;
   line-height: 1.4;
@@ -149,7 +149,7 @@
   --c-this: var(--c-rituale);
 }
 .ka-num {
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size:.72rem;
   text-transform: uppercase;
   letter-spacing:.14em;
@@ -160,7 +160,7 @@
   color: rgba(252,250,245,.8);
 }
 .ka-name {
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
   font-weight: 300;
   font-size: clamp(2rem, 3vw, 2.8rem);
   line-height: 1;
@@ -179,7 +179,7 @@
 }
 .ka-cta {
   margin-top: auto;
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size:.74rem;
   text-transform: uppercase;
   letter-spacing:.14em;
@@ -206,7 +206,7 @@
 }
 .ka-call-headline {
   color: inherit;
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
   font-weight: 300;
   font-size: clamp(2.4rem, 5vw, 4rem);
   line-height:.95;
@@ -227,13 +227,13 @@
   gap: .15rem;
   padding: .25rem 0;
   border-bottom: 1px solid rgba(20,25,28,.18);
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
 }
 .ka-call-row:last-child {
   border-bottom: 0;
 }
 .ka-call-row-label {
-  font-family:'JetBrains Mono', monospace;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
   color: color-mix(in srgb, currentColor 78%, transparent);
   text-transform: uppercase;
   letter-spacing:.12em;

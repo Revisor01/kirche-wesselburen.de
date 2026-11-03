@@ -29,7 +29,7 @@
 .hero-bg-tile::after {
   content: attr(data-name);
   position: absolute; bottom: 1.2rem; left: 1.2rem;
-  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
   text-transform: uppercase; letter-spacing:.18em;
   color: rgba(252,250,245,.7);
   z-index: 2;
@@ -52,14 +52,14 @@
 
 .hero-inner { position: relative; min-height: 100svh; display:flex; flex-direction:column; justify-content: space-between; padding-block: clamp(4.5rem, 11vw, 8.5rem) clamp(2.5rem, 6vw, 3.0rem); color: var(--surface); }
 
-.hero-meta { display:flex; justify-content: space-between; gap: 1rem; font-family:'JetBrains Mono', monospace; font-size:.72rem; text-transform: uppercase; letter-spacing: .14em; opacity:.85; }
+.hero-meta { display:flex; justify-content: space-between; gap: 1rem; font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem; text-transform: uppercase; letter-spacing: .14em; opacity:.85; }
 
 .hero-top { display:flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
 
-.hero-top-right { font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase; letter-spacing: .16em; color: rgba(252,250,245,.85); text-align: right; }
+.hero-top-right { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem; text-transform: uppercase; letter-spacing: .16em; color: rgba(252,250,245,.85); text-align: right; }
 
 .hero-overline {
-  font-family:'JetBrains Mono', monospace; font-size:.7rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
   text-transform: uppercase; letter-spacing: .16em;
   color: rgba(252,250,245,.85);
   display: inline-flex; align-items: center; gap: 1rem;
@@ -69,7 +69,7 @@
 .hero-overline::before { content:""; width: 40px; height: 1px; background: var(--surface); flex-shrink: 0; }
 
 .hero-title {
-  font-family:'Fraunces', serif;
+  font-family:'Spectral', serif;
   font-size: clamp(2.6rem, 9vw, 9.5rem);
   font-weight: 300;
   line-height: 0.92;
@@ -80,7 +80,7 @@
 .hero-title em { font-style: italic; font-weight: 400; color: var(--c-konfi); }
 
 .hero-sub {
-  font-family:'Fraunces', serif; font-weight: 300; font-style: italic;
+  font-family:'Spectral', serif; font-weight: 300; font-style: italic;
   font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.4;
   max-width: 40rem; margin: 1.5rem 0 0;
   color: rgba(252,250,245,.92);
@@ -105,7 +105,7 @@
 .hero .btn-solid:hover { color: var(--surface); }
 
 .hero-quick {
-  font-family:'JetBrains Mono', monospace; font-size: .75rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .75rem;
   text-transform: uppercase; letter-spacing: .14em;
   color: rgba(252,250,245,.85);
 }
@@ -116,7 +116,7 @@
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
-  font-family:'JetBrains Mono', monospace; font-size:.7rem; text-transform: uppercase;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem; text-transform: uppercase;
   letter-spacing:.18em; color: rgba(252,250,245,.7); display:flex; flex-direction:column; align-items:center; gap:.5rem;
 }
 

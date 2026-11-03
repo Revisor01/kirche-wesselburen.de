@@ -11,7 +11,7 @@
 .team-head { display:grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 
 /* index.html:586 */
-.team-title { font-family:'Fraunces', serif; font-weight: 300; font-size: clamp(2.6rem, 6vw, 5rem); line-height:.95; letter-spacing: -0.04em; }
+.team-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.6rem, 6vw, 5rem); line-height:.95; letter-spacing: -0.04em; }
 
 /* index.html:587 */
 .team-title em { font-style: italic; font-weight: 400; color: var(--c-konfi); }
@@ -65,7 +65,7 @@
 
 /* index.html:620 */
 .member-role {
-  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
   text-transform: uppercase; letter-spacing: .18em;
   color: var(--member-c, var(--fg));
   display: inline-flex; align-items: center; gap: .55rem;
@@ -76,7 +76,7 @@
 
 /* index.html:627 */
 .member-name {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(1.6rem, 2vw, 1.9rem);
   letter-spacing: -0.025em; line-height: 1.05;
   margin: .15rem 0 .1rem;
@@ -91,7 +91,7 @@
 
 /* index.html:636 */
 .member-tag {
-  font-family:'JetBrains Mono', monospace; font-size:.58rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.58rem;
   text-transform: uppercase; letter-spacing: .1em;
   padding: .25rem .5rem .25rem .4rem;
   border-radius: 999px;
@@ -162,7 +162,7 @@
 
 /* shared.css:1043 */
 .member-role {
-  font-family:'JetBrains Mono', monospace; font-size:.62rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
   text-transform: uppercase; letter-spacing: .18em;
   color: var(--member-c, var(--fg));
   display: inline-flex; align-items: center; gap: .55rem;
@@ -173,7 +173,7 @@
 
 /* shared.css:1050 */
 .member-name {
-  font-family:'Fraunces', serif; font-weight: 300;
+  font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(1.6rem, 2vw, 1.9rem);
   letter-spacing: -0.025em; line-height: 1.05;
   margin: .15rem 0 .1rem;
@@ -188,7 +188,7 @@
 
 /* shared.css:1059 */
 .member-tag {
-  font-family:'JetBrains Mono', monospace; font-size:.58rem;
+  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.58rem;
   text-transform: uppercase; letter-spacing: .1em;
   padding: .25rem .5rem .25rem .4rem;
   border-radius: 999px;
