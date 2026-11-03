@@ -1,5 +1,6 @@
 {{- /* Fußzeile: eine Spalte je Büro aus data/bueros.yaml, die letzte Spalte aus hugo.toml. */ -}}
-{{- $aktive := apply (partialCached "aktive-gemeinden.html" "alle") "index" "." "slug" -}}
+{{- $aktiveListe := partialCached "aktive-gemeinden.html" "alle" -}}
+{{- $aktive := apply $aktiveListe "index" "." "slug" -}}
 
 {{- /* Nur Büros zeigen, die zu einer aktiven Gemeinde gehören. */ -}}
 {{- $bueros := slice -}}
@@ -100,7 +101,10 @@
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {{ now.Year }} {{ site.Title }}</span>
+      <span>
+        {{- if and (gt (len $aktiveListe) 1) (eq hugo.Data.einstellungen.kopf "kirchspiel") }}
+        <span class="footer-balken" aria-hidden="true">{{ range sort $aktiveListe "name" }}<i style="background: {{ .akzent | default .farbe | safeCSS }}"></i>{{ end }}</span>
+        {{- end }}&copy; {{ now.Year }} {{ site.Title }}</span>
       <span>
         {{- range site.Menus.recht }}
           <a href="{{ .URL }}">{{ .Name }}</a>
