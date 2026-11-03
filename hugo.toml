@@ -3,17 +3,17 @@ locale = "de-DE"
 title = "Kirchengemeinden Wesselburen und Neuenkirchen"
 defaultContentLanguage = "de"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term"]
+disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
   description = "Die Ev.-luth. Kirchengemeinden Wesselburen und Neuenkirchen an der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
   churchdeskOrgId = 2729
-  # Lese-Token, bewusst öffentlich: keine Schreibrechte.
-  churchdeskToken = "bZq4GLCvhUbkYFQrDVDAe3cTs8hVlyQqEUmQ6xW5Tjw2EMEm3lCgYI6LSj3lrhvf7MTDIHL3TdrVXYdV"
+  # Lese-Token kommt aus der Build-Umgebung (CHURCHDESK_PARTNER_TOKEN_WEST).
+  churchdeskToken = ""
   churchdeskEventsApi = "https://api2.churchdesk.com/api/v3.0.0"
   churchdeskBlogsApi = "https://api.churchdesk.com/v3.0.0"
   # Leere umamiWebsiteId schaltet die Zählung ab, etwa für die Testumgebung.
-  umamiSkript = "https://t.godsapp.de/script.js"
+  umamiSkript = ""
   umamiWebsiteId = ""
   googleVerification = ""
 
