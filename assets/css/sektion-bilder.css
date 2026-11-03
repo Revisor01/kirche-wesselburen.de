@@ -49,16 +49,25 @@
 .bilder--raster .bilder__text { position: absolute; inset: auto 0 0; display: none; }
 
 
-/* Collage: große Felder ergeben den Versatz von selbst; schmal untereinander, sonst verdecken sie sich. */
-
+/* Collage: ruhiges Raster, die Aufteilung richtet sich nach der Bildzahl, damit keine Lücke bleibt. */
 .bilder--collage {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: .75rem;
 }
 
-.bilder--collage .bilder__feld { aspect-ratio: 4 / 3; }
+.bilder--collage .bilder__feld { aspect-ratio: 4 / 3; border-radius: 4px; }
 
+.bilder--collage .bilder__text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 1rem .8rem;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .62));
+  font-size: .85rem;
+  pointer-events: none;
+}
+.bilder--collage .bilder__nachweis { opacity: .8; }
 
 /* Karussell: ohne Skript per seitlichem Scrollen erreichbar, die Knöpfe bleiben verborgen. */
 
@@ -121,53 +130,21 @@
 @media (min-width: 40rem) {
   /* Rand -0,7 rem holt den halben Abstand zurück: Felder greifen ineinander statt sich zu verdecken. */
   .bilder--collage {
-    grid-template-columns: repeat(var(--bilder-spalten, 3), 1fr);
-    grid-auto-rows: 10rem;
-    gap: 1.4rem;
-    padding: .7rem;
-
-    /* Füllt die Lücken des großen Felds, sonst bleibt eine leere Ecke. */
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: clamp(8.5rem, 13vw, 12.5rem);
     grid-auto-flow: dense;
   }
 
-  .bilder--collage .bilder__feld {
-    aspect-ratio: auto;
-    grid-row: span 2;
-    margin: -.7rem;
-    border-radius: 3px;
-    box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .16);
-    transition:
-      transform .55s cubic-bezier(.2, .7, .2, 1),
-      box-shadow .55s cubic-bezier(.2, .7, .2, 1);
-  }
+  .bilder--collage .bilder__feld { aspect-ratio: auto; grid-column: span 2; grid-row: span 2; }
+  .bilder--collage .bilder__feld:first-child { grid-column: span 4; grid-row: span 2; }
+  .bilder--collage .bilder__feld:nth-child(2),
+  .bilder--collage .bilder__feld:nth-child(3) { grid-row: span 1; }
 
-  /* Drehrichtung wechselt gegen ein Muster; jedes vierte bleibt gerade, sonst wird es unruhig. */
-  .bilder--collage .bilder__feld:nth-child(3n + 1) { transform: rotate(-1.1deg); }
-  .bilder--collage .bilder__feld:nth-child(3n + 2) { transform: rotate(.8deg); }
-  .bilder--collage .bilder__feld:nth-child(4n)     { transform: rotate(0); }
-
-  /* Zwei Spalten mal vier Reihen: daneben passen genau zwei Nachbarn, die Reihe geht glatt auf. */
-  .bilder--collage .bilder__feld:first-child,
-  .bilder--collage .bilder__feld[data-gross="true"] {
-    grid-column: span 2;
-    grid-row: span 4;
-    z-index: 0;
-  }
-
-  .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]) {
-    z-index: 1;
-  }
-
-  /* Dieselben Ausschlüsse wie die Stapelung, sonst ist jene spezifischer und das Bild bleibt hinten. */
-  .bilder--collage .bilder__feld:hover,
-  .bilder--collage .bilder__feld:focus-within,
-  .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]):hover,
-  .bilder--collage .bilder__feld:not(:first-child):not([data-gross="true"]):focus-within {
-    transform: rotate(0) translateY(-.5rem) scale(1.035);
-    box-shadow: 0 2rem 3.5rem rgba(0, 0, 0, .28);
-    z-index: 2;
-  }
-
+  /* Ein Bild volle Breite, zwei oder vier als Hälften, bei fünf unten zwei Hälften. */
+  .bilder--collage:has(> .bilder__feld:only-child) .bilder__feld { grid-column: 1 / -1; grid-row: span 3; }
+  .bilder--collage:has(> .bilder__feld:nth-child(2):last-child) .bilder__feld,
+  .bilder--collage:has(> .bilder__feld:nth-child(4):last-child) .bilder__feld { grid-column: span 3; grid-row: span 2; }
+  .bilder--collage:has(> .bilder__feld:nth-child(5):last-child) .bilder__feld:nth-child(n + 4) { grid-column: span 3; }
 
   .bilder--karussell .bilder__feld { flex-basis: min(60%, 32rem); }
 }
@@ -181,12 +158,4 @@
   .bilder--karussell { scroll-behavior: auto; }
   .bilder__feld img { transition: none; }
   .bilder__feld:hover img { transform: none; }
-
-  /* Die Collage behält ihre Drehung, löst sich aber nicht heraus. */
-  .bilder--collage .bilder__feld { transition: none; }
-
-  .bilder--collage .bilder__feld:hover,
-  .bilder--collage .bilder__feld:focus-within {
-    transform: none;
-  }
 }
