@@ -553,3 +553,19 @@ a:focus-visible, button:focus-visible, select:focus-visible, .btn:focus-visible 
 /* Lebensfeste nur einer Gemeinde zeigen sich erst, wenn diese Gemeinde gewählt ist. */
 html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-card--auswahl { display: none; }
 .ka-gruppe { margin: var(--s6) 0 var(--s3); font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+/* Folienstriche unter der Tafel statt darin, weiß statt in Gemeindefarbe: auf der Tafel gleicher Farbe waren sie unsichtbar. */
+.hero-punkte {
+  position: static; transform: none;
+  margin-top: var(--s2);
+  justify-content: flex-start;
+  gap: .5rem;
+}
+.hero-punkt, .hero-punkt.ist-aktiv {
+  width: 28px; height: 24px;
+  padding: 10px 0;
+  border: 0; border-radius: 0;
+  background: rgba(255,255,255,.45);
+  background-clip: content-box;
+}
+.hero-punkt.ist-aktiv { width: 44px; background-color: #fff; }
