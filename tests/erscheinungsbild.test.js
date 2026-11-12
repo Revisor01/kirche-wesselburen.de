@@ -166,3 +166,10 @@ test('auf dem Handy bleibt die Tafel klein: ohne Vorspann und zweiten Knopf', ()
   assert.match(block[0], /\.hero-sub \{ display: none; \}/);
   assert.match(block[0], /\.hero-actions \.btn:not\(\.btn-solid\) \{ display: none; \}/);
 });
+
+test('Gemeindeauswähler dockt ohne Lücke an die gemessene Leistenhöhe an', () => {
+  const js = fs.readFileSync(path.join(__dirname, '../assets/js/haupt.js'), 'utf8');
+  assert.ok(js.includes("setProperty('--nav-hoehe', nav.getBoundingClientRect().bottom + 'px')"));
+  assert.ok(js.includes("observe(nav, { box: 'border-box' })"));
+  assert.match(css, /body:has\(\.nav\.scrolled\) \.switcher-section \{ top: var\(--nav-hoehe, 4\.6rem\); \}/);
+});

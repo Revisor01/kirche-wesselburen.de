@@ -50,6 +50,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Zwischen der mitlaufenden Kopfleiste und der Gemeindeauswahl blieb ein Spalt, durch den der Inhalt schimmerte; die Auswahl schließt jetzt bündig an.
 - Die Striche zum Umschalten der Startbilder lagen auf dem Handy in der Farbtafel und waren dort unsichtbar; sie stehen jetzt weiß unter der Tafel.
 - Bei den Markenzeichen füllen die Gesichter der Ansprechpersonen wieder ihren runden Rahmen.
 - Das Kirchenbüro Wesselburen hat Dienstag bis Donnerstag geöffnet, nicht bis Freitag.
