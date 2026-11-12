@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const css = fs.readFileSync(path.join(__dirname, '../assets/css/erscheinungsbild.css'), 'utf8');
 const PALETTE = ['#123B38', '#B8432A', '#1F3A5C', '#A8761E', '#0B5C73', '#B08D5C', '#8B5E83', '#3E8E7E', '#14211F'];
-const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#5C6B66', '#D6DBD5', '#E0E5E0'];
+const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#F4F1EA', '#FCFAF5', '#EBE5DA', '#DDD6CB', '#E5DFD4', '#5C6B66', '#D6DBD5', '#E0E5E0'];
 
 test('Themenfarben stammen nur aus der Palette der Gemeinden', () => {
   const themen = [...css.matchAll(/--c-[a-z]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase());
@@ -45,7 +45,7 @@ test('die Startseite wechselt zwischen Weiß und Fläche, statt durchgehend wei�
   for (const abschnitt of ['.gesch-start', '.kasualien', '.seite-termine', '.gemeinde-story']) {
     assert.ok(regel[1].includes(abschnitt), `${abschnitt} liegt nicht auf der Fläche`);
   }
-  assert.match(css, /--flaeche:\s*#ECF0EC/);
+  assert.match(css, /--bg: #F4F1EA; --surface: #FCFAF5; --flaeche: #EBE5DA;/);
 });
 
 test('Abschnittstitel sind wieder groß', () => {
@@ -75,4 +75,15 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(js.includes('<div class="event-kal"><strong>\' + t.beginn.getDate() + \'</strong>'));
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
+});
+
+test('Startseite weich: Markenzeichen als Mosaik, Knöpfe rund, dunkle Abschnitte mit Bogen', () => {
+  assert.match(css, /\.usps \.usps-grid \{ display: block; columns: 2 22rem;/);
+  assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
+  assert.match(css, /\.sermon, \.gem-section, \.jk-section \{\s*border-radius: clamp\(24px, 4vw, 48px\)/);
+});
+
+test('Fußzeile setzt ein Leerzeichen zwischen die beiden Sätze', () => {
+  const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
+  assert.ok(fuss.includes('"%s %s. <em>Ein Glaube.</em>"'));
 });
