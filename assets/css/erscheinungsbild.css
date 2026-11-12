@@ -581,3 +581,5 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
   .hero-actions .btn { padding: .65rem 1.1rem; }
   .hero-top-right { display: none; }
 }
+/* Andocken an die gemessene Leistenhöhe (assets/js/haupt.js), ohne Skript an den alten Näherungswert. */
+.switcher-section, .nav.scrolled ~ .switcher-section, body:has(.nav.scrolled) .switcher-section { top: var(--nav-hoehe, 4.6rem); }
