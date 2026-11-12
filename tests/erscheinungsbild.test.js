@@ -60,3 +60,19 @@ test('mehr als sechs Lebensfeste stehen in zwei Reihen statt in einer', () => {
     assert.ok(vorlage.includes('--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}'), datei);
   }
 });
+
+test('Terminbilder sind rechteckig und ohne Schatten, Termine stehen nicht in Kästen', () => {
+  const bild = css.match(/\n\.k-event-image \{([^}]*)\}/);
+  assert.ok(bild);
+  assert.match(bild[1], /border-radius:\s*0/);
+  assert.match(bild[1], /box-shadow:\s*none/);
+  const kasten = css.match(/\n\.gesch-karte, [^{]*\{/);
+  assert.ok(kasten);
+  assert.ok(!kasten[0].includes('.event-card') && !kasten[0].includes('.k-event'), kasten[0]);
+});
+
+test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Zeichen', () => {
+  const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
+  assert.ok(js.includes('<div class="event-kal"><strong>\' + t.beginn.getDate() + \'</strong>'));
+  assert.ok(js.includes('<span class="k-heute">Heute</span>'));
+});
