@@ -90,6 +90,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Termine wirken wie ein Aushang: Das Datum steht groß in der Farbe der Gemeinde, die Termine stehen ohne Kästen untereinander, der nächste Termin steht als Farbtafel mit großem Bild. Der heutige Tag ist hervorgehoben, die Bilder sind rechteckig statt abgerundet.
 - Abschnittstitel sind wieder groß, und die Abschnitte wechseln zwischen Weiß, einer hellen Fläche und dunklen Blöcken mit Kante in der Akzentfarbe, damit die Seite gegliedert wirkt.
 - Überschriften stehen schlicht da: ohne kursiv abgesetzte Wörter und ohne Schlusspunkt.
 - Eigenes Erscheinungsbild nach dem Gestaltungspaket des Kirchspiels: weißes Papier statt Cremegrund, Rubriken in der Akzentfarbe über einer feinen Linie, eckige Knöpfe und Farben nur aus den Farbpaaren der Gemeinden.

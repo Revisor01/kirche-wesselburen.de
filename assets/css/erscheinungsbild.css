@@ -121,7 +121,7 @@ h1 em, h2 em, h3 em,
 
 /* Karten und Kacheln: Haarlinie statt Schatten und runder Ecken. */
 .event-card, .projekt-kachel, .gesch-karte, .person-karte, .team-card, .lebensfest-karte,
-.kasu-card, .k-event, .nav-dropdown-menu, .contact-modal {
+.kasu-card, .nav-dropdown-menu, .contact-modal {
   border-radius: var(--radius);
   box-shadow: none;
 }
@@ -240,7 +240,7 @@ h1 em, h2 em, h3 em,
 }
 .week:not(.gesch-start):not(.seite-termine), .usps, .team, .gemeinde-usps, .gemeinde-team, .kasu-section { background: var(--surface); }
 .team { border-top: 0; border-bottom: 0; }
-.gesch-karte, .kasu-card, .event-card, .person-karte, .lebensfest-karte, .k-event {
+.gesch-karte, .kasu-card, .person-karte, .lebensfest-karte {
   background: var(--surface);
   border: 1px solid var(--border);
 }
@@ -263,4 +263,129 @@ h1 em, h2 em, h3 em,
   background: var(--flaeche);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Termine wie ein Aushang: Datum als Zahl, Farbe der Gemeinde, keine Kästen ---------- */
+.event-kal { display: none; }
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--fg);
+}
+@media (min-width: 900px) {
+  .event-grid { grid-template-columns: 1fr 1fr; }
+  .event-grid[data-erste="gross"] { grid-template-columns: 5fr 6fr; grid-auto-flow: dense; }
+  .event-grid[data-erste="gross"] > .event-card.event-card:not(.feature) { grid-column: 2; }
+  .event-grid:not([data-erste="gross"]) > .event-card.event-card { grid-column: auto; }
+  .event-grid[data-erste="gross"] > .event-card.feature { grid-column: 1; grid-row: 1 / span 6; align-self: start; }
+}
+.event-grid > .event-card {
+  grid-column: auto;
+  display: grid;
+  grid-template-columns: 4.2rem 1fr auto;
+  align-items: start;
+  gap: .35rem 1.1rem;
+  padding: 1.15rem .5rem 1.15rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  min-height: 0;
+  transform: none;
+  transition: background-color .25s;
+}
+.event-grid > .event-card:hover { transform: none; background: rgba(176,141,92,.09); }
+.event-grid > .event-card > .event-img { order: 3; grid-column: 3; grid-row: 1 / span 4; width: 7.5rem; aspect-ratio: 3 / 2; border-radius: 0; }
+.event-grid > .event-card > .event-img::before { content: none; }
+.event-grid > .event-card > .event-img[data-bildart="kirche"], .event-grid > .event-card > .event-img--leer { display: none; }
+.event-grid > .event-card:hover .event-img img { transform: none; }
+.event-grid > .event-card .event-credit { display: none; }
+.event-grid > .event-card > .event-body { display: contents; }
+.event-grid .event-date { display: none; }
+.event-grid .event-kal {
+  display: flex; flex-direction: column; gap: .15rem;
+  grid-column: 1; grid-row: 1 / span 4;
+  padding-left: .7rem;
+  border-left: 3px solid var(--c-event, var(--akzent));
+}
+.event-kal strong {
+  font-family: 'Spectral', serif; font-weight: 400;
+  font-size: 2.3rem; line-height: .95; letter-spacing: -0.02em;
+  color: var(--c-event, var(--fg));
+}
+.event-kal span {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.event-grid > .event-card .event-title,
+.event-grid > .event-card .event-meta,
+.event-grid > .event-card .event-anriss,
+.event-grid > .event-card .event-person { grid-column: 2; margin: 0; }
+.event-grid > .event-card .event-title { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.2; }
+.event-grid > .event-card .event-meta { font-size: .9rem; color: var(--muted); }
+.event-grid > .event-card .event-anriss { font-size: .92rem; line-height: 1.5; color: var(--muted); max-width: 36rem; }
+.event-grid > .event-card:not(.feature) .event-anriss { display: none; }
+
+/* Der nächste Termin als Tafel in der Farbe seiner Gemeinde, darüber groß das Bild. */
+.event-grid > .event-card.feature {
+  display: flex; flex-direction: column;
+  padding: 0; margin: 1.15rem 0;
+  border: 0;
+  background: var(--c-event, var(--grund));
+  color: #fff;
+}
+.event-grid > .event-card.feature:hover { background: var(--c-event, var(--grund)); }
+.event-grid > .event-card.feature > .event-img { width: 100%; aspect-ratio: 4 / 3; order: 0; }
+.event-grid > .event-card.feature > .event-img[data-bildart="kirche"] { display: block; }
+.event-grid > .event-card.feature > .event-body {
+  display: flex; flex-direction: column; gap: .7rem;
+  margin: 0;
+  padding: 1.5rem 1.6rem 1.7rem;
+}
+.event-grid > .event-card.feature > .event-img { border-bottom: 4px solid var(--akzent); }
+.event-grid > .event-card.feature .event-kal {
+  flex-direction: row; align-items: baseline; gap: .7rem;
+  border: 0; padding: 0;
+}
+.event-grid > .event-card.feature .event-kal strong { color: #fff; font-size: 2.6rem; }
+.event-grid > .event-card.feature .event-kal span { color: rgba(255,255,255,.8); }
+.event-grid > .event-card.feature .event-title { color: #fff; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.05; }
+.event-grid > .event-card.feature .event-meta,
+.event-grid > .event-card.feature .event-meta *,
+.event-grid > .event-card.feature .event-anriss,
+.event-grid > .event-card.feature .event-person { color: rgba(255,255,255,.85); }
+
+/* ---------- Terminseite: Tage untereinander, Termine ohne Kasten, Bilder rechteckig ---------- */
+.k-day-block { padding: 2.2rem 0; border-top: 1px solid var(--fg); }
+.k-day-block.is-today { background: rgba(176,141,92,.09); border-top: 4px solid var(--akzent); padding-inline: 1rem; margin-inline: -1rem; }
+.k-day-block.is-today .k-day-date strong { color: var(--akzent); }
+.k-day-date strong { font-weight: 400; letter-spacing: -0.02em; white-space: nowrap; font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
+.k-day-date .k-heute { align-self: flex-start; margin-top: .3rem; padding: .25rem .55rem; background: var(--akzent); color: #fff; }
+.k-day-date span { color: var(--fg); letter-spacing: .12em; }
+.k-event {
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 1.2rem;
+  padding: 1.1rem 0 1.1rem .9rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-left: 3px solid var(--gc, var(--border));
+  border-radius: 0;
+  background: transparent;
+  transition: background-color .25s;
+}
+.k-event:first-child { border-top: 0; padding-top: 1.1rem; }
+.k-event:hover { padding-left: .9rem; background: rgba(176,141,92,.09); }
+.k-event-time { font-family: 'Spectral', serif; font-size: 1.15rem; font-weight: 500; padding-top: .1rem; }
+.k-event-cat { background: none; padding: 0; border-radius: 0; color: var(--fg); }
+.k-event-cat::before { content: none; }
+.k-event-gem { color: var(--muted); }
+.k-event-title { font-weight: 400; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.2; letter-spacing: -0.01em; }
+.k-event-people { font-family: 'Barlow', system-ui, sans-serif; font-size: .9rem; text-transform: none; letter-spacing: 0; }
+.k-event-image { width: 9rem; height: 6rem; border-radius: 0; box-shadow: none; align-self: start; }
+.k-event:hover .k-event-image img { transform: none; }
+@media (max-width: 699px) {
+  .k-event { grid-template-columns: 1fr; gap: .3rem; }
+  .event-grid > .event-card > .event-img { display: none; }
+  .event-grid > .event-card.feature > .event-img { display: block; }
 }

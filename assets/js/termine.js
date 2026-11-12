@@ -101,6 +101,10 @@
     a.innerHTML =
       bild +
       '<div class="event-body">' +
+        '<div class="event-kal"><strong>' + t.beginn.getDate() + '</strong>' +
+          '<span>' + WOCHENTAG[t.beginn.getDay()] + ' · ' + MONAT[t.beginn.getMonth()] + '</span>' +
+          (t.ganztags ? '' : '<span>' + uhrzeit(t.beginn) + '</span>') +
+        '</div>' +
         '<div class="event-date">' +
           '<span class="event-day">' + WOCHENTAG[t.beginn.getDay()] + ' ' +
             t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] + '</span>' +
@@ -175,8 +179,8 @@
       var kopf = document.createElement('div');
       kopf.className = 'k-day-date';
       kopf.innerHTML = '<strong>' + d.getDate() + '. ' + MONAT[d.getMonth()] + '</strong>' +
-                       '<span>' + WOCHENTAG_LANG[d.getDay()] +
-                       (tag.schluessel === heute ? ' · heute' : '') + '</span>';
+                       '<span>' + WOCHENTAG_LANG[d.getDay()] + '</span>' +
+                       (tag.schluessel === heute ? '<span class="k-heute">Heute</span>' : '');
 
       var spalte = document.createElement('div');
       spalte.className = 'k-events';
