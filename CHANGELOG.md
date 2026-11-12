@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Büsum hat eine eigene Gemeindeseite mit St. Clemens, ihrer Geschichte, den Markenzeichen und den Menschen vor Ort.
+- Die Kirchspiel-Seite zeigt jetzt alle vier Gemeinden: Wesselburen, Neuenkirchen, Büsum und Helgoland, im Kopf mit der Wortmarke Kirchspiel West.
 - Der Kopf lässt sich in der Redaktionsoberfläche umschalten: jede Gemeinde einzeln oder die Wortmarke Kirchspiel West mit den Orten und den Zeichen der Gemeinden; dazu farbige Akzente im Fuß.
 - Aus derselben Seite entsteht auch die Website der Kirchengemeinde Helgoland: nur Helgoland eingeschaltet, mit eigenem Titel, Kirchenbüro, Fußzeile, Impressum und Datenschutz.
 - Helgoland zeigt im Seitenfuß das Zeichen von St. Nicolai, sobald die Gemeinde eingeschaltet ist.
