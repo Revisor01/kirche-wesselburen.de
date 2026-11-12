@@ -1,6 +1,6 @@
 ---
 title: Musik auf der Insel
-kachelTitel: "Musik auf der *Insel.*"
+kachelTitel: "Musik auf der Insel"
 kachelBild: /images/helgoland/emporenorgel.jpg
 kachelCta: Mitmachen
 type: projekt
@@ -20,7 +20,7 @@ aufStartseite: true
 bausteine:
 - typ: bilder
   label: Die Instrumente
-  titel: Zwei Orgeln *und ein Flügel*.
+  titel: Zwei Orgeln und ein Flügel
   anordnung: collage
   spalten: 2
   bilder:

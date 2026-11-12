@@ -4,7 +4,7 @@ title: Konfirmation
 subtitle: Ja sagen
 weight: 21
 farbwelt: konfi
-kachelTitel: Ein *Ja*.
+kachelTitel: Ein Ja
 kurzbeschreibung: Konfirmiert wird auf Helgoland traditionell am Palmsonntag.
 kachelCta: Mehr zur Konfirmation
 description: Konfirmation auf Helgoland am Palmsonntag und Anmeldung zum Konfirmandenunterricht.

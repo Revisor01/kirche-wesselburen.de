@@ -1,6 +1,6 @@
 ---
 title: Konfi Ball
-kachelTitel: "Konfi *Ball.*"
+kachelTitel: "Konfi Ball"
 kachelBild: /images/uploads/unsplash-ball-1492684223.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Konfi Ball

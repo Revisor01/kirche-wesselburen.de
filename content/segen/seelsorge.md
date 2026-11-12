@@ -5,7 +5,7 @@ subtitle: Ein Gespräch
 weight: 50
 description: Seelsorge im Kirchspiel West — vertraulich, unverbindlich und kostenfrei. Für alle, unabhängig
   von Kirchenmitgliedschaft.
-kachelTitel: Ein *Gespräch*.
+kachelTitel: Ein Gespräch
 farbwelt: seelsorge
 kurzbeschreibung: Vertraulich, unverbindlich, kostenfrei. Wann immer es nötig ist.
 kachelCta: Mehr zur Seelsorge
@@ -14,29 +14,29 @@ lead: Manchmal hilft es, jemandem zu erzählen, was sich gerade schwer anfühlt 
 bausteine:
 - typ: karten
   label: Worüber Menschen mit uns sprechen
-  titel: Über *alles*.
+  titel: Über alles
   intro: Es gibt keine zu kleinen und keine zu großen Themen. Manche Gespräche dauern eine Stunde, manche
     begleiten über Monate. Wir richten uns nach Ihnen.
   karten:
   - kicker: Trauer
-    titel: Trauer *und Verlust*
+    titel: Trauer und Verlust
     text: 'Wenn jemand stirbt — oder etwas: eine Ehe, ein Beruf, ein Lebensentwurf. Trauer braucht Raum.'
   - kicker: Umbruch
-    titel: Krise *und Umbruch*
+    titel: Krise und Umbruch
     text: Diagnose, Jobverlust, Trennung, Umzug, eine Lebensphase, die nicht mehr passt. Was jetzt?
   - kicker: Glaube
-    titel: '*Glaubens*fragen'
+    titel: "Glaubensfragen"
     text: Was glaube ich eigentlich? Was hilft mir, was nicht mehr? Theologie auf Augenhöhe, ohne fertige
       Antworten.
   - kicker: Zu Hause
-    titel: Familie *und Beziehung*
+    titel: Familie und Beziehung
     text: Konflikte zu Hause, Themen über Generationen hinweg, was sich klären will — und was vielleicht
       stehen bleibt.
   - kicker: Am Lebensende
-    titel: Sterben *und Übergang*
+    titel: Sterben und Übergang
     text: Wenn ein Mensch zu Hause sterben darf oder bald sterben wird. Wir kommen vorbei, hören zu, segnen.
   - kicker: Ohne Anlass
-    titel: Einfach *reden*
+    titel: Einfach reden
     text: Es muss nicht akut sein. Manchmal ist Reden über das, was ist, schon genug.
 - typ: text
   text: 'Wo es Ihnen recht ist: im Pastorat, bei Ihnen zu Hause, im Krankenhaus, beim
@@ -49,11 +49,11 @@ bausteine:
   titel: Wo wir uns treffen
   label: Der Ort
 - typ: hinweis
-  titel: Es gilt das *Seelsorgegeheimnis*.
+  titel: Es gilt das Seelsorgegeheimnis
   text: Was besprochen wird, bleibt hier — auch vor Gericht. Wir dürfen schweigen, und wir tun es. Kein
     Anmelden, keine Mitgliedschaft, kein Bekenntnis. Und nie eine Rechnung.
 - typ: anruf
-  titel: Einfach <em>anrufen</em>.
+  titel: Einfach <em>anrufen</em>
   text: Kein Formular, keine Anmeldung. Suchen Sie sich aus, wen Sie mögen.
   personen:
   - Simon Luthe

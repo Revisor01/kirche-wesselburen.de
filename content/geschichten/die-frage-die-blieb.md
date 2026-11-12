@@ -1,5 +1,5 @@
 ---
-title: "Die Frage, die *hängen blieb.*"
+title: "Die Frage, die hängen blieb"
 date: 2026-08-24
 draft: false
 anlass: Aus der Konfizeit

@@ -5,7 +5,7 @@ subtitle: Ein Bund
 weight: 30
 description: Kirchliche Trauung im Kirchspiel West — in St. Bartholomäus Wesselburen, St. Jacobi Neuenkirchen
   oder unter freiem Himmel.
-kachelTitel: Ein *Bund*.
+kachelTitel: Ein Bund
 farbwelt: trauung
 kurzbeschreibung: In der Kirche oder unter freiem Himmel. So, wie es zu euch passt.
 kachelCta: Mehr zur Trauung
@@ -14,27 +14,27 @@ lead: 'In einer unserer Kirchen — oder unter freiem Himmel: am Meer, im Watt, 
 bausteine:
 - typ: karten
   label: Wo
-  titel: Zwei Kirchen. *Und alles dazwischen*.
+  titel: Zwei Kirchen. Und alles dazwischen.
   intro: Eine Trauung muss nicht im Kirchenraum stattfinden. Wir kommen mit — an den Strand, in den Garten,
     auf den Hof, ins Watt. Der Segen ist nicht an die Kirchenmauer gebunden.
   karten:
   - kicker: Wesselburen
-    titel: St. *Bartholomäus*
+    titel: St. Bartholomäus
     text: Barockkirche mit dem Zwiebelturm am Marktplatz. Die Klapmeyer-Orgel von 1741 und ein heller,
       weiter Raum — akustisch ein Traum.
     ziel: /gemeinden/wesselburen/
     zielText: Zur Gemeinde
   - kicker: Neuenkirchen
-    titel: St. *Jacobi*
+    titel: St. Jacobi
     text: Klein, dörflich, sehr persönlich. Eine Kirche für Hochzeiten im engeren Kreis — und eine Gemeinde,
       die sich freut, mitzufeiern.
     ziel: /gemeinden/neuenkirchen/
     zielText: Zur Gemeinde
   - kicker: Frei
-    titel: Draußen — *wo ihr wollt*
+    titel: Draußen — wo ihr wollt
     text: Strand, Watt, Hof, Garten, Pastorat. Wir bringen den Segen mit.
   - kicker: Auswärts
-    titel: In *einer anderen Kirche*
+    titel: In einer anderen Kirche
     text: Ihr möchtet dort heiraten, wo ihr herkommt oder wo es euch gefällt? Das geht — wir stellen die
       nötige Bescheinigung aus und kommen auf Wunsch mit.
 - typ: text
@@ -105,12 +105,12 @@ bausteine:
   titel: Häufige Fragen zur Trauung
   label: Gut zu wissen
 - typ: hinweis
-  titel: Drei *Schritte*.
+  titel: Drei Schritte
   text: Anfrage, Traugespräch, der Tag selbst. Dazwischen so viel Zeit, wie ihr braucht — im Traugespräch
     klären wir Ablauf, Lieder und Lesungen.
 - typ: formular
   label: Anfragen
-  titel: Anfrage zur *Trauung*.
+  titel: Anfrage zur Trauung
   intro: Sagt uns kurz Bescheid. Anfragen lieber früh — die Sommermonate sind beliebt.
   adresse: https://forms.churchdesk.com/f/zmplzodIEI/embed
   hoehe: 3500
@@ -118,5 +118,5 @@ bausteine:
   personen:
   - Simon Luthe
   - Ina Brinkmann
-  titel: Wer euch *traut*.
+  titel: Wer euch traut
 ---

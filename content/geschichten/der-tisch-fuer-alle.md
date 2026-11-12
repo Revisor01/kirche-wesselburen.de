@@ -1,5 +1,5 @@
 ---
-title: "Drei Wochen lang *ein gedeckter Tisch.*"
+title: "Drei Wochen lang ein gedeckter Tisch"
 date: 2026-08-20
 draft: false
 anlass: Beim Mohltied

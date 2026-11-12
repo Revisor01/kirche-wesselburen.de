@@ -1,5 +1,5 @@
 ---
-title: "Und dann fing es *an zu regnen.*"
+title: "Und dann fing es an zu regnen"
 date: 2026-09-07
 draft: false
 anlass: Eine Trauung

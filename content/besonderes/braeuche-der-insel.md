@@ -1,6 +1,6 @@
 ---
 title: Bräuche der Insel
-kachelTitel: "Bräuche der *Insel.*"
+kachelTitel: "Bräuche der Insel"
 kachelBild: /images/helgoland/historisch-tracht.jpg
 kachelCta: Zu den Bräuchen
 type: projekt

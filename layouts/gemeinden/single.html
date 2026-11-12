@@ -147,7 +147,7 @@
       <div class="container-x">
         <div class="usps-head">
           <div class="section-label">Markenzeichen{{ with $g }} in {{ .name }}{{ end }}</div>
-          <h2 class="usps-title">Was es bei <em>uns</em> gibt.</h2>
+          <h2 class="usps-title">Was es bei uns gibt</h2>
         </div>
         <div class="usps-grid">
           {{ range . }}{{ partial "projekt-kachel.html" . }}{{ end }}
@@ -161,7 +161,7 @@
     <section class="week seite-termine" id="termine">
       <div class="container-x">
         <div class="section-label">Was ansteht</div>
-        <h2 class="week-title">Diese <em>Tage</em>{{ with $g }} bei {{ $g.kirche }}{{ end }}.</h2>
+        <h2 class="week-title">Diese Tage{{ with $g }} bei {{ $g.kirche }}{{ end }}</h2>
         <div class="event-grid" data-termine
              data-gemeinde="{{ . }}"
              data-anzahl="{{ $.Params.termineAnzahl | default 6 }}">
@@ -185,7 +185,7 @@
     <section class="team gemeinde-team" id="team">
       <div class="container-x">
         <div class="section-label">Mitarbeitende</div>
-        <h2 class="week-title">Wer hier <em>arbeitet</em>.</h2>
+        <h2 class="week-title">Wer hier arbeitet</h2>
 
         <div class="team-grid">
           {{ range $person := . }}
@@ -200,7 +200,7 @@
   {{- /* Kontaktleiste aus dem Datensatz der Gemeinde und dem Kirchenbüro. */ -}}
   <section class="b-contact-bar" id="kontakt-gemeinde">
     <div class="container-x b-contact-grid">
-      <h2 class="b-contact-title">Kommen Sie<br>vorbei. <em>Oder rufen Sie an.</em></h2>
+      <h2 class="b-contact-title">Kommen Sie vorbei<br>oder rufen Sie an</h2>
 
       <div class="b-contact-col">
         <strong>{{ with $g }}{{ .kirche }}{{ else }}Die Kirche{{ end }}</strong>

@@ -6,7 +6,7 @@
 <section class="kasualien" id="kasualien">
   <div class="container-x">
     <div class="section-label">Begleitung durchs Leben</div>
-    <h2 class="week-title">{{ .Params.kachelTitel | default "Was <em>bleibt</em>." | safeHTML }}</h2>
+    <h2 class="week-title">{{ .Params.kachelTitel | default "Was bleibt" | safeHTML }}</h2>
     {{ with .Params.subtitle }}<p class="sektion-sub">{{ . }}</p>{{ end }}
   </div>
 

@@ -7,7 +7,7 @@ description: Kirchenmusik in Wesselburen und Neuenkirchen — Konzerte, Chöre u
 kopf: farbe
 kopffarbe: musik
 overline: Musik im Kirchspiel
-kachelTitel: "Wo es *klingt.*"
+kachelTitel: "Wo es klingt"
 lead: |
   Zwei Chöre, eine rekonstruierte Barockorgel und eine Konzertreihe, die den
   Sommer über läuft. In St. Bartholomäus ist regelmäßig das Schleswig-Holstein
@@ -27,13 +27,13 @@ bausteine:
   ortsfilter: true
   anzahl: 12
   label: Was kommt
-  titel: "*Konzerte*, Auftritte, Klassik."
+  titel: "Konzerte, Auftritte, Klassik"
   intro: Was in den nächsten Monaten in unseren Kirchen erklingt. Die wöchentlichen
     Proben stehen im vollen Kalender.
 
 - typ: erzaehlung
   label: St. Bartholomäus · Wesselburen
-  titel: "Die *Klapmeyer-Orgel*."
+  titel: "Die Klapmeyer-Orgel"
   text: |
     **Johann Hinrich Klapmeyer** baute sie 1741. Er war ein Schüler von Arp
     Schnitger, dem bedeutendsten Orgelbauer jener Zeit.
@@ -57,26 +57,26 @@ bausteine:
 
 - typ: karten
   label: Chöre und Ensembles
-  titel: "Wer hier *singt* und *spielt*."
+  titel: "Wer hier singt und spielt"
   intro: Mitsingen ist keine Frage der Ausbildung. Wer Lust hat, kommt zu einer Probe
     und schaut, ob es passt.
   karten:
   - kicker: Wesselburen · Dienstag
-    titel: "*Kantorei*"
+    titel: "Kantorei"
     text: Etwa 30 Sängerinnen und Sänger unter KMD Gunnar Sundebo. Ein großes Konzert
       im Jahr, Chorreisen alle zwei Jahre. Gesucht werden Tenöre und Bässe.
   - kicker: Wesselburen
-    titel: "*Kinderchor*"
+    titel: "Kinderchor"
     text: Für Kinder ab sieben Jahren. Singen, schauspielern, am Ende ein Publikum
       verzaubern — mit eigenen Kinderkonzerten und Familiengottesdiensten.
     ziel: /besonderes/kinderkonzerte/
     zielText: Zu den Kinderkonzerten
   - kicker: Wesselburen · Pop
-    titel: "*Gospelchor*"
+    titel: "Gospelchor"
     text: Modern, rhythmisch, mitreißend. Bei Gottesdiensten, bei Hochzeiten,
       manchmal auch einfach so — wenn der Sound die Kirche füllt.
   - kicker: Wesselburen · Sommer
-    titel: "*Orgelsommer*"
+    titel: "Orgelsommer"
     text: Die Konzertreihe an der Klapmeyer-Orgel. Mit Gunnar Sundebo und
       Gastorganist:innen — Barockes auf einem Instrument seiner Zeit.
     ziel: /besonderes/orgelsommer/
@@ -84,6 +84,6 @@ bausteine:
 
 - typ: personen
   label: Ansprechpersonen
-  titel: "Wer die *Musik* macht."
+  titel: "Wer die Musik macht"
   personen: [Gunnar Sundebo]
 ---
