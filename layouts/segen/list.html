@@ -29,7 +29,7 @@
         <div class="ka-picker-head">{{ . }}</div>
       {{- end }}
 
-      <div class="ka-picker-grid" style="--anzahl: {{ len $seiten }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
+      <div class="ka-picker-grid" style="--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
         {{- range $i, $s := $seiten }}
           {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
         {{- end }}

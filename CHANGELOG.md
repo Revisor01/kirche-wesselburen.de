@@ -49,6 +49,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Mit allen vier Gemeinden standen die Lebensfeste in einer einzigen Reihe und wurden unlesbar schmal; ab sieben Karten stehen sie jetzt in zwei Reihen.
 - Auf dem Telefon stand bei nur einer Gemeinde (Helgoland) im Kopf „Kirchspiel West“ statt des Gemeindenamens.
 - Auf der Helgoland-Seite fehlten die Anmeldeformulare, die Bräuche als PDF und das Glockengeläut; das Schutzkonzept ist wieder verlinkt.
 - Auf Tablets und schmalen Fenstern zwischen 1024 und 1319 px Breite klappte das Menü hinter dem Burger wieder zu, sobald sich die Fenstergröße auch nur leicht änderte, etwa wenn die Browserleiste ein- oder ausfährt. Es bleibt jetzt offen, bis es geschlossen wird oder die volle Kopfleiste Platz hat.
@@ -89,6 +90,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Abschnittstitel sind wieder groß, und die Abschnitte wechseln zwischen Weiß, einer hellen Fläche und dunklen Blöcken mit Kante in der Akzentfarbe, damit die Seite gegliedert wirkt.
 - Überschriften stehen schlicht da: ohne kursiv abgesetzte Wörter und ohne Schlusspunkt.
 - Eigenes Erscheinungsbild nach dem Gestaltungspaket des Kirchspiels: weißes Papier statt Cremegrund, Rubriken in der Akzentfarbe über einer feinen Linie, eckige Knöpfe und Farben nur aus den Farbpaaren der Gemeinden.
 - Die Startseite zeigt den Namen der Gemeinde auf einer Tafel in ihrer Farbe über dem Foto statt auf einem dunklen Schleier.

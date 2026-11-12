@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const css = fs.readFileSync(path.join(__dirname, '../assets/css/erscheinungsbild.css'), 'utf8');
 const PALETTE = ['#123B38', '#B8432A', '#1F3A5C', '#A8761E', '#0B5C73', '#B08D5C', '#8B5E83', '#3E8E7E', '#14211F'];
-const NEUTRAL = ['#FFFFFF', '#F1F4F1', '#5C6B66', '#D6DBD5', '#E0E5E0'];
+const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#5C6B66', '#D6DBD5', '#E0E5E0'];
 
 test('Themenfarben stammen nur aus der Palette der Gemeinden', () => {
   const themen = [...css.matchAll(/--c-[a-z]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase());
@@ -37,4 +37,26 @@ test('Überschriften in den Inhalten tragen keine Kursiv-Sternchen und keinen ei
     }
   }
   assert.deepEqual(fehler, []);
+});
+
+test('die Startseite wechselt zwischen Weiß und Fläche, statt durchgehend weiß zu sein', () => {
+  const regel = css.match(/([^}]*)\{\s*background:\s*var\(--flaeche\)/);
+  assert.ok(regel, 'keine Regel setzt die Fläche als Hintergrund');
+  for (const abschnitt of ['.gesch-start', '.kasualien', '.seite-termine', '.gemeinde-story']) {
+    assert.ok(regel[1].includes(abschnitt), `${abschnitt} liegt nicht auf der Fläche`);
+  }
+  assert.match(css, /--flaeche:\s*#ECF0EC/);
+});
+
+test('Abschnittstitel sind wieder groß', () => {
+  const regel = css.match(/\n\.week-title, \.usps-title, \.team-title[^{]*\{([^}]*)\}/);
+  assert.ok(regel);
+  assert.match(regel[1], /font-size:\s*clamp\(2\.8rem, 7vw, 6rem\)/);
+});
+
+test('mehr als sechs Lebensfeste stehen in zwei Reihen statt in einer', () => {
+  for (const datei of ['../layouts/partials/kasualien.html', '../layouts/segen/list.html']) {
+    const vorlage = fs.readFileSync(path.join(__dirname, datei), 'utf8');
+    assert.ok(vorlage.includes('--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}'), datei);
+  }
 });
