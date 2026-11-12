@@ -98,6 +98,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Auf dem Handy ist die Farbtafel im Startbild kleiner: Name, Kirche und ein Knopf, damit das Foto Platz behält.
 - Die Startseite folgt einer gemeinsamen Ordnung: gleiche Abstände, eine Kartenform mit runden Ecken, Schrift nirgends kleiner als 13 Pixel, sichtbarer Tastaturfokus. Auf der Startseite stehen sechs Markenzeichen reihum aus allen Gemeinden, die übrigen zeigt „Alle Markenzeichen“.
 - Bei Helgoland stehen Friedhofswart und Beauftragtengremium nicht mehr unter den Menschen.
 - Neuenkirchen steht in der Fußzeile als eigener Ort mit eigenem Logo, eigener Mailadresse und eigenen Bürozeiten statt zusammen mit Wesselburen.
