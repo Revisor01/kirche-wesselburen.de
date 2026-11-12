@@ -25,10 +25,11 @@
 
     <div class="hero-mitte">
       {{- range $i, $g := $aktive }}
-        <div class="hero-text{{ if eq $i 0 }} ist-aktiv{{ end }}" data-hero-text="{{ $i }}">
+        <div class="hero-text{{ if eq $i 0 }} ist-aktiv{{ end }}" data-hero-text="{{ $i }}"
+             style="--tafel: {{ $g.farbe }}; --tafel-akzent: {{ $g.akzent | default $g.farbe }}">
           <h1 class="hero-title">
-            <span class="reveal-line"><span>{{ $g.name }}.</span></span>
-            <span class="reveal-line"><span><em>{{ $g.kirche }}</em></span></span>
+            <span class="reveal-line"><span>{{ $g.name }}</span></span>
+            <span class="hero-kirche">{{ $g.kirche }}</span>
           </h1>
           <p class="hero-sub reveal-line"><span>
             {{- with $g.claim }}{{ . }}{{ else }}{{ site.Params.start.heroSub | default $.Params.heroSub }}{{ end -}}
@@ -99,7 +100,7 @@
     <div class="container-x">
       <div class="usps-head">
         <div class="section-label">Was uns ausmacht</div>
-        <h2 class="usps-title">Unsere <em>Markenzeichen</em>.</h2>
+        <h2 class="usps-title">Unsere Markenzeichen</h2>
       </div>
       <div class="usps-grid">
         {{ range .ByWeight }}
@@ -129,7 +130,7 @@
     </a>
     <div class="gem-einzeln__text">
       <div class="section-label">Unsere Kirche</div>
-      <h2 class="week-title">{{ $g.kirche }}<em>.</em></h2>
+      <h2 class="week-title">{{ $g.kirche }}</h2>
       {{ with $g.claim }}<p class="gem-einzeln__claim">{{ . }}</p>{{ end }}
       {{ with $g.adresse }}<p class="gem-einzeln__ort">{{ . }}</p>{{ end }}
       <a href="{{ $g.seite | relURL }}" class="btn btn-solid">

@@ -1,6 +1,6 @@
 ---
 title: Mohltied
-kachelTitel: "Mohl*tied.*"
+kachelTitel: "Mohltied"
 kachelBild: /images/uploads/unsplash-mittagessen-1530062845.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Mohltied
@@ -46,7 +46,7 @@ bausteine:
     wert: 1. Februar · Gottesdienst
 
 - typ: erzaehlung
-  titel: "Armut rutscht in die Mitte. *Und der Tisch wird länger.*"
+  titel: "Armut rutscht in die Mitte. Und der Tisch wird länger."
   text: |
     Mohltied-Kirche 2026: vom 12. bis 30. Januar, jeweils montags bis freitags
     geöffnet. Eröffnungsgottesdienst am Sonntag, 11. Januar um 11 Uhr in
@@ -80,12 +80,12 @@ bausteine:
 
 - typ: termine
   label: Im Januar
-  titel: "Was in diesem *Januar* passiert."
+  titel: "Was in diesem Januar passiert"
   kategorie: Mohltied
   anzahl: 6
 
 - typ: helfen
-  titel: "Was wir *brauchen*."
+  titel: "Was wir brauchen"
   text: Mohltied lebt von Menschen, die mitmachen. Drei Wege, dabei zu sein.
   wege:
   - titel: Zeit spenden

@@ -1,0 +1,40 @@
+// Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const css = fs.readFileSync(path.join(__dirname, '../assets/css/erscheinungsbild.css'), 'utf8');
+const PALETTE = ['#123B38', '#B8432A', '#1F3A5C', '#A8761E', '#0B5C73', '#B08D5C', '#8B5E83', '#3E8E7E', '#14211F'];
+const NEUTRAL = ['#FFFFFF', '#F1F4F1', '#5C6B66', '#D6DBD5', '#E0E5E0'];
+
+test('Themenfarben stammen nur aus der Palette der Gemeinden', () => {
+  const themen = [...css.matchAll(/--c-[a-z]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase());
+  assert.equal(themen.length, 8);
+  for (const farbe of themen) assert.ok(PALETTE.includes(farbe), `${farbe} gehört nicht zum CI`);
+});
+
+test('das Erscheinungsbild nutzt außer der Palette nur Papier, Fläche, Linie und Grautext', () => {
+  const alle = [...css.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map((m) => m[0].toUpperCase());
+  for (const farbe of alle) assert.ok(PALETTE.includes(farbe) || NEUTRAL.includes(farbe), `${farbe} ist neu`);
+});
+
+test('das Erscheinungsbild wird zuletzt eingebunden', () => {
+  const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/head.html'), 'utf8');
+  assert.ok(kopf.indexOf('css/erscheinungsbild.css') > kopf.indexOf('css/haupt.css'));
+});
+
+test('Überschriften in den Inhalten tragen keine Kursiv-Sternchen und keinen einzelnen Schlusspunkt', () => {
+  const dateien = fs.readdirSync(path.join(__dirname, '../content'), { recursive: true }).filter((f) => f.endsWith('.md'));
+  const fehler = [];
+  for (const datei of dateien) {
+    const text = fs.readFileSync(path.join(__dirname, '../content', datei), 'utf8');
+    const kopf = text.startsWith('---') ? text.slice(3, text.indexOf('\n---', 3)) : '';
+    for (const m of kopf.matchAll(/^\s*-?\s*(?:title|titel|storyTitel|kachelTitel):\s*["']?(.*?)["']?\s*$/gm)) {
+      const wert = m[1];
+      if (wert.includes('*')) fehler.push(`${datei}: ${wert}`);
+      if (wert.endsWith('.') && !/[.?!]/.test(wert.slice(0, -1))) fehler.push(`${datei}: ${wert}`);
+    }
+  }
+  assert.deepEqual(fehler, []);
+});

@@ -13,7 +13,7 @@
       <h1 class="ka-title">
         {{- with .Params.kachelTitel }}{{ . | safeHTML }}
         {{- else -}}
-          {{- range $i, $s := $seiten }}{{ if $i }} {{ end }}{{ if eq (mod $i 2) 1 }}<em>{{ $s.Title }}.</em>{{ else }}{{ $s.Title }}.{{ end }}{{ end -}}
+          {{- range $i, $s := $seiten }}{{ if $i }} {{ end }}{{ $s.Title }}.{{ end -}}
         {{- end }}
       </h1>
 
@@ -45,7 +45,7 @@
         <div class="ka-call-card">
           <div>
             <h2 class="ka-call-headline">
-              {{ ($.Params.anrufTitel | default "Lieber direkt <em>anrufen</em>?") | safeHTML }}
+              {{ ($.Params.anrufTitel | default "Lieber direkt anrufen?") | safeHTML }}
             </h2>
             {{- with ($.Params.anrufText | default "Für akute Fälle, schnelle Fragen oder weil ein Telefonat sich richtiger anfühlt.") }}
               <p class="ka-call-text">{{ . }}</p>

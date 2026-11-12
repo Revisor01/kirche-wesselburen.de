@@ -1,7 +1,7 @@
 ---
 gemeinden: [wessel, neuen, buesum, urlauber]
 title: Meersegen
-kachelTitel: "Meer*segen.*"
+kachelTitel: "Meersegen"
 kachelBild: /images/uploads/meersegen-tauffest.jpg
 kachelCta: Zum Meersegen
 type: projekt

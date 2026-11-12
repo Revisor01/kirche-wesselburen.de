@@ -1,7 +1,7 @@
 ---
 gemeinden: [wessel, neuen, buesum, urlauber]
 title: Jugendreise
-kachelTitel: Jugend*reise.*
+kachelTitel: Jugendreise
 kachelBild: /images/uploads/unsplash-reise-1530541930.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zur Jugendreise
@@ -22,7 +22,7 @@ kontaktRolle: Pastor
 kopf: bild
 bausteine:
 - typ: erzaehlung
-  titel: Eine Woche *raus*.
+  titel: Eine Woche raus
   text: |
     ## Wohin
 
@@ -40,31 +40,31 @@ bausteine:
     das abgearbeitet wird, sondern als Zeit, in der etwas entstehen darf.
 - typ: karten
   label: Wohin es ging
-  titel: Immer *woanders*.
+  titel: Immer woanders
   intro: Das Ziel wechselt, die Woche bleibt. Ein paar der letzten Reisen.
   karten:
   - kicker: '2027'
-    titel: '*Italien*'
+    titel: "Italien"
     text: Eine Woche am Meer und in den Bergen. Anmeldung läuft.
   - kicker: '2026'
-    titel: '*Norwegen*'
+    titel: "Norwegen"
     text: Fjorde, lange Abende und der Preikestolen.
   - kicker: davor
-    titel: '*Frankreich*'
+    titel: "Frankreich"
     text: Und einige Ziele mehr — gefahren wird jedes Jahr.
   - kicker: Und dann?
-    titel: '*Deine Idee*'
+    titel: "Deine Idee"
     text: Wohin es als Nächstes geht, entscheiden wir gemeinsam. Wer einen Vorschlag hat, bringt ihn mit.
 - typ: formular
   label: Mitfahren
-  titel: Anmeldung zur *Sommerfreizeit*.
+  titel: Anmeldung zur Sommerfreizeit
   intro: Die nächste Reise geht nach Italien. Wer mitfahren möchte, meldet sich hier an.
   adresse: https://forms.churchdesk.com/f/gLQZT1qZTh/embed
   hoehe: 4400
   hoeheSchmal: 5600
   hinweis: Die Anmeldung läuft über das Kirchenbüro
 - typ: personen
-  titel: Wer *mitfährt*.
+  titel: Wer mitfährt
   personen:
   - Simon Luthe
 ---

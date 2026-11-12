@@ -4,7 +4,7 @@ title: Taufe
 subtitle: Ein Anfang
 weight: 11
 farbwelt: taufe
-kachelTitel: Ein *Anfang*.
+kachelTitel: Ein Anfang
 kurzbeschreibung: In St. Nicolai, mit einem Brauch, den es nur auf der Insel gibt.
 kachelCta: Mehr zur Taufe
 description: Taufe auf Helgoland in St. Nicolai, mit dem alten Brauch der Kinder, die das Taufwasser bringen.

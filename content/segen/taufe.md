@@ -5,7 +5,7 @@ subtitle: Ein Anfang
 weight: 10
 description: Taufe im Kirchspiel West — in St. Bartholomäus Wesselburen, St. Jacobi Neuenkirchen oder
   unter freiem Himmel am Deich.
-kachelTitel: Ein *Anfang*.
+kachelTitel: Ein Anfang
 farbwelt: taufe
 kurzbeschreibung: Kinder, Jugendliche, Erwachsene. Im Gottesdienst, in der Kirche oder unter freiem Himmel.
 kachelCta: Mehr zur Taufe
@@ -14,24 +14,24 @@ lead: Eine Taufe ist Zusage — für ein Kind, eine Jugendliche, einen Erwachsen
 bausteine:
 - typ: karten
   label: Unsere Formate
-  titel: Drei Wege, *Ja* zu sagen.
+  titel: Drei Wege, Ja zu sagen
   intro: Die klassische Taufe im Sonntagsgottesdienst — gerne. Eine eigene Familienfeier mitten in der
     Woche — auch gerne. Eine Taufe am Strand bei Sonnenuntergang — ebenfalls. Wir richten die Feier nach
     euch, nicht andersherum.
   karten:
   - kicker: In der Kirche
-    titel: In *einer unserer Kirchen*
+    titel: In einer unserer Kirchen
     text: St. Bartholomäus in Wesselburen oder St. Jacobi in Neuenkirchen. Eingebettet in einen Sonntagsgottesdienst
       oder als eigene Tauffeier — was euch besser passt.
   - kicker: Draußen
-    titel: Unter *freiem Himmel*
+    titel: Unter freiem Himmel
     text: Eine Taufe am Deich, am Watt oder an einem Ort, der zu eurer Geschichte gehört. Wir kommen mit
       — mit Wasser, Bibel und Segen.
   - kicker: Zu Hause
-    titel: Im *Wohnzimmer*
+    titel: Im Wohnzimmer
     text: Eine Wohnzimmer-Taufe für den engsten Kreis — bei euch zu Hause, im Garten, auf dem Hof.
   - kicker: Später noch möglich
-    titel: Taufe *im Erwachsenenalter*
+    titel: Taufe im Erwachsenenalter
     text: Wer als Kind nicht getauft wurde, kann das jederzeit nachholen. Auch während der Konfizeit —
       oft einer der schönsten Momente des Jahres.
     ziel: /segen/konfirmation/
@@ -42,7 +42,7 @@ bausteine:
 # stehen, auch wenn die Gemeinde ruht.
 - typ: orte
   label: Wo das geht
-  titel: "Orte, an denen wir *taufen.*"
+  titel: "Orte, an denen wir taufen"
   intro: Manche davon gehören zur Region, nicht zu einer einzelnen Gemeinde — sie
     bleiben, auch wenn sich anderes ändert.
 
@@ -86,14 +86,14 @@ bausteine:
   titel: Häufige Fragen zur Taufe
   label: Gut zu wissen
 - typ: hinweis
-  titel: Welcher *Taufspruch* passt?
+  titel: Welcher Taufspruch passt?
   text: Eine Sammlung biblischer Worte für die Taufe — durchsuchbar nach Themen, nach Personen oder schlicht
     nach Bauchgefühl. Eine schöne Vorbereitung schon vor dem Taufgespräch.
   ziel: https://www.taufspruch.de
   zielText: Taufspruch finden
 - typ: formular
   label: Anfragen
-  titel: Anfrage zur *Taufe*.
+  titel: Anfrage zur Taufe
   intro: Sagt uns kurz Bescheid — wir antworten innerhalb von zwei Werktagen.
   adresse: https://forms.churchdesk.com/f/WVidV5OkEg/embed
   hoehe: 4400
@@ -101,5 +101,5 @@ bausteine:
   personen:
   - Simon Luthe
   - Ina Brinkmann
-  titel: Wer euch *begleitet*.
+  titel: Wer euch begleitet
 ---

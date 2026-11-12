@@ -1,6 +1,6 @@
 ---
 title: Kinderkonzerte
-kachelTitel: "Kinder*konzerte.*"
+kachelTitel: "Kinderkonzerte"
 kachelBild: /images/uploads/kinderkonzert-kirche.jpg
 kachelCta: Zu den Kinderkonzerten
 type: projekt

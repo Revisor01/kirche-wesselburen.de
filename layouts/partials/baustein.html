@@ -322,7 +322,7 @@
       <div class="ka-call-card">
         <div>
           <h2 class="ka-call-headline">
-            {{ ($b.titel | default "Lieber direkt <em>anrufen</em>?") | safeHTML }}
+            {{ ($b.titel | default "Lieber direkt anrufen?") | safeHTML }}
           </h2>
           {{- with $b.text }}<p class="ka-call-text">{{ . }}</p>{{ end }}
         </div>

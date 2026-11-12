@@ -4,7 +4,7 @@ title: Abschied
 subtitle: Begleitung im Trauerfall
 weight: 41
 farbwelt: abschied
-kachelTitel: Ein *Abschied*.
+kachelTitel: Ein Abschied
 kurzbeschreibung: Friedhof rund um die Kirche, Seegrabfeld und das Totengeläut um 13 Uhr.
 kachelCta: Mehr zum Abschied
 description: Bestattung auf Helgoland, Friedhof an St. Nicolai, Seegrabfeld, Gedenken an Seebestattete und Totengeläut.

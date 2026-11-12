@@ -1,6 +1,6 @@
 ---
 title: Kinder-Kirchen-Übernachtung
-kachelTitel: "Über*nachtung.*"
+kachelTitel: "Übernachtung"
 kachelBild: /images/uploads/klapmeyer-orgel.jpg
 kachelCta: Zur Übernachtung
 type: projekt

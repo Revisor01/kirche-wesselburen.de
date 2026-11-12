@@ -1,6 +1,6 @@
 ---
 title: Wohnzimmerkirche
-kachelTitel: "Wohnzimmer*kirche.*"
+kachelTitel: "Wohnzimmerkirche"
 kachelBild: /images/uploads/wohnzimmerkirche.jpg
 kachelCta: Zur Wohnzimmerkirche
 type: projekt

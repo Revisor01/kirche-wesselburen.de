@@ -1,6 +1,6 @@
 ---
 title: Segen für dich
-kachelTitel: "Segen *für dich.*"
+kachelTitel: "Segen für dich"
 kachelBild: /images/uploads/unsplash-schulabgaenger-1523580494.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Gottesdienst

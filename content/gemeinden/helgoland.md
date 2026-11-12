@@ -7,7 +7,7 @@ hero: /images/helgoland/panorama.jpg
 heroAlt: Blick über die Dächer des Oberlands mit dem Turm von St. Nicolai, dahinter die Nordsee und die Düne
 termineAnzahl: 6
 description: St. Nicolai auf Helgoland — die Inselkirche auf dem Oberland, wieder aufgebaut 1959, mit Votivschiffen und der Helgolandglocke.
-storyTitel: "*Weer drenn* ip Lunn."
+storyTitel: "Weer drenn ip Lunn"
 zitat: Er führet mich.
 zitatQuelle: Psalm 23 · Inschrift der Helgolandglocke
 storyBild: /images/helgoland/glocke.jpg
@@ -15,7 +15,7 @@ storyBildAlt: Die beiden Glocken von St. Nicolai im Glockenstuhl, auf der untere
 bausteine:
 - typ: bilder
   label: Die Insel
-  titel: Rotes Gestein, *weites Wasser*.
+  titel: Rotes Gestein, weites Wasser
   intro: Wer nach Helgoland kommt, kommt übers Meer. Die Kirche steht mitten auf dem Oberland, immer dem Kirchturm nach.
   anordnung: collage
   spalten: 3
@@ -40,7 +40,7 @@ bausteine:
     gross: false
 - typ: bilder
   label: Die Glocken
-  titel: Erst ein Gerüst, *dann ein Turm*.
+  titel: Erst ein Gerüst, dann ein Turm
   intro: 1952 hingen die geschenkten Glocken in einem Gerüst über den Trümmern. Die kleinere steht heute auf der Düne.
   anordnung: collage
   spalten: 3
@@ -58,7 +58,7 @@ bausteine:
     gross: false
 - typ: bilder
   label: Die Kirche
-  titel: St. Nicolai *von innen*.
+  titel: St. Nicolai von innen.
   intro: Ein Kirchraum aus den Fünfzigern, voller Licht, mit Schiffen unter der Decke.
   anordnung: collage
   spalten: 3
