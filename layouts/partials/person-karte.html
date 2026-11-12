@@ -11,7 +11,7 @@
   {{- end -}}
 {{- end -}}
 
-<article class="member-card" style="--member-c: {{ $farbe | default "var(--fg)" }}">
+<article class="member-card" data-gemeinden="{{ delimit ($p.gemeinden | default slice) " " }}" style="--member-c: {{ $farbe | default "var(--fg)" }}">
   <div class="member-img">
     {{- with $p.bild }}
       {{- /* Nachweis im Datensatz statt am Bild, dort verdeckte er das Gesicht. */ -}}

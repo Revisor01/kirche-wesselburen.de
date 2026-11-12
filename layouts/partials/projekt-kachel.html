@@ -3,7 +3,7 @@
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
 {{- $titel := .Params.kachelTitel | default .Title -}}
 
-<a class="usp-card" href="{{ .RelPermalink }}"
+<a class="usp-card" href="{{ .RelPermalink }}" data-gemeinden="{{ .Params.gemeinde }}"
    {{ with $g }}data-c="{{ .slug }}" style="--c-usp: {{ .farbe }}"{{ end }}>
 
   <div class="usp-content">

@@ -103,9 +103,26 @@
         <h2 class="usps-title">Unsere Markenzeichen</h2>
       </div>
       <div class="usps-grid">
-        {{ range .ByWeight }}
-          {{ partial "projekt-kachel.html" . }}
-        {{ end }}
+        {{- /* Reihum je Gemeinde, damit unter den ersten sechs jede Gemeinde vorkommt: Rang in der Gemeinde zuerst, dann ihre Reihenfolge. */}}
+        {{- $zaehler := dict }}
+        {{- $liste := slice }}
+        {{- range .ByWeight }}
+          {{- $gem := .Params.gemeinde | default "-" }}
+          {{- $rang := index $zaehler $gem | default 0 }}
+          {{- $zaehler = merge $zaehler (dict $gem (add $rang 1)) }}
+          {{- $ord := 9 }}
+          {{- range $j, $g := $aktive }}{{ if eq $g.slug $gem }}{{ $ord = $j }}{{ end }}{{ end }}
+          {{- $liste = $liste | append (dict "schluessel" (add (mul $rang 10) $ord) "seite" .) }}
+        {{- end }}
+        {{- range sort $liste "schluessel" }}
+          {{ partial "projekt-kachel.html" .seite }}
+        {{- end }}
+      </div>
+      {{- /* Auf der Startseite stehen nur sechs; die übrigen zeigt die Übersicht. */}}
+      <div class="week-foot">
+        <a href="{{ "/besonderes/" | relURL }}" class="btn">Alle Markenzeichen
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
   </section>
