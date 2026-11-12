@@ -139,3 +139,12 @@ test('Lebensfeste nur einer Gemeinde zeigen sich erst bei deren Auswahl', () => 
   assert.ok(vorlage.includes('kasu-card--auswahl'));
   assert.match(css, /html:not\(\[data-gemeinde\]\) \.kasu-card--auswahl, html\[data-gemeinde="all"\] \.kasu-card--auswahl \{ display: none; \}/);
 });
+
+test('Büro Wesselburen hat dieselben Zeiten wie im Briefbogen', () => {
+  for (const datei of ['../data/bueros.yaml', '../data/kontakt.yaml']) {
+    const text = fs.readFileSync(path.join(__dirname, datei), 'utf8');
+    assert.ok(!text.includes('Di–Fr'), datei);
+  }
+  const bueros = fs.readFileSync(path.join(__dirname, '../data/bueros.yaml'), 'utf8');
+  assert.match(bueros, /email: wesselburen@kirche-dithmarschen\.de\n  oeffnung: Di–Do · 10–12 Uhr/);
+});
