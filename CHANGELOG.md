@@ -91,6 +91,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Neuenkirchen steht in der Fußzeile als eigener Ort mit eigenem Logo, eigener Mailadresse und eigenen Bürozeiten statt zusammen mit Wesselburen.
+- Die Markenzeichen stehen in drei Spalten mit flacheren Bildern, die Menschen wieder als Kacheln statt in Kreisen.
 - Die Startseite wirkt weicher und wärmer: Papiergrund wie zu Beginn, runde Ecken und Knöpfe, dunkle Abschnitte mit gerundeter Oberkante, die Markenzeichen als Mosaik in zwei Spalten und die Menschen mit runden Porträts.
 - Termine wirken wie ein Aushang: Das Datum steht groß in der Farbe der Gemeinde, die Termine stehen ohne Kästen untereinander, der nächste Termin steht als Farbtafel mit großem Bild. Der heutige Tag ist hervorgehoben, die Bilder sind rechteckig statt abgerundet.
 - Abschnittstitel sind wieder groß, und die Abschnitte wechseln zwischen Weiß, einer hellen Fläche und dunklen Blöcken mit Kante in der Akzentfarbe, damit die Seite gegliedert wirkt.

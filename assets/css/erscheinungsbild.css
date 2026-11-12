@@ -425,7 +425,7 @@ h1 em, h2 em, h3 em,
 
 /* Bilder und Karten mit runden Ecken. */
 .event-grid > .event-card.feature, .event-grid > .event-card > .event-img, .gesch-karte, .kasu-card,
-.member-card, .gem-card, .member-img, .hero-text, .sermon-img, .sermon-media, .k-event-image,
+.member-card, .gem-card, .hero-text, .sermon-img, .sermon-media, .k-event-image,
 .gem-einzeln__bild { border-radius: var(--rund); overflow: hidden; }
 .event-grid > .event-card > .event-img { border-radius: var(--rund-klein); }
 .k-event-image { border-radius: var(--rund-klein); }
@@ -437,7 +437,8 @@ h1 em, h2 em, h3 em,
 .hero-text { border-top: 0; box-shadow: inset 0 4px 0 var(--tafel-akzent, var(--akzent)); }
 
 /* Markenzeichen als Mosaik in zwei Spalten statt vierzehn gleicher Bänder untereinander. */
-.usps .usps-grid { display: block; columns: 2 22rem; column-gap: 1.4rem; }
+/* Drei Spalten und flache Bilder: zweispaltig wurden die Bilder übergroß. */
+.usps .usps-grid { display: block; columns: 3 17rem; column-gap: 1.4rem; }
 .usps .usp-card {
   display: flex; flex-direction: column;
   break-inside: avoid; margin-bottom: 1.4rem;
@@ -445,10 +446,9 @@ h1 em, h2 em, h3 em,
   border-radius: var(--rund);
 }
 .usps .usp-card:hover { transform: translateY(-3px); }
-.usps .usp-image { order: -1; aspect-ratio: 3 / 2; min-height: 0; flex: none; }
-.usps .usp-card:nth-child(3n+1) .usp-image { aspect-ratio: 4 / 5; }
-.usps .usp-content { padding: 1.5rem 1.6rem 1.7rem; gap: 1rem; }
-.usps .usp-name { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.usps .usp-image { order: -1; aspect-ratio: 16 / 10; min-height: 0; flex: none; }
+.usps .usp-content { padding: 1.3rem 1.4rem 1.5rem; gap: .9rem; }
+.usps .usp-name { font-size: clamp(1.5rem, 2vw, 1.9rem); }
 .usps .usp-desc { font-size: .98rem; }
 .usps .usp-meta { border-top: 0; padding-top: 0; }
 
@@ -460,10 +460,8 @@ h1 em, h2 em, h3 em,
 /* Geschichten-Karten ohne Rahmen, Bild rund. */
 .gesch-karte { border: 0; background: var(--surface); }
 
-/* Menschen: Porträts rund, die Karte tritt zurück. */
-.member-card { border: 0; background: transparent; }
-.member-img { border-radius: 50%; aspect-ratio: 1; width: 78%; margin: 0 auto 1rem; }
-.member-body { text-align: center; }
+/* Menschen als Kacheln: Foto oben bündig, Karte hell auf dem Papier. */
+.member-card { background: var(--surface); border: 1px solid var(--linie); }
 /* Ohne Gemeinde fehlt --c-usp; dann trug der Knopf Weiß auf Weiß. */
 .usp-cta { color: var(--c-usp, var(--grund)); border-radius: 999px; }
 /* Warmer Papiergrund wie zu Beginn: die Seite liegt auf Papier, Karten heller darauf. */

@@ -78,7 +78,7 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
 });
 
 test('Startseite weich: Markenzeichen als Mosaik, Knöpfe rund, dunkle Abschnitte mit Bogen', () => {
-  assert.match(css, /\.usps \.usps-grid \{ display: block; columns: 2 22rem;/);
+  assert.match(css, /\.usps \.usps-grid \{ display: block; columns: 3 17rem;/);
   assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
   assert.match(css, /\.sermon, \.gem-section, \.jk-section \{\s*border-radius: clamp\(24px, 4vw, 48px\)/);
 });
@@ -86,4 +86,15 @@ test('Startseite weich: Markenzeichen als Mosaik, Knöpfe rund, dunkle Abschnitt
 test('Fußzeile setzt ein Leerzeichen zwischen die beiden Sätze', () => {
   const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
   assert.ok(fuss.includes('"%s %s. <em>Ein Glaube.</em>"'));
+});
+
+test('Markenzeichen-Bilder bleiben flach, Personen bleiben Kacheln ohne Kreis', () => {
+  assert.match(css, /\.usps \.usp-image \{[^}]*aspect-ratio: 16 \/ 10;/);
+  assert.ok(!/\.member-img \{[^}]*border-radius: 50%/.test(css), 'Porträts sind wieder Kreise');
+});
+
+test('Neuenkirchen steht in der Fußzeile als eigener Ort', () => {
+  const bueros = fs.readFileSync(path.join(__dirname, '../data/bueros.yaml'), 'utf8');
+  assert.match(bueros, /- slug: neuenkirchen\n  titel: Kirchenbüro Neuenkirchen\n  zusatz: St\. Jacobi\n  gemeinden: \[neuen\]/);
+  assert.match(bueros, /- slug: wesselburen\n  titel: Kirchenbüro Wesselburen\n  zusatz: St\. Bartholomäus\n  gemeinden: \[wessel\]/);
 });
