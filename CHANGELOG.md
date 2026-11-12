@@ -50,6 +50,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf der Startseite standen zehn Lebensfeste, weil die Helgoländer Seiten neben den allgemeinen erschienen. Jetzt sind es höchstens sechs; die Helgoländer zeigen sich, sobald Helgoland gewählt ist, und auf der Übersicht stehen sie in einer eigenen Reihe „Auf Helgoland“.
 - Die Auswahl „Was zeigen wir?“ blendet jetzt auch Markenzeichen, Lebensfeste und Menschen der anderen Gemeinden aus, nicht nur Termine und Geschichten.
 - Bei den Markenzeichen waren Ansprechperson und Knopf abgeschnitten.
 - In der Fußzeile fehlte das Leerzeichen zwischen „Vier Orte.“ und „Ein Glaube.“, und bei Markenzeichen ohne Gemeinde war die Schrift auf dem Knopf unsichtbar.
