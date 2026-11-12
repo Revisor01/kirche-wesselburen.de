@@ -154,3 +154,8 @@ test('Gesichter bei den Markenzeichen füllen ihren Ring', () => {
   assert.match(css, /\.usps \.usp-person picture img \{ width: 100%; height: 100%; border: 0;/);
   assert.ok(!css.includes('.usps .usp-person img { width: 40px'));
 });
+
+test('Folienstriche stehen unter der Tafel und sind weiß', () => {
+  assert.match(css, /\.hero-punkte \{\s*position: static; transform: none;/);
+  assert.match(css, /\.hero-punkt\.ist-aktiv \{ width: 44px; background-color: #fff; \}/);
+});
