@@ -29,11 +29,29 @@
         <div class="ka-picker-head">{{ . }}</div>
       {{- end }}
 
-      <div class="ka-picker-grid" style="--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
-        {{- range $i, $s := $seiten }}
+      {{- /* Seiten nur einer Gemeinde stehen in einer eigenen Reihe unter ihrem Namen, damit oben höchstens sechs bleiben. */}}
+      {{- $mehrere := gt (len (partialCached "aktive-gemeinden.html" "alle")) 1 }}
+      {{- $allgemein := slice }}{{ $eigene := slice }}
+      {{- range $seiten }}{{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ $eigene = $eigene | append . }}{{ else }}{{ $allgemein = $allgemein | append . }}{{ end }}{{ end }}
+      {{- $n := len $allgemein }}
+      <div class="ka-picker-grid" style="--anzahl: {{ cond (le $n 6) $n (int (math.Ceil (div (float $n) 2))) }}; --anzahl-mitte: {{ cond (le $n 4) $n 3 }}">
+        {{- range $i, $s := $allgemein }}
           {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
         {{- end }}
       </div>
+      {{- range $g := partialCached "aktive-gemeinden.html" "alle" }}
+        {{- $hier := slice }}
+        {{- range $eigene }}{{ if in .Params.gemeinden $g.slug }}{{ $hier = $hier | append . }}{{ end }}{{ end }}
+        {{- with $hier }}
+          {{- $m := len . }}
+          <h3 class="ka-gruppe">Auf {{ $g.name }}</h3>
+          <div class="ka-picker-grid" style="--anzahl: {{ cond (le $m 6) $m (int (math.Ceil (div (float $m) 2))) }}; --anzahl-mitte: {{ cond (le $m 4) $m 3 }}">
+            {{- range $i, $s := . }}
+              {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
+            {{- end }}
+          </div>
+        {{- end }}
+      {{- end }}
     </div>
   </section>
 

@@ -57,7 +57,7 @@ test('Abschnittstitel sind wieder groß', () => {
 test('mehr als sechs Lebensfeste stehen in zwei Reihen statt in einer', () => {
   for (const datei of ['../layouts/partials/kasualien.html', '../layouts/segen/list.html']) {
     const vorlage = fs.readFileSync(path.join(__dirname, datei), 'utf8');
-    assert.ok(vorlage.includes('--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}'), datei);
+    assert.ok(vorlage.includes('--anzahl: {{ cond (le $n 6) $n (int (math.Ceil (div (float $n) 2))) }}'), datei);
   }
 });
 
@@ -131,4 +131,11 @@ test('Friedhofswart und Beauftragtengremium stehen nicht mehr bei den Menschen',
   const personen = fs.readFileSync(path.join(__dirname, '../data/personen.yaml'), 'utf8');
   for (const name of ['Axel Grünler', 'Dagmar Domke', 'Nils Schacht']) assert.ok(!personen.includes(name), name);
   assert.ok(personen.includes('name: Gerald Drebes'));
+});
+
+test('Lebensfeste nur einer Gemeinde zeigen sich erst bei deren Auswahl', () => {
+  const vorlage = fs.readFileSync(path.join(__dirname, '../layouts/partials/kasualien.html'), 'utf8');
+  assert.ok(vorlage.includes('{{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}'));
+  assert.ok(vorlage.includes('kasu-card--auswahl'));
+  assert.match(css, /html:not\(\[data-gemeinde\]\) \.kasu-card--auswahl, html\[data-gemeinde="all"\] \.kasu-card--auswahl \{ display: none; \}/);
 });

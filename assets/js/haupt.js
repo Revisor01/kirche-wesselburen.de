@@ -196,7 +196,9 @@
       });
       /* Das Lebensfest-Raster rechnet seine Spalten aus den sichtbaren Karten, sonst bleiben Lücken. */
       document.querySelectorAll('.kasu-grid').forEach(function (r) {
-        var n = r.querySelectorAll('.kasu-card:not([hidden])').length;
+        var n = [].filter.call(r.querySelectorAll('.kasu-card'), function (k) {
+          return !k.hidden && getComputedStyle(k).display !== 'none';
+        }).length;
         r.style.setProperty('--anzahl', n <= 6 ? n : Math.ceil(n / 2));
         r.style.setProperty('--anzahl-mitte', n <= 4 ? n : 3);
       });
