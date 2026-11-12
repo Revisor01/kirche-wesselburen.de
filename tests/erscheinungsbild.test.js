@@ -159,3 +159,10 @@ test('Folienstriche stehen unter der Tafel und sind weiß', () => {
   assert.match(css, /\.hero-punkte \{\s*position: static; transform: none;/);
   assert.match(css, /\.hero-punkt\.ist-aktiv \{ width: 44px; background-color: #fff; \}/);
 });
+
+test('auf dem Handy bleibt die Tafel klein: ohne Vorspann und zweiten Knopf', () => {
+  const block = css.match(/@media \(max-width: 699px\) \{\s*\.hero-text \{[\s\S]*?\n\}/);
+  assert.ok(block);
+  assert.match(block[0], /\.hero-sub \{ display: none; \}/);
+  assert.match(block[0], /\.hero-actions \.btn:not\(\.btn-solid\) \{ display: none; \}/);
+});

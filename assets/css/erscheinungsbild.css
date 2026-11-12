@@ -569,3 +569,15 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
   background-clip: content-box;
 }
 .hero-punkt.ist-aktiv { width: 44px; background-color: #fff; }
+
+/* Handy: kleine Tafel, damit das Foto die Bühne behält; Vorspann und zweiter Knopf entfallen dort. */
+@media (max-width: 699px) {
+  .hero-text { padding: 1rem 1.1rem 1.1rem; max-width: none; }
+  .hero-title { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .hero-kirche { margin-top: .4rem; }
+  .hero-sub { display: none; }
+  .hero-actions { margin-top: .9rem; }
+  .hero-actions .btn:not(.btn-solid) { display: none; }
+  .hero-actions .btn { padding: .65rem 1.1rem; }
+  .hero-top-right { display: none; }
+}
