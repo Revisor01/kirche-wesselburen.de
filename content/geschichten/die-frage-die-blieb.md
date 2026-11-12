@@ -3,6 +3,9 @@ title: "Die Frage, die hängen blieb"
 date: 2026-08-24
 draft: false
 anlass: Aus der Konfizeit
+bild: /images/geschichten/die-frage-die-blieb.jpg
+bildAlt: Jugendliche sitzen im Kreis auf einer Wiese
+bildCredit: Beth Macdonald / Unsplash
 gemeinde: ""
 vorspann: |
   Es war die letzte Viertelstunde, alle wollten los. Dann hob einer die

@@ -189,6 +189,17 @@
         var gem = k.dataset.gem;
         k.hidden = !(wahl === 'all' || !gem || gem === wahl);
       });
+      /* Markenzeichen, Lebensfeste und Menschen: ohne Zuordnung gehören sie allen und bleiben stehen. */
+      document.querySelectorAll('[data-gemeinden]').forEach(function (k) {
+        var orte = (k.dataset.gemeinden || '').split(' ').filter(Boolean);
+        k.hidden = !(wahl === 'all' || !orte.length || orte.indexOf(wahl) !== -1);
+      });
+      /* Das Lebensfest-Raster rechnet seine Spalten aus den sichtbaren Karten, sonst bleiben Lücken. */
+      document.querySelectorAll('.kasu-grid').forEach(function (r) {
+        var n = r.querySelectorAll('.kasu-card:not([hidden])').length;
+        r.style.setProperty('--anzahl', n <= 6 ? n : Math.ceil(n / 2));
+        r.style.setProperty('--anzahl-mitte', n <= 4 ? n : 3);
+      });
       /* Eine Überschrift über leerer Fläche hilft niemandem. */
       document.querySelectorAll('.gesch-start').forEach(function (a) {
         var sichtbar = a.querySelectorAll('.gesch-karte:not([hidden])').length;

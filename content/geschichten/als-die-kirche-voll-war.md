@@ -3,6 +3,9 @@ title: "Als die Kirche plötzlich voll war"
 date: 2026-09-01
 draft: false
 anlass: Ein Gottesdienst
+bild: /images/geschichten/als-die-kirche-voll-war.jpg
+bildAlt: Voll besetzte Kirchenbänke während eines Gottesdienstes
+bildCredit: Christian Harb / Unsplash
 gemeinde: neuen
 vorspann: |
   Gerechnet hatten wir mit dreißig Leuten. Eine halbe Stunde vor Beginn

@@ -3,6 +3,9 @@ title: "Drei Wochen lang ein gedeckter Tisch"
 date: 2026-08-20
 draft: false
 anlass: Beim Mohltied
+bild: /images/geschichten/der-tisch-fuer-alle.jpg
+bildAlt: Menschen an einer langen gedeckten Tafel im Freien
+bildCredit: Patty Zavala / Unsplash
 gemeinde: wessel
 vorspann: |
   Wer zum ersten Mal kommt, setzt sich meistens an den Rand. Wer zum

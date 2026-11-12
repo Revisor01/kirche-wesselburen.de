@@ -3,6 +3,9 @@ title: "Und dann fing es an zu regnen"
 date: 2026-09-07
 draft: false
 anlass: Eine Trauung
+bild: /images/geschichten/eine-trauung-im-regen.jpg
+bildAlt: Durchsichtiger Regenschirm mit Regentropfen
+bildCredit: Kevin Erdvig / Unsplash
 gemeinde: wessel
 vorspann: |
   Alles war für draußen geplant. Am Morgen zog es zu. Was dann geschah,

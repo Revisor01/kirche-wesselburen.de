@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Geschichten tragen Symbolbilder mit Bildnachweis.
 - Büsum hat eine eigene Gemeindeseite mit St. Clemens, ihrer Geschichte, den Markenzeichen und den Menschen vor Ort.
 - Die Kirchspiel-Seite zeigt jetzt alle vier Gemeinden: Wesselburen, Neuenkirchen, Büsum und Helgoland, im Kopf mit der Wortmarke Kirchspiel West.
 - Der Kopf lässt sich in der Redaktionsoberfläche umschalten: jede Gemeinde einzeln oder die Wortmarke Kirchspiel West mit den Orten und den Zeichen der Gemeinden; dazu farbige Akzente im Fuß.
@@ -49,6 +50,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Die Auswahl „Was zeigen wir?“ blendet jetzt auch Markenzeichen, Lebensfeste und Menschen der anderen Gemeinden aus, nicht nur Termine und Geschichten.
+- Bei den Markenzeichen waren Ansprechperson und Knopf abgeschnitten.
 - In der Fußzeile fehlte das Leerzeichen zwischen „Vier Orte.“ und „Ein Glaube.“, und bei Markenzeichen ohne Gemeinde war die Schrift auf dem Knopf unsichtbar.
 - Mit allen vier Gemeinden standen die Lebensfeste in einer einzigen Reihe und wurden unlesbar schmal; ab sieben Karten stehen sie jetzt in zwei Reihen.
 - Auf dem Telefon stand bei nur einer Gemeinde (Helgoland) im Kopf „Kirchspiel West“ statt des Gemeindenamens.
@@ -91,6 +94,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Startseite folgt einer gemeinsamen Ordnung: gleiche Abstände, eine Kartenform mit runden Ecken, Schrift nirgends kleiner als 13 Pixel, sichtbarer Tastaturfokus. Auf der Startseite stehen sechs Markenzeichen reihum aus allen Gemeinden, die übrigen zeigt „Alle Markenzeichen“.
+- Bei Helgoland stehen Friedhofswart und Beauftragtengremium nicht mehr unter den Menschen.
 - Neuenkirchen steht in der Fußzeile als eigener Ort mit eigenem Logo, eigener Mailadresse und eigenen Bürozeiten statt zusammen mit Wesselburen.
 - Die Markenzeichen stehen in drei Spalten mit flacheren Bildern, die Menschen wieder als Kacheln statt in Kreisen.
 - Die Startseite wirkt weicher und wärmer: Papiergrund wie zu Beginn, runde Ecken und Knöpfe, dunkle Abschnitte mit gerundeter Oberkante, die Markenzeichen als Mosaik in zwei Spalten und die Menschen mit runden Porträts.

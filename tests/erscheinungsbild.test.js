@@ -77,10 +77,16 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
 });
 
-test('Startseite weich: Markenzeichen als Mosaik, Knöpfe rund, dunkle Abschnitte mit Bogen', () => {
-  assert.match(css, /\.usps \.usps-grid \{ display: block; columns: 3 17rem;/);
+test('Startseite: Markenzeichen als gleichmäßiges Raster mit höchstens sechs Karten, Knöpfe rund', () => {
+  assert.match(css, /\.usps \.usps-grid \{\s*display: grid; columns: auto;/);
+  assert.match(css, /\.usps \.usp-card:nth-child\(n\+7 of \.usp-card:not\(\[hidden\]\)\) \{ display: none; \}/);
   assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
-  assert.match(css, /\.sermon, \.gem-section, \.jk-section \{\s*border-radius: clamp\(24px, 4vw, 48px\)/);
+});
+
+test('kleinste Schrift auf der Startseite ist 13 px', () => {
+  const regel = css.match(/\.event-kal span, \.k-event-cat,[^{]*\{([^}]*)\}/);
+  assert.ok(regel);
+  assert.match(regel[1], /font-size: \.8125rem;/);
 });
 
 test('Fußzeile setzt ein Leerzeichen zwischen die beiden Sätze', () => {
@@ -97,4 +103,32 @@ test('Neuenkirchen steht in der Fußzeile als eigener Ort', () => {
   const bueros = fs.readFileSync(path.join(__dirname, '../data/bueros.yaml'), 'utf8');
   assert.match(bueros, /- slug: neuenkirchen\n  titel: Kirchenbüro Neuenkirchen\n  zusatz: St\. Jacobi\n  gemeinden: \[neuen\]/);
   assert.match(bueros, /- slug: wesselburen\n  titel: Kirchenbüro Wesselburen\n  zusatz: St\. Bartholomäus\n  gemeinden: \[wessel\]/);
+});
+
+test('Gemeindefilter erreicht Markenzeichen, Lebensfeste und Menschen', () => {
+  const lies = (d) => fs.readFileSync(path.join(__dirname, '..', d), 'utf8');
+  assert.ok(lies('layouts/partials/projekt-kachel.html').includes('data-gemeinden="{{ .Params.gemeinde }}"'));
+  assert.ok(lies('layouts/partials/kasualien.html').includes('data-gemeinden="{{ delimit ($s.Params.gemeinden | default slice) " " }}"'));
+  assert.ok(lies('layouts/partials/person-karte.html').includes('data-gemeinden="{{ delimit ($p.gemeinden | default slice) " " }}"'));
+  const js = lies('assets/js/haupt.js');
+  assert.ok(js.includes("document.querySelectorAll('[data-gemeinden]')"));
+  assert.match(css, /\[hidden\] \{ display: none !important; \}/);
+});
+
+test('jede Geschichte hat ein Bild mit Beschreibung und Nachweis', () => {
+  const ordner = path.join(__dirname, '../content/geschichten');
+  for (const datei of fs.readdirSync(ordner).filter((d) => d !== '_index.md')) {
+    const text = fs.readFileSync(path.join(ordner, datei), 'utf8');
+    const bild = text.match(/^bild: (.+)$/m);
+    assert.ok(bild, `${datei} ohne Bild`);
+    assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
+    assert.match(text, /^bildAlt: .{10,}$/m, datei);
+    assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
+  }
+});
+
+test('Friedhofswart und Beauftragtengremium stehen nicht mehr bei den Menschen', () => {
+  const personen = fs.readFileSync(path.join(__dirname, '../data/personen.yaml'), 'utf8');
+  for (const name of ['Axel Grünler', 'Dagmar Domke', 'Nils Schacht']) assert.ok(!personen.includes(name), name);
+  assert.ok(personen.includes('name: Gerald Drebes'));
 });
