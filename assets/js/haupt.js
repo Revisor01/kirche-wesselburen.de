@@ -148,6 +148,15 @@
     function pruefen() { nav.classList.toggle('scrolled', window.scrollY > schwelle); }
     window.addEventListener('scroll', pruefen, { passive: true });
     pruefen();
+
+    /* Der Gemeindeauswähler dockt an die echte Höhe der Leiste an; ein fester Wert ließ je nach Breite eine Lücke. */
+    function hoeheMerken() {
+      document.documentElement.style.setProperty('--nav-hoehe', nav.getBoundingClientRect().bottom + 'px');
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(hoeheMerken).observe(nav, { box: 'border-box' });
+    nav.addEventListener('transitionend', hoeheMerken);
+    window.addEventListener('resize', hoeheMerken, { passive: true });
+    hoeheMerken();
   }
 
   /* Gemeinde-Umschalter: die Wahl bleibt beim Blättern erhalten, damit man nicht neu wählen muss. */
