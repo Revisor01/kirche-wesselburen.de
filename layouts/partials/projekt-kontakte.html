@@ -1,0 +1,14 @@
+{{- /* Ansprechpersonen eines Projekts: kontaktName zuerst, dann weitereKontakte; je Eintrag name, rolle und, falls vorhanden, der Datensatz aus data/personen.yaml.
+   Aufruf: {{ $kontakte := partial "projekt-kontakte.html" . }} */ -}}
+{{- $liste := slice -}}
+{{- $roh := slice -}}
+{{- with .Params.kontaktName }}{{ $roh = $roh | append (dict "name" . "rolle" ($.Params.kontaktRolle | default "")) }}{{ end -}}
+{{- range .Params.weitereKontakte }}{{ $roh = $roh | append (dict "name" .name "rolle" (.rolle | default "")) }}{{ end -}}
+{{- range $roh -}}
+  {{- $k := . -}}
+  {{- $daten := false -}}
+  {{- range hugo.Data.personen }}{{ if eq .name $k.name }}{{ $daten = . }}{{ end }}{{ end -}}
+  {{- $rolle := $k.rolle | default (cond (ne $daten false) (index $daten "rolle" | default "") "") -}}
+  {{- $liste = $liste | append (dict "name" $k.name "rolle" $rolle "daten" $daten) -}}
+{{- end -}}
+{{- return $liste -}}

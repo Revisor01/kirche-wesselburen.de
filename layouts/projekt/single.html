@@ -87,7 +87,8 @@
   {{- /* Ohne eigene Datenleiste entsteht eine aus Rhythmus, Ort und Ansprechperson. */ -}}
   {{ $hatLeiste := false }}
   {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
-  {{ if and (not $hatLeiste) (or .Params.rhythmus $g .Params.kontaktName) }}
+  {{ $kontakte := partial "projekt-kontakte.html" . }}
+  {{ if and (not $hatLeiste) (or .Params.rhythmus $g $kontakte) }}
     <section class="m-info-strip">
       <div class="container-x m-info-grid">
         {{ with .Params.rhythmus }}
@@ -96,8 +97,8 @@
         {{ with $g }}
           <div class="m-info-item">Wo<br><b>{{ .kirche }} {{ .name }}</b></div>
         {{ end }}
-        {{ with .Params.kontaktName }}
-          <div class="m-info-item">{{ $.Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ . }}</b></div>
+        {{ with $kontakte }}
+          <div class="m-info-item">{{ cond (gt (len .) 1) "Ansprechpersonen" ((index . 0).rolle | default "Ansprechperson") }}<br><b>{{ delimit (apply . "index" "." "name") " & " }}</b></div>
         {{ end }}
       </div>
     </section>
@@ -128,20 +129,19 @@
   {{- /* Entfällt, wenn ein Baustein schon sagt, wie man mitmacht, sonst stünde die Person zweimal da. */ -}}
   {{ $hatHelfen := false }}
   {{ range .Params.bausteine }}{{ if in (slice "helfen" "personen" "anruf" "formular") .typ }}{{ $hatHelfen = true }}{{ end }}{{ end }}
-  {{ if and (not $hatHelfen) (or .Params.kontaktName .Params.anmeldung) }}
+  {{ if and (not $hatHelfen) (or $kontakte .Params.anmeldung) }}
     <section class="projekt-mitmachen">
       <div class="container-x">
       <h2>{{ .Params.mitmachenTitel | default "Mitmachen" }}</h2>
       {{ with .Params.mitmachenText }}<p>{{ . }}</p>{{ end }}
 
-      {{ with .Params.kontaktName }}
-        {{- $name := . }}{{ $daten := false }}
-        {{- range hugo.Data.personen }}{{ if eq .name $name }}{{ $daten = . }}{{ end }}{{ end }}
-        {{- if $daten }}
-          <div class="team-grid projekt-person">{{ partial "person-karte.html" (dict "person" $daten) }}</div>
-        {{- else }}
-          {{ partial "person.html" (dict "name" . "rolle" $.Params.kontaktRolle) }}
+      {{ with $kontakte }}
+        <div class="team-grid projekt-person">
+        {{- range . }}
+          {{- if .daten }}{{ partial "person-karte.html" (dict "person" .daten) }}
+          {{- else }}{{ partial "person.html" (dict "name" .name "rolle" .rolle) }}{{ end }}
         {{- end }}
+        </div>
       {{ end }}
 
       {{ with .Params.anmeldung }}

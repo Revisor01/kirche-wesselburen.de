@@ -173,3 +173,12 @@ test('Gemeindeauswähler dockt ohne Lücke an die gemessene Leistenhöhe an', ()
   assert.ok(js.includes("observe(nav, { box: 'border-box' })"));
   assert.match(css, /body:has\(\.nav\.scrolled\) \.switcher-section \{ top: var\(--nav-hoehe, 4\.6rem\); \}/);
 });
+
+test('Markenzeichen können mehrere Ansprechpersonen tragen', () => {
+  const lies = (d) => fs.readFileSync(path.join(__dirname, '..', d), 'utf8');
+  assert.match(lies('content/besonderes/jugendreise.md'), /kontaktName: Simon Luthe\nkontaktRolle: Pastor\nweitereKontakte:\n- name: Ulrike Verwold\n  rolle: Pastorin\n/);
+  assert.match(lies('content/besonderes/kaffee-licht-und-leben.md'), /kontaktName: Christian Verwold\nkontaktRolle: Pastor\n/);
+  assert.ok(lies('layouts/partials/projekt-kachel.html').includes('partial "projekt-kontakte.html" .'));
+  assert.ok(lies('layouts/projekt/single.html').includes('$kontakte := partial "projekt-kontakte.html" .'));
+  assert.ok(lies('static/admin/config.yml').includes('name: weitereKontakte'));
+});
