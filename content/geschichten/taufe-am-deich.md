@@ -3,6 +3,9 @@ title: "Getauft, wo das Wasser hingehört"
 date: 2026-08-28
 draft: false
 anlass: Eine Taufe
+bild: /images/geschichten/taufe-am-deich.jpg
+bildAlt: Menschen stehen in der Brandung am Strand
+bildCredit: Grace Anne Bobadilla / Unsplash
 gemeinde: ""
 vorspann: |
   Sie wollten keine Taufe in der Kirche. Sie wollten sie da, wo die

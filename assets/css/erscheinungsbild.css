@@ -283,7 +283,7 @@ h1 em, h2 em, h3 em,
 .event-grid > .event-card {
   grid-column: auto;
   display: grid;
-  grid-template-columns: 4.2rem 1fr auto;
+  grid-template-columns: 5.2rem 1fr auto;
   align-items: start;
   gap: .35rem 1.1rem;
   padding: 1.15rem .5rem 1.15rem 0;
@@ -471,3 +471,80 @@ body { background: var(--bg); }
 .gesch-karte, .kasu-card, .person-karte, .lebensfest-karte { background: var(--surface); }
 /* Vier Gemeinden in einer Reihe, sonst bleibt eine Kachel allein. */
 @media (min-width: 900px) { .gem-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
+/* Vom Gemeindefilter ausgeblendete Karten: das hidden-Attribut muss gegen display: grid gewinnen. */
+[hidden] { display: none !important; }
+
+/* ================= Ordnung: ein Raster, eine Karte, eine Schriftleiter ================= */
+:root {
+  --rund: 12px; --rund-klein: 8px;
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s8: 4rem;
+  --abschnitt: clamp(4rem, 8vw, 7rem);
+  --schatten-hover: 0 14px 32px -18px rgba(20,33,31,.32);
+  --dauer: .2s;
+}
+
+/* Abschnitte mit geraden Kanten und gleichem Abstand: die Bögen standen nur an manchen Stellen. */
+.sermon, .gem-section, .jk-section, .site-footer { border-radius: 0; margin-top: 0; }
+.week, .usps, .team, .kasualien, .gem-section, .sermon, .gesch-start { padding-block: var(--abschnitt); }
+.team + .gem-section { padding-top: var(--abschnitt); }
+
+/* Abschnittskopf: Rubrik, Titel, Vorspann darunter, dann immer derselbe Abstand zum Inhalt. */
+.section-label { margin-bottom: var(--s2); font-size: .8125rem; }
+.week-title, .usps-title { margin: 0 0 var(--s6); }
+.week-head { display: block; margin-bottom: var(--s6); }
+.week-head .week-title { margin-bottom: var(--s2); }
+.week-intro, .sektion-sub { max-width: 38rem; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); text-align: left; }
+.kasualien .week-title { margin-bottom: var(--s2); }
+.kasualien .sektion-sub { margin-bottom: var(--s6); }
+.week-foot { margin-top: var(--s6); padding-top: 0; border-top: 0; }
+
+/* Kleinste Schrift 13 px: die Versalzeilen in 10–11 px waren kaum lesbar und wirkten fummelig. */
+.event-kal span, .k-event-cat, .k-event-gem, .usp-overline, .usp-rhythmus, .usp-cta, .kasu-num, .kasu-cta,
+.gesch-karte-label, .member-role, .person-card-tag, .tag, .event-person, .usp-person__rolle,
+.footer-col-title, .hero-overline, .hero-kirche, .k-day-date span, .gem-info-church {
+  font-size: .8125rem;
+  letter-spacing: .1em;
+}
+.event-meta, .member-focus, .member-tel, .member-mail, .kasu-text, .gesch-karte-anriss, .usp-desc { font-size: .9375rem; line-height: 1.55; }
+
+/* Eine Kartenform für alles: helle Fläche, feine Kante, 12 px Rundung, sanftes Anheben. */
+.gesch-karte, .kasu-card, .member-card, .usp-card, .event-grid > .event-card.feature, .gem-card {
+  border-radius: var(--rund);
+  overflow: hidden;
+  transition: transform var(--dauer) ease-out, box-shadow var(--dauer) ease-out;
+}
+.gesch-karte, .kasu-card, .member-card { background: var(--surface); border: 1px solid var(--linie); box-shadow: none; }
+.gesch-karte:hover, .kasu-card:hover, .member-card:hover, .usp-card:hover, .gem-card:hover,
+.event-grid > .event-card.feature:hover { transform: translateY(-2px); box-shadow: var(--schatten-hover); }
+.member-img, .gesch-karte-bild { border-radius: 0; }
+.gesch-karte-bild { aspect-ratio: 16 / 10; overflow: hidden; }
+.gesch-karte-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gesch-karte-text { padding: var(--s3); }
+
+/* Markenzeichen: gleichmäßiges Raster mit gleich hohen Karten, auf der Startseite höchstens sechs. */
+.usps .usps-grid {
+  display: grid; columns: auto;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--s3);
+}
+.usps .usp-card { margin: 0; height: 100%; }
+.usps .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }
+.usps .usp-content { padding: var(--s3); flex: 1; min-height: 0; justify-content: space-between; }
+.usps .usp-cta { background: transparent; color: #fff; padding: 0; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: .2rem; }
+.usps .usp-person img { width: 40px; height: 40px; }
+
+/* Knöpfe: mindestens 44 px hoch, eine gefüllte Hauptaktion, sonst Kontur. */
+.btn { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; }
+
+/* Sichtbarer Fokus für Tastatur. */
+a:focus-visible, button:focus-visible, select:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--akzent); outline-offset: 3px; border-radius: var(--rund-klein);
+}
+
+/* Umschalter unter dem Bild liegt auf Papier statt als weißer Streifen. */
+.switcher-section { background: var(--bg); box-shadow: none; border-bottom: 1px solid var(--linie); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gesch-karte, .kasu-card, .member-card, .usp-card, .gem-card, .event-card { transition: none; }
+  .gesch-karte:hover, .kasu-card:hover, .member-card:hover, .usp-card:hover, .gem-card:hover { transform: none; }
+}

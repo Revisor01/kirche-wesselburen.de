@@ -13,7 +13,7 @@
   <div class="container-x">
     <div class="kasu-grid" style="--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
       {{- range $i, $s := $seiten }}
-        <a class="kasu-card" href="{{ $s.RelPermalink }}"
+        <a class="kasu-card" href="{{ $s.RelPermalink }}" data-gemeinden="{{ delimit ($s.Params.gemeinden | default slice) " " }}"
            data-c="{{ $s.Params.farbwelt | default ($s.File.ContentBaseName) }}">
           <div class="kasu-num">{{ printf "%02d" (add $i 1) }} — {{ $s.Title }}</div>
           <h3 class="kasu-name">
