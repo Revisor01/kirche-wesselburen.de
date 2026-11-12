@@ -1,10 +1,10 @@
-# Büros statt Gemeinden: Wesselburen und Neuenkirchen teilen sich ein Büro.
+# Ein Eintrag je Ort, auch wo zwei Gemeinden ein Büro teilen: jede Gemeinde steht für sich.
 # Ein Büro erscheint, solange eine seiner Gemeinden aktiv ist (data/gemeinden.yaml).
 
 - slug: wesselburen
-  titel: Kirchenbüro Wesselburen & Neuenkirchen
-  zusatz: St. Bartholomäus · St. Jacobi
-  gemeinden: [wessel, neuen]
+  titel: Kirchenbüro Wesselburen
+  zusatz: St. Bartholomäus
+  gemeinden: [wessel]
   strasse: Marktstraße 2
   ort: 25764 Wesselburen
   telefon: "+494833428600"
@@ -14,8 +14,6 @@
   logos:
     - bild: /images/logos/wesselburen.svg
       alt: St. Bartholomäus Wesselburen
-    - bild: /images/logos/neuenkirchen.png
-      alt: St. Jacobi Neuenkirchen
   socials:
     - art: facebook
       ziel: https://facebook.com/kirchewesselburen
@@ -23,12 +21,28 @@
     - art: instagram
       ziel: https://instagram.com/kirchewesselburen
       name: Instagram Wesselburen
-    - art: instagram
-      ziel: https://instagram.com/kircheneuenkirchen
-      name: Instagram Neuenkirchen
     - art: whatsapp
       ziel: https://whatsapp.com/channel/kirchewesselburen
       name: WhatsApp-Kanal Wesselburen
+
+- slug: neuenkirchen
+  titel: Kirchenbüro Neuenkirchen
+  zusatz: St. Jacobi
+  gemeinden: [neuen]
+  # Das Büro sitzt in Wesselburen; Anschrift und Zeiten wie im Briefbogen.
+  strasse: Marktstraße 2
+  ort: 25764 Wesselburen
+  telefon: "+494833428600"
+  telefonAnzeige: 04833 · 42 860
+  email: neuenkirchen@kirche-dithmarschen.de
+  oeffnung: Di–Do · 10–12 Uhr
+  logos:
+    - bild: /images/logos/neuenkirchen.png
+      alt: St. Jacobi Neuenkirchen
+  socials:
+    - art: instagram
+      ziel: https://instagram.com/kircheneuenkirchen
+      name: Instagram Neuenkirchen
 
 - slug: buesum
   titel: Gemeindebüro Büsum
