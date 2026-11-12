@@ -11,7 +11,7 @@
   </div>
 
   <div class="container-x">
-    <div class="kasu-grid" style="--anzahl: {{ len $seiten }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
+    <div class="kasu-grid" style="--anzahl: {{ cond (le (len $seiten) 6) (len $seiten) (int (math.Ceil (div (float (len $seiten)) 2))) }}; --anzahl-mitte: {{ cond (le (len $seiten) 4) (len $seiten) 3 }}">
       {{- range $i, $s := $seiten }}
         <a class="kasu-card" href="{{ $s.RelPermalink }}"
            data-c="{{ $s.Params.farbwelt | default ($s.File.ContentBaseName) }}">
