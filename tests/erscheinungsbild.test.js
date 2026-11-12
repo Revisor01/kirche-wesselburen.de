@@ -148,3 +148,9 @@ test('Büro Wesselburen hat dieselben Zeiten wie im Briefbogen', () => {
   const bueros = fs.readFileSync(path.join(__dirname, '../data/bueros.yaml'), 'utf8');
   assert.match(bueros, /email: wesselburen@kirche-dithmarschen\.de\n  oeffnung: Di–Do · 10–12 Uhr/);
 });
+
+test('Gesichter bei den Markenzeichen füllen ihren Ring', () => {
+  assert.match(css, /\.usps \.usp-person picture \{ width: 3rem; height: 3rem;[^}]*overflow: hidden;/);
+  assert.match(css, /\.usps \.usp-person picture img \{ width: 100%; height: 100%; border: 0;/);
+  assert.ok(!css.includes('.usps .usp-person img { width: 40px'));
+});
