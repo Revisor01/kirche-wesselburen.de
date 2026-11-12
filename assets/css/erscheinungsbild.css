@@ -389,3 +389,87 @@ h1 em, h2 em, h3 em,
   .event-grid > .event-card > .event-img { display: none; }
   .event-grid > .event-card.feature > .event-img { display: block; }
 }
+
+/* ================= Weichere Startseite: runde Ecken, Bögen, Mosaik statt Bänder ================= */
+:root { --rund: 14px; --rund-klein: 8px; }
+
+/* Rubrik ohne durchgehende Linie, nur ein kurzer Strich: die Linie über jeder Überschrift wirkte wie Formular. */
+.section-label, .kasu-section-label, .kw-section-label, .kw-story-label, .projekt-kicker {
+  border-bottom: 0; padding-bottom: 0; width: auto;
+}
+.section-label::before, .kasu-section-label::before, .kw-section-label::before {
+  content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center;
+}
+.usp-overline, .jk-overline, .m-overline, .special-overline, .ka-overline { border-bottom: 0; padding-bottom: 0; }
+
+/* Knöpfe rund wie Kiesel, nicht wie Formularfelder. */
+.btn, .pill, .switcher-auswahl select, .nav-live { border-radius: 999px; }
+.btn { padding: .8rem 1.4rem; }
+
+/* Dunkle Abschnitte liegen wie Blätter übereinander, mit weich gerundeter Oberkante. */
+.sermon, .gem-section, .jk-section {
+  border-radius: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px) 0 0;
+  box-shadow: none;
+  margin-top: calc(-1 * clamp(24px, 4vw, 48px));
+  position: relative; z-index: 1;
+}
+.gesch-start, .kasualien, .gemeinde-story, .seite-termine { box-shadow: none; }
+.site-footer { border-radius: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px) 0 0; margin-top: calc(-1 * clamp(24px, 4vw, 48px)); position: relative; z-index: 2; }
+
+/* Flächen leicht warm statt kühlgrau. */
+:root {
+  --bg: #F4F1EA; --surface: #FCFAF5; --flaeche: #EBE5DA; --border: #DDD6CB; --linie: #E5DFD4;
+}
+.gesch-start, .kasualien, .gemeinde-story, .seite-termine, .kasu-section.alt, .m-info-strip, .kasu-xref, .b-contact-bar,
+.kasu-section:nth-child(even of .kasu-section) { border-top: 0; border-bottom: 0; }
+
+/* Bilder und Karten mit runden Ecken. */
+.event-grid > .event-card.feature, .event-grid > .event-card > .event-img, .gesch-karte, .kasu-card,
+.member-card, .gem-card, .member-img, .hero-text, .sermon-img, .sermon-media, .k-event-image,
+.gem-einzeln__bild { border-radius: var(--rund); overflow: hidden; }
+.event-grid > .event-card > .event-img { border-radius: var(--rund-klein); }
+.k-event-image { border-radius: var(--rund-klein); }
+.event-grid > .event-card.feature > .event-img { border-radius: 0; }
+.event-grid { border-top: 0; }
+.event-grid > .event-card { border-bottom-color: var(--linie); }
+.k-day-block { border-top-color: var(--linie); }
+.k-day-block.is-today { border-radius: var(--rund); border-top: 0; }
+.hero-text { border-top: 0; box-shadow: inset 0 4px 0 var(--tafel-akzent, var(--akzent)); }
+
+/* Markenzeichen als Mosaik in zwei Spalten statt vierzehn gleicher Bänder untereinander. */
+.usps .usps-grid { display: block; columns: 2 22rem; column-gap: 1.4rem; }
+.usps .usp-card {
+  display: flex; flex-direction: column;
+  break-inside: avoid; margin-bottom: 1.4rem;
+  min-height: 0; max-height: none;
+  border-radius: var(--rund);
+}
+.usps .usp-card:hover { transform: translateY(-3px); }
+.usps .usp-image { order: -1; aspect-ratio: 3 / 2; min-height: 0; flex: none; }
+.usps .usp-card:nth-child(3n+1) .usp-image { aspect-ratio: 4 / 5; }
+.usps .usp-content { padding: 1.5rem 1.6rem 1.7rem; gap: 1rem; }
+.usps .usp-name { font-size: clamp(1.7rem, 2.6vw, 2.3rem); }
+.usps .usp-desc { font-size: .98rem; }
+.usps .usp-meta { border-top: 0; padding-top: 0; }
+
+/* Lebensfeste als lose Karten mit Abstand statt als Tabelle. */
+.kasu-grid { gap: 1rem; background: transparent; }
+.kasu-card { border: 0; box-shadow: 0 1px 0 var(--linie); transition: transform .3s, box-shadow .3s; }
+.kasu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -18px rgba(20,33,31,.35); }
+
+/* Geschichten-Karten ohne Rahmen, Bild rund. */
+.gesch-karte { border: 0; background: var(--surface); }
+
+/* Menschen: Porträts rund, die Karte tritt zurück. */
+.member-card { border: 0; background: transparent; }
+.member-img { border-radius: 50%; aspect-ratio: 1; width: 78%; margin: 0 auto 1rem; }
+.member-body { text-align: center; }
+/* Ohne Gemeinde fehlt --c-usp; dann trug der Knopf Weiß auf Weiß. */
+.usp-cta { color: var(--c-usp, var(--grund)); border-radius: 999px; }
+/* Warmer Papiergrund wie zu Beginn: die Seite liegt auf Papier, Karten heller darauf. */
+body { background: var(--bg); }
+.week:not(.gesch-start):not(.seite-termine), .usps, .team, .gemeinde-usps, .gemeinde-team, .kasu-section { background: var(--bg); }
+.nav.scrolled { background: var(--bg); }
+.gesch-karte, .kasu-card, .person-karte, .lebensfest-karte { background: var(--surface); }
+/* Vier Gemeinden in einer Reihe, sonst bleibt eine Kachel allein. */
+@media (min-width: 900px) { .gem-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
