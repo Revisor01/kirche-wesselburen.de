@@ -20,7 +20,7 @@
     {{- $wort := index $zahlwort (string (len $aktive)) | default "Unsere" -}}
     {{- $ortWort := cond (eq (len $aktive) 1) "Ort" "Orte" -}}
     <div class="footer-headline">
-      {{ (site.Params.fussTitel | default (printf "%s %s.<em>Ein Glaube.</em>" $wort $ortWort)) | safeHTML }}
+      {{ (site.Params.fussTitel | default (printf "%s %s. <em>Ein Glaube.</em>" $wort $ortWort)) | safeHTML }}
     </div>
 
     <div class="footer-cols">

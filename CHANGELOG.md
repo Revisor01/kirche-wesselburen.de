@@ -49,6 +49,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- In der Fußzeile fehlte das Leerzeichen zwischen „Vier Orte.“ und „Ein Glaube.“, und bei Markenzeichen ohne Gemeinde war die Schrift auf dem Knopf unsichtbar.
 - Mit allen vier Gemeinden standen die Lebensfeste in einer einzigen Reihe und wurden unlesbar schmal; ab sieben Karten stehen sie jetzt in zwei Reihen.
 - Auf dem Telefon stand bei nur einer Gemeinde (Helgoland) im Kopf „Kirchspiel West“ statt des Gemeindenamens.
 - Auf der Helgoland-Seite fehlten die Anmeldeformulare, die Bräuche als PDF und das Glockengeläut; das Schutzkonzept ist wieder verlinkt.
@@ -90,6 +91,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Startseite wirkt weicher und wärmer: Papiergrund wie zu Beginn, runde Ecken und Knöpfe, dunkle Abschnitte mit gerundeter Oberkante, die Markenzeichen als Mosaik in zwei Spalten und die Menschen mit runden Porträts.
 - Termine wirken wie ein Aushang: Das Datum steht groß in der Farbe der Gemeinde, die Termine stehen ohne Kästen untereinander, der nächste Termin steht als Farbtafel mit großem Bild. Der heutige Tag ist hervorgehoben, die Bilder sind rechteckig statt abgerundet.
 - Abschnittstitel sind wieder groß, und die Abschnitte wechseln zwischen Weiß, einer hellen Fläche und dunklen Blöcken mit Kante in der Akzentfarbe, damit die Seite gegliedert wirkt.
 - Überschriften stehen schlicht da: ohne kursiv abgesetzte Wörter und ohne Schlusspunkt.
