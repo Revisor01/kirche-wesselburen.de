@@ -4,7 +4,7 @@
 :root {
   --bg:       #FFFFFF;
   --surface:  #FFFFFF;
-  --flaeche:  #F1F4F1;
+  --flaeche:  #ECF0EC;
   --fg:       #14211F;
   --muted:    #5C6B66;
   --border:   #D6DBD5;
@@ -55,10 +55,13 @@ h1 em, h2 em, h3 em,
   color: inherit;
 }
 
-.week-title, .usps-title, .team-title, .sermon-title, .gem-title, .jk-title, .kasu-section-title,
+/* Große Abschnittstitel tragen die Gliederung; die Rubrik darüber bleibt klein. */
+.week-title, .usps-title, .team-title, .gem-title, .jk-title, .kasu-section-title,
 .kw-people-title, .b-contact-title, .footer-headline {
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
-  line-height: 1.08;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -0.03em;
 }
 
 /* Rubrik: Barlow Condensed in der Akzentfarbe über einer Haarlinie, wie die Rubriken im Gottesdienstzettel. */
@@ -226,4 +229,38 @@ h1 em, h2 em, h3 em,
 .nav-live, .switcher-auswahl select, .k-event-cat, .tag, .person-card-tag, .usp-rhythmus,
 .m-magazine-bar, .m-magazine-btn {
   border-radius: var(--radius);
+}
+
+/* Abschnittsfolge Weiß, Fläche, Tinte: gibt der Seite Takt, ohne Creme und ohne fremde Farben. */
+.gesch-start, .kasualien, .gemeinde-story, .seite-termine, .kasu-section.alt, .m-info-strip,
+.kasu-xref, .b-contact-bar {
+  background: var(--flaeche);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.week:not(.gesch-start):not(.seite-termine), .usps, .team, .gemeinde-usps, .gemeinde-team, .kasu-section { background: var(--surface); }
+.team { border-top: 0; border-bottom: 0; }
+.gesch-karte, .kasu-card, .event-card, .person-karte, .lebensfest-karte, .k-event {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+/* Auf Fläche und Tinte beginnt jeder Abschnitt mit einer Kante in der Akzentfarbe. */
+.gesch-start, .kasualien, .gemeinde-story, .seite-termine, .sermon, .gem-section, .jk-section {
+  box-shadow: inset 0 4px 0 var(--akzent);
+}
+/* Predigttitel steht unter dem großen Abschnittstitel und bleibt deshalb eine Stufe kleiner. */
+.sermon-title { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.05; }
+/* Lange Wörter auf der Tafel umbrechen statt abschneiden. */
+.hero-title { hyphens: auto; overflow-wrap: break-word; font-size: clamp(2.4rem, 5.6vw, 4.6rem); }
+.hero-text { max-width: 44rem; }
+/* Der dunkle Gemeindeblock folgt auf das Team und braucht trotzdem eigenen Abstand nach oben. */
+.team + .gem-section { padding-top: var(--abschnitt); }
+/* Schmale Karten: lange Wörter wie „Versprechen“ trennen statt über den Rand laufen. */
+.kasu-card, .ka-picker-grid a { hyphens: auto; overflow-wrap: break-word; }
+.seite-termine .week-title { font-size: clamp(2.8rem, 7vw, 6rem); }
+/* Lebensfest-Seiten: jeder zweite Abschnitt auf Fläche, auch wo die Vorlage keine Klasse setzt. */
+.kasu-section:nth-child(even of .kasu-section) {
+  background: var(--flaeche);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
