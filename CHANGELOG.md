@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Markenzeichen können mehrere Ansprechpersonen haben, im CMS unter „Weitere Ansprechpersonen“. Die Jugendreise nennt Simon Luthe und Ulrike Verwold, „Kaffee, Licht und Leben“ Christian Verwold.
 - Die Geschichten tragen Symbolbilder mit Bildnachweis.
 - Büsum hat eine eigene Gemeindeseite mit St. Clemens, ihrer Geschichte, den Markenzeichen und den Menschen vor Ort.
 - Die Kirchspiel-Seite zeigt jetzt alle vier Gemeinden: Wesselburen, Neuenkirchen, Büsum und Helgoland, im Kopf mit der Wortmarke Kirchspiel West.

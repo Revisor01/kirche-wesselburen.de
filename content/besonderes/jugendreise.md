@@ -19,6 +19,9 @@ mitmachenTitel: Mitfahren
 mitmachenText: Wer mitfahren möchte oder Fragen zur Reise hat, meldet sich einfach — auch kurzfristig.
 kontaktName: Simon Luthe
 kontaktRolle: Pastor
+weitereKontakte:
+- name: Ulrike Verwold
+  rolle: Pastorin
 kopf: bild
 bausteine:
 - typ: erzaehlung
@@ -67,4 +70,5 @@ bausteine:
   titel: Wer mitfährt
   personen:
   - Simon Luthe
+  - Ulrike Verwold
 ---

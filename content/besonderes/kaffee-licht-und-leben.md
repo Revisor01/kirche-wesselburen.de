@@ -10,6 +10,8 @@ kicker: Trauerbegleitung
 gemeinde: buesum
 motto: Niemand soll alleine trauern.
 rhythmus: Letzter Freitag im Monat
+kontaktName: Christian Verwold
+kontaktRolle: Pastor
 kurzbeschreibung: Ein Treffpunkt für Trauernde — am letzten Freitag im Monat von 15 bis 17 Uhr.
 intro: |
   Trauer kann einsam machen. Dieser Treffpunkt ist dafür da, dass sie es

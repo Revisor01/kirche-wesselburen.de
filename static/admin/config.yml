@@ -647,6 +647,14 @@ collections:
     label: Rolle der Ansprechperson
     widget: string
     required: false
+  - name: weitereKontakte
+    label: Weitere Ansprechpersonen
+    widget: list
+    required: false
+    hint: Namen wie in der Personenliste; erscheinen neben der ersten Ansprechperson.
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: rolle, label: Rolle, widget: string, required: false }
   - name: anmeldung
     label: Link zur Anmeldung
     widget: string

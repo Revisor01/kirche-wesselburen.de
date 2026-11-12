@@ -23,17 +23,19 @@
 
     <div>
       {{- /* Ansprechperson größer über der Trennlinie: sie ist der Anknüpfungspunkt, keine Fußnote. */ -}}
-      {{- with .Params.kontaktName }}
-        {{- $person := "" }}
-        {{- range hugo.Data.personen }}{{ if eq .name $.Params.kontaktName }}{{ $person = . }}{{ end }}{{ end }}
-        <span class="usp-person">
-          {{- with $person }}{{ with .bild }}
+      {{- with partial "projekt-kontakte.html" . }}
+        {{- $kontakte := . }}
+        <span class="usp-person{{ if gt (len $kontakte) 1 }} usp-person--mehrere{{ end }}">
+          <span class="usp-person__bilder">
+          {{- range $kontakte }}{{ with .daten }}{{ with .bild }}
             {{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait"
                  "credit" "" "ohneNachweis" true) }}
-          {{ end }}{{ end }}
+          {{ end }}{{ end }}{{ end }}
+          </span>
           <span class="usp-person__text">
-            <span class="usp-person__name">{{ . }}</span>
-            {{- with $.Params.kontaktRolle }}<span class="usp-person__rolle">{{ . }}</span>{{ end }}
+            <span class="usp-person__name">{{ delimit (apply $kontakte "index" "." "name") " & " }}</span>
+            {{- $rollen := uniq (apply $kontakte "index" "." "rolle") }}
+            {{- with delimit $rollen " · " }}<span class="usp-person__rolle">{{ . }}</span>{{ end }}
           </span>
         </span>
       {{- end }}

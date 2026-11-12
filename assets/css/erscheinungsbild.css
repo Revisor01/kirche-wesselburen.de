@@ -583,3 +583,8 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 }
 /* Andocken an die gemessene Leistenhöhe (assets/js/haupt.js), ohne Skript an den alten Näherungswert. */
 .switcher-section, .nav.scrolled ~ .switcher-section, body:has(.nav.scrolled) .switcher-section { top: var(--nav-hoehe, 4.6rem); }
+/* Zwei Ansprechpersonen: Gesichter leicht überlappend, auf der Projektseite zwei Karten nebeneinander. */
+.usp-person__bilder { display: flex; flex: none; }
+.usp-person--mehrere .usp-person__bilder picture + picture { margin-left: -.8rem; }
+.projekt-person:has(> :nth-child(2)) { max-width: 46rem; grid-template-columns: repeat(2, 1fr) !important; }
+@media (max-width: 599px) { .projekt-person:has(> :nth-child(2)) { grid-template-columns: 1fr !important; } }
