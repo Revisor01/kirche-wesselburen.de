@@ -50,6 +50,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Die Striche zum Umschalten der Startbilder lagen auf dem Handy in der Farbtafel und waren dort unsichtbar; sie stehen jetzt weiß unter der Tafel.
 - Bei den Markenzeichen füllen die Gesichter der Ansprechpersonen wieder ihren runden Rahmen.
 - Das Kirchenbüro Wesselburen hat Dienstag bis Donnerstag geöffnet, nicht bis Freitag.
 - Auf der Startseite standen zehn Lebensfeste, weil die Helgoländer Seiten neben den allgemeinen erschienen. Jetzt sind es höchstens sechs; die Helgoländer zeigen sich, sobald Helgoland gewählt ist, und auf der Übersicht stehen sie in einer eigenen Reihe „Auf Helgoland“.
