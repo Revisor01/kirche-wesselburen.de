@@ -1,0 +1,229 @@
+/* Erscheinungsbild nach dem Gestaltungspaket Kirchspiel West: Papier, Tinte, zwei Farben je Gemeinde. */
+/* Steht zuletzt im Stylesheet, damit es die übernommenen Sektionsstile verbindlich überschreibt. */
+
+:root {
+  --bg:       #FFFFFF;
+  --surface:  #FFFFFF;
+  --flaeche:  #F1F4F1;
+  --fg:       #14211F;
+  --muted:    #5C6B66;
+  --border:   #D6DBD5;
+  --linie:    #E0E5E0;
+  --akzent:   #B8432A;
+  --grund:    #14211F;
+  /* Themenfarben nur aus der Palette der Gemeinden: das CI lässt keine weiteren zu. */
+  --c-taufe:     #0B5C73;
+  --c-konfi:     #A8761E;
+  --c-trauung:   #B8432A;
+  --c-abschied:  #123B38;
+  --c-seelsorge: #1F3A5C;
+  --c-rituale:   #8B5E83;
+  --c-musik:     #3E8E7E;
+  --c-predigt:   #1F3A5C;
+  --c-urlauber:  var(--akzent);
+  --c-besonderes: var(--akzent);
+  --radius:   2px;
+  --abschnitt: clamp(3.5rem, 7vw, 6rem);
+}
+
+body { color: var(--fg); background: var(--bg); line-height: 1.55; }
+::selection { background: var(--grund); color: #fff; }
+
+/* Überschriften: Spectral aufrecht, wie im Briefbogen; kein Kursiv-Wort als Effekt. */
+h1, h2, h3,
+.font-display, .hero-title, .week-title, .usps-title, .team-title, .sermon-title,
+.gem-title, .jk-title, .jk-name, .k-title, .k-month-title, .kasu-title, .kasu-name,
+.kasu-section-title, .kasu-hl-title, .kasu-resource-title, .kasu-xref-name, .kw-hero-title,
+.kw-card-title, .kw-cta-title, .kw-people-title, .kw-story-headline, .footer-headline,
+.b-contact-title, .gesch-titel, .usp-name, .special-name, .m-story-headline,
+.projekt-hero__text h1, .seite-hero h1, .event-title {
+  font-family: 'Spectral', serif;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+}
+h1 em, h2 em, h3 em,
+.hero-title em, .week-title em, .usps-title em, .team-title em, .sermon-title em, .gem-title em,
+.jk-title em, .jk-name em, .k-title em, .k-month-title em, .kasu-title em, .kasu-name em,
+.kasu-section-title em, .kasu-hl-title em, .kasu-resource-title em, .kasu-xref-name em,
+.kasu-body h2 em, .kw-hero-title em, .kw-card-title em, .kw-cta-title em, .kw-people-title em,
+.kw-story-headline em, .footer-headline em, .b-contact-title em, .gesch-titel em, .usp-name em,
+.special-name em, .m-story-headline em, .gemeinde-story .m-story-headline em,
+.projekt-hero__text h1 em, .nav-logo span {
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+}
+
+.week-title, .usps-title, .team-title, .sermon-title, .gem-title, .jk-title, .kasu-section-title,
+.kw-people-title, .b-contact-title, .footer-headline {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.08;
+}
+
+/* Rubrik: Barlow Condensed in der Akzentfarbe über einer Haarlinie, wie die Rubriken im Gottesdienstzettel. */
+.section-label, .kasu-section-label, .kw-section-label, .kw-story-label, .jk-overline,
+.ka-overline, .m-overline, .usp-overline, .special-overline, .projekt-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  width: 100%;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 500;
+  font-size: .82rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--akzent);
+  padding-bottom: .45rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+/* Auf Farbflächen der Gemeinde trägt die Rubrik Weiß, Akzent auf Grundfarbe wäre zu kontrastarm. */
+.usp-overline, .jk-overline, .m-overline, .special-overline, .ka-overline {
+  color: rgba(255,255,255,.78);
+  border-bottom-color: rgba(255,255,255,.22);
+}
+.section-label::before, .kasu-section-label::before, .kw-section-label::before, .jk-overline::before,
+.ka-overline::before, .m-overline::before, .usp-overline::before, .special-overline::before {
+  content: none;
+}
+
+/* Abstände: ruhiger Satzspiegel statt Leerflächen. */
+.week, .usps, .team, .kasualien, .gem-section, .jk-section, .sermon, .kasu-section, .geschichten-start {
+  padding-block: var(--abschnitt);
+}
+.week-foot { margin-top: 2rem; padding-top: 1.2rem; border-top-color: var(--linie); }
+
+/* Knöpfe: eckig und flach, gefüllt in der Grundfarbe. */
+.btn {
+  border-radius: var(--radius);
+  padding: .8rem 1.25rem;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .01em;
+  border: 1px solid currentColor;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.btn::before { content: none; }
+.btn:hover { background: var(--fg); border-color: var(--fg); color: #fff; }
+.btn-solid { background: var(--grund); border-color: var(--grund); color: #fff; }
+.btn-solid:hover { background: var(--fg); border-color: var(--fg); color: #fff; }
+
+.pill {
+  border-radius: var(--radius);
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  letter-spacing: .1em;
+}
+.pill:hover { transform: none; }
+
+/* Karten und Kacheln: Haarlinie statt Schatten und runder Ecken. */
+.event-card, .projekt-kachel, .gesch-karte, .person-karte, .team-card, .lebensfest-karte,
+.kasu-card, .k-event, .nav-dropdown-menu, .contact-modal {
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.event-img::before { content: none; }
+.event-card:hover .event-img img { transform: none; }
+
+/* Kopfleiste: weiß mit Haarlinie, sobald gescrollt. */
+.nav.scrolled {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Startseite: Foto ohne Farbschleier, Name auf einer Tafel in der Grundfarbe der Gemeinde. */
+.hero::after { content: none; }
+.hero-bg img { filter: none; }
+.hero-folie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20,33,31,.45) 0%, rgba(20,33,31,0) 22%);
+  pointer-events: none;
+}
+.hero, .hero-inner { min-height: 86svh; }
+.hero-inner { justify-content: space-between; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.hero-mitte { margin-top: auto; align-items: end; }
+.hero-text {
+  background: var(--tafel, var(--grund));
+  color: #fff;
+  max-width: 40rem;
+  padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1.4rem, 2.8vw, 2.4rem);
+  border-top: 4px solid var(--tafel-akzent, var(--akzent));
+  align-self: end;
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  line-height: 1;
+  color: #fff;
+}
+.hero-kirche {
+  display: block;
+  margin-top: .9rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 500;
+  font-size: clamp(.85rem, 1.2vw, 1rem);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.88);
+}
+.hero-sub {
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.55;
+  border-left: 0;
+  padding-left: 0;
+  margin-top: 1.1rem;
+  color: rgba(255,255,255,.9);
+}
+.hero-actions { margin-top: 1.6rem; }
+.hero .btn { color: #fff; border-color: rgba(255,255,255,.7); }
+.hero .btn:hover { background: #fff; color: var(--fg); border-color: #fff; }
+.hero .btn-solid { background: #fff; color: var(--fg); border-color: #fff; }
+.hero .btn-solid:hover { background: transparent; color: #fff; }
+.hero-overline::before { width: 24px; }
+.hero-punkt { border-radius: 0; width: 22px; height: 4px; }
+
+/* Unterseiten-Köpfe: Farbfläche ohne Verlauf, Vorspann in Barlow statt kursiver Zitatzeile. */
+.kasu-hero::after { content: none; }
+.kasu-hero { padding: clamp(7rem, 13vw, 10rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.kasu-title, .projekt-hero__text h1, .m-title {
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.kasu-hero-meta::before { width: 24px; }
+.kasu-motto, .kasu-lead, .projekt-motto, .seite-sub, .kw-hero-sub, .m-claim, .m-sub {
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  border-left: 0;
+  padding-left: 0;
+  opacity: 1;
+  max-width: 38rem;
+}
+.kasu-motto, .kasu-lead { margin-top: 1.4rem; }
+.projekt-hero__bild::after { background: linear-gradient(180deg, rgba(20,33,31,.25) 0%, rgba(20,33,31,.7) 100%); }
+
+/* Fußzeile: Tinte statt Schwarz, Rubriken in der Akzentfarbe des Kirchspiels. */
+.site-footer { background: var(--fg); box-shadow: none; padding-top: var(--abschnitt); }
+.footer-col-title { opacity: 1; color: rgba(255,255,255,.62); letter-spacing: .13em; font-size: .72rem; }
+.footer-col-title::before { border-radius: 0; width: .9rem; height: 3px; }
+
+/* Bewegungsarm, wo gewünscht. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > span { transform: none !important; }
+}
+
+/* Schalter und Marken eckig wie die Farbfelder im Gestaltungspaket; Porträts bleiben rund. */
+.nav-live, .switcher-auswahl select, .k-event-cat, .tag, .person-card-tag, .usp-rhythmus,
+.m-magazine-bar, .m-magazine-btn {
+  border-radius: var(--radius);
+}
