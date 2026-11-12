@@ -9,7 +9,7 @@ heroCredit: Christine Raczka
 termineAnzahl: 6
 description: St. Bartholomäus in Wesselburen — Barockkirche mit Zwiebelturm und der Klapmeyer-Orgel von
   1741.
-storyTitel: Eine Kirche und ihre *Orgel*.
+storyTitel: Eine Kirche und ihre Orgel
 zitat: Selten erleben wir eine solch gelungene Symbiose von Raum und Orgel, wie in St. Bartholomäus.
 zitatQuelle: KMD Hans-Martin Petersen · Orgelbausachverständiger der Nordkirche
 storyBild: /images/wesselburen/kirche-st-bartholomaeus-8280.jpg
@@ -18,7 +18,7 @@ storyBildCredit: Christine Raczka
 bausteine:
 - typ: bilder
   label: Die Kirche
-  titel: St. Bartholomäus *in Bildern*.
+  titel: St. Bartholomäus in Bildern.
   intro: Barockkirche mit dem Zwiebelturm, mitten im Ort — und die Klapmeyer-Orgel von 1741.
   anordnung: collage
   spalten: 3

@@ -4,7 +4,7 @@ title: Trauung
 subtitle: Ein Versprechen
 weight: 31
 farbwelt: trauung
-kachelTitel: Ein *Versprechen*.
+kachelTitel: Ein Versprechen
 kurzbeschreibung: Heiraten in St. Nicolai, und in der Nacht davor hängen Flaggen in der Straße.
 kachelCta: Mehr zur Trauung
 description: Kirchliche Trauung auf Helgoland in St. Nicolai und der Brauch des Flaggenhissens.

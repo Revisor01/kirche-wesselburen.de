@@ -1,5 +1,5 @@
 ---
-title: "Was am Grab *gesagt wurde.*"
+title: "Was am Grab gesagt wurde"
 date: 2026-09-04
 draft: false
 anlass: Ein Abschied

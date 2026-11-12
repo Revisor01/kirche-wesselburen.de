@@ -1,6 +1,6 @@
 ---
 title: Schleswig-Holstein Musik Festival
-kachelTitel: "Musik*festival.*"
+kachelTitel: "Musikfestival"
 kachelCta: Zum Musikfestival
 type: projekt
 weight: 45

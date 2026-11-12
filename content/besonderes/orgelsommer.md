@@ -1,6 +1,6 @@
 ---
 title: Wesselburener Orgelsommer
-kachelTitel: "Orgel*sommer.*"
+kachelTitel: "Orgelsommer"
 kachelBild: /images/uploads/orgel-josh-applegate.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Orgelsommer

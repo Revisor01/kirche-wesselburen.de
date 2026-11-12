@@ -1,6 +1,6 @@
 ---
 title: Kirchenkiste
-kachelTitel: "Kirchen*kiste.*"
+kachelTitel: "Kirchenkiste"
 kachelBild: /images/uploads/unsplash-fallback-urlauber-1507525428.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zur Kirchenkiste

@@ -1,6 +1,6 @@
 ---
 title: Schiffe unter der Decke
-kachelTitel: "Schiffe unter der *Decke.*"
+kachelTitel: "Schiffe unter der Decke"
 kachelBild: /images/helgoland/votivschiff.jpg
 hero: /images/helgoland/votivschiff.jpg
 heroAlt: Ein weißes Börteboot als Votivschiff unter der Kirchendecke
@@ -19,7 +19,7 @@ aufStartseite: true
 bausteine:
 - typ: bilder
   label: In der Kirche
-  titel: Schiffe *unter der Decke*.
+  titel: Schiffe unter der Decke
   anordnung: collage
   spalten: 3
   bilder:

@@ -1,6 +1,6 @@
 ---
 title: Orgelmatineen
-kachelTitel: "Orgel*matineen.*"
+kachelTitel: "Orgelmatineen"
 kachelCta: Zu den Matineen
 type: projekt
 weight: 90

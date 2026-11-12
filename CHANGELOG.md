@@ -89,6 +89,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Überschriften stehen schlicht da: ohne kursiv abgesetzte Wörter und ohne Schlusspunkt.
 - Eigenes Erscheinungsbild nach dem Gestaltungspaket des Kirchspiels: weißes Papier statt Cremegrund, Rubriken in der Akzentfarbe über einer feinen Linie, eckige Knöpfe und Farben nur aus den Farbpaaren der Gemeinden.
 - Die Startseite zeigt den Namen der Gemeinde auf einer Tafel in ihrer Farbe über dem Foto statt auf einem dunklen Schleier.
 - Die Website trägt jetzt das Erscheinungsbild des ganzen Kirchspiels, wie Briefe und Drucksachen: neue Schriften und für jede Gemeinde ein Farbpaar, Wesselburen in Petrol und Backstein, Neuenkirchen in Nachtblau und Ocker, Büsum in Meerblau und Sand, Helgoland in Malve und Seegrün.

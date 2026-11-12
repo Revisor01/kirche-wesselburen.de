@@ -1,6 +1,6 @@
 ---
 title: Kaffee, Licht und Leben
-kachelTitel: "Kaffee, Licht *und Leben.*"
+kachelTitel: "Kaffee, Licht und Leben"
 kachelBild: /images/uploads/unsplash-trauer-1465056836.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Treffpunkt

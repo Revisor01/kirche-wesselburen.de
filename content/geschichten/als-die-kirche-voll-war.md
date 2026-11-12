@@ -1,5 +1,5 @@
 ---
-title: "Als die Kirche *plötzlich voll war.*"
+title: "Als die Kirche plötzlich voll war"
 date: 2026-09-01
 draft: false
 anlass: Ein Gottesdienst

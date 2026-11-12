@@ -8,7 +8,7 @@ heroAlt: St. Jacobi in Neuenkirchen von außen
 heroCredit: Christine Raczka
 termineAnzahl: 6
 description: St. Jacobi in Neuenkirchen — Gottesdienste, Lebensfeste und die Wohnzimmerkirche.
-storyTitel: Die Kirche, die zum *Wohnzimmer* wird.
+storyTitel: Die Kirche, die zum Wohnzimmer wird
 ---
 
 St. Jacobi ist die Kirche in Neuenkirchen. Hier wird getauft, konfirmiert,

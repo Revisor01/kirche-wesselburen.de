@@ -1,6 +1,6 @@
 ---
 title: Sommermusiken
-kachelTitel: "Sommer*musiken.*"
+kachelTitel: "Sommermusiken"
 kachelBild: /images/uploads/cello-auf-abwegen.jpg
 kachelCta: Zu den Sommermusiken
 type: projekt
