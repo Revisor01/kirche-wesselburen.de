@@ -45,13 +45,16 @@
 - slug: buesum
   name: Büsum
   kirche: St. Clemens
-  aktiv: false
+  aktiv: true
   logo: /images/logos/buesum.png
   farbe: "#0B5C73"
   akzent: "#B08D5C"
   churchdeskId: 35997
   blogSiteId: 187567
   seite: /gemeinden/buesum
+  hero: /images/buesum/st-clemens.jpg
+  claim: Die Fischerkirche auf der Warft, seit 1442 — mit der Bronzetaufe von um 1300 und einem Votivschiff unter der Decke.
+  adresse: Kirchenstraße 13, 25761 Büsum
 
 - slug: urlauber
   name: Urlauberseelsorge
@@ -66,7 +69,7 @@
 - slug: helgoland
   name: Helgoland
   kirche: St. Nicolai
-  aktiv: false
+  aktiv: true
   logo: /images/logos/helgoland.png
   farbe: "#8B5E83"
   akzent: "#3E8E7E"
