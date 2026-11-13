@@ -190,3 +190,14 @@ test('Schleswig-Holstein Musik Festival heißt auch auf der Kachel so und hat ei
   assert.ok(bild && fs.existsSync(path.join(__dirname, '../assets', bild[1])));
   assert.match(text, /^kachelBildCredit: Christine Raczka$/m);
 });
+
+test('Fußzeile auf dem Handy kompakt: Anschrift und Zeiten ausgeblendet', () => {
+  assert.match(css, /\.footer-col:not\(\[data-g="follow"\]\) > \.footer-zeiten \{ display: none; \}/);
+  assert.match(css, /\.footer-col:not\(\[data-g="follow"\]\) \{\s*display: grid; grid-template-columns: 3rem 1fr;/);
+});
+
+test('Mohltied ohne Urheberzeile im Kicker', () => {
+  const text = fs.readFileSync(path.join(__dirname, '../content/besonderes/mohltied.md'), 'utf8');
+  assert.match(text, /^kicker: Vesperkirche$/m);
+  assert.ok(!text.includes('Eine Idee von'));
+});
