@@ -104,7 +104,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
-- Die Übersicht der Markenzeichen zeigt alle Karten im Raster der Startseite, nach Gemeinden gruppiert und mit der Gemeindeauswahl zum Filtern.
+- Die Übersicht der Markenzeichen zeigt alle Karten im Raster der Startseite, alphabetisch und mit der Gemeindeauswahl zum Filtern.
 - In der Fußzeile steht das Spendenkonto jeder Gemeinde in der Spalte ihres Büros; die Zeile zum Sünndag und die eigene Spalte darunter entfallen.
 - „Was ansteht“ auf der Startseite sieht aus wie die Termine auf den Gemeindeseiten: zwei Spalten, der nächste Termin steht breit und größer darüber.
 - Die Kirchenkiste nennt Ulrike Verwold und Malte Jericke als Ansprechpersonen.

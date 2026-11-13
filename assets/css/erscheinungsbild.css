@@ -670,7 +670,5 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .footer-col > .footer-spende { margin: var(--s3) 0 0; padding-top: var(--s2); border-top: 1px solid rgba(255,255,255,.12); }
 .footer-col > .footer-spende b { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 500; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); }
 
-/* Übersicht der Markenzeichen: Gruppen ohne sichtbare Karte fallen bei gewählter Gemeinde weg. */
+/* Übersicht der Markenzeichen: alle Karten in einem Raster. */
 .usps--uebersicht { padding-top: var(--s6); }
-.usps--uebersicht .usps-gruppe:first-child .ka-gruppe { margin-top: 0; }
-.usps--uebersicht .usps-gruppe:not(:has(.usp-card:not([hidden]))) { display: none; }
