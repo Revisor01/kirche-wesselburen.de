@@ -273,12 +273,12 @@ test('Fußzeile: Spendenkonto in der Spalte seines Büros, kein Sünndag, keine 
   assert.match(konfig, /\[params\.magazin\]\n    text = ""\n/);
 });
 
-test('Übersicht der Markenzeichen im Raster der Startseite, je Gemeinde gruppiert und ohne Sechser-Grenze', () => {
+test('Übersicht der Markenzeichen: alle Karten in einem Raster, alphabetisch, ohne Sechser-Grenze', () => {
   const v = fs.readFileSync(path.join(__dirname, '../layouts/projekt/section.html'), 'utf8');
   assert.ok(v.includes('{{ partial "gemeinde-switcher.html" . }}'));
   assert.ok(v.includes('<section class="usps usps--uebersicht">'));
-  assert.ok(v.includes('{{- with where $alle "Params.gemeinde" $g.slug }}'));
-  assert.ok(v.includes('<h2 class="ka-gruppe">Im ganzen Kirchspiel</h2>'));
+  assert.ok(v.includes('{{- $schluessel := lower (replace $titel "*" "") | replaceRE "ä" "a" | replaceRE "ö" "o" | replaceRE "ü" "u" | replaceRE "ß" "ss" }}'));
+  assert.ok(v.includes('{{- range sort $liste "schluessel" }}'));
+  assert.ok(!v.includes('ka-gruppe'));
   assert.ok(css.includes('.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }'));
-  assert.ok(css.includes('.usps--uebersicht .usps-gruppe:not(:has(.usp-card:not([hidden]))) { display: none; }'));
 });
