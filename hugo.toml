@@ -26,8 +26,8 @@ disableKinds = ["taxonomy", "term", "rss"]
     ziel = "/besonderes/"
 
   [params.spenden]
-    iban = "DE92 5206 0410 3906 4031 07"
-    hinweis = "Kirchengemeinde Wesselburen"
+    iban = "DE22 5206 0410 3306 4031 07"
+    hinweis = "Ev.-Luth. Kirchenkreis Dithmarschen"
 
 [params.kontakt]
   name = "Kirchenbüro Wesselburen & Neuenkirchen"
