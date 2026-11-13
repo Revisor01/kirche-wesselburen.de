@@ -55,7 +55,7 @@
   email: buesum@kirche-dithmarschen.de
   oeffnung: Mo, Di, Do, Fr · 10–12 Uhr
   logos:
-    - bild: /images/logos/buesum.png
+    - bild: /images/logos/buesum-weiss.png
       alt: St. Clemens Büsum
   socials:
     - art: facebook
@@ -73,7 +73,7 @@
   webseiteText: urlauberseelsorge-buesum.de
   oeffnung: "Saison: Mai bis September"
   logos:
-    - bild: /images/logos/urlauberseelsorge.png
+    - bild: /images/logos/urlauberseelsorge-zeichen-weiss.png
       alt: Urlauberseelsorge Büsum
 
 - slug: helgoland
