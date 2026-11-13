@@ -37,6 +37,8 @@
   seite: /gemeinden/neuenkirchen
   hero: /images/neuenkirchen/st-jacobi.webp
   heroCredit: Christine Raczka
+  # Der Turm steht links; schmal zugeschnitten bliebe sonst nur die Rückseite des Schiffs.
+  heroFokus: 22% center
   claim: Die Kirche in Neuenkirchen — Gottesdienst, Lebensfeste und die Wohnzimmerkirche.
   # Keine eigene Anschrift belegt, daher nur der Ort.
   adresse: 25792 Neuenkirchen
@@ -84,8 +86,9 @@
   gottesdienstKategorie: 77440
   blogSiteId: 0
   seite: /gemeinden/helgoland
-  hero: /images/helgoland/panorama.jpg
-  teaserBild: /images/helgoland/kirchturm.jpg
+  hero: /images/helgoland/st-nicolai-turm.jpg
+  heroCredit: Redeemer, CC BY-SA 4.0, Wikimedia Commons
+  teaserBild: /images/helgoland/st-nicolai-turm.jpg
   claim: Die Inselkirche auf dem Oberland, mitten in der Nordsee. Wieder aufgebaut 1959, mit Votivschiffen unter der Decke.
   adresse: Schulweg 648, 27498 Helgoland
   oeffnung: ""

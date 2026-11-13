@@ -10,7 +10,8 @@
            data-farbe="{{ $g.farbe }}">
         {{ with $g.hero }}
           {{ partial "bild.html" (dict "src" . "alt" "" "variante" "hero"
-               "credit" ($g.heroCredit | default "") "ohneNachweis" true) }}
+               "credit" ($g.heroCredit | default "") "ohneNachweis" true
+               "style" (cond (ne $g.heroFokus nil) (printf "object-position: %s" $g.heroFokus) "")) }}
         {{ end }}
       </div>
     {{- end }}
@@ -142,7 +143,8 @@
     <a class="gem-einzeln__bild" href="{{ $g.seite | relURL }}" tabindex="-1" aria-hidden="true">
       {{ with ($g.teaserBild | default $g.hero) }}
         {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel" "ohneNachweis" true
-             "sizes" "(min-width: 900px) 50vw, 100vw") }}
+             "sizes" "(min-width: 900px) 50vw, 100vw"
+             "style" (cond (ne $g.heroFokus nil) (printf "object-position: %s" $g.heroFokus) "")) }}
       {{ end }}
     </a>
     <div class="gem-einzeln__text">
@@ -169,7 +171,8 @@
            style="--c-card: {{ $g.farbe }}">
           {{ with $g.hero }}
             {{ partial "bild.html" (dict "src" . "alt" $g.name "variante" "kachel"
-                 "credit" ($g.heroCredit | default "") "ohneNachweis" true) }}
+                 "credit" ($g.heroCredit | default "") "ohneNachweis" true
+                 "style" (cond (ne $g.heroFokus nil) (printf "object-position: %s" $g.heroFokus) "")) }}
           {{ end }}
           <div class="gem-num">{{ printf "%02d" (add $i 1) }}</div>
           <div class="gem-info">

@@ -101,6 +101,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Das Bild von St. Jacobi bleibt auf dem Handy am Turm verankert, statt nur die Rückseite des Schiffs zu zeigen. Der Bildausschnitt lässt sich im CMS je Gemeinde einstellen.
+- Helgoland zeigt als Bild jetzt St. Nicolai mit dem Turm über dem Kirchgarten statt des Blicks über die Dächer.
 - In der Fußzeile steht unter „Spenden“ das Konto jeder Gemeinde mit IBAN und Kontoinhaber; die IBAN lässt sich mit einem Tipp markieren. Im CMS bei den Gemeinden pflegbar.
 - Das Copyright lautet auf „Kirchspiel West“, auf der Einzelseite einer Gemeinde auf deren Namen.
 - Die Fußzeile ist auf dem Handy kompakt: je Büro eine Zeile mit Logo, Telefon und Mail; Anschrift und Bürozeiten stehen auf den Gemeindeseiten.

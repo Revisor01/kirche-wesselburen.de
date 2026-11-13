@@ -212,3 +212,12 @@ test('Spenden je Gemeinde und Copyright Kirchspiel West', () => {
   assert.match(gemeinden, /spendenIban: DE22 5206 0410 3306 4031 07\n  spendenInhaber: Ev\.-Luth\. Kirchenkreis Dithmarschen/);
   assert.ok(!gemeinden.includes('DE92'), 'altes Wesselburener Konto');
 });
+
+test('Neuenkirchen verankert das Bild links, Helgoland zeigt die Kirche mit Nachweis', () => {
+  const g = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
+  assert.match(g, /hero: \/images\/neuenkirchen\/st-jacobi\.webp\n  heroCredit: Christine Raczka\n[^\n]*\n  heroFokus: 22% center/);
+  assert.match(g, /hero: \/images\/helgoland\/st-nicolai-turm\.jpg\n  heroCredit: Redeemer, CC BY-SA 4\.0, Wikimedia Commons/);
+  assert.ok(fs.existsSync(path.join(__dirname, '../assets/images/helgoland/st-nicolai-turm.jpg')));
+  const start = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
+  assert.ok(start.includes('(printf "object-position: %s" $g.heroFokus)'));
+});
