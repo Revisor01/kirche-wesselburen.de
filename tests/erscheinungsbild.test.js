@@ -282,3 +282,25 @@ test('Übersicht der Markenzeichen: alle Karten in einem Raster, alphabetisch, o
   assert.ok(!v.includes('ka-gruppe'));
   assert.ok(css.includes('.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }'));
 });
+
+test('Ansprechpersonen der Markenzeichen nach Absprache, auch ohne Eintrag in der Personenliste', () => {
+  const lies = (f) => fs.readFileSync(path.join(__dirname, `../content/besonderes/${f}.md`), 'utf8');
+  const erwartet = {
+    'konfi-ball': ['Simon Luthe', 'Ulrike Verwold'],
+    jugendreise: ['Simon Luthe', 'Ulrike Verwold', 'Swantje Luthe'],
+    meersegen: ['Simon Luthe', 'Christian Verwold'],
+    'kreuz-und-rueben': ['Ulrike Verwold', 'Christian Verwold'],
+    'segen-fuer-dich': ['Ulrike Verwold', 'Simon Luthe'],
+    'kinder-kirchen-uebernachtung': ['Ulrike Verwold', 'Simon Luthe'],
+  };
+  for (const [f, namen] of Object.entries(erwartet)) {
+    const text = lies(f);
+    assert.match(text, new RegExp(`kontaktName: ${namen[0]}\n`), f);
+    for (const n of namen.slice(1)) assert.match(text, new RegExp(`- name: ${n}\n`), `${f}: ${n}`);
+  }
+  const kontakte = fs.readFileSync(path.join(__dirname, '../layouts/partials/projekt-kontakte.html'), 'utf8');
+  assert.ok(kontakte.includes('{{- if and (not $rolle) $daten }}{{ $rolle = index $daten "rolle" | default "" }}{{ end -}}'));
+  const kachel = fs.readFileSync(path.join(__dirname, '../layouts/partials/projekt-kachel.html'), 'utf8');
+  assert.ok(kachel.includes('{{ delimit (apply $kontakte "index" "." "name") ", " " & " }}'));
+  assert.ok(kachel.includes('{{ with .rolle }}{{ if not (in $rollen .) }}'));
+});

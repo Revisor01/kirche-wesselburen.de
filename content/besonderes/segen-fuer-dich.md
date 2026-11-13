@@ -14,10 +14,13 @@ kurzbeschreibung: Ein Gottesdienst für alle, die nach den Sommerferien aufbrech
 intro: |
   Ein Gottesdienst für alle, die nach den Sommerferien etwas Neues anfangen.
   Vom Gehen-lassen-Lernen und vom Mut zum Losgehen.
+kontaktName: Ulrike Verwold
+kontaktRolle: Pastorin
+weitereKontakte:
+- name: Simon Luthe
+  rolle: Pastor
 aufStartseite: true
 inNavigation: true
-kontaktName: Simon Luthe
-kontaktRolle: Pastor
 ---
 
 ## Worum es geht

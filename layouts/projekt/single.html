@@ -98,7 +98,7 @@
           <div class="m-info-item">Wo<br><b>{{ .kirche }} {{ .name }}</b></div>
         {{ end }}
         {{ with $kontakte }}
-          <div class="m-info-item">{{ cond (gt (len .) 1) "Ansprechpersonen" ((index . 0).rolle | default "Ansprechperson") }}<br><b>{{ delimit (apply . "index" "." "name") " & " }}</b></div>
+          <div class="m-info-item">{{ cond (gt (len .) 1) "Ansprechpersonen" ((index . 0).rolle | default "Ansprechperson") }}<br><b>{{ delimit (apply . "index" "." "name") ", " " & " }}</b></div>
         {{ end }}
       </div>
     </section>

@@ -13,15 +13,16 @@ motto: Einmal im Jahr eine Woche raus.
 rhythmus: Einmal im Jahr
 kurzbeschreibung: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
 intro: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
-aufStartseite: true
-inNavigation: true
-mitmachenTitel: Mitfahren
-mitmachenText: Wer mitfahren möchte oder Fragen zur Reise hat, meldet sich einfach — auch kurzfristig.
 kontaktName: Simon Luthe
 kontaktRolle: Pastor
 weitereKontakte:
 - name: Ulrike Verwold
   rolle: Pastorin
+- name: Swantje Luthe
+aufStartseite: true
+inNavigation: true
+mitmachenTitel: Mitfahren
+mitmachenText: Wer mitfahren möchte oder Fragen zur Reise hat, meldet sich einfach — auch kurzfristig.
 kopf: bild
 bausteine:
 - typ: erzaehlung
