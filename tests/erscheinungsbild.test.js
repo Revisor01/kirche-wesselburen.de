@@ -312,3 +312,9 @@ test('Swantje Luthe steht in der Personenliste, ohne Gemeinde des Kirchspiels, u
   const j = fs.readFileSync(path.join(__dirname, '../content/besonderes/jugendreise.md'), 'utf8');
   assert.ok(j.includes('  personen:\n  - Simon Luthe\n  - Ulrike Verwold\n  - Swantje Luthe\n'));
 });
+
+test('Navigation: Segen ohne doppelte Taufe und Trauung, Hauptpunkte in 14 px', () => {
+  const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/header.html'), 'utf8');
+  assert.ok(kopf.includes('{{- if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
+  assert.match(css, /\.nav-links > a,\n\.nav-dropdown > a \{ font-size: \.875rem; letter-spacing: \.1em; \}/);
+});
