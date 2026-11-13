@@ -350,3 +350,12 @@ test('Taufseite: Bild neben „Viele Wege“, Farbkopf ohne Bild, Begleitung als
   assert.ok(!/- typ: wissen[\s\S]*?\n  personen:\n/.test(t.split('- typ: formular')[0]));
   assert.ok(css.includes('.kasu[data-farbwelt] .kasu-section.kasu-wissen.kasu-wissen { background: var(--flaeche);'));
 });
+
+test('„Andere Lebensfeste“: alle übrigen als farbige Kacheln, schmal als Zeilen, Kontrast für weißen Text', () => {
+  const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
+  assert.ok(l.includes('<div class="kasu-xref-grid" style="--anzahl: {{ len $andere }}">'));
+  assert.ok(l.includes('{{- range $andere }}'));
+  assert.ok(!l.includes('range first 3'));
+  assert.ok(css.includes('background: color-mix(in srgb, var(--xc) 80%, #14211F); color: #fff;'));
+  assert.match(css, /@media \(min-width: 1100px\) \{\n  \.kasu\[data-farbwelt\] \.kasu-xref-grid \{ grid-template-columns: repeat\(var\(--anzahl, 3\), minmax\(0, 1fr\)\); \}/);
+});
