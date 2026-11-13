@@ -36,8 +36,11 @@
 
   {{- /* Verweise auf die anderen Lebensfeste */ -}}
   {{ $hier := .File.ContentBaseName }}
+  {{ $mehrere := gt (len (partialCached "aktive-gemeinden.html" "alle")) 1 }}
   {{ $andere := slice }}
   {{ range partial "sichtbare.html" (where site.RegularPages "Section" "segen").ByWeight }}
+    {{- /* Bei mehreren Gemeinden ohne die Fassungen einer Gemeinde, sonst stünde etwa „Ein Anfang“ unter sich selbst. */ -}}
+    {{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}
     {{ if ne .File.ContentBaseName $hier }}{{ $andere = $andere | append . }}{{ end }}
   {{ end }}
   {{ with $andere }}
