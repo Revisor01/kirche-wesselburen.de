@@ -10,6 +10,11 @@ kicker: Kirche an der Familienlagune
 gemeinde: urlauber
 motto: Kirche, wo Urlaub ist.
 rhythmus: Im Sommer
+kontaktName: Ulrike Verwold
+kontaktRolle: Pastorin
+weitereKontakte:
+- name: Malte Jericke
+  rolle: Pastor
 kurzbeschreibung: Basteln, Spielen, gute Gespräche und ein Segen für unterwegs — an der Familienlagune.
 intro: |
   Im Sommer steht die Kirchenkiste an der Familienlagune Perlebucht: zum

@@ -228,3 +228,8 @@ test('Wesselburen zeigt bei „Unsere Gemeinden“ die Kirche von außen', () =>
   const start = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
   assert.ok(start.includes('{{ with ($g.kachelBild | default $g.hero) }}'));
 });
+
+test('Kirchenkiste nennt Ulrike Verwold und Malte Jericke', () => {
+  const text = fs.readFileSync(path.join(__dirname, '../content/besonderes/kirchenkiste.md'), 'utf8');
+  assert.match(text, /kontaktName: Ulrike Verwold\nkontaktRolle: Pastorin\nweitereKontakte:\n- name: Malte Jericke\n  rolle: Pastor\n/);
+});
