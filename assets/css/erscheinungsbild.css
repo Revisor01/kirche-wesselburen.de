@@ -665,3 +665,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
   .event-grid > .event-card.feature .event-kal { grid-row: 2 / span 4; }
   .event-grid > .event-card.feature .event-kal strong { font-size: 3.2rem; }
 }
+
+/* Spendenkonto in der Bürospalte: abgesetzt unter Anschrift und Zeiten, auch in der knappen Handyfassung sichtbar. */
+.footer-col > .footer-spende { margin: var(--s3) 0 0; padding-top: var(--s2); border-top: 1px solid rgba(255,255,255,.12); }
+.footer-col > .footer-spende b { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 500; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); }

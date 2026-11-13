@@ -204,7 +204,7 @@ test('Mohltied ohne Urheberzeile im Kicker', () => {
 
 test('Spenden je Gemeinde und Copyright Kirchspiel West', () => {
   const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
-  assert.ok(fuss.includes('$spenden := where $aktiveListe "spendenIban" "!=" nil'));
+  assert.ok(fuss.includes('{{- range $b.gemeinden }}{{ with partial "gemeinde.html" . }}{{ $g := . }}{{ with $g.spendenIban }}'));
   assert.ok(fuss.includes('(cond (gt (len $aktiveListe) 1) "Kirchspiel West" site.Title)'));
   const gemeinden = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
   assert.match(gemeinden, /spendenIban: DE30 2145 0000 0192 0395 43/);
@@ -261,4 +261,14 @@ test('Büsum und Urlauberseelsorge zeigen im Kopf ihr Zeichen und in der Fußzei
   for (const f of ['buesum-zeichen', 'buesum-weiss', 'urlauberseelsorge-zeichen', 'urlauberseelsorge-zeichen-weiss']) {
     assert.ok(fs.existsSync(path.join(__dirname, `../assets/images/logos/${f}.png`)), f);
   }
+});
+
+test('Fußzeile: Spendenkonto in der Spalte seines Büros, kein Sünndag, keine Sammelspalte', () => {
+  const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
+  const bueroSpalte = fuss.slice(fuss.indexOf('{{- range $bueros }}'), fuss.indexOf('data-g="follow"'));
+  assert.ok(bueroSpalte.includes('<div class="footer-spende"><b>Spenden</b>'));
+  assert.ok(fuss.includes('$ersatzKonto := and site.Params.spenden.iban (not (where $aktiveListe "spendenIban" "!=" nil))'));
+  assert.ok(!fuss.includes('Sünndag'));
+  const konfig = fs.readFileSync(path.join(__dirname, '../hugo.toml'), 'utf8');
+  assert.match(konfig, /\[params\.magazin\]\n    text = ""\n/);
 });
