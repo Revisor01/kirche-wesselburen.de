@@ -182,3 +182,11 @@ test('Markenzeichen können mehrere Ansprechpersonen tragen', () => {
   assert.ok(lies('layouts/projekt/single.html').includes('$kontakte := partial "projekt-kontakte.html" .'));
   assert.ok(lies('static/admin/config.yml').includes('name: weitereKontakte'));
 });
+
+test('Schleswig-Holstein Musik Festival heißt auch auf der Kachel so und hat ein Bild', () => {
+  const text = fs.readFileSync(path.join(__dirname, '../content/besonderes/musikfestival.md'), 'utf8');
+  assert.match(text, /^kachelTitel: "Schleswig-Holstein Musik Festival"$/m);
+  const bild = text.match(/^kachelBild: (.+)$/m);
+  assert.ok(bild && fs.existsSync(path.join(__dirname, '../assets', bild[1])));
+  assert.match(text, /^kachelBildCredit: Christine Raczka$/m);
+});
