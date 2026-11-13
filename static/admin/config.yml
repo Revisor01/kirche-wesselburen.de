@@ -241,7 +241,14 @@ collections:
         label: Einleitung
         widget: text
         required: false
-        hint: Steht rechts neben der Überschrift.
+        hint: Steht unter der Überschrift.
+      - name: bild
+        label: Bild
+        widget: image
+        required: false
+        hint: Steht rechts neben Überschrift und Einleitung, die Karten darunter.
+      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false}
+      - {name: bildCredit, label: Bildnachweis, widget: string, required: false}
       - name: karten
         label: Die Karten
         label_singular: Karte
