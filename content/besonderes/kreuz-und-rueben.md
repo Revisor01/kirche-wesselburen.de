@@ -13,6 +13,11 @@ kurzbeschreibung: Ein Kreuz und Rüben der Generationen, ein Kraut und Quer der 
 intro: |
   Einmal im Monat: der Gottesdienst um fünf. Ein Kreuz und Rüben der
   Generationen, ein Kraut und Quer der Musikrichtungen.
+kontaktName: Ulrike Verwold
+kontaktRolle: Pastorin
+weitereKontakte:
+- name: Christian Verwold
+  rolle: Pastor
 aufStartseite: true
 inNavigation: true
 ---
