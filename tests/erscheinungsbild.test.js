@@ -209,4 +209,6 @@ test('Spenden je Gemeinde und Copyright Kirchspiel West', () => {
   const gemeinden = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
   assert.match(gemeinden, /spendenIban: DE30 2145 0000 0192 0395 43/);
   assert.match(gemeinden, /spendenIban: DE51 5206 0410 0506 4031 07/);
+  assert.match(gemeinden, /spendenIban: DE22 5206 0410 3306 4031 07\n  spendenInhaber: Ev\.-Luth\. Kirchenkreis Dithmarschen/);
+  assert.ok(!gemeinden.includes('DE92'), 'altes Wesselburener Konto');
 });
