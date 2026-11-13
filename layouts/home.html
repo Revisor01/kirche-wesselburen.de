@@ -169,7 +169,8 @@
       {{- range $i, $g := $aktive }}
         <a class="gem-card" href="{{ $g.seite | relURL }}" data-gem="{{ $g.slug }}"
            style="--c-card: {{ $g.farbe }}">
-          {{ with $g.hero }}
+          {{- /* Die Kachel darf ein eigenes Bild tragen, etwa außen, wenn das Startbild den Innenraum zeigt. */}}
+          {{ with ($g.kachelBild | default $g.hero) }}
             {{ partial "bild.html" (dict "src" . "alt" $g.name "variante" "kachel"
                  "credit" ($g.heroCredit | default "") "ohneNachweis" true
                  "style" (cond (ne $g.heroFokus nil) (printf "object-position: %s" $g.heroFokus) "")) }}
