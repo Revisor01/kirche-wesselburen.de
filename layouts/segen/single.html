@@ -52,12 +52,14 @@
             <h2 class="kasu-section-title">Andere Lebensfeste</h2>
           </div>
         </div>
-        <div class="kasu-xref-grid">
-          {{- range first 3 . }}
+        <div class="kasu-xref-grid" style="--anzahl: {{ len $andere }}">
+          {{- range $andere }}
             <a class="kasu-xref-card" href="{{ .RelPermalink }}"
                style="--xc: var(--c-{{ .Params.farbwelt | default .File.ContentBaseName }}, var(--fg))">
               <div class="kasu-xref-num">{{ printf "%02d" (int (div (.Params.weight | default 10) 10)) }} — {{ .Title }}</div>
               <div class="kasu-xref-name">{{ (.Params.kachelTitel | default .Title) | markdownify }}</div>
+              {{- with .Params.kurzbeschreibung }}<p class="kasu-xref-text">{{ . }}</p>{{ end }}
+              <svg class="kasu-xref-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
           {{- end }}
         </div>
