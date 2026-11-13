@@ -1,7 +1,10 @@
 ---
 title: Schleswig-Holstein Musik Festival
-kachelTitel: "Musikfestival"
-kachelCta: Zum Musikfestival
+kachelTitel: "Schleswig-Holstein Musik Festival"
+kachelBild: /images/wesselburen/kirche-st-bartholomaeus-8235.jpg
+kachelBildCredit: Christine Raczka
+heroAlt: Die Klapmeyer-Orgel von 1741 in St. Bartholomäus
+kachelCta: Zum Festival
 type: projekt
 weight: 45
 kicker: Konzert von Rang
