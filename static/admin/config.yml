@@ -1391,6 +1391,11 @@ collections:
         widget: string
         required: false
         hint: Wo das Bild beim Zuschneiden verankert ist, z. B. "22% center" für ein Motiv links. Leer = Mitte.
+      - name: kachelBild
+        label: Bild für die Kachel „Unsere Gemeinden“
+        widget: image
+        required: false
+        hint: Leer = Bild für Startseite und Karte. Gut für eine Außenansicht, wenn das Startbild den Innenraum zeigt.
       - name: teaserBild
         label: Bild für die Startseite, wenn nur diese Gemeinde aktiv ist
         widget: image
