@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Neuer Baustein „Gut zu wissen“ in der Redaktionsoberfläche: Fragen links, rechts Ansprechpersonen und ein Hinweis.
 - Die Urlauberseelsorge ist ein eigener Ort: in der Gemeindeauswahl, im Bildwechsel, bei „Unsere Gemeinden“, in der Fußzeile und mit eigener Seite.
 - Markenzeichen können mehrere Ansprechpersonen haben, im CMS unter „Weitere Ansprechpersonen“. Die Jugendreise nennt Simon Luthe und Ulrike Verwold, „Kaffee, Licht und Leben“ Christian Verwold.
 - Die Geschichten tragen Symbolbilder mit Bildnachweis.
@@ -52,6 +53,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Unter „Andere Lebensfeste“ steht eine Seite nicht mehr als ihre eigene Helgoländer Fassung.
 - Im Menü „Segen“ stehen Taufe, Konfirmation, Trauung und Abschied nicht mehr doppelt; die Helgoländer Fassungen bleiben über die Segen-Seite erreichbar.
 - Das Logo der Urlauberseelsorge ist im Kopf nicht mehr winzig, und in der Fußzeile zeigen Büsum und die Urlauberseelsorge ihr Zeichen statt einer hellen Scheibe.
 - Die Terminseite übernimmt die Gemeinde aus „Was zeigen wir?“, und eine Wahl im Terminfilter gilt umgekehrt auch auf der Startseite. Der gewählte Filterknopf ist jetzt markiert.
@@ -105,6 +107,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Taufseite ist kompakter und dient als Muster für die Lebensfeste: „Viele Wege, Ja zu sagen“, ein Bild vom Tauffest am Meer, Fragen, Ansprechpersonen und Taufspruch in einem Abschnitt „Gut zu wissen“, das Anfrageformular öffnet sich auf Knopfdruck. Die doppelten Orte entfallen.
 - Die Punkte der Hauptnavigation sind größer und besser lesbar.
 - Swantje Luthe, Pastorin in Hennstedt, erscheint bei der Jugendreise mit Foto und unter „Wer mitfährt“.
 - Neue Ansprechpersonen bei den Markenzeichen: Konfi Ball, Segen für dich und Kinderkirchenübernachtung mit Simon Luthe und Ulrike Verwold, Jugendreise zusätzlich mit Swantje Luthe, Meersegen mit Simon Luthe und Christian Verwold, Kreuz & Rüben mit Ulrike Verwold und Christian Verwold. Drei Namen stehen als „A, B & C“.

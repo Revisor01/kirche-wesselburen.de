@@ -14,7 +14,7 @@ lead: Eine Taufe ist Zusage — für ein Kind, eine Jugendliche, einen Erwachsen
 bausteine:
 - typ: karten
   label: Unsere Formate
-  titel: Drei Wege, Ja zu sagen
+  titel: Viele Wege, Ja zu sagen
   intro: Die klassische Taufe im Sonntagsgottesdienst — gerne. Eine eigene Familienfeier mitten in der
     Woche — auch gerne. Eine Taufe am Strand bei Sonnenuntergang — ebenfalls. Wir richten die Feier nach
     euch, nicht andersherum.
@@ -25,8 +25,10 @@ bausteine:
       oder als eigene Tauffeier — was euch besser passt.
   - kicker: Draußen
     titel: Unter freiem Himmel
-    text: Eine Taufe am Deich, am Watt oder an einem Ort, der zu eurer Geschichte gehört. Wir kommen mit
-      — mit Wasser, Bibel und Segen.
+    text: Eine Taufe am Deich, am Watt oder an einem Ort, der zu eurer Geschichte gehört. Und einmal im
+      Sommer das Tauffest am Meer in der Perlebucht.
+    ziel: /besonderes/meersegen/
+    zielText: Zum Meersegen
   - kicker: Zu Hause
     titel: Im Wohnzimmer
     text: Eine Wohnzimmer-Taufe für den engsten Kreis — bei euch zu Hause, im Garten, auf dem Hof.
@@ -36,17 +38,12 @@ bausteine:
       oft einer der schönsten Momente des Jahres.
     ziel: /segen/konfirmation/
     zielText: Zur Konfizeit
-# Die Orte kommen aus data/orte.yaml — dieselbe Quelle, die auch der
-# Schalter in der Redaktionsoberfläche steuert. Das Tauffest am Deich
-# gehört der Region, nicht der Gemeinde Büsum, und bleibt deshalb
-# stehen, auch wenn die Gemeinde ruht.
-- typ: orte
-  label: Wo das geht
-  titel: "Orte, an denen wir taufen"
-  intro: Manche davon gehören zur Region, nicht zu einer einzelnen Gemeinde — sie
-    bleiben, auch wenn sich anderes ändert.
-
-- typ: text
+- typ: bild
+  bild: /images/uploads/meersegen-tauffest.jpg
+  alt: Tauffest am Meer in der Perlebucht, von oben gesehen
+- typ: wissen
+  label: Gut zu wissen
+  titel: Häufige Fragen zur Taufe
   text: |
     {{< fragen >}}
     {{< frage titel="Wer kann getauft werden?" >}}
@@ -83,23 +80,21 @@ bausteine:
     Taufspruch könnt ihr im Formular gleich mit angeben.
     {{< /frage >}}
     {{< /fragen >}}
-  titel: Häufige Fragen zur Taufe
-  label: Gut zu wissen
-- typ: hinweis
-  titel: Welcher Taufspruch passt?
-  text: Eine Sammlung biblischer Worte für die Taufe — durchsuchbar nach Themen, nach Personen oder schlicht
-    nach Bauchgefühl. Eine schöne Vorbereitung schon vor dem Taufgespräch.
-  ziel: https://www.taufspruch.de
-  zielText: Taufspruch finden
+  personen:
+  - Simon Luthe
+  - Ina Brinkmann
+  personenTitel: Wer euch begleitet
+  hinweis:
+    titel: Welcher Taufspruch passt?
+    text: Biblische Worte für die Taufe, durchsuchbar nach Themen oder schlicht nach Bauchgefühl. Eine schöne
+      Vorbereitung schon vor dem Taufgespräch.
+    ziel: https://www.taufspruch.de
+    zielText: Taufspruch finden
 - typ: formular
   label: Anfragen
   titel: Anfrage zur Taufe
   intro: Sagt uns kurz Bescheid — wir antworten innerhalb von zwei Werktagen.
+  knopf: Taufe anfragen
   adresse: https://forms.churchdesk.com/f/WVidV5OkEg/embed
   hoehe: 4400
-- typ: personen
-  personen:
-  - Simon Luthe
-  - Ina Brinkmann
-  titel: Wer euch begleitet
 ---
