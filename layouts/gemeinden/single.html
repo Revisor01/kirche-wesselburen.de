@@ -19,7 +19,8 @@
         <div class="projekt-hero__bild">
           {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
                "variante" "hero" "credit" ($.Params.heroCredit | default "")
-               "ohneNachweis" true) }}
+               "ohneNachweis" true
+               "style" (cond (ne $.Params.heroFokus nil) (printf "object-position: %s" $.Params.heroFokus) "")) }}
         </div>
       {{ end }}
       <div class="projekt-hero__text container-x">
@@ -128,7 +129,8 @@
             {{ partial "bild.html" (dict "src" . "alt" ($.Params.storyBildAlt | default $.Params.heroAlt | default "")
                  "variante" "inhalt"
                  "credit" ($.Params.storyBildCredit | default $.Params.heroCredit | default "")
-                 "seite" $.File.Path) }}
+                 "seite" $.File.Path
+                 "style" (cond (and (not $.Params.storyBild) (ne $.Params.heroFokus nil)) (printf "object-position: %s" $.Params.heroFokus) "")) }}
           </div>
         {{ end }}
       </div>
