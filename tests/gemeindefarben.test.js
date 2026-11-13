@@ -31,3 +31,13 @@ test('Gemeindeseite fällt ohne Akzent auf die Farbe zurück', () => {
   assert.match(layout, /\{\{ \$akzent := \$farbe \}\}/);
   assert.match(layout, /--a-this: \{\{ \$akzent \}\}/);
 });
+
+test('Urlauberseelsorge ist ein eigener Ort mit Farben aus dem CI', () => {
+  const u = gemeinden.find((x) => x.slug === 'urlauber');
+  assert.ok(u, 'urlauber fehlt');
+  assert.equal(u.farbe, '#3E8E7E');
+  assert.equal(u.akzent, '#B08D5C');
+  const block = daten.split(/^- /m).find((b) => b.startsWith('slug: urlauber'));
+  assert.match(block, /^\s*aktiv: true$/m);
+  assert.ok(fs.existsSync(path.join(__dirname, '../content/gemeinden/urlauberseelsorge.md')));
+});
