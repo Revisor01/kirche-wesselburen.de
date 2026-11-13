@@ -6,6 +6,8 @@ weight: 10
 description: Taufe im Kirchspiel West — in St. Bartholomäus Wesselburen, St. Jacobi Neuenkirchen oder
   unter freiem Himmel am Deich.
 kachelTitel: Ein Anfang
+hero: /images/uploads/meersegen-tauffest.jpg
+heroAlt: Tauffest am Meer in der Perlebucht, von oben gesehen
 farbwelt: taufe
 kurzbeschreibung: Kinder, Jugendliche, Erwachsene. Im Gottesdienst, in der Kirche oder unter freiem Himmel.
 kachelCta: Mehr zur Taufe
@@ -38,9 +40,6 @@ bausteine:
       oft einer der schönsten Momente des Jahres.
     ziel: /segen/konfirmation/
     zielText: Zur Konfizeit
-- typ: bild
-  bild: /images/uploads/meersegen-tauffest.jpg
-  alt: Tauffest am Meer in der Perlebucht, von oben gesehen
 - typ: wissen
   label: Gut zu wissen
   titel: Häufige Fragen zur Taufe
@@ -80,9 +79,6 @@ bausteine:
     Taufspruch könnt ihr im Formular gleich mit angeben.
     {{< /frage >}}
     {{< /fragen >}}
-  personen:
-  - Simon Luthe
-  - Ina Brinkmann
   personenTitel: Wer euch begleitet
   hinweis:
     titel: Welcher Taufspruch passt?
