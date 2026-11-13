@@ -240,3 +240,25 @@ test('Terminfilter übernimmt „Was zeigen wir?“ und gibt seine Wahl zurück'
   assert.ok(js.includes("sessionStorage.setItem('gemeindewahl', k.dataset.gem || 'all')"));
   assert.ok(js.includes(`document.querySelector('.k-filters .pill[data-gem="' + gemerkt + '"]')`));
 });
+
+test('„Was ansteht“ zeigt den Aushang der Gemeindeseiten mit dem nächsten Termin als breiter Zeile', () => {
+  const start = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
+  assert.ok(start.includes('data-ohne-gruppen data-anzahl="7" data-erste="gross"'));
+  const block = css.slice(css.indexOf('Startseite „Was ansteht“ im Aushang'));
+  assert.match(block, /\.event-grid\[data-erste="gross"\] \{ grid-template-columns: 1fr 1fr; grid-auto-flow: row; \}/);
+  assert.match(block, /\.event-grid\[data-erste="gross"\] > \.event-card\.feature \{ grid-column: 1 \/ -1; grid-row: auto; \}/);
+  assert.match(block, /\.event-grid > \.event-card\.feature \{[^}]*background: transparent;/);
+  assert.match(block, /\.event-grid > \.event-card\.feature \.event-kal strong \{[^}]*font-size: 4\.2rem;/);
+});
+
+test('Büsum und Urlauberseelsorge zeigen im Kopf ihr Zeichen und in der Fußzeile ein freigestelltes weißes Logo', () => {
+  const g = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
+  const b = fs.readFileSync(path.join(__dirname, '../data/bueros.yaml'), 'utf8');
+  assert.ok(g.includes('logo: /images/logos/buesum-zeichen.png'));
+  assert.ok(g.includes('logo: /images/logos/urlauberseelsorge-zeichen.png'));
+  assert.ok(b.includes('- bild: /images/logos/buesum-weiss.png'));
+  assert.ok(b.includes('- bild: /images/logos/urlauberseelsorge-zeichen-weiss.png'));
+  for (const f of ['buesum-zeichen', 'buesum-weiss', 'urlauberseelsorge-zeichen', 'urlauberseelsorge-zeichen-weiss']) {
+    assert.ok(fs.existsSync(path.join(__dirname, `../assets/images/logos/${f}.png`)), f);
+  }
+});
