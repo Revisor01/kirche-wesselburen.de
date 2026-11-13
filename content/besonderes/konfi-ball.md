@@ -14,6 +14,11 @@ kurzbeschreibung: Live-Musik, Tanz, Festkleidung — ein großer Ball für die K
 intro: |
   Einmal im Jahr ein großer Ball für die Konfis im Kirchspiel: Live-Musik,
   Tanz, Festkleidung.
+kontaktName: Simon Luthe
+kontaktRolle: Pastor
+weitereKontakte:
+- name: Ulrike Verwold
+  rolle: Pastorin
 aufStartseite: true
 inNavigation: true
 ---

@@ -18,6 +18,11 @@ kurzbeschreibung: Einmal im Sommer werden Kinder, Jugendliche und Erwachsene im 
 intro: |
   Einmal im Sommer wird die Perlebucht zur Taufkapelle. Kinder, Jugendliche
   und Erwachsene werden im Meer getauft.
+kontaktName: Simon Luthe
+kontaktRolle: Pastor
+weitereKontakte:
+- name: Christian Verwold
+  rolle: Pastor
 aufStartseite: true
 inNavigation: true
 ---

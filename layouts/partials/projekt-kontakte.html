@@ -8,7 +8,9 @@
   {{- $k := . -}}
   {{- $daten := false -}}
   {{- range hugo.Data.personen }}{{ if eq .name $k.name }}{{ $daten = . }}{{ end }}{{ end -}}
-  {{- $rolle := $k.rolle | default (cond (ne $daten false) (index $daten "rolle" | default "") "") -}}
+  {{- /* cond wertet beide Zweige aus; ohne Datensatz darf index nicht laufen. */ -}}
+  {{- $rolle := $k.rolle -}}
+  {{- if and (not $rolle) $daten }}{{ $rolle = index $daten "rolle" | default "" }}{{ end -}}
   {{- $liste = $liste | append (dict "name" $k.name "rolle" $rolle "daten" $daten) -}}
 {{- end -}}
 {{- return $liste -}}
