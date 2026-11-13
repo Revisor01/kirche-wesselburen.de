@@ -104,6 +104,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Swantje Luthe, Pastorin in Hennstedt, erscheint bei der Jugendreise mit Foto und unter „Wer mitfährt“.
 - Neue Ansprechpersonen bei den Markenzeichen: Konfi Ball, Segen für dich und Kinderkirchenübernachtung mit Simon Luthe und Ulrike Verwold, Jugendreise zusätzlich mit Swantje Luthe, Meersegen mit Simon Luthe und Christian Verwold, Kreuz & Rüben mit Ulrike Verwold und Christian Verwold. Drei Namen stehen als „A, B & C“.
 - Die Übersicht der Markenzeichen zeigt alle Karten im Raster der Startseite, alphabetisch und mit der Gemeindeauswahl zum Filtern.
 - In der Fußzeile steht das Spendenkonto jeder Gemeinde in der Spalte ihres Büros; die Zeile zum Sünndag und die eigene Spalte darunter entfallen.

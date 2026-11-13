@@ -304,3 +304,11 @@ test('Ansprechpersonen der Markenzeichen nach Absprache, auch ohne Eintrag in de
   assert.ok(kachel.includes('{{ delimit (apply $kontakte "index" "." "name") ", " " & " }}'));
   assert.ok(kachel.includes('{{ with .rolle }}{{ if not (in $rollen .) }}'));
 });
+
+test('Swantje Luthe steht in der Personenliste, ohne Gemeinde des Kirchspiels, und fährt bei der Jugendreise mit', () => {
+  const p = fs.readFileSync(path.join(__dirname, '../data/personen.yaml'), 'utf8');
+  assert.match(p, /- name: Swantje Luthe\n  rolle: Pastorin in Hennstedt\n[^\n]*\n  gemeinden: \[\]\n/);
+  assert.ok(fs.existsSync(path.join(__dirname, '../assets/images/personen/swantje-luthe.jpg')));
+  const j = fs.readFileSync(path.join(__dirname, '../content/besonderes/jugendreise.md'), 'utf8');
+  assert.ok(j.includes('  personen:\n  - Simon Luthe\n  - Ulrike Verwold\n  - Swantje Luthe\n'));
+});

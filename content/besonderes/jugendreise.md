@@ -72,4 +72,5 @@ bausteine:
   personen:
   - Simon Luthe
   - Ulrike Verwold
+  - Swantje Luthe
 ---
