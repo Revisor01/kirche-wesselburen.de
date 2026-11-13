@@ -3,8 +3,9 @@ title: Helgoland
 subtitle: St. Nicolai
 gemeinde: helgoland
 weight: 50
-hero: /images/helgoland/panorama.jpg
-heroAlt: Blick über die Dächer des Oberlands mit dem Turm von St. Nicolai, dahinter die Nordsee und die Düne
+hero: /images/helgoland/st-nicolai-turm.jpg
+heroAlt: Der Turm von St. Nicolai über dem Kirchgarten mit blühenden Hortensien
+heroCredit: Redeemer, CC BY-SA 4.0, Wikimedia Commons
 termineAnzahl: 6
 description: St. Nicolai auf Helgoland — die Inselkirche auf dem Oberland, wieder aufgebaut 1959, mit Votivschiffen und der Helgolandglocke.
 storyTitel: "Weer drenn ip Lunn"
