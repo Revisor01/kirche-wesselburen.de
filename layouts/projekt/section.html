@@ -1,0 +1,34 @@
+{{- /* Übersicht der Markenzeichen im Raster der Startseite, je Gemeinde eine Gruppe. */ -}}
+{{ define "main" }}
+{{ partial "pruefe-gemeinden.html" . }}
+{{- $aktive := partialCached "aktive-gemeinden.html" "alle" -}}
+{{- $farbwelt := .Params.kopffarbe | default .File.ContentBaseName -}}
+<article class="seite kasu" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
+  {{ partial "farbkopf.html" (dict "seite" . "farbe" $farbwelt) }}
+  {{ partial "gemeinde-switcher.html" . }}
+  {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
+
+  {{- $alle := partial "sichtbare.html" .Pages.ByWeight }}
+  <section class="usps usps--uebersicht">
+    <div class="container-x">
+      {{- /* Erst die Gemeinden in ihrer Reihenfolge, dann was dem ganzen Kirchspiel gehört. */ -}}
+      {{- range $aktive }}
+        {{- $g := . }}
+        {{- with where $alle "Params.gemeinde" $g.slug }}
+          <div class="usps-gruppe">
+            {{- if gt (len $aktive) 1 }}<h2 class="ka-gruppe" style="color: {{ $g.farbe | safeCSS }}">{{ $g.name }}</h2>{{ end }}
+            <div class="usps-grid">{{ range . }}{{ partial "projekt-kachel.html" . }}{{ end }}</div>
+          </div>
+        {{- end }}
+      {{- end }}
+      {{- $ohne := slice }}{{ range $alle }}{{ if not .Params.gemeinde }}{{ $ohne = $ohne | append . }}{{ end }}{{ end }}
+      {{- with $ohne }}
+        <div class="usps-gruppe">
+          {{- if gt (len $aktive) 1 }}<h2 class="ka-gruppe">Im ganzen Kirchspiel</h2>{{ end }}
+          <div class="usps-grid">{{ range . }}{{ partial "projekt-kachel.html" . }}{{ end }}</div>
+        </div>
+      {{- end }}
+    </div>
+  </section>
+</article>
+{{ end }}

@@ -79,7 +79,7 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
 
 test('Startseite: Markenzeichen als gleichmäßiges Raster mit höchstens sechs Karten, Knöpfe rund', () => {
   assert.match(css, /\.usps \.usps-grid \{\s*display: grid; columns: auto;/);
-  assert.match(css, /\.usps \.usp-card:nth-child\(n\+7 of \.usp-card:not\(\[hidden\]\)\) \{ display: none; \}/);
+  assert.match(css, /\.usps:not\(\.usps--uebersicht\) \.usp-card:nth-child\(n\+7 of \.usp-card:not\(\[hidden\]\)\) \{ display: none; \}/);
   assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
 });
 
@@ -271,4 +271,14 @@ test('Fußzeile: Spendenkonto in der Spalte seines Büros, kein Sünndag, keine 
   assert.ok(!fuss.includes('Sünndag'));
   const konfig = fs.readFileSync(path.join(__dirname, '../hugo.toml'), 'utf8');
   assert.match(konfig, /\[params\.magazin\]\n    text = ""\n/);
+});
+
+test('Übersicht der Markenzeichen im Raster der Startseite, je Gemeinde gruppiert und ohne Sechser-Grenze', () => {
+  const v = fs.readFileSync(path.join(__dirname, '../layouts/projekt/section.html'), 'utf8');
+  assert.ok(v.includes('{{ partial "gemeinde-switcher.html" . }}'));
+  assert.ok(v.includes('<section class="usps usps--uebersicht">'));
+  assert.ok(v.includes('{{- with where $alle "Params.gemeinde" $g.slug }}'));
+  assert.ok(v.includes('<h2 class="ka-gruppe">Im ganzen Kirchspiel</h2>'));
+  assert.ok(css.includes('.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }'));
+  assert.ok(css.includes('.usps--uebersicht .usps-gruppe:not(:has(.usp-card:not([hidden]))) { display: none; }'));
 });
