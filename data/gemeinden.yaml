@@ -53,7 +53,7 @@
   name: Büsum
   kirche: St. Clemens
   aktiv: true
-  logo: /images/logos/buesum.png
+  logo: /images/logos/buesum-zeichen.png
   farbe: "#0B5C73"
   akzent: "#B08D5C"
   churchdeskId: 35997
@@ -69,7 +69,7 @@
   name: Urlauberseelsorge
   kirche: am Meer · saisonal
   aktiv: true
-  logo: /images/logos/urlauberseelsorge.png
+  logo: /images/logos/urlauberseelsorge-zeichen.png
   # Meer und Sand aus den Farbpaaren von Helgoland und Büsum: das CI kennt keine fünfte Farbe.
   farbe: "#3E8E7E"
   akzent: "#B08D5C"

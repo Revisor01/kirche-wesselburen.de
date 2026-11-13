@@ -52,6 +52,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Das Logo der Urlauberseelsorge ist im Kopf nicht mehr winzig, und in der Fußzeile zeigen Büsum und die Urlauberseelsorge ihr Zeichen statt einer hellen Scheibe.
 - Die Terminseite übernimmt die Gemeinde aus „Was zeigen wir?“, und eine Wahl im Terminfilter gilt umgekehrt auch auf der Startseite. Der gewählte Filterknopf ist jetzt markiert.
 - Für Wesselburen steht jetzt das Spendenkonto aus dem Briefbogen (Kirchenkreis Dithmarschen) in der Fußzeile.
 - Zwischen der mitlaufenden Kopfleiste und der Gemeindeauswahl blieb ein Spalt, durch den der Inhalt schimmerte; die Auswahl schließt jetzt bündig an.
@@ -103,6 +104,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- „Was ansteht“ auf der Startseite sieht aus wie die Termine auf den Gemeindeseiten: zwei Spalten, der nächste Termin steht breit und größer darüber.
 - Die Kirchenkiste nennt Ulrike Verwold und Malte Jericke als Ansprechpersonen.
 - Bei „Unsere Gemeinden“ zeigt Wesselburen St. Bartholomäus von außen; Gemeinden können dort ein eigenes Kachelbild tragen.
 - Das Bild von St. Jacobi bleibt auf dem Handy am Turm verankert, statt nur die Rückseite des Schiffs zu zeigen. Der Bildausschnitt lässt sich im CMS je Gemeinde einstellen.
