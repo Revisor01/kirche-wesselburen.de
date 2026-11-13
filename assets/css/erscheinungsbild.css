@@ -528,7 +528,7 @@ body { background: var(--bg); }
   gap: var(--s3);
 }
 .usps .usp-card { margin: 0; height: 100%; }
-.usps .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }
+.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }
 .usps .usp-content { padding: var(--s3); flex: 1; min-height: 0; justify-content: space-between; }
 .usps .usp-cta { background: transparent; color: #fff; padding: 0; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: .2rem; }
 /* Rahmen am Container, das Foto füllt ihn ganz: sonst saß ein kleines Gesicht im großen Ring. */
@@ -669,3 +669,8 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 /* Spendenkonto in der Bürospalte: abgesetzt unter Anschrift und Zeiten, auch in der knappen Handyfassung sichtbar. */
 .footer-col > .footer-spende { margin: var(--s3) 0 0; padding-top: var(--s2); border-top: 1px solid rgba(255,255,255,.12); }
 .footer-col > .footer-spende b { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 500; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+
+/* Übersicht der Markenzeichen: Gruppen ohne sichtbare Karte fallen bei gewählter Gemeinde weg. */
+.usps--uebersicht { padding-top: var(--s6); }
+.usps--uebersicht .usps-gruppe:first-child .ka-gruppe { margin-top: 0; }
+.usps--uebersicht .usps-gruppe:not(:has(.usp-card:not([hidden]))) { display: none; }
