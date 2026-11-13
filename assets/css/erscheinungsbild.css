@@ -610,3 +610,8 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
   .footer-col:not([data-g="follow"]) > .footer-socials { margin-top: .3rem; }
   .footer-col[data-g="follow"] { padding-top: var(--s3); border-left: 0; border-top: 1px solid rgba(255,255,255,.12); }
 }
+/* Spendenkonten je Gemeinde: Name, IBAN, Inhaber untereinander, gut kopierbar. */
+.footer-spende { display: flex; flex-direction: column; margin-bottom: .7rem; line-height: 1.4; }
+.footer-spende b { font-weight: 600; color: #fff; }
+.footer-spende .footer-iban { font-family: "Barlow", system-ui, sans-serif; font-size: .875rem; color: rgba(255,255,255,.88); opacity: 1; text-transform: none; font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
+.footer-spende small { font-size: .8125rem; color: rgba(255,255,255,.62); opacity: 1; }

@@ -201,3 +201,12 @@ test('Mohltied ohne Urheberzeile im Kicker', () => {
   assert.match(text, /^kicker: Vesperkirche$/m);
   assert.ok(!text.includes('Eine Idee von'));
 });
+
+test('Spenden je Gemeinde und Copyright Kirchspiel West', () => {
+  const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
+  assert.ok(fuss.includes('$spenden := where $aktiveListe "spendenIban" "!=" nil'));
+  assert.ok(fuss.includes('(cond (gt (len $aktiveListe) 1) "Kirchspiel West" site.Title)'));
+  const gemeinden = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
+  assert.match(gemeinden, /spendenIban: DE30 2145 0000 0192 0395 43/);
+  assert.match(gemeinden, /spendenIban: DE51 5206 0410 0506 4031 07/);
+});
