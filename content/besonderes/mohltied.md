@@ -6,7 +6,7 @@ kachelBildCredit: Unsplash
 kachelCta: Zum Mohltied
 type: projekt
 weight: 10
-kicker: Vesperkirche · Eine Idee von Pastorin Ina Brinkmann
+kicker: Vesperkirche
 gemeinde: wessel
 motto: Erst der Tisch, dann das Gespräch.
 rhythmus: Jeden Januar

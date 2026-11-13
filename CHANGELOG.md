@@ -100,6 +100,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Fußzeile ist auf dem Handy kompakt: je Büro eine Zeile mit Logo, Telefon und Mail; Anschrift und Bürozeiten stehen auf den Gemeindeseiten.
+- Beim Mohltied steht nur noch „Vesperkirche“ über dem Titel.
 - Das Markenzeichen „Schleswig-Holstein Musik Festival“ trägt seinen vollen Namen und ein Foto der Klapmeyer-Orgel in St. Bartholomäus.
 - Auf dem Handy ist die Farbtafel im Startbild kleiner: Name, Kirche und ein Knopf, damit das Foto Platz behält.
 - Die Startseite folgt einer gemeinsamen Ordnung: gleiche Abstände, eine Kartenform mit runden Ecken, Schrift nirgends kleiner als 13 Pixel, sichtbarer Tastaturfokus. Auf der Startseite stehen sechs Markenzeichen reihum aus allen Gemeinden, die übrigen zeigt „Alle Markenzeichen“.
