@@ -737,3 +737,35 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .kasu-wissen__kreise { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1); }
 .kasu-wissen__kreise li { width: 3.5rem; height: 3.5rem; border-radius: 50%; overflow: hidden; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); }
 .kasu-wissen__kreise picture, .kasu-wissen__kreise img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- „Andere Lebensfeste“: farbige Kacheln wie auf der Startseite, schmal als Zeilen; leicht abgedunkelt, damit weißer Text auch auf Konfi-Gelb reicht ---------- */
+.kasu[data-farbwelt] .kasu-xref-grid {
+  display: grid; gap: var(--s2);
+  grid-template-columns: 1fr;
+  background: none; border: 0;
+}
+.kasu[data-farbwelt] .kasu-xref-card {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .2rem var(--s2);
+  min-height: 64px; padding: var(--s2) var(--s3);
+  border-radius: var(--rund); background: color-mix(in srgb, var(--xc) 80%, #14211F); color: #fff; text-decoration: none;
+  transition: transform .25s, box-shadow .25s;
+}
+.kasu[data-farbwelt] .kasu-xref-card::before { content: none; }
+.kasu[data-farbwelt] .kasu-xref-card:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(20,25,28,.5); }
+.kasu[data-farbwelt] .kasu-xref-num { grid-column: 1; color: rgba(255,255,255,.8); font-size: .75rem; }
+.kasu[data-farbwelt] .kasu-xref-card:hover .kasu-xref-num { color: rgba(255,255,255,.8); }
+.kasu[data-farbwelt] .kasu-xref-name { grid-column: 1; font-size: 1.4rem; line-height: 1.1; }
+.kasu[data-farbwelt] .kasu-xref-text { display: none; }
+.kasu[data-farbwelt] .kasu-xref-pfeil { grid-column: 2; grid-row: 1 / span 2; transition: transform .25s; }
+.kasu[data-farbwelt] .kasu-xref-card:hover .kasu-xref-pfeil { transform: translateX(4px); }
+/* Kacheln erst ab 1100 px: darunter wären fünf Spalten zu schmal für die Titel. */
+@media (min-width: 1100px) {
+  .kasu[data-farbwelt] .kasu-xref-grid { grid-template-columns: repeat(var(--anzahl, 3), minmax(0, 1fr)); }
+  .kasu[data-farbwelt] .kasu-xref-card {
+    grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; align-items: start;
+    gap: var(--s1); min-height: 15rem; padding: var(--s3);
+  }
+  .kasu[data-farbwelt] .kasu-xref-name { font-size: clamp(1.4rem, 1.9vw, 1.8rem); hyphens: auto; overflow-wrap: break-word; }
+  .kasu[data-farbwelt] .kasu-xref-text { display: block; margin: 0; font-size: .875rem; line-height: 1.45; color: rgba(255,255,255,.88); }
+  .kasu[data-farbwelt] .kasu-xref-pfeil { grid-column: 1; grid-row: auto; align-self: end; }
+}
