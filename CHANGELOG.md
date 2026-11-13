@@ -107,7 +107,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
-- Die Taufseite ist kompakter und dient als Muster für die Lebensfeste: „Viele Wege, Ja zu sagen“, ein Bild vom Tauffest am Meer im Kopf, Fragen, alle Pastor:innen und Musiker:innen als Bildkreise und der Taufspruch (öffnet in neuem Fenster) in einem Abschnitt „Gut zu wissen“, das Anfrageformular öffnet sich auf Knopfdruck; die Fragen nutzen die volle Spaltenbreite. Die doppelten Orte entfallen.
+- Die Taufseite ist kompakter und dient als Muster für die Lebensfeste: „Viele Wege, Ja zu sagen“, ein Bild vom Tauffest am Meer neben „Viele Wege“, Fragen, alle Pastor:innen und Musiker:innen als Bildkreise und der Taufspruch (öffnet in neuem Fenster) in einem Abschnitt „Gut zu wissen“, das Anfrageformular öffnet sich auf Knopfdruck; die Fragen nutzen die volle Spaltenbreite. Die doppelten Orte entfallen.
 - Die Punkte der Hauptnavigation sind größer und besser lesbar.
 - Swantje Luthe, Pastorin in Hennstedt, erscheint bei der Jugendreise mit Foto und unter „Wer mitfährt“.
 - Neue Ansprechpersonen bei den Markenzeichen: Konfi Ball, Segen für dich und Kinderkirchenübernachtung mit Simon Luthe und Ulrike Verwold, Jugendreise zusätzlich mit Swantje Luthe, Meersegen mit Simon Luthe und Christian Verwold, Kreuz & Rüben mit Ulrike Verwold und Christian Verwold. Drei Namen stehen als „A, B & C“.

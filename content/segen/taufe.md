@@ -6,8 +6,6 @@ weight: 10
 description: Taufe im Kirchspiel West — in St. Bartholomäus Wesselburen, St. Jacobi Neuenkirchen oder
   unter freiem Himmel am Deich.
 kachelTitel: Ein Anfang
-hero: /images/uploads/meersegen-tauffest.jpg
-heroAlt: Tauffest am Meer in der Perlebucht, von oben gesehen
 farbwelt: taufe
 kurzbeschreibung: Kinder, Jugendliche, Erwachsene. Im Gottesdienst, in der Kirche oder unter freiem Himmel.
 kachelCta: Mehr zur Taufe
@@ -17,6 +15,8 @@ bausteine:
 - typ: karten
   label: Unsere Formate
   titel: Viele Wege, Ja zu sagen
+  bild: /images/uploads/meersegen-tauffest.jpg
+  bildAlt: Tauffest am Meer in der Perlebucht, von oben gesehen
   intro: Die klassische Taufe im Sonntagsgottesdienst — gerne. Eine eigene Familienfeier mitten in der
     Woche — auch gerne. Eine Taufe am Strand bei Sonnenuntergang — ebenfalls. Wir richten die Feier nach
     euch, nicht andersherum.

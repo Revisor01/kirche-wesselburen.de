@@ -7,9 +7,8 @@
 
 <article class="kasu" data-farbwelt="{{ $farbe }}" style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
 
-  <section class="kasu-hero{{ if .Params.hero }} kasu-hero--bild{{ end }}">
-    <div class="container-x kasu-hero__raster">
-      <div class="kasu-hero__text">
+  <section class="kasu-hero">
+    <div class="container-x">
       <div class="kasu-hero-meta">
         <a href="/segen/">Lebensfeste</a>
         <span>{{ $nummer }} — {{ .Title }}</span>
@@ -19,14 +18,6 @@
 
       {{- with (.Params.lead | default .Params.kurzbeschreibung) }}
         <p class="kasu-lead">{{ . }}</p>
-      {{- end }}
-      </div>
-      {{- with .Params.hero }}
-        <div class="kasu-hero__bild">
-          {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "") "variante" "kachel"
-               "credit" ($.Params.heroCredit | default "") "seite" $.File.Path
-               "sizes" "(min-width: 900px) 45vw, 100vw") }}
-        </div>
       {{- end }}
     </div>
   </section>
