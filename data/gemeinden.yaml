@@ -68,12 +68,18 @@
 - slug: urlauber
   name: Urlauberseelsorge
   kirche: am Meer · saisonal
-  aktiv: false
+  aktiv: true
   logo: /images/logos/urlauberseelsorge.png
-  farbe: "#E8A33D"
+  # Meer und Sand aus den Farbpaaren von Helgoland und Büsum: das CI kennt keine fünfte Farbe.
+  farbe: "#3E8E7E"
+  akzent: "#B08D5C"
   churchdeskId: 36433
   blogSiteId: 187568
   seite: /gemeinden/urlauberseelsorge
+  hero: /images/urlauberseelsorge/strandkoerbe.jpg
+  heroCredit: Ruben Aster / Unsplash
+  claim: Zeit für Dich — am Strand, in St. Clemens und auf dem Deich. Seit 1969 in Büsum.
+  adresse: Perlebucht, 25761 Büsum
 
 - slug: helgoland
   name: Helgoland
