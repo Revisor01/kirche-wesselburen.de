@@ -374,22 +374,30 @@
       <div class="kasu-wissen__raster">
         {{- with $b.text }}<div class="kasu-body kasu-wissen__fragen">{{ $seite.RenderString (dict "display" "block") . }}</div>{{ end }}
         <aside class="kasu-wissen__seite">
+          {{- /* Ohne Namensliste alle Pastor:innen und Musiker:innen der eingeschalteten Gemeinden. */ -}}
           {{- $gefunden := slice }}
-          {{- range $name := $b.personen }}{{ range hugo.Data.personen }}{{ if eq .name $name }}{{ $gefunden = $gefunden | append . }}{{ end }}{{ end }}{{ end }}
+          {{- if $b.personen }}
+            {{- range $name := $b.personen }}{{ range hugo.Data.personen }}{{ if eq .name $name }}{{ $gefunden = $gefunden | append . }}{{ end }}{{ end }}{{ end }}
+          {{- else }}
+            {{- range hugo.Data.personen }}
+              {{- $p := . }}
+              {{- $aktiv := false }}{{ range $p.gemeinden }}{{ if partial "gemeinde.html" . }}{{ $aktiv = true }}{{ end }}{{ end }}
+              {{- /* Gilt die Seite nur für bestimmte Gemeinden, nur deren Menschen. */ -}}
+              {{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}
+              {{- if and $aktiv (or (hasPrefix .rolle "Pastor") (findRE `(?i)musik|kantor` .rolle)) }}{{ $gefunden = $gefunden | append . }}{{ end }}
+            {{- end }}
+          {{- end }}
           {{- with $gefunden }}
             <div class="kasu-wissen__block">
               <div class="kasu-wissen__titel">{{ $b.personenTitel | default "Wer euch begleitet" }}</div>
-              {{- range . }}
-                <div class="kasu-wissen__person">
-                  {{- with .bild }}{{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait" "credit" "" "ohneNachweis" true) }}{{ end }}
-                  <div>
-                    <div class="kasu-wissen__name">{{ .name }}</div>
-                    {{- with .rolle }}<div class="kasu-wissen__rolle">{{ . }}</div>{{ end }}
-                    {{- with .telefon }}<a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>{{ end }}
-                    {{- with .email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-                  </div>
-                </div>
-              {{- end }}
+              <ul class="kasu-wissen__kreise">
+                {{- range . }}
+                  <li title="{{ .name }}{{ with .rolle }} · {{ . }}{{ end }}">
+                    {{- with .bild }}{{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait" "credit" "" "ohneNachweis" true) }}{{ end }}
+                    <span class="visually-hidden">{{ .name }}{{ with .rolle }}, {{ . }}{{ end }}</span>
+                  </li>
+                {{- end }}
+              </ul>
             </div>
           {{- end }}
           {{- with $b.hinweis }}{{ if .titel }}
@@ -397,7 +405,7 @@
               <div class="kasu-wissen__titel">{{ .titel | markdownify }}</div>
               {{- with .text }}<p>{{ . }}</p>{{ end }}
               {{- with .ziel }}
-                <a class="kasu-wissen__knopf" href="{{ . }}"{{ if hasPrefix . "http" }} rel="noopener"{{ end }}>{{ $b.hinweis.zielText | default "Mehr erfahren" }}
+                <a class="kasu-wissen__knopf" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $b.hinweis.zielText | default "Mehr erfahren" }}
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
               {{- end }}
             </div>

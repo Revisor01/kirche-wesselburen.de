@@ -323,7 +323,7 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
   const t = fs.readFileSync(path.join(__dirname, '../content/segen/taufe.md'), 'utf8');
   assert.ok(t.includes('  titel: Viele Wege, Ja zu sagen\n'));
   assert.ok(!t.includes('- typ: orte'));
-  assert.ok(t.includes('- typ: bild\n  bild: /images/uploads/meersegen-tauffest.jpg\n'));
+  assert.ok(t.includes('hero: /images/uploads/meersegen-tauffest.jpg\nheroAlt: '));
   assert.ok(t.includes('- typ: wissen\n'));
   assert.ok(!t.includes('- typ: personen'));
   assert.ok(!t.includes('- typ: hinweis'));
@@ -335,4 +335,17 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
   assert.ok(cms.includes('    - name: wissen\n'));
   const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
   assert.ok(l.includes('{{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
+});
+
+test('Taufseite: Bild im Kopf, Begleitung als Kreise aller Pastor:innen und Musiker:innen, Taufspruch im neuen Fenster', () => {
+  const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
+  assert.ok(l.includes('<div class="kasu-hero__bild">'));
+  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
+  assert.ok(b.includes('(or (hasPrefix .rolle "Pastor") (findRE `(?i)musik|kantor` .rolle))'));
+  assert.ok(b.includes('{{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}'));
+  assert.ok(b.includes('<ul class="kasu-wissen__kreise">'));
+  assert.ok(b.includes('{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}'));
+  const t = fs.readFileSync(path.join(__dirname, '../content/segen/taufe.md'), 'utf8');
+  assert.ok(!/- typ: wissen[\s\S]*?\n  personen:\n/.test(t.split('- typ: formular')[0]));
+  assert.ok(css.includes('.kasu[data-farbwelt] .kasu-section.kasu-wissen.kasu-wissen { background: var(--flaeche);'));
 });
