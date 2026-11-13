@@ -318,3 +318,20 @@ test('Navigation: Segen ohne doppelte Taufe und Trauung, Hauptpunkte in 14 px', 
   assert.ok(kopf.includes('{{- if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
   assert.match(css, /\.nav-links > a,\n\.nav-dropdown > a \{ font-size: \.875rem; letter-spacing: \.1em; \}/);
 });
+
+test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Formular auf Knopfdruck', () => {
+  const t = fs.readFileSync(path.join(__dirname, '../content/segen/taufe.md'), 'utf8');
+  assert.ok(t.includes('  titel: Viele Wege, Ja zu sagen\n'));
+  assert.ok(!t.includes('- typ: orte'));
+  assert.ok(t.includes('- typ: bild\n  bild: /images/uploads/meersegen-tauffest.jpg\n'));
+  assert.ok(t.includes('- typ: wissen\n'));
+  assert.ok(!t.includes('- typ: personen'));
+  assert.ok(!t.includes('- typ: hinweis'));
+  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
+  assert.ok(b.includes('{{- else if eq $art "wissen" -}}'));
+  assert.ok(b.includes('<details class="kasu-form-auf">'));
+  const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
+  assert.ok(cms.includes('    - name: wissen\n'));
+  const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
+  assert.ok(l.includes('{{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
+});

@@ -677,3 +677,50 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .nav-links { gap: 1.6rem; }
 .nav-links > a,
 .nav-dropdown > a { font-size: .875rem; letter-spacing: .1em; }
+
+/* ---------- Lebensfest-Seite als Muster: kompakt, ein Grund, Überschrift über die volle Breite ---------- */
+.kasu[data-farbwelt] .kasu-section,
+.kasu[data-farbwelt] .kasu-section:nth-child(even of .kasu-section) {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--bg); border: 0;
+}
+.kasu[data-farbwelt] .kasu-section + .kasu-section { padding-top: 0; }
+.kasu[data-farbwelt] .kasu-section-head { display: block; max-width: 48rem; margin-bottom: var(--s3); }
+.kasu[data-farbwelt] .kasu-section-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; margin-top: var(--s1); }
+.kasu[data-farbwelt] .kasu-section-intro { margin-top: var(--s2); font-size: 1.05rem; }
+.kasu[data-farbwelt] .kasu-highlights { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s2); }
+.kasu[data-farbwelt] .kasu-hl { padding: var(--s3); gap: var(--s1); border-radius: var(--rund); background: var(--surface); }
+.kasu[data-farbwelt] .kasu-hl-title { font-size: 1.3rem; }
+.kasu[data-farbwelt] .kasu-hl-text { font-size: .94rem; }
+.kasu[data-farbwelt] .kasu-hl-link { padding-top: var(--s1); }
+.kasu[data-farbwelt] .kasu-bild { border-radius: var(--rund); overflow: hidden; aspect-ratio: 21 / 9; }
+.kasu[data-farbwelt] .kasu-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Gut zu wissen: Fragen links, rechts Menschen und Hinweis; auf Fläche abgesetzt. */
+.kasu[data-farbwelt] .kasu-section.kasu-wissen { background: var(--flaeche); padding-block: clamp(2.5rem, 5vw, 4rem); margin-top: clamp(1rem, 2vw, 1.5rem); }
+.kasu[data-farbwelt] .kasu-wissen + .kasu-section { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.kasu-wissen__raster { display: grid; gap: var(--s4); align-items: start; }
+@media (min-width: 900px) { .kasu-wissen__raster { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+.kasu-wissen__fragen .fragen { margin: 0; }
+.kasu-wissen__seite { display: grid; gap: var(--s2); }
+.kasu-wissen__block { background: var(--surface); border-radius: var(--rund); padding: var(--s3); display: grid; gap: var(--s2); }
+.kasu-wissen__titel { font-family: 'Spectral', serif; font-size: 1.25rem; line-height: 1.2; }
+.kasu-wissen__person { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--s2); align-items: center; }
+.kasu-wissen__person picture, .kasu-wissen__person img { width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; display: block; }
+.kasu-wissen__person a { display: block; font-size: .875rem; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.kasu-wissen__person a:hover { color: var(--c-this); }
+.kasu-wissen__name { font-weight: 600; }
+.kasu-wissen__rolle { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--c-this); }
+.kasu-wissen__hinweis { background: var(--c-this); color: #fff; }
+.kasu-wissen__hinweis p { margin: 0; font-size: .94rem; line-height: 1.5; color: rgba(255,255,255,.88); }
+.kasu-wissen__knopf { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #fff; color: var(--c-this); font-weight: 600; text-decoration: none; }
+
+/* Formular erst auf Knopfdruck. */
+.kasu-form-auf > summary { list-style: none; cursor: pointer; width: max-content; }
+.kasu-form-auf > summary::-webkit-details-marker { display: none; }
+.kasu-form-auf > summary svg { transition: transform .25s; }
+.kasu-form-auf[open] > summary { margin-bottom: var(--s3); }
+.kasu-form-auf[open] > summary svg { transform: rotate(180deg); }
+.kasu[data-farbwelt] .kasu-form-wrap { border-radius: var(--rund); }
+.kasu[data-farbwelt] .kasu-xref { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.kasu[data-farbwelt] .kasu-section:has(+ .kasu-section:not(.kasu-wissen)) { padding-bottom: var(--s4); }

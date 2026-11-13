@@ -325,6 +325,41 @@ collections:
           widget: string
           hint: Genau wie in der Liste der Menschen geschrieben.
 
+    - name: wissen
+      label: Gut zu wissen (Fragen, Menschen, Hinweis)
+      summary: 'Gut zu wissen: {{fields.titel}}'
+      fields:
+      - {name: typ, widget: hidden, default: wissen}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: titel, label: Überschrift, widget: string, required: false}
+      - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: text
+        label: Häufige Fragen
+        widget: markdown
+        required: false
+        hint: Steht links. Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“.
+      - {name: personenTitel, label: Überschrift über den Menschen, widget: string, required: false, hint: Leer = „Wer euch begleitet“.}
+      - name: personen
+        label: Wer begleitet
+        label_singular: Person
+        widget: list
+        required: false
+        field:
+          name: name
+          label: Name
+          widget: string
+          hint: Genau wie in der Liste der Menschen geschrieben.
+      - name: hinweis
+        label: Hinweis darunter
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+        - {name: titel, label: Überschrift, widget: string, required: false}
+        - {name: text, label: Text, widget: text, required: false}
+        - {name: ziel, label: Verweis, widget: string, required: false}
+        - {name: zielText, label: Beschriftung des Knopfes, widget: string, required: false}
+
     - name: termine
       label: Termine aus ChurchDesk
       summary: 'Termine: {{fields.kategorie}}'
@@ -401,6 +436,11 @@ collections:
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: knopf
+        label: Beschriftung des Knopfes
+        widget: string
+        required: false
+        hint: Das Formular öffnet sich erst auf Knopfdruck. Leer = „Formular öffnen“.
       - name: adresse
         label: Adresse des Formulars
         widget: string
