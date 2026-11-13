@@ -52,6 +52,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Im Menü „Segen“ stehen Taufe, Konfirmation, Trauung und Abschied nicht mehr doppelt; die Helgoländer Fassungen bleiben über die Segen-Seite erreichbar.
 - Das Logo der Urlauberseelsorge ist im Kopf nicht mehr winzig, und in der Fußzeile zeigen Büsum und die Urlauberseelsorge ihr Zeichen statt einer hellen Scheibe.
 - Die Terminseite übernimmt die Gemeinde aus „Was zeigen wir?“, und eine Wahl im Terminfilter gilt umgekehrt auch auf der Startseite. Der gewählte Filterknopf ist jetzt markiert.
 - Für Wesselburen steht jetzt das Spendenkonto aus dem Briefbogen (Kirchenkreis Dithmarschen) in der Fußzeile.
@@ -104,6 +105,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Punkte der Hauptnavigation sind größer und besser lesbar.
 - Swantje Luthe, Pastorin in Hennstedt, erscheint bei der Jugendreise mit Foto und unter „Wer mitfährt“.
 - Neue Ansprechpersonen bei den Markenzeichen: Konfi Ball, Segen für dich und Kinderkirchenübernachtung mit Simon Luthe und Ulrike Verwold, Jugendreise zusätzlich mit Swantje Luthe, Meersegen mit Simon Luthe und Christian Verwold, Kreuz & Rüben mit Ulrike Verwold und Christian Verwold. Drei Namen stehen als „A, B & C“.
 - Die Übersicht der Markenzeichen zeigt alle Karten im Raster der Startseite, alphabetisch und mit der Gemeindeauswahl zum Filtern.

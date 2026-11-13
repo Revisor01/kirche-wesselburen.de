@@ -69,8 +69,11 @@
         <a href="{{ "/segen" | relURL }}">Segen</a>
         <div class="nav-dropdown-menu">
           <div class="nav-dropdown-menu-title">Begleitung durchs Leben</div>
+          {{- /* Mehrere Gemeinden: nur die allgemeinen Seiten, sonst stünden Taufe und Trauung doppelt da (wie bei den Lebensfesten). */ -}}
+          {{- $mehrere := gt (len (partialCached "aktive-gemeinden.html" "alle")) 1 }}
           {{- with site.GetPage "/segen" }}
             {{- range partial "sichtbare.html" .Pages.ByWeight }}
+              {{- if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}
               <a href="{{ .RelPermalink }}">
                 <span class="dd-main">{{ .Title }}</span>
                 {{ with .Params.subtitle }}<span class="dd-sub">{{ . }}</span>{{ end }}

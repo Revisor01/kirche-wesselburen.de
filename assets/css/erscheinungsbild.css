@@ -672,3 +672,8 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 
 /* Übersicht der Markenzeichen: alle Karten in einem Raster. */
 .usps--uebersicht { padding-top: var(--s6); }
+
+/* Hauptnavigation lesbar: 14 px statt 11 px, Abstand etwas enger, damit alles in eine Zeile passt. */
+.nav-links { gap: 1.6rem; }
+.nav-links > a,
+.nav-dropdown > a { font-size: .875rem; letter-spacing: .1em; }
