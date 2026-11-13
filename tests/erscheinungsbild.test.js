@@ -330,6 +330,7 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
   assert.ok(b.includes('{{- else if eq $art "wissen" -}}'));
   assert.ok(b.includes('<details class="kasu-form-auf">'));
+  assert.ok(css.includes('.kasu-wissen__fragen > * { max-width: none; }'));
   const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
   assert.ok(cms.includes('    - name: wissen\n'));
   const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');

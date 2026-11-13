@@ -702,6 +702,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .kasu-wissen__raster { display: grid; gap: var(--s4); align-items: start; }
 @media (min-width: 900px) { .kasu-wissen__raster { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
 .kasu-wissen__fragen .fragen { margin: 0; }
+.kasu-wissen__fragen > * { max-width: none; }
 .kasu-wissen__seite { display: grid; gap: var(--s2); }
 .kasu-wissen__block { background: var(--surface); border-radius: var(--rund); padding: var(--s3); display: grid; gap: var(--s2); }
 .kasu-wissen__titel { font-family: 'Spectral', serif; font-size: 1.25rem; line-height: 1.2; }
