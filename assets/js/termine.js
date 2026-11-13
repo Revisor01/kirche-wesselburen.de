@@ -430,7 +430,11 @@
       document.querySelectorAll('[data-gem], [data-art]').forEach(function (k) {
         if (k.tagName !== 'BUTTON') return;
         k.addEventListener('click', function () {
-          var gruppe = k.closest('.gem-filter, .switcher-pills');
+          var gruppe = k.closest('.gem-filter, .switcher-pills, .k-filters');
+          /* Die Gemeindewahl der Terminseite gilt auch für „Was zeigen wir?“ und umgekehrt. */
+          if (k.dataset.gem !== undefined && k.closest('.k-filters')) {
+            try { sessionStorage.setItem('gemeindewahl', k.dataset.gem || 'all'); } catch (e) {}
+          }
           if (gruppe) {
             gruppe.querySelectorAll('.pill').forEach(function (a) {
               a.classList.toggle('active', a === k);
@@ -449,6 +453,12 @@
           });
         });
       });
+
+      var gemerkt = null;
+      try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
+      var vorwahl = gemerkt && gemerkt !== 'all' &&
+        document.querySelector('.k-filters .pill[data-gem="' + gemerkt + '"]');
+      if (vorwahl) vorwahl.click();
     });
   }
 
