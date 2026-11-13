@@ -76,7 +76,8 @@
       {{- end }}
 
       {{- /* Was man lesen, bestellen und geben kann; ohne Inhalt keine Spalte. */ -}}
-      {{- if or site.Params.magazin.text site.Params.newsletter.ziel site.Params.spenden.iban }}
+      {{- $spenden := where $aktiveListe "spendenIban" "!=" nil }}
+      {{- if or site.Params.magazin.text site.Params.newsletter.ziel site.Params.spenden.iban $spenden }}
       <div class="footer-col" data-g="follow">
         <div class="footer-col-title">{{ site.Params.fussLetzteSpalte | default "Folgen und lesen" }}</div>
 
@@ -90,11 +91,17 @@
           <a href="{{ .ziel }}">{{ .text | default "Per Mail bestellen" }}</a>
         {{- end }}
 
-        {{- with site.Params.spenden }}{{ if .iban }}
+        {{- /* Je Gemeinde ihr eigenes Konto; das Konto aus der Konfiguration nur, wenn keine Gemeinde eines hat. */ -}}
+        {{- with $spenden }}
+          <strong>Spenden</strong>
+          {{- range . }}
+            <span class="footer-spende"><b>{{ .name }}</b> <span class="footer-iban">{{ .spendenIban }}</span>{{ with .spendenInhaber }}<small>{{ . }}</small>{{ end }}</span>
+          {{- end }}
+        {{- else }}{{ with site.Params.spenden }}{{ if .iban }}
           <strong>Spenden</strong>
           <span class="footer-iban">{{ .iban }}</span>
           {{ with .hinweis }}<span>{{ . }}</span>{{ end }}
-        {{- end }}{{ end }}
+        {{- end }}{{ end }}{{ end }}
       </div>
       {{- end }}
 
@@ -104,7 +111,7 @@
       <span>
         {{- if and (gt (len $aktiveListe) 1) (eq hugo.Data.einstellungen.kopf "kirchspiel") }}
         <span class="footer-balken" aria-hidden="true">{{ range sort $aktiveListe "name" }}<i style="background: {{ .akzent | default .farbe | safeCSS }}"></i>{{ end }}</span>
-        {{- end }}&copy; {{ now.Year }} {{ site.Title }}</span>
+        {{- end }}&copy; {{ now.Year }} {{ site.Params.rechteinhaber | default (cond (gt (len $aktiveListe) 1) "Kirchspiel West" site.Title) }}</span>
       <span>
         {{- range site.Menus.recht }}
           <a href="{{ .URL }}">{{ .Name }}</a>
