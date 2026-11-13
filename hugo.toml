@@ -22,7 +22,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   fussLetzteSpalte = "Folgen und lesen"
 
   [params.magazin]
-    text = "Sünndag · jede Ausgabe"
+    text = ""
     ziel = "/besonderes/"
 
   [params.spenden]
