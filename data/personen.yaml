@@ -45,6 +45,13 @@
   bild: /images/personen/malte-jericke.jpg
   bildCredit: Christine Raczka
 
+- name: Swantje Luthe
+  rolle: Pastorin in Hennstedt
+  # Keine Gemeinde des Kirchspiels: erscheint bei der Jugendreise, nicht unter „Menschen“.
+  gemeinden: []
+  email: swantje.luthe@kirche-dithmarschen.de
+  bild: /images/personen/swantje-luthe.jpg
+
 - name: Gunnar Sundebo
   rolle: Kirchenmusikdirektor
   gemeinden: [wessel, buesum]
