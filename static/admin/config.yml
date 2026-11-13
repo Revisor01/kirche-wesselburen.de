@@ -1333,6 +1333,15 @@ collections:
         widget: image
         required: false
         hint: Erscheint im Kopf, wenn dort die Wortmarke Kirchspiel West steht.
+      - name: spendenIban
+        label: Spendenkonto (IBAN)
+        widget: string
+        required: false
+        hint: Erscheint in der Fußzeile unter Spenden. Leer lassen blendet die Gemeinde dort aus.
+      - name: spendenInhaber
+        label: Kontoinhaber
+        widget: string
+        required: false
       - name: farbe
         label: Farbe
         widget: color

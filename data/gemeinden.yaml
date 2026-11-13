@@ -16,6 +16,8 @@
   claim: Barockkirche mit dem Zwiebelturm, mitten im Ort — und die Klapmeyer-Orgel von 1741.
   # Anschrift des Kirchenbüros; eine eigene Straßenangabe der Kirche ist nicht belegt.
   adresse: Marktstraße 2, 25764 Wesselburen
+  spendenIban: DE92 5206 0410 3906 4031 07
+  spendenInhaber: Kirchengemeinde Wesselburen
   # Von der Gemeinde bestätigt (10.09.2026).
   oeffnung: Täglich · 10–16 Uhr
   anreise: |
@@ -38,6 +40,8 @@
   claim: Die Kirche in Neuenkirchen — Gottesdienst, Lebensfeste und die Wohnzimmerkirche.
   # Keine eigene Anschrift belegt, daher nur der Ort.
   adresse: 25792 Neuenkirchen
+  spendenIban: DE30 2145 0000 0192 0395 43
+  spendenInhaber: Ev.-Luth. Kirchenkreis Dithmarschen
   oeffnung: Auf Anfrage
   anreise: ""
   karte: ""
@@ -55,6 +59,8 @@
   hero: /images/buesum/st-clemens.jpg
   claim: Die Fischerkirche auf der Warft, seit 1442 — mit der Bronzetaufe von um 1300 und einem Votivschiff unter der Decke.
   adresse: Kirchenstraße 13, 25761 Büsum
+  spendenIban: DE51 5206 0410 0506 4031 07
+  spendenInhaber: Kirchengemeinde Büsum
 
 - slug: urlauber
   name: Urlauberseelsorge
