@@ -6,16 +6,25 @@
 {{- $art := $b.typ | default "text" -}}
 
 {{- if eq $art "karten" -}}
-  {{- /* Karten nebeneinander — die Formate, die Orte, die Phasen */ -}}
-  <section class="kasu-section">
+  {{- /* Karten nebeneinander — die Formate, die Orte, die Phasen; mit Bild steht es rechts neben der Überschrift. */ -}}
+  <section class="kasu-section{{ if $b.bild }} kasu-section--bild{{ end }}">
     <div class="container-x">
-      {{- if or $b.titel $b.label }}
+      {{- if or $b.titel $b.label $b.bild }}
+        <div class="kasu-section-kopf">
         <div class="kasu-section-head">
           <div>
             {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
             {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
           </div>
           {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+        </div>
+        {{- with $b.bild }}
+          <div class="kasu-section-bild">
+            {{ partial "bild.html" (dict "src" . "alt" ($b.bildAlt | default "") "variante" "kachel"
+                 "credit" ($b.bildCredit | default "") "seite" $seite.File.Path
+                 "sizes" "(min-width: 900px) 45vw, 100vw") }}
+          </div>
+        {{- end }}
         </div>
       {{- end }}
 

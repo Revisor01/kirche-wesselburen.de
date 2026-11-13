@@ -323,7 +323,7 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
   const t = fs.readFileSync(path.join(__dirname, '../content/segen/taufe.md'), 'utf8');
   assert.ok(t.includes('  titel: Viele Wege, Ja zu sagen\n'));
   assert.ok(!t.includes('- typ: orte'));
-  assert.ok(t.includes('hero: /images/uploads/meersegen-tauffest.jpg\nheroAlt: '));
+  assert.ok(t.includes('  titel: Viele Wege, Ja zu sagen\n  bild: /images/uploads/meersegen-tauffest.jpg\n'));
   assert.ok(t.includes('- typ: wissen\n'));
   assert.ok(!t.includes('- typ: personen'));
   assert.ok(!t.includes('- typ: hinweis'));
@@ -337,9 +337,10 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
   assert.ok(l.includes('{{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
 });
 
-test('Taufseite: Bild im Kopf, Begleitung als Kreise aller Pastor:innen und Musiker:innen, Taufspruch im neuen Fenster', () => {
+test('Taufseite: Bild neben „Viele Wege“, Farbkopf ohne Bild, Begleitung als Kreise aller Pastor:innen und Musiker:innen, Taufspruch im neuen Fenster', () => {
   const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
-  assert.ok(l.includes('<div class="kasu-hero__bild">'));
+  assert.ok(!l.includes('kasu-hero__bild'), 'Farbkopf bleibt ohne Bild');
+  assert.ok(fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8').includes('<div class="kasu-section-bild">'));
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
   assert.ok(b.includes('(or (hasPrefix .rolle "Pastor") (findRE `(?i)musik|kantor` .rolle))'));
   assert.ok(b.includes('{{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}'));
