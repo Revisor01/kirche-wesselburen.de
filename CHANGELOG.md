@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Konfiseite trägt den Text der bisherigen Website: Dein Glaube, dein Weg mit drei Beispielwegen durchs Point-System, deine Zeit mit den Terminen 2026/27, dazu Fragen zu Points, Kosten und Eltern. Begleitet von Simon Luthe und Ulrike Verwold.
 - Die Konfiseite folgt dem Muster der Taufseite: ein Fotoraster neben „Vier Phasen. Ein Weg.“, Fragen, Begleitung und die Konfi-Quest-Punkte in „Gut zu wissen“ und die Anmeldung auf Knopfdruck.
 - Karten-Bausteine können statt eines Bildes ein Fotoraster mit mehreren Fotos zeigen.
 - Neuer Baustein „Gut zu wissen“ in der Redaktionsoberfläche: Fragen links, rechts Ansprechpersonen und ein Hinweis.
