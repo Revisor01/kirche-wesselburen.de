@@ -362,7 +362,8 @@ test('„Andere Lebensfeste“: alle übrigen als farbige Kacheln, schmal als Ze
 
 test('Konfiseite nach dem Muster: Fotoraster mit vier Fotos, „Gut zu wissen“, Formular auf Knopfdruck', () => {
   const k = fs.readFileSync(path.join(__dirname, '../content/segen/konfirmation.md'), 'utf8');
-  const raster = k.slice(k.indexOf('  bilder:\n'), k.indexOf('  intro:'));
+  const ab = k.indexOf('  bilder:\n');
+  const raster = k.slice(ab, k.indexOf('  intro:', ab));
   assert.equal((raster.match(/^  - bild: /gm) || []).length, 4);
   assert.ok(raster.includes('  - bild: /images/uploads/konfis-2025.jpg\n'));
   assert.ok(fs.existsSync(path.join(__dirname, '../assets/images/uploads/konfis-2025.jpg')));
