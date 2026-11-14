@@ -1,0 +1,31 @@
+{{- /* Kopf eines Bausteins: Label, Überschrift, Einleitung, rechts daneben Bild oder Fotoraster. Aufruf mit (dict "b" $b "seite" $seite). */ -}}
+{{- $b := .b -}}
+{{- $seite := .seite -}}
+      {{- if or $b.titel $b.label $b.bild $b.bilder }}
+        <div class="kasu-section-kopf">
+        <div class="kasu-section-head">
+          <div>
+            {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
+            {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
+          </div>
+          {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
+        </div>
+        {{- if $b.bilder }}
+          <div class="kasu-section-bilder">
+            {{- range $b.bilder }}
+              <figure class="kasu-section-bilder__feld">
+                {{ partial "bild.html" (dict "src" .bild "alt" (.alt | default "") "variante" "kachel"
+                     "credit" (.credit | default "") "seite" $seite.File.Path
+                     "sizes" "(min-width: 900px) 30vw, 60vw") }}
+              </figure>
+            {{- end }}
+          </div>
+        {{- else if $b.bild }}
+          <div class="kasu-section-bild">
+            {{ partial "bild.html" (dict "src" $b.bild "alt" ($b.bildAlt | default "") "variante" "kachel"
+                 "credit" ($b.bildCredit | default "") "seite" $seite.File.Path
+                 "sizes" "(min-width: 900px) 45vw, 100vw") }}
+          </div>
+        {{- end }}
+        </div>
+      {{- end }}

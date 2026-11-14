@@ -15,6 +15,17 @@ bausteine:
 - typ: text
   label: Dein Glaube
   titel: Entdecke, was du glaubst
+  bilder:
+  - bild: /images/uploads/kerzen-in-der-kirche.jpg
+    alt: Viele brennende Kerzen auf den Altarstufen, dahinter ein Weihnachtsbaum
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8433.jpg
+    alt: Der Zwiebelturm von St. Bartholomäus vor blauem Himmel
+    credit: Christine Raczka
+  - bild: /images/uploads/kinderkonzert-kirche.jpg
+    alt: Volle Kirchenbänke in St. Bartholomäus bei einem Konzert
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8451.jpg
+    alt: St. Bartholomäus von außen zwischen kahlen Bäumen
+    credit: Christine Raczka
   intro: Wir verstehen die Konfirmand:innenzeit als Raum zur persönlichen Glaubensentdeckung. Hier geht
     es nicht um fertige Antworten, sondern um deine Fragen, deine Zweifel und deine Entdeckungen. In unseren
     Gemeinden gestaltest du diese Zeit aktiv mit — denn es ist deine Konfi-Zeit.
@@ -32,6 +43,13 @@ bausteine:
 - typ: karten
   label: Dein Weg
   titel: Gestalte, wie du ihn gehst
+  bilder:
+  - bild: /images/uploads/mohltied-team.jpg
+    alt: Das Mohltied-Team in Schürzen vor dem Altar
+  - bild: /images/uploads/kochtoepfe-mohltied.jpg
+    alt: Große Kochtöpfe in der Mohltied-Küche
+  - bild: /images/uploads/lebendiger-advent.jpg
+    alt: Ein Herz aus bunten Lichterketten auf rotem Grund
   intro: Jede:r Konfirmand:in ist anders — deshalb kannst du deinen Weg zur Konfirmation selbst mitgestalten.
     Eine Gemeinde und der Glaube sind mehr als die Zeit im Gottesdienst. Mit dem Point-System setzt du deine
     eigenen Schwerpunkte. Bis zu deiner Konfirmation sammelst du 20 Points. So könnte dein Weg aussehen.

@@ -293,6 +293,23 @@ collections:
         required: false
         hint: 'Kursiver Teil mit Sternchen. Leer = nur Text, ohne Überschrift.'
       - {name: intro, label: Einleitung, widget: text, required: false}
+      - name: bild
+        label: Bild
+        widget: image
+        required: false
+        hint: Steht rechts neben Überschrift und Einleitung, der Text darunter.
+      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false}
+      - {name: bildCredit, label: Bildnachweis, widget: string, required: false}
+      - name: bilder
+        label: Fotoraster
+        label_singular: Foto
+        widget: list
+        required: false
+        hint: Mehrere Fotos statt eines Bildes, als Raster neben der Überschrift. Vier Fotos wirken am besten.
+        fields:
+          - {name: bild, label: Foto, widget: image}
+          - {name: alt, label: Bildbeschreibung, widget: string, required: false}
+          - {name: credit, label: Bildnachweis, widget: string, required: false}
       - name: text
         label: Text
         widget: markdown
