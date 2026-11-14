@@ -74,7 +74,7 @@
     /* Termine als weitere Folien anhängen */
     window.heroTermineAnhaengen = function (termine) {
       if (!termine || !termine.length) return;
-      termine.slice(0, 3).forEach(function (t) {
+      termine.slice(0, 6).forEach(function (t) {
         var folie = document.createElement('div');
         folie.className = 'hero-folie hero-folie--termin';
         folie.style.setProperty('--folien-farbe', t.farbe || 'var(--fg)');

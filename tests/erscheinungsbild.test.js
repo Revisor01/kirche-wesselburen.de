@@ -243,7 +243,7 @@ test('Terminfilter übernimmt „Was zeigen wir?“ und gibt seine Wahl zurück'
 
 test('„Was ansteht“ zeigt den Aushang der Gemeindeseiten mit dem nächsten Termin als breiter Zeile', () => {
   const start = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
-  assert.ok(start.includes('data-ohne-gruppen data-anzahl="7" data-erste="gross"'));
+  assert.match(start, /data-ohne-gruppen[^>]* data-anzahl="7" data-erste="gross"/);
   const block = css.slice(css.indexOf('Startseite „Was ansteht“ im Aushang'));
   assert.match(block, /\.event-grid\[data-erste="gross"\] \{ grid-template-columns: 1fr 1fr; grid-auto-flow: row; \}/);
   assert.match(block, /\.event-grid\[data-erste="gross"\] > \.event-card\.feature \{ grid-column: 1 \/ -1; grid-row: auto; \}/);
@@ -410,4 +410,11 @@ test('Fotoraster auch im Text-Baustein; Konfi mit drei Rastern, Trauung nach dem
   assert.ok(!t.includes('- typ: personen'));
   assert.ok(!t.includes('- typ: hinweis'));
   assert.ok(t.includes('  knopf: Trauung anfragen\n'));
+});
+
+test('Startseite: Highlights vorn in „Was ansteht“, markierte Termine immer im Kopf', () => {
+  const home = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
+  assert.ok(home.includes('data-termine data-ohne-gruppen data-highlights-zuerst data-anzahl="7"'));
+  const t = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
+  assert.ok(t.includes('var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider; }));'));
 });
