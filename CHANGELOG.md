@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Konfiseite folgt dem Muster der Taufseite: ein Fotoraster neben „Vier Phasen. Ein Weg.“, Fragen, Begleitung und die Konfi-Quest-Punkte in „Gut zu wissen“ und die Anmeldung auf Knopfdruck.
+- Karten-Bausteine können statt eines Bildes ein Fotoraster mit mehreren Fotos zeigen.
 - Neuer Baustein „Gut zu wissen“ in der Redaktionsoberfläche: Fragen links, rechts Ansprechpersonen und ein Hinweis.
 - Die Urlauberseelsorge ist ein eigener Ort: in der Gemeindeauswahl, im Bildwechsel, bei „Unsere Gemeinden“, in der Fußzeile und mit eigener Seite.
 - Markenzeichen können mehrere Ansprechpersonen haben, im CMS unter „Weitere Ansprechpersonen“. Die Jugendreise nennt Simon Luthe und Ulrike Verwold, „Kaffee, Licht und Leben“ Christian Verwold.

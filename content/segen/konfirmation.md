@@ -15,6 +15,18 @@ bausteine:
 - typ: karten
   label: Der Weg durchs Jahr
   titel: Vier Phasen. Ein Weg.
+  bilder:
+  - bild: /images/uploads/konfis-2025.jpg
+    alt: Der Konfi-Jahrgang 2025 als Gruppe auf der Wiese
+    credit: Christine Raczka
+  - bild: /images/uploads/konfi-italien.jpg
+    alt: Eine Gruppe wandert über einen Bergkamm
+  - bild: /images/uploads/unsplash-reise-1530541930.jpg
+    alt: Jugendliche sitzen abends am Lagerfeuer
+    credit: Unsplash
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
+    alt: Der Mittelgang in St. Bartholomäus mit rotem Teppich bis zum Altar
+    credit: Christine Raczka
   intro: 'Vom Auftakt-Gottesdienst bis zur Konfirmation: ein Jahr in vier Etappen, mit festen Terminen,
     viel Beteiligung und Raum für eigene Fragen.'
   karten:
@@ -34,7 +46,9 @@ bausteine:
     titel: "Konfirmation"
     text: Im Mai, an mehreren Sonntagen. Jede Familie erfährt rechtzeitig, wann und wo — die Konfis gestalten
       den Gottesdienst mit.
-- typ: text
+- typ: wissen
+  label: Gut zu wissen
+  titel: Häufige Fragen zur Konfizeit
   text: |
     {{< fragen >}}
     {{< frage titel="Ab welchem Alter?" >}}
@@ -57,24 +71,22 @@ bausteine:
     nachholen oder tauschen.
     {{< /frage >}}
     {{< /fragen >}}
-  titel: Häufige Fragen zur Konfizeit
-  label: Gut zu wissen
-- typ: hinweis
-  titel: 20 Punkte bis zur Konfirmation
-  text: Mindestens 10 Punkte aus dem gottesdienstlichen Bereich, mindestens 10 aus den Gemeindeaktivitäten.
-    Welche Mischung es wird, entscheidest du selbst — in der Konfi-Quest-App siehst du jederzeit, wo du
-    stehst.
-  ziel: https://konfi-quest.de
-  zielText: Zur Konfi-Quest-App
+  personenTitel: Wer euch begleitet
+  personen:
+  - Simon Luthe
+  - Ina Brinkmann
+  hinweis:
+    titel: 20 Punkte bis zur Konfirmation
+    text: Mindestens 10 Punkte aus dem gottesdienstlichen Bereich, mindestens 10 aus den Gemeindeaktivitäten.
+      Welche Mischung es wird, entscheidest du selbst — in der Konfi-Quest-App siehst du jederzeit, wo du
+      stehst.
+    ziel: https://konfi-quest.de
+    zielText: Zur Konfi-Quest-App
 - typ: formular
   label: Anfragen
   titel: Anmeldung zur Konfizeit
   intro: Wer im nächsten Jahrgang dabei sein möchte, meldet sich hier an.
+  knopf: Zur Konfizeit anmelden
   adresse: https://forms.churchdesk.com/f/khAlKq0Dtq/embed
   hoehe: 5000
-- typ: personen
-  personen:
-  - Simon Luthe
-  - Ina Brinkmann
-  titel: Wer euch begleitet
 ---
