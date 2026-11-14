@@ -359,3 +359,21 @@ test('„Andere Lebensfeste“: alle übrigen als farbige Kacheln, schmal als Ze
   assert.ok(css.includes('background: color-mix(in srgb, var(--xc) 80%, #14211F); color: #fff;'));
   assert.match(css, /@media \(min-width: 1100px\) \{\n  \.kasu\[data-farbwelt\] \.kasu-xref-grid \{ grid-template-columns: repeat\(var\(--anzahl, 3\), minmax\(0, 1fr\)\); \}/);
 });
+
+test('Konfiseite nach dem Muster: Fotoraster mit vier Fotos, „Gut zu wissen“, Formular auf Knopfdruck', () => {
+  const k = fs.readFileSync(path.join(__dirname, '../content/segen/konfirmation.md'), 'utf8');
+  const raster = k.slice(k.indexOf('  bilder:\n'), k.indexOf('  intro:'));
+  assert.equal((raster.match(/^  - bild: /gm) || []).length, 4);
+  assert.ok(raster.includes('  - bild: /images/uploads/konfis-2025.jpg\n'));
+  assert.ok(fs.existsSync(path.join(__dirname, '../assets/images/uploads/konfis-2025.jpg')));
+  assert.equal((k.match(/^- typ: wissen$/gm) || []).length, 1);
+  assert.ok(!k.includes('- typ: personen'));
+  assert.ok(!k.includes('- typ: hinweis'));
+  assert.ok(!k.includes('- typ: text'));
+  assert.ok(k.includes('  knopf: Zur Konfizeit anmelden\n'));
+  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
+  assert.ok(b.includes('<div class="kasu-section-bilder">'));
+  assert.match(css, /\.kasu-section-bilder__feld:nth-child\(4n\+1\), \.kasu-section-bilder__feld:nth-child\(4n\) \{ grid-column: span 3; \}/);
+  const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
+  assert.ok(cms.includes('      - name: bilder\n        label: Fotoraster\n'));
+});
