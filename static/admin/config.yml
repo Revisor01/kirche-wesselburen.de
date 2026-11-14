@@ -249,6 +249,16 @@ collections:
         hint: Steht rechts neben Überschrift und Einleitung, die Karten darunter.
       - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false}
       - {name: bildCredit, label: Bildnachweis, widget: string, required: false}
+      - name: bilder
+        label: Fotoraster
+        label_singular: Foto
+        widget: list
+        required: false
+        hint: Mehrere Fotos statt eines Bildes, als Raster neben der Überschrift. Vier Fotos wirken am besten.
+        fields:
+          - {name: bild, label: Foto, widget: image}
+          - {name: alt, label: Bildbeschreibung, widget: string, required: false}
+          - {name: credit, label: Bildnachweis, widget: string, required: false}
       - name: karten
         label: Die Karten
         label_singular: Karte
