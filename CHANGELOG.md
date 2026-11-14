@@ -8,6 +8,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Trauungsseite folgt dem Muster der Taufseite, mit dem Text der bisherigen Website, einem Fotoraster, „Gut zu wissen“ mit allen, die trauen, und der Anfrage auf Knopfdruck.
+- Die Konfiseite zeigt mehr Bilder: Fotoraster auch bei „Dein Glaube“ und „Dein Weg“, mit Eindrücken aus der Gemeinde.
+- Auch Text-Bausteine können ein Bild oder Fotoraster neben der Überschrift tragen.
 - Die Konfiseite trägt den Text der bisherigen Website: Dein Glaube, dein Weg mit drei Beispielwegen durchs Point-System, deine Zeit mit den Terminen 2026/27, dazu Fragen zu Points, Kosten und Eltern. Begleitet von Simon Luthe und Ulrike Verwold.
 - Die Konfiseite folgt dem Muster der Taufseite: ein Fotoraster neben „Vier Phasen. Ein Weg.“, Fragen, Begleitung und die Konfi-Quest-Punkte in „Gut zu wissen“ und die Anmeldung auf Knopfdruck.
 - Karten-Bausteine können statt eines Bildes ein Fotoraster mit mehreren Fotos zeigen.
@@ -56,6 +59,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Verweise auf andere Websites in Karten öffnen in einem neuen Tab.
 - Unter „Andere Lebensfeste“ steht eine Seite nicht mehr als ihre eigene Helgoländer Fassung.
 - Im Menü „Segen“ stehen Taufe, Konfirmation, Trauung und Abschied nicht mehr doppelt; die Helgoländer Fassungen bleiben über die Segen-Seite erreichbar.
 - Das Logo der Urlauberseelsorge ist im Kopf nicht mehr winzig, und in der Fußzeile zeigen Büsum und die Urlauberseelsorge ihr Zeichen statt einer hellen Scheibe.

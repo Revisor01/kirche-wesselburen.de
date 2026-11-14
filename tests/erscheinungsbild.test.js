@@ -340,7 +340,7 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
 test('Taufseite: Bild neben „Viele Wege“, Farbkopf ohne Bild, Begleitung als Kreise aller Pastor:innen und Musiker:innen, Taufspruch im neuen Fenster', () => {
   const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
   assert.ok(!l.includes('kasu-hero__bild'), 'Farbkopf bleibt ohne Bild');
-  assert.ok(fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8').includes('<div class="kasu-section-bild">'));
+  assert.ok(fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein-kopf.html'), 'utf8').includes('<div class="kasu-section-bild">'));
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
   assert.ok(b.includes('(or (hasPrefix .rolle "Pastor") (findRE `(?i)musik|kantor` .rolle))'));
   assert.ok(b.includes('{{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}'));
@@ -362,7 +362,7 @@ test('„Andere Lebensfeste“: alle übrigen als farbige Kacheln, schmal als Ze
 
 test('Konfiseite nach dem Muster: Fotoraster mit vier Fotos, „Gut zu wissen“, Formular auf Knopfdruck', () => {
   const k = fs.readFileSync(path.join(__dirname, '../content/segen/konfirmation.md'), 'utf8');
-  const ab = k.indexOf('  bilder:\n');
+  const ab = k.indexOf('  bilder:\n', k.indexOf('Erlebe, was Gemeinschaft'));
   const raster = k.slice(ab, k.indexOf('  intro:', ab));
   assert.equal((raster.match(/^  - bild: /gm) || []).length, 4);
   assert.ok(raster.includes('  - bild: /images/uploads/konfis-2025.jpg\n'));
@@ -371,7 +371,7 @@ test('Konfiseite nach dem Muster: Fotoraster mit vier Fotos, „Gut zu wissen“
   assert.ok(!k.includes('- typ: personen'));
   assert.ok(!k.includes('- typ: hinweis'));
   assert.ok(k.includes('  knopf: Zur Konfizeit anmelden\n'));
-  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
+  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein-kopf.html'), 'utf8');
   assert.ok(b.includes('<div class="kasu-section-bilder">'));
   assert.match(css, /\.kasu-section-bilder__feld:nth-child\(4n\+1\), \.kasu-section-bilder__feld:nth-child\(4n\) \{ grid-column: span 3; \}/);
   const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
@@ -386,4 +386,28 @@ test('Konfiseite trägt den Text der bisherigen Website und Simon Luthe und Ulri
   assert.ok(k.includes('  personen:\n  - Simon Luthe\n  - Ulrike Verwold\n'));
   assert.ok(!k.includes('Ina Brinkmann'));
   assert.match(css, /\.kasu\[data-farbwelt\] \.kasu-body > ul \{ columns: 2;/);
+});
+
+test('Fotoraster auch im Text-Baustein; Konfi mit drei Rastern, Trauung nach dem Muster mit dem Text der bisherigen Website', () => {
+  const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein-kopf.html'), 'utf8');
+  assert.ok(kopf.includes('<div class="kasu-section-bilder">'));
+  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
+  assert.equal((b.match(/partial "baustein-kopf\.html"/g) || []).length, 2);
+  assert.ok(b.includes('{{ if hasPrefix $k.ziel "http" }} target="_blank" rel="noopener"{{ end }}'));
+  const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
+  assert.equal((cms.match(/      - name: bilder\n        label: Fotoraster\n/g) || []).length, 2);
+  const k = fs.readFileSync(path.join(__dirname, '../content/segen/konfirmation.md'), 'utf8');
+  assert.equal((k.match(/^  bilder:$/gm) || []).length, 3);
+  for (const f of ['kerzen-in-der-kirche.jpg', 'mohltied-team.jpg', 'kochtoepfe-mohltied.jpg', 'lebendiger-advent.jpg', 'hochzeitstafel.jpg']) {
+    assert.ok(fs.existsSync(path.join(__dirname, '../assets/images/uploads', f)), f);
+  }
+  const t = fs.readFileSync(path.join(__dirname, '../content/segen/trauung.md'), 'utf8');
+  assert.ok(!t.includes('Zwei Kirchen.'));
+  assert.ok(!t.includes('Drei Schritte'));
+  assert.ok(t.includes('  titel: Individuell gestaltet\n  bilder:\n'));
+  assert.ok(t.includes('  titel: Trauungen zwischen Marsch und Meer\n'));
+  assert.equal((t.match(/^- typ: wissen$/gm) || []).length, 1);
+  assert.ok(!t.includes('- typ: personen'));
+  assert.ok(!t.includes('- typ: hinweis'));
+  assert.ok(t.includes('  knopf: Trauung anfragen\n'));
 });
