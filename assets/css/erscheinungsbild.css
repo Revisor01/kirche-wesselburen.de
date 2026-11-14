@@ -777,3 +777,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .kasu-section-bilder__feld:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .kasu-section-bilder__feld picture, .kasu-section-bilder__feld img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (min-width: 900px) { .kasu-section-bilder { grid-auto-rows: clamp(9rem, 13vw, 13rem); gap: .75rem; } }
+
+/* Kurze Aufzählungen im Fließtext der Lebensfeste zweispaltig, sonst wird die Seite unnötig lang. */
+@media (min-width: 900px) { .kasu[data-farbwelt] .kasu-body > ul { columns: 2; column-gap: var(--s6); max-width: 56rem; } }
+.kasu[data-farbwelt] .kasu-body > ul > li { break-inside: avoid; margin-bottom: .35rem; }

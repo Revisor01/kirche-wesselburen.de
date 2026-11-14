@@ -369,11 +369,20 @@ test('Konfiseite nach dem Muster: Fotoraster mit vier Fotos, „Gut zu wissen“
   assert.equal((k.match(/^- typ: wissen$/gm) || []).length, 1);
   assert.ok(!k.includes('- typ: personen'));
   assert.ok(!k.includes('- typ: hinweis'));
-  assert.ok(!k.includes('- typ: text'));
   assert.ok(k.includes('  knopf: Zur Konfizeit anmelden\n'));
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
   assert.ok(b.includes('<div class="kasu-section-bilder">'));
   assert.match(css, /\.kasu-section-bilder__feld:nth-child\(4n\+1\), \.kasu-section-bilder__feld:nth-child\(4n\) \{ grid-column: span 3; \}/);
   const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
   assert.ok(cms.includes('      - name: bilder\n        label: Fotoraster\n'));
+});
+
+test('Konfiseite trägt den Text der bisherigen Website und Simon Luthe und Ulrike Verwold als Begleitung', () => {
+  const k = fs.readFileSync(path.join(__dirname, '../content/segen/konfirmation.md'), 'utf8');
+  assert.ok(!k.includes('Vier Phasen. Ein Weg.'));
+  for (const t of ['  titel: Entdecke, was du glaubst\n', '  titel: Gestalte, wie du ihn gehst\n', '  titel: Erlebe, was Gemeinschaft bedeutet\n']) assert.ok(k.includes(t), t);
+  for (const w of ['Sozial & Aktiv', 'Kreativ & Digital', 'Strukturiert & Geplant']) assert.ok(k.includes(`    titel: ${w}\n`), w);
+  assert.ok(k.includes('  personen:\n  - Simon Luthe\n  - Ulrike Verwold\n'));
+  assert.ok(!k.includes('Ina Brinkmann'));
+  assert.match(css, /\.kasu\[data-farbwelt\] \.kasu-body > ul \{ columns: 2;/);
 });
