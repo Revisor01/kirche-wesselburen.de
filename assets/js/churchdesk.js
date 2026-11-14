@@ -114,8 +114,20 @@
         if (m) return m[1].trim();
         return (roh.contributor || '').trim();
       })(),
-      beschreibung: ohneMarker(roh.summary)
+      beschreibung: ohneMarker(roh.summary),
+      highlight: hatMarke(roh.summary, 'highlight'),
+      slider: hatMarke(roh.summary, 'highlight') || hatMarke(roh.summary, 'slider')
     };
+  }
+
+  function hatMarke(text, marke) {
+    return kategorienAusText(text).some(function (k) { return k.toLowerCase() === marke; });
+  }
+
+  /* Highlights stehen vorn, untereinander und dahinter bleibt die Zeitfolge. */
+  function nachVorrang(liste) {
+    return liste.filter(function (t) { return t.highlight; })
+      .concat(liste.filter(function (t) { return !t.highlight; }));
   }
 
   /* Gemeinden in einer anderen ChurchDesk-Organisation haben keinen
@@ -322,8 +334,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId };
+  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten };
+    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, nachVorrang: nachVorrang };
   }
 })();

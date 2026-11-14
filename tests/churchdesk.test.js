@@ -59,3 +59,19 @@ test('West-Gottesdienst bleibt an Kategorie 71542 erkennbar', () => {
   assert.equal(t.gemeinde.slug, 'wessel');
   assert.equal(t.istGottesdienst, true);
 });
+
+test('Highlight und Slider aus der KAT-Zeile; Highlights stehen vorn, sonst bleibt die Zeitfolge', () => {
+  const basis = { startDate: '2026-11-14T15:30:00.000Z', parishes: [{ id: 78941 }], categories: [] };
+  const helgoland = cd.terminAufbereiten({ ...basis, id: 1, title: 'Helgoland', summary: '' });
+  const brahms = cd.terminAufbereiten({ ...basis, id: 2, title: 'Brahms', startDate: '2026-11-14T18:30:00.000Z', summary: 'KAT: Infoscreen, Highlight\n\nText' });
+  const slider = cd.terminAufbereiten({ ...basis, id: 3, title: 'Slider', startDate: '2026-11-15T08:30:00.000Z', summary: '<p>KAT: Infoscreen, Slider</p>' });
+  const spaet = cd.terminAufbereiten({ ...basis, id: 4, title: 'Spät', startDate: '2026-11-20T08:30:00.000Z', summary: 'KAT: Highlight' });
+  assert.equal(helgoland.highlight, false);
+  assert.equal(brahms.highlight, true);
+  assert.equal(brahms.slider, true);
+  assert.equal(slider.highlight, false);
+  assert.equal(slider.slider, true);
+  assert.equal(brahms.beschreibung, 'Text');
+  assert.deepEqual(cd.nachVorrang([helgoland, brahms, slider, spaet]).map((t) => t.id), [2, 4, 1, 3]);
+  assert.deepEqual(cd.nachVorrang([helgoland, slider]).map((t) => t.id), [1, 3]);
+});

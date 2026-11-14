@@ -325,6 +325,9 @@
       var grenze = new Date(Date.now() + 21 * 24 * 3600 * 1000);
       liste = liste.filter(function (t) { return t.beginn <= grenze; });
     }
+    if (behaelter.dataset.highlightsZuerst !== undefined) {
+      liste = window.ChurchDesk.nachVorrang(liste);
+    }
     liste = liste.slice(0, anzahl);
 
     if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste); return; }
@@ -402,7 +405,10 @@
 
       /* Die ersten Termine wandern als weitere Folien in den Kopf. */
       if (typeof window.heroTermineAnhaengen === 'function') {
-        var fuerHero = alle.filter(function (t) { return t.bild; }).slice(0, 3);
+        /* Mit Highlight oder Slider markierte Termine kommen immer in den Kopf, Highlights zuerst. */
+        var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider; }));
+        var fuerHero = markiert.concat(alle.filter(function (t) { return t.bild && !t.slider; })
+          .slice(0, Math.max(0, 3 - markiert.length)));
         if (!fuerHero.length) fuerHero = alle.slice(0, 2);
         window.heroTermineAnhaengen(fuerHero.map(function (t) {
           return {
