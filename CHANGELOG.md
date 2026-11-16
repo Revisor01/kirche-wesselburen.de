@@ -8,6 +8,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Abschied, Seelsorge und Rituale folgen dem Muster der Taufseite: Fotoraster oder Bild neben der Überschrift, „Gut zu wissen“ mit Fragen, Begleitung und Hinweis, zum Schluss die Telefonnummern. Der Abschied trägt den Text der bisherigen Website.
+- Die Helgoländer Lebensfeste zeigen ihre Bräuche mit historischen Bildern und das Anmeldeformular in „Gut zu wissen“.
+- „Gut zu wissen“ kann in der Redaktionsoberfläche nur die Pastor:innen zeigen, ohne die Musiker:innen.
 - Termine mit „Highlight“ in der KAT-Zeile stehen auf der Startseite bei „Was ansteht“ ganz vorn; mit „Highlight“ oder „Slider“ markierte Termine laufen immer im großen Bildwechsel oben mit.
 - Die Trauungsseite folgt dem Muster der Taufseite, mit dem Text der bisherigen Website, einem Fotoraster, „Gut zu wissen“ mit allen, die trauen, und der Anfrage auf Knopfdruck.
 - Die Konfiseite zeigt mehr Bilder: Fotoraster auch bei „Dein Glaube“ und „Dein Weg“, mit Eindrücken aus der Gemeinde.

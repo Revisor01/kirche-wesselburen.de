@@ -342,7 +342,7 @@ test('Taufseite: Bild neben „Viele Wege“, Farbkopf ohne Bild, Begleitung als
   assert.ok(!l.includes('kasu-hero__bild'), 'Farbkopf bleibt ohne Bild');
   assert.ok(fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein-kopf.html'), 'utf8').includes('<div class="kasu-section-bild">'));
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
-  assert.ok(b.includes('(or (hasPrefix .rolle "Pastor") (findRE `(?i)musik|kantor` .rolle))'));
+  assert.ok(b.includes('(or (hasPrefix .rolle "Pastor") (and (not $b.ohneMusik) (findRE `(?i)musik|kantor` .rolle)))'));
   assert.ok(b.includes('{{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}'));
   assert.ok(b.includes('<ul class="kasu-wissen__kreise">'));
   assert.ok(b.includes('{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}'));
@@ -417,4 +417,29 @@ test('Startseite: Highlights vorn in „Was ansteht“, markierte Termine immer 
   assert.ok(home.includes('data-termine data-ohne-gruppen data-highlights-zuerst data-anzahl="7"'));
   const t = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(t.includes('var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider; }));'));
+});
+
+test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Muster der Taufseite', () => {
+  const lies = (n) => fs.readFileSync(path.join(__dirname, '../content/segen', n + '.md'), 'utf8');
+  for (const n of ['abschied', 'seelsorge', 'rituale', 'taufe-auf-helgoland', 'trauung-auf-helgoland', 'konfirmation-auf-helgoland', 'abschied-auf-helgoland']) {
+    const t = lies(n);
+    assert.equal((t.match(/^- typ: wissen$/gm) || []).length, 1, n);
+    assert.ok(!t.includes('- typ: personen'), n);
+    assert.ok(!t.includes('- typ: hinweis'), n);
+    assert.ok(/^  (bild|bilder):/m.test(t), n);
+    assert.ok(t.trimEnd().endsWith('---'), n);
+  }
+  const a = lies('abschied');
+  assert.ok(a.includes('  titel: Abschied zwischen Marsch und Meer\n'));
+  assert.ok(a.includes('  - kicker: Da-Sein\n    titel: Wir hören zu\n'));
+  assert.ok(a.includes('{{< frage titel="Wie meldet man eine Trauerfeier an?" >}}'));
+  assert.ok(a.includes('- typ: anruf\n  titel: Wir sind <em>für Sie da</em>\n'));
+  for (const n of ['abschied', 'seelsorge']) assert.ok(lies(n).includes('  ohneMusik: true\n'), n);
+  for (const n of ['taufe', 'trauung', 'konfirmation']) {
+    assert.ok(lies(n + '-auf-helgoland').includes(`    ziel: /dokumente/helgoland/anmeldung-${n}.pdf\n`), n);
+  }
+  const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
+  assert.ok(b.includes('(and (not $b.ohneMusik) (findRE `(?i)musik|kantor` .rolle))'));
+  const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
+  assert.ok(cms.includes('- {name: ohneMusik, label: Nur Pastor:innen, widget: boolean'));
 });
