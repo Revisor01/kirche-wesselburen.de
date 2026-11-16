@@ -358,7 +358,7 @@
       <div class="kasu-wissen__raster">
         {{- with $b.text }}<div class="kasu-body kasu-wissen__fragen">{{ $seite.RenderString (dict "display" "block") . }}</div>{{ end }}
         <aside class="kasu-wissen__seite">
-          {{- /* Ohne Namensliste alle Pastor:innen und Musiker:innen der eingeschalteten Gemeinden. */ -}}
+          {{- /* Ohne Namensliste alle Pastor:innen und Musiker:innen der eingeschalteten Gemeinden, mit ohneMusik nur die Pastor:innen. */ -}}
           {{- $gefunden := slice }}
           {{- if $b.personen }}
             {{- range $name := $b.personen }}{{ range hugo.Data.personen }}{{ if eq .name $name }}{{ $gefunden = $gefunden | append . }}{{ end }}{{ end }}{{ end }}
@@ -368,7 +368,7 @@
               {{- $aktiv := false }}{{ range $p.gemeinden }}{{ if partial "gemeinde.html" . }}{{ $aktiv = true }}{{ end }}{{ end }}
               {{- /* Gilt die Seite nur für bestimmte Gemeinden, nur deren Menschen. */ -}}
               {{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}
-              {{- if and $aktiv (or (hasPrefix .rolle "Pastor") (findRE `(?i)musik|kantor` .rolle)) }}{{ $gefunden = $gefunden | append . }}{{ end }}
+              {{- if and $aktiv (or (hasPrefix .rolle "Pastor") (and (not $b.ohneMusik) (findRE `(?i)musik|kantor` .rolle))) }}{{ $gefunden = $gefunden | append . }}{{ end }}
             {{- end }}
           {{- end }}
           {{- with $gefunden }}

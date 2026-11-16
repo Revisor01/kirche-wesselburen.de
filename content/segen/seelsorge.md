@@ -17,6 +17,9 @@ bausteine:
   titel: Über alles
   intro: Es gibt keine zu kleinen und keine zu großen Themen. Manche Gespräche dauern eine Stunde, manche
     begleiten über Monate. Wir richten uns nach Ihnen.
+  bild: /images/wesselburen/kirche-st-bartholomaeus-8465.jpg
+  bildAlt: Eine weiße Bank und blühende Heide an der Backsteinmauer der Kirche
+  bildCredit: Christine Raczka
   karten:
   - kicker: Trauer
     titel: Trauer und Verlust
@@ -25,7 +28,7 @@ bausteine:
     titel: Krise und Umbruch
     text: Diagnose, Jobverlust, Trennung, Umzug, eine Lebensphase, die nicht mehr passt. Was jetzt?
   - kicker: Glaube
-    titel: "Glaubensfragen"
+    titel: Glaubensfragen
     text: Was glaube ich eigentlich? Was hilft mir, was nicht mehr? Theologie auf Augenhöhe, ohne fertige
       Antworten.
   - kicker: Zu Hause
@@ -38,20 +41,36 @@ bausteine:
   - kicker: Ohne Anlass
     titel: Einfach reden
     text: Es muss nicht akut sein. Manchmal ist Reden über das, was ist, schon genug.
-- typ: text
-  text: 'Wo es Ihnen recht ist: im Pastorat, bei Ihnen zu Hause, im Krankenhaus, beim
+- typ: wissen
+  label: Gut zu wissen
+  titel: Häufige Fragen zur Seelsorge
+  text: |
+    {{< fragen >}}
+    {{< frage titel="Wo treffen wir uns?" >}}
+    Wo es Ihnen recht ist: im Pastorat, bei Ihnen zu Hause, im Krankenhaus, beim
+    Spaziergang am Deich.
+    {{< /frage >}}
 
-    Spaziergang am Deich. Sie müssen niemandem erklären, warum Sie lieber mit der
-
+    {{< frage titel="Mit wem kann ich sprechen?" >}}
+    Mit wem Sie mögen. Sie müssen niemandem erklären, warum Sie lieber mit der
     einen oder dem anderen sprechen — melden Sie sich einfach direkt.
+    {{< /frage >}}
 
-    '
-  titel: Wo wir uns treffen
-  label: Der Ort
-- typ: hinweis
-  titel: Es gilt das Seelsorgegeheimnis
-  text: Was besprochen wird, bleibt hier — auch vor Gericht. Wir dürfen schweigen, und wir tun es. Kein
-    Anmelden, keine Mitgliedschaft, kein Bekenntnis. Und nie eine Rechnung.
+    {{< frage titel="Muss ich Mitglied der Kirche sein?" >}}
+    Nein. Kein Anmelden, keine Mitgliedschaft, kein Bekenntnis. Seelsorge ist für
+    alle da.
+    {{< /frage >}}
+
+    {{< frage titel="Was kostet ein Gespräch?" >}}
+    Nichts. Seelsorge ist vertraulich, unverbindlich und kostenfrei — nie eine
+    Rechnung.
+    {{< /frage >}}
+    {{< /fragen >}}
+  personenTitel: Mit wem Sie sprechen können
+  ohneMusik: true
+  hinweis:
+    titel: Es gilt das Seelsorgegeheimnis
+    text: Was besprochen wird, bleibt hier — auch vor Gericht. Wir dürfen schweigen, und wir tun es.
 - typ: anruf
   titel: Einfach <em>anrufen</em>
   text: Kein Formular, keine Anmeldung. Suchen Sie sich aus, wen Sie mögen.
