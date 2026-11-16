@@ -17,6 +17,13 @@ bausteine:
   titel: Aus echten Lebensgeschichten
   intro: Taufe, Konfirmation, Trauung, Beerdigung — die vier großen Kasualien. Aber das Leben hat mehr
     als vier Wenden. Was hier steht, ist Anregung, keine Speisekarte.
+  bilder:
+  - bild: /images/uploads/wohnzimmerkirche.jpg
+    alt: Sofas, Sessel und ein Weihnachtsbaum mitten im Kirchraum von St. Bartholomäus
+  - bild: /images/uploads/kerzen-in-der-kirche.jpg
+    alt: Viele brennende Kerzen auf den Altarstufen
+  - bild: /images/uploads/meersegen-tauffest.jpg
+    alt: Feier am Meer in der Perlebucht, von oben gesehen
   karten:
   - kicker: Nach der Trennung
     titel: Segen nach Trennung
@@ -51,12 +58,18 @@ bausteine:
     titel: Trost und Erinnerung
     text: Eine Andacht zum Todestag, das gemeinsame Anzünden einer Kerze, eine kleine Feier zum Gedenken
       an ein Sternenkind. Trauer braucht Form.
-- typ: hinweis
-  titel: Wenn nichts davon passt?
-  text: Dann erfinden wir etwas. Sagen Sie uns, worum es geht — den Rest überlegen wir gemeinsam.
-- typ: personen
+- typ: wissen
+  label: Gut zu wissen
+  titel: Wenn nichts davon passt
+  text: Dann erfinden wir etwas. Sagt uns, worum es geht — den Rest überlegen wir gemeinsam.
+  personenTitel: Wer mit euch überlegt
   personen:
   - Simon Luthe
   - Ina Brinkmann
-  titel: Wer mit euch überlegt
+- typ: anruf
+  titel: Sprecht uns <em>an</em>
+  text: Kein Formular, keine Anmeldung. Ein Anruf genügt.
+  personen:
+  - Simon Luthe
+  - Ina Brinkmann
 ---
