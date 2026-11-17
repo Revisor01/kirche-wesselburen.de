@@ -10,6 +10,9 @@ locale: de
 media_folder: assets/images/uploads
 public_folder: /images/uploads
 site_url: __BASIS_URL__
+# Leere optionale Felder nicht speichern; sonst landen auch die Zwischenüberschriften als leere Werte in jeder Seite.
+output:
+  omit_empty_optional_fields: true
 slug:
   encoding: ascii
   clean_accents: true
@@ -21,10 +24,12 @@ collections:
     label: Startseite
     file: content/_index.md
     fields:
-    - name: title
-      label: Name der Website
-      widget: string
-      hint: 'Name im Browser-Tab und in Suchergebnissen. Steht nicht sichtbar auf der Startseite.'
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Startseite
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Große Überschrift, Sätze und Bild ganz oben.'
     - name: heroZeilen
       label: Große Überschrift, Zeile für Zeile
       widget: list
@@ -34,6 +39,7 @@ collections:
       label: Große Überschrift
       widget: string
       hint: Steht über dem Kopfbild.
+      required: false
     - name: heroSub
       label: Satz darunter
       widget: text
@@ -64,11 +70,27 @@ collections:
       widget: string
       required: false
       hint: Was ist zu sehen? Ein kurzer Satz.
+    - name: abschnitt_inhalt
+      label: 2 · Text unter dem Kopf
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Alles Weitere auf der Startseite (Termine, Gemeinden, Angebote) entsteht automatisch.'
     - name: body
       label: Text unter dem Kopfbild
       widget: markdown
       required: false
       hint: 'Text auf der Startseite unter dem Kopfbild.'
+    - name: abschnitt_google
+      label: 3 · Google und geteilte Links
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht nicht auf der Seite, sondern bei Google und wenn jemand den Link bei WhatsApp, Facebook und Co. teilt.'
+    - name: title
+      label: Name der Website
+      widget: string
+      hint: 'Name im Browser-Tab und in Suchergebnissen. Steht nicht sichtbar auf der Startseite.'
 - name: besonderes
   label: ⭐ Was uns besonders macht
   label_singular: Angebot
@@ -80,18 +102,12 @@ collections:
 
     '
   fields:
-  - name: gemeinden
-    label: Nur zeigen für
-    widget: select
-    multiple: true
+  - name: abschnitt_kopf
+    label: 1 · Kopf der Seite
+    widget: abschnitt
     required: false
-    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
-    options:
-    - {label: Wesselburen, value: wessel}
-    - {label: Neuenkirchen, value: neuen}
-    - {label: Büsum, value: buesum}
-    - {label: Urlauberseelsorge, value: urlauber}
-    - {label: Helgoland, value: helgoland}
+    preview: false
+    hint: 'Was ganz oben steht: Überschrift, Anriss, Farbe oder Kopfbild.'
   - name: title
     label: Name
     widget: string
@@ -105,49 +121,15 @@ collections:
     widget: string
     required: false
     hint: Ein Satz, der es auf den Punkt bringt. Erscheint groß.
-  - name: rhythmus
-    label: Wie oft?
-    widget: string
-    hint: Z. B. „Einmal im Monat“, „Jeden Sonntag“, „Im Sommer“.
-  - name: kurzbeschreibung
-    label: Text für die Kachel
-    widget: text
-    hint: Ein bis zwei Sätze. Steht auf der Startseite.
-  - name: hero
-    label: Kopfbild
-    widget: image
-    required: false
-    hint: 'Großes Foto im Kopf der Angebotsseite. Auch Vorschaubild, wenn jemand den Link teilt.'
-  - name: heroCredit
-    label: Bildnachweis Kopfbild
-    widget: string
-    required: false
-    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
-  - name: heroAlt
-    label: Bildbeschreibung (für Screenreader)
-    widget: string
-    required: false
-    hint: Was ist zu sehen? Ein kurzer Satz.
-  - name: kachelBild
-    label: Anderes Bild für die Kachel
-    widget: image
-    required: false
-    hint: Leer = das Kopfbild wird verwendet.
-  - name: kachelBildCredit
-    label: Bildnachweis Kachelbild
-    widget: string
-    required: false
-    hint: 'Wer hat das Kachelbild gemacht? Steht klein am Foto auf der Kachel.'
-  - name: stichworte
-    label: Weitere Namen für dieses Angebot
-    widget: list
-    required: false
-    hint: 'Damit Termine ohne eigenes Foto das Bild dieses Angebots bekommen. Der Name oben zählt immer mit; hier stehen zusätzliche Schreibweisen, wie sie in ChurchDesk im Termintitel auftauchen — etwa "Vesperkirche" für Mohltied. Mindestens vier Buchstaben.'
   - name: intro
     label: Einleitung
     widget: text
     required: false
     hint: Steht hervorgehoben über dem Haupttext.
+  - name: rhythmus
+    label: Wie oft?
+    widget: string
+    hint: Z. B. „Einmal im Monat“, „Jeden Sonntag“, „Im Sommer“.
   - name: kopf
     label: Art des Kopfes
     widget: select
@@ -173,6 +155,21 @@ collections:
     - {label: Abschied (grün), value: abschied}
     - {label: Seelsorge (violett), value: seelsorge}
     - {label: Rituale (sand), value: rituale}
+  - name: hero
+    label: Kopfbild
+    widget: image
+    required: false
+    hint: 'Großes Foto im Kopf der Angebotsseite. Auch Vorschaubild, wenn jemand den Link teilt.'
+  - name: heroCredit
+    label: Bildnachweis Kopfbild
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
   - name: auszeichnung
     label: Auszeichnung (rechts im Kopf)
     widget: text
@@ -194,34 +191,12 @@ collections:
     - {name: schlicht, label: Schlicht (ohne Farbfläche), widget: boolean, required: false, default: false, hint: 'Ohne Haken: farbiger Knopf mit Pfeil. Mit Haken: nur umrandet, für den zweiten Knopf.'}
 
     hint: 'Knöpfe im Kopf der Seite unter dem Text, etwa „Anmelden“ oder „Termine“.'
-  - name: kachelTitel
-    label: Titel auf der Kachel
-    widget: string
+  - name: abschnitt_inhalt
+    label: 2 · Inhalt der Seite
+    widget: abschnitt
     required: false
-    hint: 'Darf einen kursiven Teil haben — mit Sternchen: Ein *Anfang*. Leer = normaler Titel.'
-  - name: kachelCta
-    label: Beschriftung des Verweises
-    widget: string
-    required: false
-    hint: Z. B. „Mehr zur Taufe“.
-  - name: farbwelt
-    label: Farbe der Kachel
-    widget: select
-    required: false
-    options:
-    - label: Taufe (blau)
-      value: taufe
-    - label: Konfi (gelb)
-      value: konfi
-    - label: Trauung (rot)
-      value: trauung
-    - label: Abschied (grün)
-      value: abschied
-    - label: Seelsorge (violett)
-      value: seelsorge
-    - label: Rituale (sand)
-      value: rituale
-    hint: 'Farbe der Kachel in Übersichten und des Kopfes der Seite.'
+    preview: false
+    hint: 'Die Abschnitte von oben nach unten. In der Vorschau rechts auf eine Stelle klicken, dann springt das Formular dorthin.'
   - &bausteine
     name: bausteine
     label: Bausteine der Seite
@@ -321,7 +296,8 @@ collections:
       - name: text
         label: Text
         widget: markdown
-        hint: 'Der Fließtext des Abschnitts unter der Überschrift. Häufige Fragen als aufklappbare Liste: im Werkzeug oben unter „Bausteine“ einfügen.'
+        hint: 'Der Fließtext des Abschnitts unter der Überschrift. Häufige Fragen als aufklappbare Liste über „Insert“: erst „Fragenliste: Anfang“, dann je Frage „Häufige Frage“, zum Schluss „Fragenliste: Ende“.'
+        required: false
       - name: hellerGrund
         label: Auf hellerem Grund
         widget: boolean
@@ -377,7 +353,7 @@ collections:
         label: Häufige Fragen
         widget: markdown
         required: false
-        hint: 'Linke Spalte: die Fragen zum Aufklappen. Im Werkzeug oben unter „Bausteine“ eine Fragenliste einfügen, dann je Frage einen Eintrag.'
+        hint: 'Linke Spalte: die Fragen zum Aufklappen. Einfügen über „Insert“: erst „Fragenliste: Anfang“, dann je Frage „Häufige Frage“, zum Schluss „Fragenliste: Ende“.'
       - {name: personenTitel, label: Überschrift über den Menschen, widget: string, required: false, hint: 'Rechte Spalte oben, über den runden Fotos. Leer = „Wer euch begleitet“.'}
       - name: personen
         label: Wer begleitet
@@ -697,10 +673,12 @@ collections:
 
         hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'
     hint: 'Die Abschnitte der Seite von oben nach unten. Mit „Hinzufügen“ einen neuen anlegen, mit den Griffen verschieben.'
+    collapsed: true
   - name: body
     label: Haupttext
     widget: markdown
     hint: 'Fließtext unter den Bausteinen.'
+    required: false
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
@@ -715,6 +693,12 @@ collections:
     min: 1
     max: 20
     hint: 'Wie viele Termine in der Terminliste stehen.'
+  - name: abschnitt_mitmachen
+    label: 2a · Mitmachen (unten auf der Seite)
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Der Abschnitt ganz unten: Text, Ansprechpersonen und Anmelde-Knopf.'
   - name: mitmachenTitel
     label: Überschrift „Mitmachen“
     widget: string
@@ -755,6 +739,54 @@ collections:
     required: false
     default: Anmelden
     hint: 'Beschriftung des Anmelde-Knopfes. Leer = „Anmelden“.'
+  - name: abschnitt_kachel
+    label: 3 · Kachel in Übersichten und Menü
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'So erscheint die Seite auf Kacheln, in der Übersicht und im Menü. Auf der Seite selbst steht das nicht.'
+  - name: kachelTitel
+    label: Titel auf der Kachel
+    widget: string
+    required: false
+    hint: 'Darf einen kursiven Teil haben — mit Sternchen: Ein *Anfang*. Leer = normaler Titel.'
+  - name: kurzbeschreibung
+    label: Text für die Kachel
+    widget: text
+    hint: Ein bis zwei Sätze. Steht auf der Startseite.
+  - name: kachelCta
+    label: Beschriftung des Verweises
+    widget: string
+    required: false
+    hint: Z. B. „Mehr zur Taufe“.
+  - name: kachelBild
+    label: Anderes Bild für die Kachel
+    widget: image
+    required: false
+    hint: Leer = das Kopfbild wird verwendet.
+  - name: kachelBildCredit
+    label: Bildnachweis Kachelbild
+    widget: string
+    required: false
+    hint: 'Wer hat das Kachelbild gemacht? Steht klein am Foto auf der Kachel.'
+  - name: farbwelt
+    label: Farbe der Kachel
+    widget: select
+    required: false
+    options:
+    - label: Taufe (blau)
+      value: taufe
+    - label: Konfi (gelb)
+      value: konfi
+    - label: Trauung (rot)
+      value: trauung
+    - label: Abschied (grün)
+      value: abschied
+    - label: Seelsorge (violett)
+      value: seelsorge
+    - label: Rituale (sand)
+      value: rituale
+    hint: 'Farbe der Kachel in Übersichten und des Kopfes der Seite.'
   - name: aufStartseite
     label: Kachel auf der Startseite zeigen
     widget: boolean
@@ -765,11 +797,40 @@ collections:
     widget: boolean
     default: true
     hint: 'Mit Haken steht das Angebot im Menü unter „Besonderes“.'
+  - name: abschnitt_google
+    label: 4 · Google und geteilte Links
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Steht nicht auf der Seite, sondern bei Google und wenn jemand den Link bei WhatsApp, Facebook und Co. teilt.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
     hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
+  - name: abschnitt_einstellungen
+    label: 5 · Sichtbarkeit und Reihenfolge
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob und für welche Gemeinden die Seite erscheint und an welcher Stelle.'
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
+  - name: stichworte
+    label: Weitere Namen für dieses Angebot
+    widget: list
+    required: false
+    hint: 'Damit Termine ohne eigenes Foto das Bild dieses Angebots bekommen. Der Name oben zählt immer mit; hier stehen zusätzliche Schreibweisen, wie sie in ChurchDesk im Termintitel auftauchen — etwa "Vesperkirche" für Mohltied. Mindestens vier Buchstaben.'
   - name: weight
     label: Reihenfolge
     widget: number
@@ -792,6 +853,12 @@ collections:
   sortable_fields: [date, title]
   description: 'Was Kirche bewirkt, zeigt sich an einzelnen Menschen und einzelnen Tagen. Zwei Geschichten pro Woche sind das Ziel. Wichtig: Wer vorkommt, muss einverstanden sein — bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen.'
   fields:
+  - name: abschnitt_kopf
+    label: 1 · Kopf der Geschichte
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Überschrift, Anlass, Anriss und Bild.'
   - name: title
     label: Überschrift
     widget: string
@@ -841,6 +908,12 @@ collections:
     widget: string
     required: false
     hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: abschnitt_inhalt
+    label: 2 · Die Geschichte
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Der Text und wer ihn aufgeschrieben hat.'
   - name: body
     label: Die Geschichte
     widget: markdown
@@ -862,6 +935,12 @@ collections:
       value: klarname
     - label: Anonym (keine Namen)
       value: anonym
+  - name: abschnitt_social
+    label: 3 · Instagram und Facebook
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Für den Beitrag in den sozialen Netzwerken. Auf der Website steht das nicht.'
   - name: instagram
     label: Link zum Instagram-Beitrag
     widget: string
@@ -882,6 +961,12 @@ collections:
     widget: image
     required: false
     hint: Leer = das Bild oben wird genommen.
+  - name: abschnitt_einstellungen
+    label: 4 · Sichtbarkeit
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob die Geschichte schon erscheint.'
   - name: draft
     label: Entwurf
     widget: boolean
@@ -896,27 +981,16 @@ collections:
   folder: content/gemeinden
   create: true
   fields:
-  - name: gemeinden
-    label: Nur zeigen für
-    widget: select
-    multiple: true
+  - name: abschnitt_kopf
+    label: 1 · Kopf der Seite
+    widget: abschnitt
     required: false
-    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
-    options:
-    - {label: Wesselburen, value: wessel}
-    - {label: Neuenkirchen, value: neuen}
-    - {label: Büsum, value: buesum}
-    - {label: Urlauberseelsorge, value: urlauber}
-    - {label: Helgoland, value: helgoland}
+    preview: false
+    hint: 'Was ganz oben steht: Überschrift, Anriss, Farbe oder Kopfbild.'
   - name: title
     label: Name
     widget: string
     hint: 'Name der Gemeinde, groß im Kopf der Gemeindeseite.'
-  - name: subtitle
-    label: Name der Kirche
-    widget: string
-    required: false
-    hint: 'Steht im Menü klein unter dem Gemeindenamen.'
   - name: gemeinde
     label: Gemeinde
     widget: select
@@ -951,6 +1025,12 @@ collections:
     widget: string
     required: false
     hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: abschnitt_kirche
+    label: 2 · Die Kirche
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Der Abschnitt über die Kirche: Überschrift, Text, Zitat und Bild.'
   - name: storyTitel
     label: 'Die Kirche: Überschrift'
     widget: string
@@ -986,6 +1066,12 @@ collections:
     required: false
     hint: Was ist zu sehen? Ein kurzer Satz.
 
+  - name: abschnitt_inhalt
+    label: 3 · Weitere Abschnitte
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Die Abschnitte von oben nach unten. In der Vorschau rechts auf eine Stelle klicken, dann springt das Formular dorthin.'
   - *bausteine
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
@@ -1001,11 +1087,46 @@ collections:
     min: 1
     max: 20
     hint: 'Wie viele Termine in der Terminliste stehen.'
+  - name: abschnitt_kachel
+    label: 4 · Menü
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'So erscheint die Gemeinde im Menü.'
+  - name: subtitle
+    label: Name der Kirche
+    widget: string
+    required: false
+    hint: 'Steht im Menü klein unter dem Gemeindenamen.'
+  - name: abschnitt_google
+    label: 5 · Google und geteilte Links
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Steht nicht auf der Seite, sondern bei Google und wenn jemand den Link bei WhatsApp, Facebook und Co. teilt.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
     hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
+  - name: abschnitt_einstellungen
+    label: 6 · Sichtbarkeit und Reihenfolge
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob und für welche Gemeinden die Seite erscheint und an welcher Stelle.'
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: weight
     label: Reihenfolge
     widget: number
@@ -1026,12 +1147,12 @@ collections:
     file: content/segen/_index.md
     description: Der Kopf und der Anruf-Kasten der Seite, auf der alle sechs Lebensfeste stehen.
     fields:
-    - {name: title, label: Titel, widget: string, hint: 'Name der Übersicht im Browser-Tab und im Menü.'}
-    - name: subtitle
-      label: Untertitel
-      widget: string
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
       required: false
-      hint: 'Satz unter der Überschrift, wenn kein Anriss eingetragen ist.'
+      preview: false
+      hint: 'Was ganz oben auf der Seite /segen/ steht.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
@@ -1048,6 +1169,23 @@ collections:
       widget: text
       required: false
       hint: Leer = der Untertitel wird genommen.
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Satz unter der Überschrift, wenn kein Anriss eingetragen ist.'
+    - name: abschnitt_inhalt
+      label: 2 · Text und Anruf-Kasten
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Text unter dem Kopf; die Kacheln der Lebensfeste entstehen automatisch. Unten der farbige Anruf-Kasten.'
+    - name: body
+      label: Text unter dem Kopf
+      widget: markdown
+      required: false
+
+      hint: 'Text unter dem Kopf der Übersicht.'
     - name: anrufTitel
       label: 'Anruf-Kasten: Überschrift'
       widget: string
@@ -1059,12 +1197,13 @@ collections:
       widget: text
       required: false
       hint: 'Text im farbigen Anruf-Kasten unten auf der Übersicht.'
-    - name: body
-      label: Text unter dem Kopf
-      widget: markdown
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
       required: false
-
-      hint: 'Text unter dem Kopf der Übersicht.'
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Übersicht im Browser-Tab und im Menü.'}
 - name: segen
   label: 🕊️ Segen
   label_singular: Seite
@@ -1072,71 +1211,22 @@ collections:
   create: true
   description: Taufe, Trauung, Abschied, Konfirmation — Begleitung an den Wendepunkten.
   fields:
-  - name: gemeinden
-    label: Nur zeigen für
-    widget: select
-    multiple: true
+  - name: abschnitt_kopf
+    label: 1 · Kopf der Seite
+    widget: abschnitt
     required: false
-    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
-    options:
-    - {label: Wesselburen, value: wessel}
-    - {label: Neuenkirchen, value: neuen}
-    - {label: Büsum, value: buesum}
-    - {label: Urlauberseelsorge, value: urlauber}
-    - {label: Helgoland, value: helgoland}
+    preview: false
+    hint: 'Was ganz oben steht: Überschrift, Anriss, Farbe oder Kopfbild.'
   - name: title
     label: Titel
     widget: string
     hint: 'Name des Lebensfests. Steht klein oben im Kopf („04 — Abschied“), im Browser-Tab und im Menü.'
-  - name: subtitle
-    label: Untertitel
-    widget: string
-    required: false
-    hint: 'Steht auf der Kachel in der Übersicht, wenn kein Titel auf der Kachel eingetragen ist.'
-  - name: gemeinde
-    label: Gemeinde
-    widget: select
-    required: false
-    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
-    options:
-    - label: Wesselburen (rot)
-      value: wessel
-    - label: Neuenkirchen (grün)
-      value: neuen
-    - label: Helgoland (violett)
-      value: helgoland
-    - label: Ganzes Kirchspiel
-      value: ''
-  - name: hero
-    label: Kopfbild
-    widget: image
-    required: false
-    hint: 'Erscheint nicht auf der Seite (Lebensfeste haben einen Farbkopf), nur als Vorschaubild, wenn jemand den Link teilt.'
-  - name: heroCredit
-    label: Bildnachweis Kopfbild
-    widget: string
-    required: false
-    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
-  - name: heroAlt
-    label: Bildbeschreibung (für Screenreader)
-    widget: string
-    required: false
-    hint: Was ist zu sehen? Ein kurzer Satz.
-  - name: kachelTitel
-    label: Titel auf der Kachel
-    widget: string
-    required: false
-    hint: 'Darf einen kursiven Teil haben — mit Sternchen: Ein *Anfang*. Leer = normaler Titel.'
-  - name: kachelCta
-    label: Beschriftung des Verweises
-    widget: string
-    required: false
-    hint: Z. B. „Mehr zur Taufe“.
-  - name: kurzbeschreibung
-    label: Text auf der Kachel
+  - name: lead
+    label: Anriss im Kopf
     widget: text
     required: false
-    hint: Ein bis zwei Sätze.
+    hint: Zwei bis drei Sätze, groß unter der Überschrift. Leer = der Text der Kachel wird genommen.
+
   - name: farbwelt
     label: Farbe der Kachel
     widget: select
@@ -1155,20 +1245,32 @@ collections:
     - label: Rituale (sand)
       value: rituale
     hint: 'Farbe des Kopfes dieser Seite und ihrer Kachel in der Übersicht.'
-  - name: lead
-    label: Anriss im Kopf
-    widget: text
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
     required: false
-    hint: Zwei bis drei Sätze, groß unter der Überschrift. Leer = der Text der Kachel wird genommen.
-
+    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Helgoland (violett)
+      value: helgoland
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: abschnitt_inhalt
+    label: 2 · Inhalt der Seite
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Die Abschnitte von oben nach unten. In der Vorschau rechts auf eine Stelle klicken, dann springt das Formular dorthin.'
   - *bausteine
-
   - name: body
     label: Text
     widget: markdown
-    hint: 'Häufige Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“, oder von Hand mit fragen/frage.
-
-      '
+    hint: 'Der Text der Seite unter dem Kopf. Häufige Fragen als aufklappbare Liste über „Insert“: erst „Fragenliste: Anfang“, dann je Frage „Häufige Frage“, zum Schluss „Fragenliste: Ende“.'
+    required: false
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
@@ -1183,11 +1285,76 @@ collections:
     min: 1
     max: 20
     hint: 'Wie viele Termine in der Terminliste stehen.'
+  - name: abschnitt_kachel
+    label: 3 · Kachel in Übersichten und Menü
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'So erscheint die Seite auf Kacheln, in der Übersicht und im Menü. Auf der Seite selbst steht das nicht.'
+  - name: kachelTitel
+    label: Titel auf der Kachel
+    widget: string
+    required: false
+    hint: 'Darf einen kursiven Teil haben — mit Sternchen: Ein *Anfang*. Leer = normaler Titel.'
+  - name: kurzbeschreibung
+    label: Text auf der Kachel
+    widget: text
+    required: false
+    hint: Ein bis zwei Sätze.
+  - name: kachelCta
+    label: Beschriftung des Verweises
+    widget: string
+    required: false
+    hint: Z. B. „Mehr zur Taufe“.
+  - name: subtitle
+    label: Untertitel
+    widget: string
+    required: false
+    hint: 'Steht auf der Kachel in der Übersicht, wenn kein Titel auf der Kachel eingetragen ist.'
+  - name: abschnitt_google
+    label: 4 · Google und geteilte Links
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Steht nicht auf der Seite, sondern bei Google und wenn jemand den Link bei WhatsApp, Facebook und Co. teilt.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
     hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
+  - name: hero
+    label: Kopfbild
+    widget: image
+    required: false
+    hint: 'Erscheint nicht auf der Seite (Lebensfeste haben einen Farbkopf), nur als Vorschaubild, wenn jemand den Link teilt.'
+  - name: heroCredit
+    label: Bildnachweis Kopfbild
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: abschnitt_einstellungen
+    label: 5 · Sichtbarkeit und Reihenfolge
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob und für welche Gemeinden die Seite erscheint und an welcher Stelle.'
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: weight
     label: Reihenfolge
     widget: number
@@ -1207,6 +1374,12 @@ collections:
   create: true
   description: Kommen aus ChurchDesk und werden dort gepflegt. Hier lassen sie sich nachbearbeiten oder ergänzen.
   fields:
+  - name: abschnitt_kopf
+    label: 1 · Kopf der Predigt
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Überschrift, Datum, wer gepredigt hat, Bibelstelle und Bild.'
   - name: title
     label: Titel
     widget: string
@@ -1246,15 +1419,33 @@ collections:
     widget: string
     required: false
     hint: 'Wer hat das Bild gemacht? Steht klein am Bild.'
+  - name: abschnitt_inhalt
+    label: 2 · Predigttext
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Der Text unter dem Kopf.'
   - name: body
     label: Predigttext
     widget: markdown
     hint: 'Der Predigttext unter dem Kopf.'
+  - name: abschnitt_google
+    label: 3 · Google und geteilte Links
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Steht nicht auf der Seite, sondern bei Google und wenn jemand den Link bei WhatsApp, Facebook und Co. teilt.'
   - name: description
     label: Kurzfassung für Google
     widget: text
     required: false
     hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
+  - name: abschnitt_einstellungen
+    label: 4 · Sichtbarkeit
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob die Predigt schon erscheint.'
   - name: draft
     label: Entwurf
     widget: boolean
@@ -1267,41 +1458,36 @@ collections:
   folder: content
   create: true
   fields:
-  - name: gemeinden
-    label: Nur zeigen für
-    widget: select
-    multiple: true
+  - name: abschnitt_kopf
+    label: 1 · Kopf der Seite
+    widget: abschnitt
     required: false
-    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
-    options:
-    - {label: Wesselburen, value: wessel}
-    - {label: Neuenkirchen, value: neuen}
-    - {label: Büsum, value: buesum}
-    - {label: Urlauberseelsorge, value: urlauber}
-    - {label: Helgoland, value: helgoland}
+    preview: false
+    hint: 'Was ganz oben steht: Überschrift, Anriss, Farbe oder Kopfbild.'
   - name: title
     label: Titel
     widget: string
     hint: 'Große Überschrift im Kopf der Seite.'
+  - name: overline
+    label: Kleine Zeile über der Überschrift
+    widget: string
+    required: false
+    hint: 'Ganz klein über der Überschrift im Kopf.'
+  - name: kachelTitel
+    label: Große Überschrift
+    widget: string
+    required: false
+    hint: 'Kursiver Teil mit Sternchen: Wo es *klingt.* Leer = der Titel wird genommen.'
+  - name: lead
+    label: Anriss im Kopf
+    widget: text
+    required: false
+    hint: Zwei bis drei Sätze, groß unter der Überschrift.
   - name: subtitle
     label: Untertitel
     widget: string
     required: false
     hint: 'Satz unter der Überschrift im Kopf.'
-  - name: gemeinde
-    label: Gemeinde
-    widget: select
-    required: false
-    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
-    options:
-    - label: Wesselburen (rot)
-      value: wessel
-    - label: Neuenkirchen (grün)
-      value: neuen
-    - label: Helgoland (violett)
-      value: helgoland
-    - label: Ganzes Kirchspiel
-      value: ''
   - name: kopf
     label: Wie der Kopf aussieht
     widget: select
@@ -1333,21 +1519,20 @@ collections:
       value: seelsorge
     - label: Rituale (sand)
       value: rituale
-  - name: overline
-    label: Kleine Zeile über der Überschrift
-    widget: string
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
     required: false
-    hint: 'Ganz klein über der Überschrift im Kopf.'
-  - name: kachelTitel
-    label: Große Überschrift
-    widget: string
-    required: false
-    hint: 'Kursiver Teil mit Sternchen: Wo es *klingt.* Leer = der Titel wird genommen.'
-  - name: lead
-    label: Anriss im Kopf
-    widget: text
-    required: false
-    hint: Zwei bis drei Sätze, groß unter der Überschrift.
+    hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
+    options:
+    - label: Wesselburen (rot)
+      value: wessel
+    - label: Neuenkirchen (grün)
+      value: neuen
+    - label: Helgoland (violett)
+      value: helgoland
+    - label: Ganzes Kirchspiel
+      value: ''
   - name: hero
     label: Kopfbild
     widget: image
@@ -1363,10 +1548,17 @@ collections:
     widget: string
     required: false
     hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: abschnitt_inhalt
+    label: 2 · Inhalt der Seite
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Die Abschnitte von oben nach unten. In der Vorschau rechts auf eine Stelle klicken, dann springt das Formular dorthin.'
   - name: body
     label: Text
     widget: markdown
     hint: 'Der Text der Seite unter dem Kopf.'
+    required: false
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
@@ -1381,11 +1573,35 @@ collections:
     min: 1
     max: 20
     hint: 'Wie viele Termine in der Terminliste stehen.'
+  - name: abschnitt_google
+    label: 3 · Google und geteilte Links
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Steht nicht auf der Seite, sondern bei Google und wenn jemand den Link bei WhatsApp, Facebook und Co. teilt.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
     hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
+  - name: abschnitt_einstellungen
+    label: 4 · Sichtbarkeit und Reihenfolge
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob und für welche Gemeinden die Seite erscheint und an welcher Stelle.'
+  - name: gemeinden
+    label: Nur zeigen für
+    widget: select
+    multiple: true
+    required: false
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
+    options:
+    - {label: Wesselburen, value: wessel}
+    - {label: Neuenkirchen, value: neuen}
+    - {label: Büsum, value: buesum}
+    - {label: Urlauberseelsorge, value: urlauber}
+    - {label: Helgoland, value: helgoland}
   - name: weight
     label: Reihenfolge
     widget: number
@@ -1414,7 +1630,7 @@ collections:
       - {label: Jede Gemeinde einzeln, value: gemeinden}
       - {label: Wortmarke Kirchspiel West, value: kirchspiel}
   - name: gemeinden
-    label: Gemeinden an- und abschalten
+    label: Gemeinden an- und abschalten (auch Spendenkonto in der Fußzeile)
     file: data/gemeinden.yaml
     description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus Navigation, Bildwechsel, Gemeindeauswahl, Terminen und Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim Wiedereinschalten zurück. Neue Gemeinde: unten hinzufügen, Kurznamen und Farbe vergeben, "Auf der Website zeigen" anhaken.'
     fields:
@@ -1522,8 +1738,9 @@ collections:
         required: false
         hint: Erscheint groß unter dem Namen, wenn diese Gemeinde im Bildwechsel dran ist.
       hint: 'Alle Gemeinden des Kirchspiels. Was hier steht, nutzen Startseite, Menü, Fußzeile und Gemeindeseiten.'
+      root: true
   - name: bueros
-    label: Büros in der Fußzeile
+    label: 'Fußzeile: Büros, Logos und Kanäle'
     file: data/bueros.yaml
     description: 'Eine Spalte je Büro, nicht je Gemeinde: Wesselburen und Neuenkirchen teilen sich das Büro in der Marktstraße und stehen deshalb zusammen in einer Spalte, mit beiden Logos. Ein Büro erscheint, solange mindestens eine der zugeordneten Gemeinden eingeschaltet ist — ruht Büsum, verschwindet seine Spalte von selbst.'
     fields:
@@ -1604,6 +1821,7 @@ collections:
 
         hint: 'Symbole der Kanäle (Instagram, Facebook …) in der Fußzeile beim Büro.'
       hint: 'Die Kirchenbüros in der Fußzeile jeder Seite, nebeneinander.'
+      root: true
   - name: orte
     label: Orte und regionale Angebote
     file: data/orte.yaml
@@ -1645,6 +1863,7 @@ collections:
         required: false
         hint: 'Nur für die Redaktion, erscheint nicht auf der Website.'
       hint: 'Regionale Angebote. Erscheinen als Karten überall dort, wo der Baustein „Orte“ steht.'
+      root: true
   - name: personen
     label: Menschen im Kirchspiel
     file: data/personen.yaml
@@ -1685,8 +1904,9 @@ collections:
         required: false
         hint: 'Wer hat das Foto gemacht? Steht auf der Seite der Menschen.'
       hint: 'Alle Menschen, die auf der Website erscheinen können. Bausteine greifen über den Namen auf sie zu.'
+      root: true
   - name: kontakt
-    label: Kontaktdaten des Kirchenbüros
+    label: Kirchenbüro (Anruf-Kasten und Gemeindeseiten)
     file: data/kontakt.yaml
     description: Erscheinen in der Fußzeile jeder Seite.
     fields:
