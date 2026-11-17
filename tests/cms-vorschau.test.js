@@ -1,0 +1,50 @@
+// Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const wurzel = path.join(__dirname, '..');
+const konfig = fs.readFileSync(path.join(wurzel, 'static/admin/config.yml'), 'utf8');
+
+const ladeVorschau = () => {
+  const vorlagen = {};
+  const stile = [];
+  const h = (art, props, ...kinder) => ({ art, props: props || {}, kinder: kinder.flat() });
+  const window = {
+    h,
+    createClass: (spec) => spec,
+    CMS: { registerPreviewTemplate: (name, k) => { vorlagen[name] = k; }, registerPreviewStyle: (s) => stile.push(s) },
+  };
+  const fetch = () => Promise.resolve({ ok: false });
+  vm.runInNewContext(fs.readFileSync(path.join(wurzel, 'static/admin/vorschau.js'), 'utf8'), { window, fetch });
+  return { vorlagen, stile, bausteine: window.vorschauBausteine };
+};
+
+test('Die Vorschau zeichnet jeden Baustein-Typ der Redaktion', () => {
+  const block = konfig.slice(konfig.indexOf('&bausteine'), konfig.indexOf('\n- name:', konfig.indexOf('&bausteine')));
+  const typen = [...block.matchAll(/^    - name: ([a-z]+)$/gm)].map((m) => m[1]);
+  assert.ok(typen.length >= 14, `nur ${typen.length} Typen gefunden`);
+  assert.deepEqual([...ladeVorschau().bausteine].sort(), [...typen].sort());
+});
+
+test('Jede Sammlung mit Bausteinen hat eine Vorschau mit dem Stylesheet der Website', () => {
+  const { vorlagen, stile } = ladeVorschau();
+  const sammlungen = [];
+  let aktuell = null;
+  for (const zeile of konfig.split('\n')) {
+    const m = zeile.match(/^- name: ([a-z]+)$/);
+    if (m) aktuell = m[1];
+    if (/^  - (&|\*)bausteine$/.test(zeile)) sammlungen.push(aktuell);
+  }
+  assert.deepEqual(sammlungen.sort(), ['besonderes', 'gemeinden', 'segen']);
+  for (const s of sammlungen) assert.ok(vorlagen[s], s);
+  assert.ok(stile.includes('/admin/vorschau.css'));
+  assert.ok(fs.readFileSync(path.join(wurzel, 'static/admin/index.html'), 'utf8').includes('<script src="vorschau.js">'));
+  assert.ok(fs.readFileSync(path.join(wurzel, 'layouts/partials/head.html'), 'utf8').includes('partial "vorschau-daten.html"'));
+});
+
+test('Die Bausteinliste liest den Typ aus typ', () => {
+  assert.match(konfig, /name: bausteine\n(?: {4}.*\n)*? {4}typeKey: typ\n/);
+});

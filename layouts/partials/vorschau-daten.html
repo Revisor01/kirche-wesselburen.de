@@ -1,0 +1,19 @@
+{{- /* Stylesheet, Menschen und Bildadressen für die Vorschau der Redaktion; die kennt weder Hugo-Bildverarbeitung noch Daten. Aufruf: (dict "css" $teile) */ -}}
+{{- $_ := (.css | resources.Concat "admin/vorschau.css").RelPermalink -}}
+{{- $personen := slice -}}
+{{- range hugo.Data.personen -}}
+  {{- $p := . -}}
+  {{- $aktiv := false }}{{ range $p.gemeinden }}{{ if partial "gemeinde.html" . }}{{ $aktiv = true }}{{ end }}{{ end -}}
+  {{- $bild := "" -}}
+  {{- with $p.bild }}{{ with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}{{ if ne .MediaType.SubType "svg" }}{{ $bild = (.Fill "240x240 webp q80 Lanczos Center").RelPermalink }}{{ end }}{{ end }}{{ end -}}
+  {{- $personen = $personen | append (dict "name" $p.name "rolle" ($p.rolle | default "") "telefon" ($p.telefon | default "") "gemeinden" ($p.gemeinden | default slice) "aktiv" $aktiv "bild" $bild) -}}
+{{- end -}}
+{{- $bilder := dict -}}
+{{- range resources.Match "images/**" -}}
+  {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+    {{- $url := .RelPermalink }}{{ if gt .Width 900 }}{{ $url = (.Resize "900x webp q80 Lanczos").RelPermalink }}{{ end -}}
+    {{- $bilder = merge $bilder (dict .Name $url) -}}
+  {{- end -}}
+{{- end -}}
+{{- $daten := dict "personen" $personen "telefon" ((partial "kontakt.html" .).telefon | default "") "bilder" $bilder -}}
+{{- $_ = (resources.FromString "admin/vorschau-daten.json" ($daten | jsonify)).RelPermalink -}}

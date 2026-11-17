@@ -54,6 +54,21 @@ def pruefe_optionen(o, pfad=''):
             pruefe_optionen(eintrag, pfad)
 
 pruefe_optionen(konfig)
+
+# Ein Komma in der Kurzform {name: …, hint: A, B} erzeugt ein Feld ohne Wert; die Redaktion übergeht es mit einer Warnung.
+def pruefe_kurzform(o):
+    if isinstance(o, dict):
+        if 'widget' in o:
+            for schluessel, wert in o.items():
+                if wert is None:
+                    kaputt.append((o.get('name', '?'), schluessel, o))
+        for wert in o.values():
+            pruefe_kurzform(wert)
+    elif isinstance(o, list):
+        for eintrag in o:
+            pruefe_kurzform(eintrag)
+
+pruefe_kurzform(konfig)
 if kaputt:
     print('Diese Auswahlfelder sind durch ein Komma im Text zerfallen:')
     for feld, schluessel, eintrag in kaputt:

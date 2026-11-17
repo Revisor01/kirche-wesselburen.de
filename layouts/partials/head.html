@@ -67,6 +67,7 @@
 {{- $teile = $teile | append (resources.Get "css/erscheinungsbild.css") }}
 {{- /* Ohne resources.Minify: der Minifier macht clamp()-Kurzschreibweisen ungültig (siehe hugo.toml). */ -}}
 {{- $css := $teile | resources.Concat "css/seite.css" | resources.Fingerprint }}
+{{- if .IsHome }}{{ partial "vorschau-daten.html" (dict "css" $teile) }}{{ end }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 
