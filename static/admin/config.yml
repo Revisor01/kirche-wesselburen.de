@@ -1236,9 +1236,6 @@ collections:
   label_singular: Seite
   folder: content
   create: true
-  filter:
-    field: type
-    value: ''
   fields:
   - name: gemeinden
     label: Nur zeigen für

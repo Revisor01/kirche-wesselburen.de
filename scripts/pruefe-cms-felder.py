@@ -62,6 +62,17 @@ if kaputt:
     print('eigene Zeile) statt in der Kurzform mit geschweiften Klammern.')
     sys.exit(1)
 
+# Ein Filter auf ein nicht angelegtes Feld lässt die Redaktionsoberfläche die Sammlung verwerfen.
+falscher_filter = [
+    (s['name'], s['filter']['field']) for s in konfig['collections']
+    if 'filter' in s and s['filter'].get('field') not in {f['name'] for f in s.get('fields', [])}
+]
+if falscher_filter:
+    print('Diese Sammlungen filtern nach einem Feld, das sie nicht haben:')
+    for name, feld in falscher_filter:
+        print(f'  - {name}: {feld!r}')
+    sys.exit(1)
+
 fehlend = sorted(pruefen - cms)
 if fehlend:
     print('Diese Felder werten die Layouts aus, aber im CMS fehlt ein Eingabefeld:')
