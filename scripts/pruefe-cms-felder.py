@@ -73,6 +73,34 @@ if falscher_filter:
         print(f'  - {name}: {feld!r}')
     sys.exit(1)
 
+# Listen mit Typen lesen den Typ aus `typeKey` (Vorgabe `type`); fehlt er im Inhalt, zeigt die Redaktion den Baustein nicht an.
+typlisten = {}
+def sammle_typlisten(o):
+    if isinstance(o, dict):
+        if o.get('widget') == 'list' and 'types' in o:
+            typlisten[o['name']] = (o.get('typeKey', 'type'), {t['name'] for t in o['types']})
+        for wert in o.values():
+            sammle_typlisten(wert)
+    elif isinstance(o, list):
+        for eintrag in o:
+            sammle_typlisten(eintrag)
+sammle_typlisten(konfig)
+unbekannt = []
+for datei in glob.glob('content/**/*.md', recursive=True):
+    teile = open(datei, encoding='utf-8').read().split('---', 2)
+    if len(teile) < 3:
+        continue
+    kopf = yaml.safe_load(teile[1]) or {}
+    for liste, (schluessel, typen) in typlisten.items():
+        for i, eintrag in enumerate(kopf.get(liste) or []):
+            if not isinstance(eintrag, dict) or eintrag.get(schluessel) not in typen:
+                unbekannt.append(f'{datei}: {liste}.{i} ohne gültiges {schluessel!r}')
+if unbekannt:
+    print('Diese Listeneinträge kann die Redaktion keinem Typ zuordnen:')
+    for zeile in unbekannt[:20]:
+        print(f'  - {zeile}')
+    sys.exit(1)
+
 fehlend = sorted(pruefen - cms)
 if fehlend:
     print('Diese Felder werten die Layouts aus, aber im CMS fehlt ein Eingabefeld:')
