@@ -140,6 +140,60 @@ if ohne_hinweis:
         print(f'  - {name}')
     sys.exit(1)
 
+# Ein leeres Pflichtfeld in vorhandenem Inhalt sperrt das Speichern der ganzen Seite in der Redaktion.
+def ist_leer(wert):
+    return wert is None or wert == '' or wert == []
+
+def pruefe_pflicht(felder, daten, pfad, fehler):
+    for f in felder or []:
+        if f.get('widget') in ('hidden', 'boolean', 'abschnitt'):
+            continue
+        wert = daten.get(f['name']) if isinstance(daten, dict) else None
+        if f.get('required', True) and ist_leer(wert):
+            fehler.append(f"{pfad}: {f['name']}")
+        if isinstance(wert, dict) and f.get('fields'):
+            pruefe_pflicht(f['fields'], wert, f"{pfad}.{f['name']}", fehler)
+        if isinstance(wert, list):
+            for i, eintrag in enumerate(wert):
+                stelle = f"{pfad}.{f['name']}.{i}"
+                if f.get('types') and isinstance(eintrag, dict):
+                    typ = next((t for t in f['types'] if t['name'] == eintrag.get(f.get('typeKey', 'type'))), None)
+                    if typ:
+                        pruefe_pflicht(typ.get('fields'), eintrag, stelle, fehler)
+                elif f.get('fields') and isinstance(eintrag, dict):
+                    pruefe_pflicht(f['fields'], eintrag, stelle, fehler)
+                elif f.get('field') and f['field'].get('required', True) and ist_leer(eintrag):
+                    fehler.append(stelle)
+
+def lies_inhalt(datei):
+    text = open(datei, encoding='utf-8').read()
+    if datei.endswith('.md'):
+        teile = text.split('---', 2)
+        kopf = yaml.safe_load(teile[1]) or {}
+        kopf['body'] = teile[2].strip()
+        return kopf
+    return yaml.safe_load(text)
+
+pflicht_fehler = []
+for sammlung in konfig['collections']:
+    if sammlung.get('folder'):
+        for datei in sorted(glob.glob(f"{sammlung['folder']}/*.md")):
+            if not datei.endswith('/_index.md'):
+                pruefe_pflicht(sammlung['fields'], lies_inhalt(datei), datei, pflicht_fehler)
+    for eintrag in sammlung.get('files') or []:
+        daten = lies_inhalt(eintrag['file'])
+        felder = eintrag.get('fields') or []
+        # Eine Liste mit root: true ist die ganze Datei.
+        if len(felder) == 1 and felder[0].get('root'):
+            daten = {felder[0]['name']: daten}
+        pruefe_pflicht(felder, daten, eintrag['file'], pflicht_fehler)
+if pflicht_fehler:
+    print('Diese Pflichtfelder sind in vorhandenen Seiten leer; die Redaktion speichert die Seite dann nicht:')
+    for zeile in pflicht_fehler[:30]:
+        print(f'  - {zeile}')
+    print('\nFeld auf required: false setzen oder den Inhalt ergänzen.')
+    sys.exit(1)
+
 fehlend = sorted(pruefen - cms)
 if fehlend:
     print('Diese Felder werten die Layouts aus, aber im CMS fehlt ein Eingabefeld:')

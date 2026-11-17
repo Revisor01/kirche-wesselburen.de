@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Das Bearbeitungsformular der Redaktion ist in Abschnitte gegliedert: Kopf, Inhalt, Kachel, Google, Sichtbarkeit. Die Bausteine einer Seite stehen eingeklappt als Übersicht da.
+- Häufige Fragen lassen sich in der Redaktion als Formular mit Frage und Antwort bearbeiten statt als Code.
 - Jedes Feld der Redaktion sagt jetzt, wo genau es auf der Seite erscheint, und die Bausteine tragen beschreibende Namen.
 - Ein Klick auf eine Stelle in der Vorschau springt zum passenden Feld der Redaktion.
 - Die Redaktion zeigt Lebensfeste, Gemeindeseiten und Angebote in der Vorschau so, wie sie auf der Website aussehen, und aktualisiert sie beim Tippen.
@@ -66,6 +68,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Lebensfeste, einige Angebote, die Musikseite und die Startseite lassen sich in der Redaktion wieder speichern; leere Pflichtfelder hatten das verhindert.
+- Die Listen unter Verwaltung (Gemeinden, Büros, Orte, Menschen) erscheinen in der Redaktion wieder vollständig statt leer und werden beim Speichern nicht mehr überschrieben.
+- Die Redaktion speichert leere Felder nicht mehr als leere Werte in die Seiten.
 - Die Redaktion lehnt „Weitere Seiten“ nicht mehr mit einer Fehlermeldung zum Filter ab.
 - Die Redaktion zeigt die Bausteine einer Seite wieder an, statt sie als unbekannten Typ abzulehnen.
 - Der Hinweis zum Haken „Nur Pastor:innen“ erscheint in der Redaktion wieder vollständig.
