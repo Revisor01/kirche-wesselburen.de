@@ -24,6 +24,7 @@ collections:
     - name: title
       label: Name der Website
       widget: string
+      hint: 'Name im Browser-Tab und in Suchergebnissen. Steht nicht sichtbar auf der Startseite.'
     - name: heroZeilen
       label: Große Überschrift, Zeile für Zeile
       widget: list
@@ -37,18 +38,22 @@ collections:
       label: Satz darunter
       widget: text
       required: false
+      hint: 'Satz unter der großen Überschrift im Kopf der Startseite. Gilt nur, solange die Gemeinde keinen eigenen Leitsatz hat (Verwaltung → Gemeinden).'
     - name: heroOverline
       label: Kleine Zeile ganz oben
       widget: string
       required: false
+      hint: 'Ganz klein oben links im Kopfbild der Startseite.'
     - name: heroTopRight
       label: Kleine Zeile oben rechts
       widget: string
       required: false
+      hint: 'Ganz klein oben rechts im Kopfbild der Startseite (nicht auf dem Telefon).'
     - name: hero
       label: Kopfbild
       widget: image
       required: false
+      hint: 'Ersatzbild für den Kopf der Startseite. Sonst zeigt der Kopf die Bilder der Gemeinden.'
     - name: heroCredit
       label: Bildnachweis Kopfbild
       widget: string
@@ -63,6 +68,7 @@ collections:
       label: Text unter dem Kopfbild
       widget: markdown
       required: false
+      hint: 'Text auf der Startseite unter dem Kopfbild.'
 - name: besonderes
   label: ⭐ Was uns besonders macht
   label_singular: Angebot
@@ -70,8 +76,7 @@ collections:
   create: true
   slug: '{{slug}}'
   summary: '{{title}} — {{rhythmus}}'
-  description: 'Formate, die das Kirchspiel prägen. Aus einem Eintrag entstehen automatisch drei Dinge:
-    die eigene Seite, die Kachel auf der Startseite und der Eintrag in der Navigation.
+  description: 'Formate, die das Kirchspiel prägen. Aus einem Eintrag entstehen automatisch drei Dinge: die eigene Seite, die Kachel auf der Startseite und der Eintrag in der Navigation.
 
     '
   fields:
@@ -80,7 +85,7 @@ collections:
     widget: select
     multiple: true
     required: false
-    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
     options:
     - {label: Wesselburen, value: wessel}
     - {label: Neuenkirchen, value: neuen}
@@ -112,6 +117,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
+    hint: 'Großes Foto im Kopf der Angebotsseite. Auch Vorschaubild, wenn jemand den Link teilt.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -131,13 +137,12 @@ collections:
     label: Bildnachweis Kachelbild
     widget: string
     required: false
+    hint: 'Wer hat das Kachelbild gemacht? Steht klein am Foto auf der Kachel.'
   - name: stichworte
     label: Weitere Namen für dieses Angebot
     widget: list
     required: false
-    hint: 'Damit Termine ohne eigenes Foto das Bild dieses Angebots bekommen. Der Name oben zählt
-      immer mit; hier stehen zusätzliche Schreibweisen, wie sie in ChurchDesk im Termintitel
-      auftauchen — etwa "Vesperkirche" für Mohltied. Mindestens vier Buchstaben.'
+    hint: 'Damit Termine ohne eigenes Foto das Bild dieses Angebots bekommen. Der Name oben zählt immer mit; hier stehen zusätzliche Schreibweisen, wie sie in ChurchDesk im Termintitel auftauchen — etwa "Vesperkirche" für Mohltied. Mindestens vier Buchstaben.'
   - name: intro
     label: Einleitung
     widget: text
@@ -177,16 +182,18 @@ collections:
     label: Wer dahintersteht (rechts im Kopf)
     widget: text
     required: false
+    hint: 'Rechte Seite im Kopf: wer das Angebot trägt, etwa ein Verein oder Partner.'
   - name: knoepfe
     label: Knöpfe im Kopf
     label_singular: Knopf
     widget: list
     required: false
     fields:
-    - {name: text, label: Beschriftung, widget: string}
-    - {name: ziel, label: Ziel, widget: string, hint: 'Adresse oder Sprungmarke wie #magazin'}
-    - {name: schlicht, label: Schlicht (ohne Farbfläche), widget: boolean, required: false, default: false}
+    - {name: text, label: Beschriftung, widget: string, hint: 'Beschriftung des Knopfes.'}
+    - {name: ziel, label: Ziel, widget: string, hint: 'Wohin der Knopf führt: Seite, Sprungmarke wie #termine oder volle Adresse.'}
+    - {name: schlicht, label: Schlicht (ohne Farbfläche), widget: boolean, required: false, default: false, hint: 'Ohne Haken: farbiger Knopf mit Pfeil. Mit Haken: nur umrandet, für den zweiten Knopf.'}
 
+    hint: 'Knöpfe im Kopf der Seite unter dem Text, etwa „Anmelden“ oder „Termine“.'
   - name: kachelTitel
     label: Titel auf der Kachel
     widget: string
@@ -214,6 +221,7 @@ collections:
       value: seelsorge
     - label: Rituale (sand)
       value: rituale
+    hint: 'Farbe der Kachel in Übersichten und des Kopfes der Seite.'
   - &bausteine
     name: bausteine
     label: Bausteine der Seite
@@ -224,41 +232,41 @@ collections:
     types:
 
     - name: karten
-      label: Karten nebeneinander
+      label: Karten — Überschrift, daneben Foto, darunter Kärtchen in einer Reihe
       summary: 'Karten: {{fields.titel}}'
       fields:
       - name: label
         label: Kleine Zeile über der Überschrift
         widget: string
         required: false
-        hint: Z. B. „Unsere Formate“.
+        hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'
       - name: titel
         label: Überschrift
         widget: string
         required: false
-        hint: 'Kursiver Teil mit Sternchen: Drei Wege, *Ja* zu sagen.'
+        hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'
       - name: intro
         label: Einleitung
         widget: text
         required: false
-        hint: Steht unter der Überschrift.
+        hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'
       - name: bild
         label: Bild
         widget: image
         required: false
-        hint: Steht rechts neben Überschrift und Einleitung, die Karten darunter.
-      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false}
-      - {name: bildCredit, label: Bildnachweis, widget: string, required: false}
+        hint: 'Ein Foto rechts neben Überschrift und Einleitung (auf dem Telefon darunter). Nicht zusammen mit dem Fotoraster benutzen.'
+      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
+      - {name: bildCredit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto, etwa „Christine Raczka“.'}
       - name: bilder
         label: Fotoraster
         label_singular: Foto
         widget: list
         required: false
-        hint: Mehrere Fotos statt eines Bildes, als Raster neben der Überschrift. Vier Fotos wirken am besten.
+        hint: 'Mehrere Fotos als Raster rechts neben Überschrift und Einleitung, statt eines einzelnen Bildes. Vier Fotos wirken am besten.'
         fields:
-          - {name: bild, label: Foto, widget: image}
-          - {name: alt, label: Bildbeschreibung, widget: string, required: false}
-          - {name: credit, label: Bildnachweis, widget: string, required: false}
+        - {name: bild, label: Foto, widget: image, hint: 'Ein Foto im Raster neben der Überschrift. Querformat passt am besten.'}
+        - {name: alt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar.'}
+        - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'}
       - name: karten
         label: Die Karten
         label_singular: Karte
@@ -268,84 +276,85 @@ collections:
           label: Kleine Zeile
           widget: string
           required: false
-          hint: Ort oder Stichwort, z. B. „Wesselburen“ oder „Phase 01“.
+          hint: 'Ganz klein oben auf dem Kärtchen, etwa ein Ort oder Stichwort. Leer = fortlaufende Nummer 01, 02, 03.'
         - name: titel
           label: Überschrift
           widget: string
-          hint: 'Kursiver Teil mit Sternchen: St. *Bartholomäus*'
-        - {name: text, label: Text, widget: text, required: false}
+          hint: 'Überschrift auf dem Kärtchen. Ein Wort kursiv: mit Sternchen umschließen, etwa St. *Bartholomäus*.'
+        - {name: text, label: Text, widget: text, required: false, hint: 'Text auf dem Kärtchen unter der Überschrift. Zwei bis vier Sätze.'}
         - name: ziel
           label: Verweis
           widget: string
           required: false
-          hint: Adresse einer Seite. Leer = die Karte ist kein Verweis.
-        - {name: zielText, label: Beschriftung des Verweises, widget: string, required: false}
+          hint: 'Wohin das Kärtchen führt: eine Seite wie /segen/taufe/ oder eine volle Adresse mit https://. Leer = das Kärtchen ist nicht anklickbar.'
+        - {name: zielText, label: Beschriftung des Verweises, widget: string, required: false, hint: 'Beschriftung unten auf dem Kärtchen mit Pfeil. Nur mit Verweis sichtbar. Leer = „Mehr dazu“.'}
 
+        hint: 'Die Kärtchen unter der Überschrift, nebeneinander in einer Reihe (auf dem Telefon untereinander). Drei oder vier passen gut.'
     - name: text
-      label: Text
+      label: Text — Überschrift, Fließtext oder Fragen, daneben Foto
       summary: 'Text: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
       - name: titel
         label: Überschrift
         widget: string
         required: false
-        hint: 'Kursiver Teil mit Sternchen. Leer = nur Text, ohne Überschrift.'
-      - {name: intro, label: Einleitung, widget: text, required: false}
+        hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen. Leer = nur Text, ohne Überschrift.'
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: bild
         label: Bild
         widget: image
         required: false
-        hint: Steht rechts neben Überschrift und Einleitung, der Text darunter.
-      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false}
-      - {name: bildCredit, label: Bildnachweis, widget: string, required: false}
+        hint: 'Ein Foto rechts neben Überschrift und Einleitung, der Text steht darunter. Nicht zusammen mit dem Fotoraster benutzen.'
+      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
+      - {name: bildCredit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto, etwa „Christine Raczka“.'}
       - name: bilder
         label: Fotoraster
         label_singular: Foto
         widget: list
         required: false
-        hint: Mehrere Fotos statt eines Bildes, als Raster neben der Überschrift. Vier Fotos wirken am besten.
+        hint: 'Mehrere Fotos als Raster rechts neben Überschrift und Einleitung, statt eines einzelnen Bildes. Vier Fotos wirken am besten.'
         fields:
-          - {name: bild, label: Foto, widget: image}
-          - {name: alt, label: Bildbeschreibung, widget: string, required: false}
-          - {name: credit, label: Bildnachweis, widget: string, required: false}
+        - {name: bild, label: Foto, widget: image, hint: 'Ein Foto im Raster neben der Überschrift. Querformat passt am besten.'}
+        - {name: alt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar.'}
+        - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'}
       - name: text
         label: Text
         widget: markdown
-        hint: Häufige Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“.
+        hint: 'Der Fließtext des Abschnitts unter der Überschrift. Häufige Fragen als aufklappbare Liste: im Werkzeug oben unter „Bausteine“ einfügen.'
       - name: hellerGrund
         label: Auf hellerem Grund
         widget: boolean
         required: false
         default: false
-        hint: Hebt den Abschnitt vom Rest ab.
+        hint: 'Färbt den ganzen Abschnitt leicht ein, damit er sich vom Abschnitt davor abhebt.'
 
     - name: hinweis
-      label: Hinweiskasten (dunkel)
+      label: Hinweis — dunkler Kasten quer über die Seite, mit Knopf
       summary: 'Hinweis: {{fields.titel}}'
       fields:
       - name: titel
         label: Überschrift
         widget: string
-        hint: 'Kursiver Teil mit Sternchen: Welcher *Taufspruch* passt?'
-      - {name: text, label: Text, widget: text, required: false}
+        hint: 'Überschrift im dunklen Kasten (links). Ein Wort kursiv: mit Sternchen umschließen, etwa Welcher *Taufspruch* passt?'
+      - {name: text, label: Text, widget: text, required: false, hint: 'Ein, zwei Sätze im dunklen Kasten unter der Überschrift.'}
       - name: ziel
         label: Verweis
         widget: string
         required: false
-        hint: Vollständige Adresse oder Seitenpfad. Leer = kein Knopf.
-      - {name: zielText, label: Beschriftung des Knopfes, widget: string, required: false}
+        hint: 'Wohin der Knopf rechts im Kasten führt: eine Seite wie /segen/taufe/ oder eine volle Adresse mit https://. Leer = kein Knopf.'
+      - {name: zielText, label: Beschriftung des Knopfes, widget: string, required: false, hint: 'Beschriftung des Knopfes rechts im Kasten. Leer = „Mehr erfahren“.'}
 
     - name: personen
-      label: Ansprechpersonen
+      label: Ansprechpersonen — Karten mit Name, Telefon, E-Mail
       summary: 'Personen: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Ansprechpersonen“.'}
       - name: titel
         label: Überschrift
         widget: string
         required: false
-        hint: 'Kursiver Teil mit Sternchen: Wer euch *begleitet*.'
+        hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'
       - name: personen
         label: Wer
         label_singular: Person
@@ -354,21 +363,22 @@ collections:
           name: name
           label: Name
           widget: string
-          hint: Genau wie in der Liste der Menschen geschrieben.
+          hint: 'Genau so geschrieben wie unter Verwaltung → Menschen im Kirchspiel, sonst erscheint niemand.'
 
+        hint: 'Die Menschen als Karten mit Aufgabe, Name, Telefon und E-Mail, nebeneinander.'
     - name: wissen
-      label: Gut zu wissen (Fragen, Menschen, Hinweis)
+      label: Gut zu wissen — links Fragen, rechts runde Fotos und Hinweis
       summary: 'Gut zu wissen: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
-      - {name: titel, label: Überschrift, widget: string, required: false}
-      - {name: intro, label: Einleitung, widget: text, required: false}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: text
         label: Häufige Fragen
         widget: markdown
         required: false
-        hint: Steht links. Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“.
-      - {name: personenTitel, label: Überschrift über den Menschen, widget: string, required: false, hint: Leer = „Wer euch begleitet“.}
+        hint: 'Linke Spalte: die Fragen zum Aufklappen. Im Werkzeug oben unter „Bausteine“ eine Fragenliste einfügen, dann je Frage einen Eintrag.'
+      - {name: personenTitel, label: Überschrift über den Menschen, widget: string, required: false, hint: 'Rechte Spalte oben, über den runden Fotos. Leer = „Wer euch begleitet“.'}
       - name: personen
         label: Wer begleitet
         label_singular: Person
@@ -378,41 +388,42 @@ collections:
           name: name
           label: Name
           widget: string
-          hint: Genau wie in der Liste der Menschen geschrieben.
+          hint: 'Genau so geschrieben wie unter Verwaltung → Menschen im Kirchspiel, sonst erscheint niemand.'
+        hint: 'Rechte Spalte: runde Fotos dieser Menschen. Leer = alle Pastor:innen (und Musiker:innen) der eingeschalteten Gemeinden.'
       - name: ohneMusik
         label: Nur Pastor:innen
         widget: boolean
         required: false
-        hint: 'Gilt, wenn oben niemand eingetragen ist. Dann stehen ohne Haken auch die Musiker:innen da.'
+        hint: 'Gilt nur, wenn bei „Wer begleitet“ niemand eingetragen ist: Dann zeigen die runden Fotos nur die Pastor:innen. Ohne Haken stehen auch die Musiker:innen da.'
       - name: hinweis
         label: Hinweis darunter
         widget: object
         required: false
         collapsed: true
         fields:
-        - {name: titel, label: Überschrift, widget: string, required: false}
-        - {name: text, label: Text, widget: text, required: false}
-        - {name: ziel, label: Verweis, widget: string, required: false}
-        - {name: zielText, label: Beschriftung des Knopfes, widget: string, required: false}
+        - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift im dunklen Kasten rechts. Leer = kein Kasten.'}
+        - {name: text, label: Text, widget: text, required: false, hint: 'Ein, zwei Sätze im dunklen Kasten rechts.'}
+        - {name: ziel, label: Verweis, widget: string, required: false, hint: 'Wohin der Knopf im Kasten führt: Seite, PDF, volle Adresse oder tel:+49… für eine Telefonnummer. Leer = kein Knopf.'}
+        - {name: zielText, label: Beschriftung des Knopfes, widget: string, required: false, hint: 'Beschriftung des Knopfes im Kasten. Leer = „Mehr erfahren“.'}
 
+        hint: 'Rechte Spalte unten: ein dunkler Kasten mit Überschrift, Text und Knopf, etwa für eine Telefonnummer oder ein PDF.'
     - name: termine
-      label: Termine aus ChurchDesk
+      label: Termine — aktuelle Termine aus ChurchDesk
       summary: 'Termine: {{fields.kategorie}}'
       fields:
       - name: anker
         label: Sprungmarke
         widget: string
         required: false
-        hint: 'Kurzes Wort ohne Leerzeichen, etwa "konzerte". Damit lässt sich aus dem Menü direkt
-          auf diesen Abschnitt verlinken (/musik/#konzerte).'
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
-      - {name: titel, label: Überschrift, widget: string, required: false}
-      - {name: intro, label: Einleitung, widget: text, required: false}
+        hint: 'Kurzes Wort ohne Leerzeichen, etwa "konzerte". Damit lässt sich aus dem Menü direkt auf diesen Abschnitt verlinken (/musik/#konzerte).'
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Was ansteht“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift über den Terminen. Leer = „Termine“.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: kategorie
         label: Kategorie aus ChurchDesk
         widget: string
         required: false
-        hint: Leer = alle Termine.
+        hint: 'Name der Kategorie aus ChurchDesk, genau so geschrieben, etwa „Konzert“. Leer = alle Termine.'
       - name: gemeinde
         label: Nur aus einer Gemeinde
         widget: select
@@ -422,15 +433,14 @@ collections:
         - {label: Wesselburen, value: wessel}
         - {label: Neuenkirchen, value: neuen}
         - {label: Helgoland, value: helgoland}
-      - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20}
+        hint: 'Zeigt nur Termine aus dieser Gemeinde. „Alle Gemeinden“ = alle eingeschalteten.'
+      - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20, hint: 'Wie viele Termine höchstens nebeneinander stehen.'}
       - name: nurKonzerte
         label: Nur Konzerte zeigen
         widget: boolean
         required: false
         default: false
-        hint: 'Sucht Konzerte in Titel und Kategorie. Nötig, weil in ChurchDesk kaum ein Konzert die
-          Kategorie "Konzert" trägt — die Musikalische Mittagspause steht unter Andacht, Wort und Musik
-          unter Gottesdienst. Proben bleiben immer draußen.'
+        hint: 'Sucht Konzerte in Titel und Kategorie. Nötig, weil in ChurchDesk kaum ein Konzert die Kategorie "Konzert" trägt — die Musikalische Mittagspause steht unter Andacht, Wort und Musik unter Gottesdienst. Proben bleiben immer draußen.'
       - name: anordnung
         label: Wie die Termine stehen
         widget: select
@@ -441,38 +451,38 @@ collections:
           value: raster
         - label: Reihe — zum Wischen, mit Knöpfen
           value: reihe
+        hint: 'Raster: Kacheln in Reihen untereinander. Reihe: eine Zeile zum Wischen mit Pfeilknöpfen, gut für viele Konzerte.'
       - name: ortsfilter
         label: Knöpfe zum Filtern nach Ort
         widget: boolean
         required: false
         default: false
-        hint: Zeigt „Alle Orte" und je einen Knopf pro Gemeinde. Erscheint nur, wenn mehr als eine Gemeinde aktiv ist.
+        hint: 'Knöpfe „Alle Orte“ und je Gemeinde über den Terminen. Erscheinen nur, wenn mehr als eine Gemeinde eingeschaltet ist.'
 
     - name: orte
-      label: Orte und regionale Angebote
+      label: Orte — Karten der regionalen Angebote aus der Verwaltung
       summary: 'Orte: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
-      - {name: titel, label: Überschrift, widget: string, required: false}
-      - {name: intro, label: Einleitung, widget: text, required: false}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Wo das geht“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift über den Ortskarten. Leer = „Orte“.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: hinweis
         label: Woher die Orte kommen
         widget: hidden
-        default: 'Gepflegt unter Verwaltung → Orte und regionale Angebote. Dort steuert der Schalter
-          "Auf der Website zeigen", was hier erscheint.'
+        default: 'Gepflegt unter Verwaltung → Orte und regionale Angebote. Dort steuert der Schalter "Auf der Website zeigen", was hier erscheint.'
 
     - name: formular
-      label: Formular aus ChurchDesk
+      label: Formular — Knopf, der ein ChurchDesk-Formular aufklappt
       summary: 'Formular: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
-      - {name: titel, label: Überschrift, widget: string, required: false}
-      - {name: intro, label: Einleitung, widget: text, required: false}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Anfragen“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift über dem Formular-Knopf.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: knopf
         label: Beschriftung des Knopfes
         widget: string
         required: false
-        hint: Das Formular öffnet sich erst auf Knopfdruck. Leer = „Formular öffnen“.
+        hint: 'Beschriftung des Knopfes, mit dem sich das Formular aufklappt. Leer = „Formular öffnen“.'
       - name: adresse
         label: Adresse des Formulars
         widget: string
@@ -482,6 +492,7 @@ collections:
         widget: string
         required: false
         default: Das Formular läuft über das Kirchenbüro
+        hint: 'Kleine Zeile über dem aufgeklappten Formular, links neben „In eigenem Fenster öffnen“.'
       - name: hoehe
         label: Höhe in Pixeln
         widget: number
@@ -501,7 +512,7 @@ collections:
         hint: Auf schmalen Geräten brechen die Felder um, das Formular wird länger. Ohne Angabe zehn Prozent mehr als oben.'
 
     - name: anruf
-      label: Anruf-Kasten (farbig)
+      label: Anrufen — farbiger Kasten mit Telefonnummern
       summary: 'Anrufen: {{fields.titel}}'
       fields:
       - name: titel
@@ -509,71 +520,71 @@ collections:
         widget: string
         required: false
         default: Lieber direkt <em>anrufen</em>?
-        hint: 'Kursiver Teil in spitzen Klammern.'
-      - {name: text, label: Text darunter, widget: text, required: false}
+        hint: 'Große Überschrift links im farbigen Kasten. Ein Wort kursiv: in <em> und </em> setzen, etwa Lieber direkt <em>anrufen</em>?'
+      - {name: text, label: Text darunter, widget: text, required: false, hint: 'Text links unter der Überschrift im farbigen Kasten.'}
       - name: personen
         label: Wessen Durchwahl
         label_singular: Person
         widget: list
         required: false
-        hint: Das Kirchenbüro steht immer oben. Hier kommen weitere dazu.
+        hint: 'Rechte Seite im Kasten: Telefonnummern. Das Kirchenbüro steht immer oben, diese Menschen kommen darunter.'
         field:
           name: name
           label: Name
           widget: string
-          hint: Genau wie in der Liste der Menschen geschrieben.
+          hint: 'Genau so geschrieben wie unter Verwaltung → Menschen im Kirchspiel, sonst erscheint niemand.'
 
     - name: datenleiste
-      label: Datenleiste (vier Angaben)
+      label: Datenleiste — Streifen mit vier Angaben unter dem Kopf
       summary: 'Daten: {{fields.angaben.0.wert}}'
       fields:
       - name: angaben
         label: Die Angaben
         label_singular: Angabe
         widget: list
-        hint: Stehen quer über die Seite, direkt unter dem Kopf. Vier passen gut.
+        hint: 'Ein Streifen quer über die Seite mit den wichtigsten Daten nebeneinander. Gehört direkt unter den Kopf. Vier passen gut.'
         fields:
-        - {name: label, label: Was, widget: string, hint: 'Z. B. „Wann“ oder „Wo“.'}
-        - {name: wert, label: Angabe, widget: string}
+        - {name: label, label: Was, widget: string, hint: 'Kleine Zeile oben in der Angabe, etwa „Wann“ oder „Wo“.'}
+        - {name: wert, label: Angabe, widget: string, hint: 'Die Angabe selbst, groß darunter, etwa „Sonntag, 10 Uhr“.'}
 
     - name: erzaehlung
-      label: Erzählung (Text und Bild nebeneinander)
+      label: Erzählung — Text mit Zitat, daneben Foto oder Heft
       summary: 'Erzählung: {{fields.titel}}'
       fields:
       - name: titel
         label: Überschrift
         widget: string
         required: false
-        hint: 'Kursiver Teil mit Sternchen.'
-      - {name: text, label: Text, widget: markdown, required: false}
+        hint: 'Große Überschrift links über dem Text. Ein Wort kursiv: mit Sternchen umschließen.'
+      - {name: text, label: Text, widget: markdown, required: false, hint: 'Linke Spalte: der erste Teil der Erzählung.'}
       - name: zitat
         label: Hervorgehobenes Zitat
         widget: text
         required: false
-        hint: Steht mitten im Text, größer gesetzt.
-      - {name: textDanach, label: Text nach dem Zitat, widget: markdown, required: false}
+        hint: 'Ein Satz groß und hervorgehoben zwischen den beiden Textteilen.'
+      - {name: textDanach, label: Text nach dem Zitat, widget: markdown, required: false, hint: 'Linke Spalte: der Teil der Erzählung unter dem Zitat.'}
       - name: bild
         label: Bild daneben
         widget: image
         required: false
-        hint: Entfällt, wenn rechts ein Magazin steht.
-      - {name: bildCredit, label: Bildnachweis, widget: string, required: false}
-      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false}
+        hint: 'Rechte Spalte: ein Foto neben dem Text. Entfällt, wenn rechts ein Magazin steht.'
+      - {name: bildCredit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'}
+      - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
       - name: magazin
         label: Magazin zum Blättern
         widget: object
         required: false
         collapsed: true
-        hint: Steht rechts statt eines Bildes.
+        hint: 'Rechte Spalte: ein Heft als PDF zum Blättern, statt eines Fotos.'
         fields:
-        - {name: titel, label: Name der Ausgabe, widget: string, required: false}
+        - {name: titel, label: Name der Ausgabe, widget: string, required: false, hint: 'Name des Heftes, steht über dem Blätter-Fenster.'}
         - name: datei
           label: Die Datei
           widget: file
           required: false
           media_folder: /static/magazin
           public_folder: /magazin
-          hint: Eine PDF. Wird zum Blättern angezeigt.
+          hint: 'Das Heft als PDF. Erscheint rechts zum Blättern.'
         - name: hoehe
           label: Höhe in Pixeln
           widget: number
@@ -582,49 +593,52 @@ collections:
           value_type: int
           min: 300
           max: 1200
-        - {name: ladenText, label: Beschriftung des Verweises, widget: string, required: false}
+          hint: 'Wie hoch das Blätter-Fenster ist. Größer = Seiten besser lesbar.'
+        - {name: ladenText, label: Beschriftung des Verweises, widget: string, required: false, hint: 'Beschriftung des Verweises unter dem Heft zum Herunterladen.'}
 
     - name: helfen
-      label: Wege zu helfen (farbiger Kasten)
+      label: Helfen — farbiger Kasten mit Wegen und Menschen
       summary: 'Helfen: {{fields.titel}}'
       fields:
       - name: titel
         label: Überschrift
         widget: string
-        hint: 'Kursiver Teil mit Sternchen: Was wir *brauchen*.'
-      - {name: text, label: Text darunter, widget: text, required: false}
+        hint: 'Große Überschrift links im farbigen Kasten. Ein Wort kursiv: mit Sternchen umschließen, etwa Was wir *brauchen*.'
+      - {name: text, label: Text darunter, widget: text, required: false, hint: 'Text links unter der Überschrift im farbigen Kasten.'}
       - name: wege
         label: Die Wege
         label_singular: Weg
         widget: list
         required: false
         fields:
-        - {name: titel, label: Überschrift, widget: string}
-        - {name: text, label: Text, widget: text, required: false}
+        - {name: titel, label: Überschrift, widget: string, hint: 'Fett gesetzte Zeile eines Weges rechts im Kasten.'}
+        - {name: text, label: Text, widget: text, required: false, hint: 'Erklärung unter dem Weg, kleiner gesetzt.'}
+        hint: 'Rechte Seite im Kasten: die Möglichkeiten zu helfen, untereinander.'
       - name: personen
         label: Ansprechpersonen aus der Liste
         label_singular: Person
         widget: list
         required: false
-        field: {name: name, label: Name, widget: string, hint: 'Genau wie in der Liste der Menschen.'}
+        field: {name: name, label: Name, widget: string, hint: 'Genau so geschrieben wie unter Verwaltung → Menschen im Kirchspiel, sonst erscheint niemand.'}
+        hint: 'Rechte Seite im Kasten, unter den Wegen: Menschen mit Aufgabe und Telefon.'
       - name: weiterePersonen
         label: Weitere Menschen
         label_singular: Person
         widget: list
         required: false
-        hint: Für alle, die nicht in der Liste der Menschen stehen — etwa von Partnerorganisationen.
+        hint: 'Rechte Seite im Kasten: Menschen, die nicht in der Liste der Menschen stehen, etwa von Partnern.'
         fields:
-        - {name: name, label: Name, widget: string}
-        - {name: rolle, label: Aufgabe, widget: string, required: false}
-        - {name: telefon, label: Telefon, widget: string, required: false}
+        - {name: name, label: Name, widget: string, hint: 'Fett gesetzt rechts im Kasten.'}
+        - {name: rolle, label: Aufgabe, widget: string, required: false, hint: 'Steht klein unter dem Namen, vor der Telefonnummer.'}
+        - {name: telefon, label: Telefon, widget: string, required: false, hint: 'Steht hinter der Aufgabe und ist auf dem Telefon antippbar.'}
 
     - name: bilder
-      label: Mehrere Bilder
+      label: Mehrere Bilder — Raster, Collage oder Karussell
       summary: 'Bilder: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
-      - {name: titel, label: Überschrift, widget: string, required: false}
-      - {name: intro, label: Einleitung, widget: text, required: false}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: anordnung
         label: Wie die Bilder stehen
         widget: select
@@ -636,6 +650,7 @@ collections:
           value: collage
         - label: Karussell — nebeneinander zum Wischen
           value: karussell
+        hint: 'Raster: gleich große Fotos in Reihen. Collage: unterschiedlich groß, versetzt. Karussell: eine Reihe zum Wischen mit Pfeilen.'
       - name: spalten
         label: Spalten in der Collage
         widget: number
@@ -644,44 +659,48 @@ collections:
         value_type: int
         min: 2
         max: 5
-        hint: Gilt nur für die Collage. Beim Raster richtet sich die Zahl nach dem Platz.
+        hint: 'Nur für die Collage: wie viele Fotos nebeneinander stehen.'
       - name: bilder
         label: Die Bilder
         label_singular: Bild
         widget: list
         fields:
-        - {name: bild, label: Bild, widget: image}
-        - {name: text, label: Bildunterschrift, widget: string, required: false}
-        - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht?'}
-        - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false}
+        - {name: bild, label: Bild, widget: image, hint: 'Das Foto.'}
+        - {name: text, label: Bildunterschrift, widget: string, required: false, hint: 'Bildunterschrift, steht klein unter dem Foto.'}
+        - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unter dem Foto, hinter „Foto:“.'}
+        - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
         - name: gross
           label: Groß zeigen
           widget: boolean
           required: false
           default: false
-          hint: In der Collage nimmt dieses Bild mehr Platz ein.
+          hint: 'Nur für die Collage: dieses Foto bekommt doppelt so viel Platz.'
 
+        hint: 'Die Fotos dieses Abschnitts, in der Reihenfolge von links oben nach rechts unten.'
     - name: bild
-      label: Bild
+      label: Bild — ein Foto über die ganze Breite
       summary: 'Bild: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
-      - {name: titel, label: Überschrift, widget: string, required: false}
-      - {name: bild, label: Bild, widget: image}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
+      - {name: bild, label: Bild, widget: image, hint: 'Ein Foto über die volle Breite des Textbereichs.'}
       - name: credit
         label: Bildnachweis
         widget: string
         required: false
-        hint: Wer hat das Foto gemacht? Erscheint klein darunter.
+        hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'
       - name: alt
         label: Bildbeschreibung (für Screenreader)
         widget: string
         required: false
 
 
+        hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'
+    hint: 'Die Abschnitte der Seite von oben nach unten. Mit „Hinzufügen“ einen neuen anlegen, mit den Griffen verschieben.'
   - name: body
     label: Haupttext
     widget: markdown
+    hint: 'Fließtext unter den Bausteinen.'
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
@@ -695,66 +714,74 @@ collections:
     value_type: int
     min: 1
     max: 20
+    hint: 'Wie viele Termine in der Terminliste stehen.'
   - name: mitmachenTitel
     label: Überschrift „Mitmachen“
     widget: string
     required: false
     default: Mitmachen
+    hint: 'Überschrift des Abschnitts „Mitmachen“ unten auf der Seite.'
   - name: mitmachenText
     label: Text zum Mitmachen
     widget: text
     required: false
+    hint: 'Text im Abschnitt „Mitmachen“ unten, neben Ansprechperson und Anmelde-Knopf.'
   - name: kontaktName
     label: Ansprechperson
     widget: string
     required: false
-    hint: Name wie in der Personenliste.
+    hint: 'Ansprechperson unten bei „Mitmachen“. Genau so geschrieben wie unter Verwaltung → Menschen im Kirchspiel, sonst erscheint niemand.'
   - name: kontaktRolle
     label: Rolle der Ansprechperson
     widget: string
     required: false
+    hint: 'Steht über dem Namen der Ansprechperson, etwa „Leitung“.'
   - name: weitereKontakte
     label: Weitere Ansprechpersonen
     widget: list
     required: false
-    hint: Namen wie in der Personenliste; erscheinen neben der ersten Ansprechperson.
+    hint: 'Weitere Menschen neben der ersten Ansprechperson unten bei „Mitmachen“.'
     fields:
-      - { name: name, label: Name, widget: string }
-      - { name: rolle, label: Rolle, widget: string, required: false }
+    - {name: name, label: Name, widget: string, hint: 'Genau so geschrieben wie unter Verwaltung → Menschen im Kirchspiel, sonst erscheint niemand.'}
+    - {name: rolle, label: Rolle, widget: string, required: false, hint: 'Steht über dem Namen, etwa „Chorleitung“.'}
   - name: anmeldung
     label: Link zur Anmeldung
     widget: string
     required: false
+    hint: 'Adresse des Anmelde-Knopfes unten bei „Mitmachen“. Leer = kein Knopf.'
   - name: anmeldungText
     label: Beschriftung des Knopfes
     widget: string
     required: false
     default: Anmelden
+    hint: 'Beschriftung des Anmelde-Knopfes. Leer = „Anmelden“.'
   - name: aufStartseite
     label: Kachel auf der Startseite zeigen
     widget: boolean
     default: true
+    hint: 'Mit Haken erscheint die Kachel des Angebots auf der Startseite.'
   - name: inNavigation
     label: In der Navigation zeigen
     widget: boolean
     default: true
+    hint: 'Mit Haken steht das Angebot im Menü unter „Besonderes“.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
-    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+    hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
   - name: weight
     label: Reihenfolge
     widget: number
     required: false
     value_type: int
-    hint: Kleinere Zahl = weiter vorne.
+    hint: 'Kleinere Zahl = weiter vorne in Listen und im Menü.'
   - name: draft
     label: Entwurf
     widget: boolean
     required: false
     default: false
-    hint: Entwürfe erscheinen nicht auf der Website.
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 - name: geschichten
   label: 📖 Geschichten
   label_singular: Geschichte
@@ -763,16 +790,12 @@ collections:
   slug: '{{slug}}'
   summary: '{{title}} — {{anlass}}'
   sortable_fields: [date, title]
-  description: 'Was Kirche bewirkt, zeigt sich an einzelnen Menschen und einzelnen Tagen. Zwei
-    Geschichten pro Woche sind das Ziel. Wichtig: Wer vorkommt, muss einverstanden sein — bei
-    Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig.
-    Im Zweifel anonym erzählen.'
+  description: 'Was Kirche bewirkt, zeigt sich an einzelnen Menschen und einzelnen Tagen. Zwei Geschichten pro Woche sind das Ziel. Wichtig: Wer vorkommt, muss einverstanden sein — bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen.'
   fields:
   - name: title
     label: Überschrift
     widget: string
-    hint: 'Macht neugierig, verrät die Pointe nicht. Kursiver Teil mit Sternchen: Und dann fing es *an
-      zu regnen.*'
+    hint: 'Macht neugierig, verrät die Pointe nicht. Kursiver Teil mit Sternchen: Und dann fing es *an zu regnen.*'
   - name: date
     label: Wann war das?
     widget: datetime
@@ -802,14 +825,12 @@ collections:
     label: Anriss
     widget: text
     required: false
-    hint: Zwei, drei Sätze, die neugierig machen — ohne zu verraten, wie es ausgeht. Steht groß unter
-      der Überschrift und auf der Kachel.
+    hint: Zwei, drei Sätze, die neugierig machen — ohne zu verraten, wie es ausgeht. Steht groß unter der Überschrift und auf der Kachel.
   - name: bild
     label: Bild
     widget: image
     required: false
-    hint: 'Achtung: Erkennbare Menschen nur mit deren Einverständnis. Bei Trauerfeiern und beim Mohltied
-      besser ein Bild ohne Gesichter.'
+    hint: 'Achtung: Erkennbare Menschen nur mit deren Einverständnis. Bei Trauerfeiern und beim Mohltied besser ein Bild ohne Gesichter.'
   - name: bildCredit
     label: Bildnachweis
     widget: string
@@ -823,8 +844,7 @@ collections:
   - name: body
     label: Die Geschichte
     widget: markdown
-    hint: 'Erst der Moment, dann die Wendung, dann was bleibt. Erzählen statt erklären: Was hätte man
-      gesehen, wenn man dabei gewesen wäre? Ein hervorgehobener Satz mit > am Zeilenanfang.'
+    hint: 'Erst der Moment, dann die Wendung, dann was bleibt. Erzählen statt erklären: Was hätte man gesehen, wenn man dabei gewesen wäre? Ein hervorgehobener Satz mit > am Zeilenanfang.'
   - name: aufgeschriebenVon
     label: Aufgeschrieben von
     widget: string
@@ -834,8 +854,7 @@ collections:
     label: Wie werden die Beteiligten genannt?
     widget: select
     default: vorname
-    hint: 'Der Text muss dazu passen — das prüft niemand automatisch. Im Zweifel anonym: Eine Geschichte
-      wirkt auch ohne Nachnamen.'
+    hint: 'Der Text muss dazu passen — das prüft niemand automatisch. Im Zweifel anonym: Eine Geschichte wirkt auch ohne Nachnamen.'
     options:
     - label: Nur Vorname
       value: vorname
@@ -857,8 +876,7 @@ collections:
     label: Text für Instagram und Facebook
     widget: text
     required: false
-    hint: Wird von Hand gepostet, nicht automatisch. Ein Satz, der neugierig macht, dann der Link auf
-      die Geschichte.
+    hint: Wird von Hand gepostet, nicht automatisch. Ein Satz, der neugierig macht, dann der Link auf die Geschichte.
   - name: socialBild
     label: Bild für Instagram (quadratisch)
     widget: image
@@ -869,8 +887,7 @@ collections:
     widget: boolean
     required: false
     default: true
-    hint: Entwürfe erscheinen nicht auf der Website. Erst ausschalten, wenn die Einwilligung der
-      Beteiligten vorliegt.
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 
 
 - name: gemeinden
@@ -884,7 +901,7 @@ collections:
     widget: select
     multiple: true
     required: false
-    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
     options:
     - {label: Wesselburen, value: wessel}
     - {label: Neuenkirchen, value: neuen}
@@ -894,10 +911,12 @@ collections:
   - name: title
     label: Name
     widget: string
+    hint: 'Name der Gemeinde, groß im Kopf der Gemeindeseite.'
   - name: subtitle
     label: Name der Kirche
     widget: string
     required: false
+    hint: 'Steht im Menü klein unter dem Gemeindenamen.'
   - name: gemeinde
     label: Gemeinde
     widget: select
@@ -916,6 +935,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
+    hint: 'Großes Foto im Kopf der Gemeindeseite. Auch Vorschaubild, wenn jemand den Link teilt.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -980,23 +1000,24 @@ collections:
     value_type: int
     min: 1
     max: 20
+    hint: 'Wie viele Termine in der Terminliste stehen.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
-    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+    hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
   - name: weight
     label: Reihenfolge
     widget: number
     required: false
     value_type: int
-    hint: Kleinere Zahl = weiter vorne.
+    hint: 'Kleinere Zahl = weiter vorne in Listen und im Menü.'
   - name: draft
     label: Entwurf
     widget: boolean
     required: false
     default: false
-    hint: Entwürfe erscheinen nicht auf der Website.
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 - name: segen-uebersicht
   label: 🕊️ Segen — Übersichtsseite
   files:
@@ -1005,16 +1026,18 @@ collections:
     file: content/segen/_index.md
     description: Der Kopf und der Anruf-Kasten der Seite, auf der alle sechs Lebensfeste stehen.
     fields:
-    - {name: title, label: Titel, widget: string}
+    - {name: title, label: Titel, widget: string, hint: 'Name der Übersicht im Browser-Tab und im Menü.'}
     - name: subtitle
       label: Untertitel
       widget: string
       required: false
+      hint: 'Satz unter der Überschrift, wenn kein Anriss eingetragen ist.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
       required: false
       default: Lebensfeste im Kirchspiel
+      hint: 'Ganz klein über der Überschrift der Übersicht. Leer = „Lebensfeste im Kirchspiel“.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1035,11 +1058,13 @@ collections:
       label: 'Anruf-Kasten: Text'
       widget: text
       required: false
+      hint: 'Text im farbigen Anruf-Kasten unten auf der Übersicht.'
     - name: body
       label: Text unter dem Kopf
       widget: markdown
       required: false
 
+      hint: 'Text unter dem Kopf der Übersicht.'
 - name: segen
   label: 🕊️ Segen
   label_singular: Seite
@@ -1052,7 +1077,7 @@ collections:
     widget: select
     multiple: true
     required: false
-    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
     options:
     - {label: Wesselburen, value: wessel}
     - {label: Neuenkirchen, value: neuen}
@@ -1062,10 +1087,12 @@ collections:
   - name: title
     label: Titel
     widget: string
+    hint: 'Name des Lebensfests. Steht klein oben im Kopf („04 — Abschied“), im Browser-Tab und im Menü.'
   - name: subtitle
     label: Untertitel
     widget: string
     required: false
+    hint: 'Steht auf der Kachel in der Übersicht, wenn kein Titel auf der Kachel eingetragen ist.'
   - name: gemeinde
     label: Gemeinde
     widget: select
@@ -1084,6 +1111,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
+    hint: 'Erscheint nicht auf der Seite (Lebensfeste haben einen Farbkopf), nur als Vorschaubild, wenn jemand den Link teilt.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -1126,6 +1154,7 @@ collections:
       value: seelsorge
     - label: Rituale (sand)
       value: rituale
+    hint: 'Farbe des Kopfes dieser Seite und ihrer Kachel in der Übersicht.'
   - name: lead
     label: Anriss im Kopf
     widget: text
@@ -1137,8 +1166,7 @@ collections:
   - name: body
     label: Text
     widget: markdown
-    hint: 'Häufige Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“, oder von Hand
-      mit fragen/frage.
+    hint: 'Häufige Fragen als aufklappbare Liste einfügen — im Werkzeug unter „Bausteine“, oder von Hand mit fragen/frage.
 
       '
   - name: termineKategorie
@@ -1154,74 +1182,85 @@ collections:
     value_type: int
     min: 1
     max: 20
+    hint: 'Wie viele Termine in der Terminliste stehen.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
-    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+    hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
   - name: weight
     label: Reihenfolge
     widget: number
     required: false
     value_type: int
-    hint: Kleinere Zahl = weiter vorne.
+    hint: 'Kleinere Zahl = weiter vorne in Listen und im Menü.'
   - name: draft
     label: Entwurf
     widget: boolean
     required: false
     default: false
-    hint: Entwürfe erscheinen nicht auf der Website.
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 - name: predigten
   label: 📖 Predigten
   label_singular: Predigt
   folder: content/predigten
   create: true
-  description: Kommen aus ChurchDesk und werden dort gepflegt. Hier lassen sie sich nachbearbeiten oder
-    ergänzen.
+  description: Kommen aus ChurchDesk und werden dort gepflegt. Hier lassen sie sich nachbearbeiten oder ergänzen.
   fields:
   - name: title
     label: Titel
     widget: string
+    hint: 'Überschrift der Predigt, groß im Kopf.'
   - name: date
     label: Datum
     widget: datetime
     date_format: DD.MM.YYYY
     time_format: false
+    hint: 'Tag des Gottesdienstes. Bestimmt die Reihenfolge im Archiv.'
   - name: prediger
     label: Wer hat gepredigt?
     widget: string
+    hint: 'Steht im Kopf unter der Überschrift.'
   - name: predigerZusatz
     label: Funktion (bei Gästen)
     widget: string
     required: false
+    hint: 'Steht klein hinter dem Namen, etwa „Prädikantin“. Nur bei Gästen nötig.'
   - name: predigerWeitere
     label: Weitere Beteiligte
     widget: list
     required: false
+    hint: 'Werden hinter dem ersten Namen mit „und“ angehängt.'
   - name: bibeltext
     label: Bibelstelle
     widget: string
     required: false
+    hint: 'Steht im Kopf neben dem Datum, etwa „Lukas 2,1–20“.'
   - name: heroExtern
     label: Bild (Adresse aus ChurchDesk)
     widget: string
     required: false
+    hint: 'Adresse eines Bildes aus ChurchDesk für den Kopf und die Kachel im Archiv.'
   - name: heroCredit
     label: Bildnachweis
     widget: string
     required: false
+    hint: 'Wer hat das Bild gemacht? Steht klein am Bild.'
   - name: body
     label: Predigttext
     widget: markdown
+    hint: 'Der Predigttext unter dem Kopf.'
   - name: description
     label: Kurzfassung für Google
     widget: text
     required: false
+    hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
   - name: draft
     label: Entwurf
     widget: boolean
     required: false
     default: false
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 - name: seiten
   label: 📄 Weitere Seiten
   label_singular: Seite
@@ -1233,7 +1272,7 @@ collections:
     widget: select
     multiple: true
     required: false
-    hint: Leer = immer. Sonst erscheint die Seite nur, solange eine dieser Gemeinden eingeschaltet ist.
+    hint: 'Leer = die Seite steht immer da. Sonst erscheint sie nur, solange eine der angekreuzten Gemeinden eingeschaltet ist (Verwaltung → Gemeinden).'
     options:
     - {label: Wesselburen, value: wessel}
     - {label: Neuenkirchen, value: neuen}
@@ -1243,10 +1282,12 @@ collections:
   - name: title
     label: Titel
     widget: string
+    hint: 'Große Überschrift im Kopf der Seite.'
   - name: subtitle
     label: Untertitel
     widget: string
     required: false
+    hint: 'Satz unter der Überschrift im Kopf.'
   - name: gemeinde
     label: Gemeinde
     widget: select
@@ -1296,6 +1337,7 @@ collections:
     label: Kleine Zeile über der Überschrift
     widget: string
     required: false
+    hint: 'Ganz klein über der Überschrift im Kopf.'
   - name: kachelTitel
     label: Große Überschrift
     widget: string
@@ -1310,6 +1352,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
+    hint: 'Großes Foto im Kopf der Seite (bei „Mit Bild“). Auch Vorschaubild, wenn jemand den Link teilt.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -1323,6 +1366,7 @@ collections:
   - name: body
     label: Text
     widget: markdown
+    hint: 'Der Text der Seite unter dem Kopf.'
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
@@ -1336,23 +1380,24 @@ collections:
     value_type: int
     min: 1
     max: 20
+    hint: 'Wie viele Termine in der Terminliste stehen.'
   - name: description
     label: Beschreibung für Google und geteilte Links
     widget: text
     required: false
-    hint: Ein bis zwei Sätze. Erscheint in Suchergebnissen.
+    hint: 'Ein bis zwei Sätze. Steht nicht auf der Seite, sondern bei Google unter dem Titel und in geteilten Links.'
   - name: weight
     label: Reihenfolge
     widget: number
     required: false
     value_type: int
-    hint: Kleinere Zahl = weiter vorne.
+    hint: 'Kleinere Zahl = weiter vorne in Listen und im Menü.'
   - name: draft
     label: Entwurf
     widget: boolean
     required: false
     default: false
-    hint: Entwürfe erscheinen nicht auf der Website.
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 - name: verwaltung
   label: ⚙️ Verwaltung
   files:
@@ -1371,10 +1416,7 @@ collections:
   - name: gemeinden
     label: Gemeinden an- und abschalten
     file: data/gemeinden.yaml
-    description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus Navigation,
-      Bildwechsel, Gemeindeauswahl, Terminen und Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim
-      Wiedereinschalten zurück. Neue Gemeinde: unten hinzufügen, Kurznamen und Farbe vergeben, "Auf der
-      Website zeigen" anhaken.'
+    description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus Navigation, Bildwechsel, Gemeindeauswahl, Terminen und Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim Wiedereinschalten zurück. Neue Gemeinde: unten hinzufügen, Kurznamen und Farbe vergeben, "Auf der Website zeigen" anhaken.'
     fields:
     - name: gemeinden
       label: Gemeinden
@@ -1389,13 +1431,16 @@ collections:
       - name: name
         label: Name
         widget: string
+        hint: 'Name der Gemeinde im Menü, auf der Startseite und in den Ortsknöpfen.'
       - name: kirche
         label: Kirche
         widget: string
+        hint: 'Name der Kirche, auf der Startseite und im Kopf der Gemeindeseite.'
       - name: aktiv
         label: Auf der Website zeigen
         widget: boolean
         default: true
+        hint: 'Ohne Haken verschwindet die Gemeinde überall: Menü, Startseite, Termine, Menschen und Seiten nur für sie.'
       - name: logo
         label: Zeichen der Gemeinde
         widget: image
@@ -1410,9 +1455,11 @@ collections:
         label: Kontoinhaber
         widget: string
         required: false
+        hint: 'Steht in der Fußzeile bei der Bankverbindung zum Spenden.'
       - name: farbe
         label: Farbe
         widget: color
+        hint: 'Farbe der Gemeinde: Ortsknöpfe, Akzente, Kopf der Gemeindeseite.'
       - name: akzent
         label: Akzentfarbe
         widget: color
@@ -1422,10 +1469,12 @@ collections:
         label: ChurchDesk-Kennung
         widget: number
         value_type: int
+        hint: 'Nummer der Gemeinde in ChurchDesk. Ordnet die Termine dieser Gemeinde zu. Nur ändern, wenn ChurchDesk sie ändert.'
       - name: blogSiteId
         label: ChurchDesk-Blog-Kennung
         widget: number
         value_type: int
+        hint: 'Wird auf der Website zurzeit nicht genutzt.'
       - name: churchdeskOrg
         label: ChurchDesk-Organisation
         widget: number
@@ -1441,14 +1490,17 @@ collections:
       - name: seite
         label: Adresse der Gemeindeseite
         widget: string
+        hint: 'Adresse der Gemeindeseite, etwa /gemeinden/wesselburen/. Dahin führen Menü und Startseite.'
       - name: hero
         label: Bild für Startseite und Karte
         widget: image
         required: false
+        hint: 'Foto der Gemeinde im wechselnden Kopf der Startseite und auf ihrer Karte.'
       - name: heroCredit
         label: Bildnachweis
         widget: string
         required: false
+        hint: 'Wer hat das Foto gemacht? Steht klein am Foto.'
       - name: heroFokus
         label: Bildausschnitt
         widget: string
@@ -1463,18 +1515,17 @@ collections:
         label: Bild für die Startseite, wenn nur diese Gemeinde aktiv ist
         widget: image
         required: false
+        hint: 'Nur wenn allein diese Gemeinde eingeschaltet ist: Foto im Startseiten-Abschnitt über die Gemeinde.'
       - name: claim
         label: Satz auf der Startseite
         widget: text
         required: false
         hint: Erscheint groß unter dem Namen, wenn diese Gemeinde im Bildwechsel dran ist.
+      hint: 'Alle Gemeinden des Kirchspiels. Was hier steht, nutzen Startseite, Menü, Fußzeile und Gemeindeseiten.'
   - name: bueros
     label: Büros in der Fußzeile
     file: data/bueros.yaml
-    description: 'Eine Spalte je Büro, nicht je Gemeinde: Wesselburen und Neuenkirchen teilen sich das
-      Büro in der Marktstraße und stehen deshalb zusammen in einer Spalte, mit beiden Logos. Ein Büro
-      erscheint, solange mindestens eine der zugeordneten Gemeinden eingeschaltet ist — ruht Büsum,
-      verschwindet seine Spalte von selbst.'
+    description: 'Eine Spalte je Büro, nicht je Gemeinde: Wesselburen und Neuenkirchen teilen sich das Büro in der Marktstraße und stehen deshalb zusammen in einer Spalte, mit beiden Logos. Ein Büro erscheint, solange mindestens eine der zugeordneten Gemeinden eingeschaltet ist — ruht Büsum, verschwindet seine Spalte von selbst.'
     fields:
     - name: bueros
       label: Büros
@@ -1482,8 +1533,8 @@ collections:
       widget: list
       summary: '{{fields.titel}}'
       fields:
-      - {name: slug, label: Kurzname, widget: string}
-      - {name: titel, label: Name des Büros, widget: string}
+      - {name: slug, label: Kurzname, widget: string, hint: 'Kurzer Name ohne Leerzeichen, nur für die Technik. Nicht sichtbar.'}
+      - {name: titel, label: Name des Büros, widget: string, hint: 'Name des Büros in der Fußzeile.'}
       - name: zusatz
         label: Zeile darunter
         widget: string
@@ -1500,8 +1551,8 @@ collections:
         - {label: Helgoland, value: helgoland}
         - {label: Büsum, value: buesum}
         - {label: Urlauberseelsorge, value: urlauber}
-      - {name: strasse, label: Straße, widget: string, required: false}
-      - {name: ort, label: PLZ und Ort, widget: string, required: false}
+      - {name: strasse, label: Straße, widget: string, required: false, hint: 'Steht in der Fußzeile unter dem Namen.'}
+      - {name: ort, label: PLZ und Ort, widget: string, required: false, hint: 'Steht in der Fußzeile unter der Straße.'}
       - name: telefon
         label: Telefonnummer zum Wählen
         widget: string
@@ -1512,17 +1563,18 @@ collections:
         widget: string
         required: false
         hint: 'Etwa: 04833 · 42 860'
-      - {name: email, label: E-Mail, widget: string, required: false}
+      - {name: email, label: E-Mail, widget: string, required: false, hint: 'Steht in der Fußzeile, antippbar.'}
       - name: webseite
         label: Eigene Website
         widget: string
         required: false
         hint: Nur wenn das Büro eine eigene Adresse hat, wie die Urlauberseelsorge.
-      - {name: webseiteText, label: 'Website: Beschriftung', widget: string, required: false}
+      - {name: webseiteText, label: 'Website: Beschriftung', widget: string, required: false, hint: 'Beschriftung des Verweises auf die Website in der Fußzeile.'}
       - name: oeffnung
         label: Öffnungszeiten
         widget: string
         required: false
+        hint: 'Öffnungszeiten in der Fußzeile.'
       - name: logos
         label: Logos
         widget: list
@@ -1530,8 +1582,8 @@ collections:
         summary: '{{fields.alt}}'
         hint: Stehen über der Anschrift. Auf dem dunklen Grund werden sie weiß dargestellt.
         fields:
-        - {name: bild, label: Logo, widget: image}
-        - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false}
+        - {name: bild, label: Logo, widget: image, hint: 'Logo in der Fußzeile beim Büro.'}
+        - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false, hint: 'Beschreibt das Logo für Menschen, die nicht sehen können.'}
       - name: socials
         label: Kanäle
         widget: list
@@ -1546,14 +1598,16 @@ collections:
           - {label: Instagram, value: instagram}
           - {label: WhatsApp, value: whatsapp}
           - {label: YouTube, value: youtube}
-        - {name: ziel, label: Adresse, widget: string}
-        - {name: name, label: Beschriftung (für Screenreader), widget: string}
+          hint: 'Bestimmt das Symbol.'
+        - {name: ziel, label: Adresse, widget: string, hint: 'Volle Adresse des Kanals mit https://.'}
+        - {name: name, label: Beschriftung (für Screenreader), widget: string, hint: 'Unsichtbare Beschriftung für Screenreader, etwa „Instagram der Kirchengemeinde“.'}
 
+        hint: 'Symbole der Kanäle (Instagram, Facebook …) in der Fußzeile beim Büro.'
+      hint: 'Die Kirchenbüros in der Fußzeile jeder Seite, nebeneinander.'
   - name: orte
     label: Orte und regionale Angebote
     file: data/orte.yaml
-    description: 'Angebote, die zur Region gehören und nicht zu einer einzelnen Gemeinde — etwa das Tauffest
-      am Deich. Sie bleiben bestehen, auch wenn eine Gemeinde gerade nicht auf der Website erscheint.
+    description: 'Angebote, die zur Region gehören und nicht zu einer einzelnen Gemeinde — etwa das Tauffest am Deich. Sie bleiben bestehen, auch wenn eine Gemeinde gerade nicht auf der Website erscheint.
 
       '
     fields:
@@ -1566,24 +1620,31 @@ collections:
       - name: slug
         label: Kurzname
         widget: string
+        hint: 'Kurzer Name ohne Leerzeichen, nur für die Technik. Nicht sichtbar.'
       - name: name
         label: Name
         widget: string
+        hint: 'Großer Name auf der Ortskarte.'
       - name: art
         label: Was ist das?
         widget: string
+        hint: 'Kleine Zeile über dem Namen auf der Karte, etwa „Kita“ oder „Beratung“.'
       - name: sichtbar
         label: Auf der Website zeigen
         widget: boolean
         default: true
+        hint: 'Ohne Haken fehlt die Karte überall.'
       - name: extern
         label: Eigene Website
         widget: string
         required: false
+        hint: 'Volle Adresse mit https://. Dann ist die Karte anklickbar und zeigt die Adresse unten.'
       - name: hinweis
         label: Notiz für die Redaktion
         widget: text
         required: false
+        hint: 'Nur für die Redaktion, erscheint nicht auf der Website.'
+      hint: 'Regionale Angebote. Erscheinen als Karten überall dort, wo der Baustein „Orte“ steht.'
   - name: personen
     label: Menschen im Kirchspiel
     file: data/personen.yaml
@@ -1598,25 +1659,32 @@ collections:
       - name: name
         label: Name
         widget: string
+        hint: 'Muss genau so in den Bausteinen stehen, die diese Person zeigen.'
       - name: rolle
         label: Rolle
         widget: string
+        hint: 'Aufgabe, etwa „Pastorin“ oder „Kirchenmusiker“. Beginnt sie mit „Pastor“, erscheint die Person in „Gut zu wissen“ automatisch.'
       - name: email
         label: E-Mail
         widget: string
         required: false
+        hint: 'Steht auf Personenkarten, antippbar.'
       - name: telefon
         label: Telefon
         widget: string
         required: false
+        hint: 'Steht auf Personenkarten und im Anruf-Kasten, antippbar.'
       - name: bild
         label: Foto
         widget: image
         required: false
+        hint: 'Porträt, wird quadratisch aus der Mitte zugeschnitten und als Kreis oder Karte gezeigt.'
       - name: bildCredit
         label: Bildnachweis Foto
         widget: string
         required: false
+        hint: 'Wer hat das Foto gemacht? Steht auf der Seite der Menschen.'
+      hint: 'Alle Menschen, die auf der Website erscheinen können. Bausteine greifen über den Namen auf sie zu.'
   - name: kontakt
     label: Kontaktdaten des Kirchenbüros
     file: data/kontakt.yaml
@@ -1625,27 +1693,35 @@ collections:
     - name: name
       label: Name
       widget: string
+      hint: 'Name des Kirchenbüros. Erscheint zurzeit nirgends sichtbar; die Fußzeile nimmt die Büros darüber.'
     - name: zusatz
       label: Zusatz
       widget: string
       required: false
+      hint: 'Erscheint zurzeit nirgends sichtbar.'
     - name: strasse
       label: Straße
       widget: string
+      hint: 'Unten auf jeder Gemeindeseite bei „Kirchenbüro“.'
     - name: ort
       label: PLZ und Ort
       widget: string
+      hint: 'Unten auf jeder Gemeindeseite bei „Kirchenbüro“, unter der Straße.'
     - name: telefon
       label: Telefon
       widget: string
+      hint: 'Steht oben in jedem Anruf-Kasten und auf der Übersicht der Lebensfeste.'
     - name: telefonAnzeige
       label: Telefon, wie es dastehen soll
       widget: string
       required: false
+      hint: 'So steht die Nummer auf den Gemeindeseiten da, etwa „04833 · 42 860“. Leer = wie oben.'
     - name: email
       label: E-Mail
       widget: string
+      hint: 'Unten auf jeder Gemeindeseite bei „Kirchenbüro“, antippbar.'
     - name: oeffnungszeiten
       label: Öffnungszeiten
       widget: string
       required: false
+      hint: 'Öffnungszeiten auf den Gemeindeseiten.'
