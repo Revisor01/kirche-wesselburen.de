@@ -56,3 +56,27 @@ test('Ein Klick in die Vorschau führt zum Feld: Bausteine und Seitenkopf tragen
   for (const feld of ['titel', 'intro', 'label', 'text']) assert.ok(js.includes(`kp(p, '${feld}')`), feld);
   for (const feld of ['title', 'body']) assert.ok(js.includes(`kp('', '${feld}')`), feld);
 });
+
+test('Der Bearbeitungsbereich ist gegliedert und speichert die Gliederung nicht mit', () => {
+  const js = fs.readFileSync(path.join(wurzel, 'static/admin/redaktion.js'), 'utf8');
+  assert.match(js, /registerFieldType\('abschnitt'/);
+  assert.match(js, /id: 'frage'/);
+  assert.ok(fs.readFileSync(path.join(wurzel, 'static/admin/index.html'), 'utf8').includes('<script src="redaktion.js">'));
+  assert.match(konfig, /^output:\n  omit_empty_optional_fields: true$/m);
+  for (const s of ['segen', 'besonderes', 'gemeinden', 'seiten', 'predigten', 'geschichten']) {
+    const ab = konfig.indexOf(`\n- name: ${s}\n`);
+    const felder = konfig.slice(konfig.indexOf('  fields:\n', ab), konfig.indexOf('\n- name:', ab + 5));
+    assert.match(felder, /^  fields:\n  - name: abschnitt_kopf\n/, s);
+  }
+  const abschnitte = [...konfig.matchAll(/- name: (abschnitt_[a-z]+)\n\s+label: [^\n]+\n\s+widget: abschnitt\n\s+required: false\n/g)];
+  assert.ok(abschnitte.length >= 25, `nur ${abschnitte.length} Abschnitte`);
+});
+
+test('Die Listen der Verwaltung sind ganze Dateien', () => {
+  for (const datei of ['gemeinden', 'bueros', 'orte', 'personen']) {
+    const ab = konfig.indexOf(`file: data/${datei}.yaml`);
+    const ende = konfig.indexOf('\n    file: ', ab + 10);
+    const block = konfig.slice(ab, ende === -1 ? undefined : ende);
+    assert.match(block, /\n {6}root: true\n/, datei);
+  }
+});
