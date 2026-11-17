@@ -379,7 +379,11 @@ collections:
           label: Name
           widget: string
           hint: Genau wie in der Liste der Menschen geschrieben.
-      - {name: ohneMusik, label: Nur Pastor:innen, widget: boolean, required: false, hint: Gilt, wenn oben niemand eingetragen ist. Dann stehen ohne Haken auch die Musiker:innen da.}
+      - name: ohneMusik
+        label: Nur Pastor:innen
+        widget: boolean
+        required: false
+        hint: 'Gilt, wenn oben niemand eingetragen ist. Dann stehen ohne Haken auch die Musiker:innen da.'
       - name: hinweis
         label: Hinweis darunter
         widget: object

@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Redaktion zeigt Lebensfeste, Gemeindeseiten und Angebote in der Vorschau so, wie sie auf der Website aussehen, und aktualisiert sie beim Tippen.
 - Abschied, Seelsorge und Rituale folgen dem Muster der Taufseite: Fotoraster oder Bild neben der Überschrift, „Gut zu wissen“ mit Fragen, Begleitung und Hinweis, zum Schluss die Telefonnummern. Der Abschied trägt den Text der bisherigen Website.
 - Die Helgoländer Lebensfeste zeigen ihre Bräuche mit historischen Bildern und das Anmeldeformular in „Gut zu wissen“.
 - „Gut zu wissen“ kann in der Redaktionsoberfläche nur die Pastor:innen zeigen, ohne die Musiker:innen.
@@ -65,6 +66,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ### Behoben
 - Die Redaktion lehnt „Weitere Seiten“ nicht mehr mit einer Fehlermeldung zum Filter ab.
 - Die Redaktion zeigt die Bausteine einer Seite wieder an, statt sie als unbekannten Typ abzulehnen.
+- Der Hinweis zum Haken „Nur Pastor:innen“ erscheint in der Redaktion wieder vollständig.
 - Verweise auf andere Websites in Karten öffnen in einem neuen Tab.
 - Unter „Andere Lebensfeste“ steht eine Seite nicht mehr als ihre eigene Helgoländer Fassung.
 - Im Menü „Segen“ stehen Taufe, Konfirmation, Trauung und Abschied nicht mehr doppelt; die Helgoländer Fassungen bleiben über die Segen-Seite erreichbar.

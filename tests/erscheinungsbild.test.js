@@ -441,5 +441,5 @@ test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Must
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
   assert.ok(b.includes('(and (not $b.ohneMusik) (findRE `(?i)musik|kantor` .rolle))'));
   const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
-  assert.ok(cms.includes('- {name: ohneMusik, label: Nur Pastor:innen, widget: boolean'));
+  assert.match(cms, /- name: ohneMusik\n +label: Nur Pastor:innen\n +widget: boolean\n/);
 });
