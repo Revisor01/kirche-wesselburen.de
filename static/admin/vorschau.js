@@ -10,7 +10,7 @@
 
   CMS.registerPreviewStyle('/fonts/schriften.css');
   CMS.registerPreviewStyle('/admin/vorschau.css');
-  CMS.registerPreviewStyle('body{background:var(--bg);margin:0}.vorschau-hinweis{font:13px/1.4 system-ui;padding:8px 16px;background:#fff6d6;color:#5a4800;border-bottom:1px solid #e6d48a}', { raw: true });
+  CMS.registerPreviewStyle('body{background:var(--bg);margin:0}[data-key-path]{cursor:pointer}[data-key-path]:hover{outline:2px dashed color-mix(in srgb,var(--c-this,#B8432A) 60%,transparent);outline-offset:4px}.vorschau-hinweis{font:13px/1.4 system-ui;padding:8px 16px;background:#fff6d6;color:#5a4800;border-bottom:1px solid #e6d48a}', { raw: true });
 
   // Nur das, was markdownify für Überschriften leistet: Hervorhebung und eingebettetes HTML.
   const zeile = (text) => ({ __html: String(text || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>') });
@@ -47,7 +47,7 @@
 
   // Die Shortcodes fragen/frage gibt es nur in Hugo; hier werden sie zu denselben Bausteinen wie auf der Website.
   const SHORTCODE = /\{\{<\s*(\/?)(fragen|frage)\s*(?:titel="([^"]*)")?\s*>\}\}/g;
-  const Text = ({ text, className }) => {
+  const Text = ({ text, className, ...weitere }) => {
     const teile = [];
     let rest = String(text || '');
     let m;
@@ -71,88 +71,91 @@
     }
     const schluss = rest.slice(pos);
     if (schluss.trim()) teile.push(h(Markdown, { key: 'ende', text: schluss }));
-    return h('div', { className }, ...teile);
+    return h('div', { className, ...weitere }, ...teile);
   };
+
+  // data-key-path lässt die Redaktion beim Klick in die Vorschau zum passenden Feld springen.
+  const kp = (p, f) => ({ 'data-key-path': [p, f].filter((x) => x !== '' && x != null).join('.') });
 
   const person = (name) => daten.personen.find((p) => p.name === name);
   const tel = (t) => 'tel:' + String(t).replace(/[^+0-9]/g, '');
 
-  const Kopf = ({ b, getAsset }) => {
+  const Kopf = ({ b, getAsset, p }) => {
     if (!(b.titel || b.label || b.bild || (b.bilder && b.bilder.length))) return null;
     return h('div', { className: 'kasu-section-kopf' },
       h('div', { className: 'kasu-section-head' },
         h('div', null,
-          b.label ? h('div', { className: 'kasu-section-label' }, b.label) : null,
-          b.titel ? h('h2', { className: 'kasu-section-title', dangerouslySetInnerHTML: zeile(b.titel) }) : null),
-        b.intro ? h('p', { className: 'kasu-section-intro' }, b.intro) : null),
+          b.label ? h('div', { className: 'kasu-section-label', ...kp(p, 'label') }, b.label) : null,
+          b.titel ? h('h2', { className: 'kasu-section-title', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null),
+        b.intro ? h('p', { className: 'kasu-section-intro', ...kp(p, 'intro') }, b.intro) : null),
       b.bilder && b.bilder.length
-        ? h('div', { className: 'kasu-section-bilder' }, b.bilder.map((x, i) => h('figure', { className: 'kasu-section-bilder__feld', key: i }, h(Bild, { src: x.bild, alt: x.alt, getAsset }))))
-        : b.bild ? h('div', { className: 'kasu-section-bild' }, h(Bild, { src: b.bild, alt: b.bildAlt, getAsset })) : null);
+        ? h('div', { className: 'kasu-section-bilder' }, b.bilder.map((x, i) => h('figure', { className: 'kasu-section-bilder__feld', key: i, ...kp(p, 'bilder.' + i + '.bild') }, h(Bild, { src: x.bild, alt: x.alt, getAsset }))))
+        : b.bild ? h('div', { className: 'kasu-section-bild', ...kp(p, 'bild') }, h(Bild, { src: b.bild, alt: b.bildAlt, getAsset })) : null);
   };
 
-  const KopfEinfach = ({ b, label }) => (b.titel || b.label
+  const KopfEinfach = ({ b, label, p }) => (b.titel || b.label
     ? h('div', { className: 'kasu-section-head' },
       h('div', null,
-        (b.label || label) ? h('div', { className: 'kasu-section-label' }, b.label || label) : null,
-        b.titel ? h('h2', { className: 'kasu-section-title', dangerouslySetInnerHTML: zeile(b.titel) }) : null),
-      b.intro ? h('p', { className: 'kasu-section-intro' }, b.intro) : null)
+        (b.label || label) ? h('div', { className: 'kasu-section-label', ...kp(p, 'label') }, b.label || label) : null,
+        b.titel ? h('h2', { className: 'kasu-section-title', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null),
+      b.intro ? h('p', { className: 'kasu-section-intro', ...kp(p, 'intro') }, b.intro) : null)
     : null);
 
   const sektion = (klasse, ...kinder) => h('section', { className: klasse }, h('div', { className: 'container-x' }, ...kinder));
-  const platzhalter = (klasse, b, text) => sektion(klasse, h(KopfEinfach, { b }), h('p', { className: 'cd-lade' }, text));
+  const platzhalter = (klasse, b, text, p) => sektion(klasse, h(KopfEinfach, { p, b, p }), h('p', { className: 'cd-lade' }, text));
 
   const BAUSTEINE = {
-    karten: (b, g) => sektion('kasu-section' + (b.bild || (b.bilder && b.bilder.length) ? ' kasu-section--bild' : ''),
-      h(Kopf, { b, getAsset: g }),
-      (b.karten || []).length ? h('div', { className: 'kasu-highlights' }, b.karten.map((k, i) => h(k.ziel ? 'a' : 'div', { className: 'kasu-hl', key: i },
-        h('div', { className: 'kasu-hl-num' }, k.kicker || String(i + 1).padStart(2, '0')),
-        h('h3', { className: 'kasu-hl-title', dangerouslySetInnerHTML: zeile(k.titel) }),
-        k.text ? h('p', { className: 'kasu-hl-text' }, k.text) : null,
+    karten: (b, g, seite, p) => sektion('kasu-section' + (b.bild || (b.bilder && b.bilder.length) ? ' kasu-section--bild' : ''),
+      h(Kopf, { b, getAsset: g, p }),
+      (b.karten || []).length ? h('div', { className: 'kasu-highlights' }, b.karten.map((k, i) => h(k.ziel ? 'a' : 'div', { className: 'kasu-hl', key: i, ...kp(p, 'karten.' + i + '.titel') },
+        h('div', { className: 'kasu-hl-num', ...kp(p, 'karten.' + i + '.kicker') }, k.kicker || String(i + 1).padStart(2, '0')),
+        h('h3', { className: 'kasu-hl-title', ...kp(p, 'karten.' + i + '.titel'), dangerouslySetInnerHTML: zeile(k.titel) }),
+        k.text ? h('p', { className: 'kasu-hl-text', ...kp(p, 'karten.' + i + '.text') }, k.text) : null,
         k.ziel ? h('span', { className: 'kasu-hl-link' }, k.zielText || 'Mehr dazu', ' ', PFEIL) : null))) : null),
-    text: (b, g) => sektion('kasu-section' + (b.hellerGrund ? ' alt' : '') + (b.bild || (b.bilder && b.bilder.length) ? ' kasu-section--bild' : ''),
-      h(Kopf, { b, getAsset: g }), b.text ? h(Text, { className: 'kasu-body', text: b.text }) : null),
-    hinweis: (b) => sektion('kasu-section alt', h('div', { className: 'kasu-resource' },
+    text: (b, g, seite, p) => sektion('kasu-section' + (b.hellerGrund ? ' alt' : '') + (b.bild || (b.bilder && b.bilder.length) ? ' kasu-section--bild' : ''),
+      h(Kopf, { b, getAsset: g, p }), b.text ? h(Text, { className: 'kasu-body', ...kp(p, 'text'), text: b.text }) : null),
+    hinweis: (b, g, seite, p) => sektion('kasu-section alt', h('div', { className: 'kasu-resource' },
       h('div', null,
-        b.titel ? h('h3', { className: 'kasu-resource-title', dangerouslySetInnerHTML: zeile(b.titel) }) : null,
-        b.text ? h('p', { className: 'kasu-resource-text' }, b.text) : null),
-      b.ziel ? h('a', { className: 'kasu-resource-cta' }, b.zielText || 'Mehr erfahren', ' ', PFEIL) : null)),
-    personen: (b) => {
-      const p = (b.personen || []).map(person).filter(Boolean);
-      return p.length ? sektion('kasu-section', h(KopfEinfach, { b, label: 'Ansprechpersonen' }),
-        h('div', { className: 'kasu-contact-grid' }, p.map((x) => h('div', { className: 'kasu-contact-card', key: x.name },
+        b.titel ? h('h3', { className: 'kasu-resource-title', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null,
+        b.text ? h('p', { className: 'kasu-resource-text', ...kp(p, 'text') }, b.text) : null),
+      b.ziel ? h('a', { className: 'kasu-resource-cta', ...kp(p, 'ziel') }, b.zielText || 'Mehr erfahren', ' ', PFEIL) : null)),
+    personen: (b, g, seite, p) => {
+      const leute = (b.personen || []).map(person).filter(Boolean);
+      return leute.length ? sektion('kasu-section', h(KopfEinfach, { p, b, label: 'Ansprechpersonen' }),
+        h('div', { className: 'kasu-contact-grid', ...kp(p, 'personen') }, leute.map((x) => h('div', { className: 'kasu-contact-card', key: x.name },
           h('div', { className: 'kasu-contact-role' }, x.rolle), h('div', { className: 'kasu-contact-name' }, x.name),
           x.telefon ? h('span', { className: 'kasu-contact-tel' }, x.telefon) : null)))) : null;
     },
-    termine: (b) => platzhalter('kasu-section', { label: b.label || 'Was ansteht', titel: b.titel || 'Termine', intro: b.intro }, 'Hier stehen online die Termine aus ChurchDesk.'),
-    orte: (b) => platzhalter('kasu-section orte-abschnitt', { label: b.label || 'Wo das geht', titel: b.titel || 'Orte', intro: b.intro }, 'Hier stehen online die Orte aus der Verwaltung.'),
-    formular: (b) => (b.adresse ? sektion('kasu-section', h(KopfEinfach, { b, label: 'Anfragen' }),
+    termine: (b, g, seite, p) => platzhalter('kasu-section', { label: b.label || 'Was ansteht', titel: b.titel || 'Termine', intro: b.intro }, 'Hier stehen online die Termine aus ChurchDesk.', p),
+    orte: (b, g, seite, p) => platzhalter('kasu-section orte-abschnitt', { label: b.label || 'Wo das geht', titel: b.titel || 'Orte', intro: b.intro }, 'Hier stehen online die Orte aus der Verwaltung.', p),
+    formular: (b, g, seite, p) => (b.adresse ? sektion('kasu-section', h(KopfEinfach, { p, b, label: 'Anfragen' }),
       h('span', { className: 'btn btn-solid' }, b.knopf || 'Formular öffnen')) : null),
-    datenleiste: (b) => ((b.angaben || []).length ? h('section', { className: 'm-info-strip' }, h('div', { className: 'container-x m-info-grid' },
-      b.angaben.map((a, i) => h('div', { className: 'm-info-item', key: i }, a.label, h('br'), h('b', null, a.wert))))) : null),
-    erzaehlung: (b, g) => h('section', { className: 'm-story' }, h('div', { className: 'container-x m-story-grid' },
+    datenleiste: (b, g, seite, p) => ((b.angaben || []).length ? h('section', { className: 'm-info-strip' }, h('div', { className: 'container-x m-info-grid' },
+      b.angaben.map((a, i) => h('div', { className: 'm-info-item', key: i, ...kp(p, 'angaben.' + i + '.label') }, a.label, h('br'), h('b', kp(p, 'angaben.' + i + '.wert'), a.wert))))) : null),
+    erzaehlung: (b, g, seite, p) => h('section', { className: 'm-story' }, h('div', { className: 'container-x m-story-grid' },
       h('div', null,
-        b.titel ? h('h2', { className: 'm-story-headline', dangerouslySetInnerHTML: zeile(b.titel) }) : null,
-        b.text ? h(Text, { className: 'm-story-text', text: b.text }) : null,
-        b.zitat ? h('blockquote', { className: 'm-story-pull' }, b.zitat) : null,
-        b.textDanach ? h(Text, { className: 'm-story-text', text: b.textDanach }) : null),
-      b.bild ? h('div', { className: 'm-story-bild' }, h(Bild, { src: b.bild, alt: b.bildAlt, getAsset: g })) : null)),
-    helfen: (b) => h('section', { className: 'm-help' }, h('div', { className: 'container-x' }, h('div', { className: 'm-help-card' },
+        b.titel ? h('h2', { className: 'm-story-headline', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null,
+        b.text ? h(Text, { className: 'm-story-text', ...kp(p, 'text'), text: b.text }) : null,
+        b.zitat ? h('blockquote', { className: 'm-story-pull', ...kp(p, 'zitat') }, b.zitat) : null,
+        b.textDanach ? h(Text, { className: 'm-story-text', ...kp(p, 'textDanach'), text: b.textDanach }) : null),
+      b.bild ? h('div', { className: 'm-story-bild', ...kp(p, 'bild') }, h(Bild, { src: b.bild, alt: b.bildAlt, getAsset: g })) : null)),
+    helfen: (b, g, seite, p) => h('section', { className: 'm-help' }, h('div', { className: 'container-x' }, h('div', { className: 'm-help-card' },
       h('div', null,
-        b.titel ? h('h2', { className: 'm-help-title', dangerouslySetInnerHTML: zeile(b.titel) }) : null,
-        b.text ? h('p', { className: 'm-help-text' }, b.text) : null),
+        b.titel ? h('h2', { className: 'm-help-title', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null,
+        b.text ? h('p', { className: 'm-help-text', ...kp(p, 'text') }, b.text) : null),
       h('div', { className: 'm-help-list' },
-        ...(b.wege || []).map((w, i) => h('div', { className: 'm-help-item', key: 'w' + i }, h('span', { className: 'm-help-item-titel' }, w.titel), w.text ? h('span', { className: 'm-help-item-text' }, w.text) : null)),
+        ...(b.wege || []).map((w, i) => h('div', { className: 'm-help-item', key: 'w' + i, ...kp(p, 'wege.' + i + '.titel') }, h('span', { className: 'm-help-item-titel', ...kp(p, 'wege.' + i + '.titel') }, w.titel), w.text ? h('span', { className: 'm-help-item-text', ...kp(p, 'wege.' + i + '.text') }, w.text) : null)),
         ...[...(b.personen || []).map(person).filter(Boolean), ...(b.weiterePersonen || [])].map((p, i) => h('div', { className: 'm-help-item', key: 'p' + i },
           h('span', { className: 'm-help-item-titel' }, p.name), h('span', { className: 'm-help-item-text' }, [p.rolle, p.telefon].filter(Boolean).join(' · ')))))))),
-    anruf: (b) => h('section', { className: 'ka-call' }, h('div', { className: 'container-x' }, h('div', { className: 'ka-call-card' },
+    anruf: (b, g, seite, p) => h('section', { className: 'ka-call' }, h('div', { className: 'container-x' }, h('div', { className: 'ka-call-card' },
       h('div', null,
-        h('h2', { className: 'ka-call-headline', dangerouslySetInnerHTML: { __html: b.titel || 'Lieber direkt anrufen?' } }),
-        b.text ? h('p', { className: 'ka-call-text' }, b.text) : null),
-      h('div', { className: 'ka-call-rows' },
+        h('h2', { className: 'ka-call-headline', ...kp(p, 'titel'), dangerouslySetInnerHTML: { __html: b.titel || 'Lieber direkt anrufen?' } }),
+        b.text ? h('p', { className: 'ka-call-text', ...kp(p, 'text') }, b.text) : null),
+      h('div', { className: 'ka-call-rows', ...kp(p, 'personen') },
         daten.telefon ? h('div', { className: 'ka-call-row' }, h('span', { className: 'ka-call-row-label' }, 'Kirchenbüro'), h('span', { className: 'ka-call-row-tel' }, h('a', { href: tel(daten.telefon) }, daten.telefon))) : null,
         ...(b.personen || []).map(person).filter((p) => p && p.telefon).map((p) => h('div', { className: 'ka-call-row', key: p.name },
           h('span', { className: 'ka-call-row-label' }, p.rolle + ' · ' + p.name), h('span', { className: 'ka-call-row-tel' }, h('a', { href: tel(p.telefon) }, p.telefon)))))))),
-    wissen: (b, g, seite) => {
+    wissen: (b, g, seite, p) => {
       let leute;
       if ((b.personen || []).length) leute = b.personen.map(person).filter(Boolean);
       else {
@@ -162,30 +165,31 @@
       }
       const hw = b.hinweis || {};
       return h('section', { className: 'kasu-section kasu-wissen' }, h('div', { className: 'container-x' },
-        h(KopfEinfach, { b }),
+        h(KopfEinfach, { p, b }),
         h('div', { className: 'kasu-wissen__raster' },
-          b.text ? h(Text, { className: 'kasu-body kasu-wissen__fragen', text: b.text }) : null,
+          b.text ? h(Text, { className: 'kasu-body kasu-wissen__fragen', ...kp(p, 'text'), text: b.text }) : null,
           h('aside', { className: 'kasu-wissen__seite' },
-            leute.length ? h('div', { className: 'kasu-wissen__block' },
-              h('div', { className: 'kasu-wissen__titel' }, b.personenTitel || 'Wer euch begleitet'),
+            leute.length ? h('div', { className: 'kasu-wissen__block', ...kp(p, 'personen') },
+              h('div', { className: 'kasu-wissen__titel', ...kp(p, 'personenTitel') }, b.personenTitel || 'Wer euch begleitet'),
               h('ul', { className: 'kasu-wissen__kreise' }, leute.map((p) => h('li', { key: p.name, title: p.name + (p.rolle ? ' · ' + p.rolle : '') },
                 p.bild ? h('picture', null, h('img', { src: p.bild, alt: '' })) : null)))) : null,
-            hw.titel ? h('div', { className: 'kasu-wissen__block kasu-wissen__hinweis' },
-              h('div', { className: 'kasu-wissen__titel', dangerouslySetInnerHTML: zeile(hw.titel) }),
-              hw.text ? h('p', null, hw.text) : null,
+            hw.titel ? h('div', { className: 'kasu-wissen__block kasu-wissen__hinweis', ...kp(p, 'hinweis') },
+              h('div', { className: 'kasu-wissen__titel', ...kp(p, 'hinweis.titel'), dangerouslySetInnerHTML: zeile(hw.titel) }),
+              hw.text ? h('p', kp(p, 'hinweis.text'), hw.text) : null,
               hw.ziel ? h('a', { className: 'kasu-wissen__knopf' }, hw.zielText || 'Mehr erfahren', ' ', PFEIL) : null) : null))));
     },
-    bilder: (b, g) => ((b.bilder || []).length ? sektion('kasu-section bilder-abschnitt', h(KopfEinfach, { b }),
+    bilder: (b, g, seite, p) => ((b.bilder || []).length ? sektion('kasu-section bilder-abschnitt', h(KopfEinfach, { p, b }),
       h('div', { className: 'bilder bilder--' + (b.anordnung || 'raster'), style: b.spalten ? { '--bilder-spalten': b.spalten } : null },
-        b.bilder.map((x, i) => h('figure', { className: 'bilder__feld', key: i, 'data-gross': x.gross ? 'true' : null },
+        b.bilder.map((x, i) => h('figure', { className: 'bilder__feld', key: i, ...kp(p, 'bilder.' + i + '.bild'), 'data-gross': x.gross ? 'true' : null },
           h(Bild, { src: x.bild, alt: x.alt, getAsset: g }),
-          x.text || x.credit ? h('figcaption', { className: 'bilder__text' }, x.text ? h('span', null, x.text) : null, x.credit ? h('span', { className: 'bilder__nachweis' }, 'Foto: ' + x.credit) : null) : null)))) : null),
-    bild: (b, g) => (b.bild ? sektion('kasu-section', h(KopfEinfach, { b }), h('div', { className: 'kasu-bild' }, h(Bild, { src: b.bild, alt: b.alt, getAsset: g }))) : null),
+          x.text || x.credit ? h('figcaption', { className: 'bilder__text' }, x.text ? h('span', kp(p, 'bilder.' + i + '.text'), x.text) : null, x.credit ? h('span', { className: 'bilder__nachweis', ...kp(p, 'bilder.' + i + '.credit') }, 'Foto: ' + x.credit) : null) : null)))) : null),
+    bild: (b, g, seite, p) => (b.bild ? sektion('kasu-section', h(KopfEinfach, { p, b }), h('div', { className: 'kasu-bild', ...kp(p, 'bild') }, h(Bild, { src: b.bild, alt: b.alt, getAsset: g }))) : null),
   };
 
   const Bausteine = ({ liste, getAsset, seite }) => h('div', null, (liste || []).map((b, i) => {
     const bau = BAUSTEINE[b && b.typ];
-    return bau ? h('div', { key: i }, bau(b, getAsset, seite)) : null;
+    const erstes = b.titel != null ? 'titel' : Object.keys(b).find((x) => x !== 'typ');
+    return bau ? h('div', { key: i, ...kp('bausteine.' + i, erstes) }, bau(b, getAsset, seite, 'bausteine.' + i)) : null;
   }));
 
   const daten_von = (entry) => { const d = entry.get('data'); return d && d.toJS ? d.toJS() : (d || {}); };
@@ -203,18 +207,18 @@
         mantel(s, [
           kopf(s),
           h(Bausteine, { key: 'b', liste: s.bausteine, getAsset: this.props.getAsset, seite: s }),
-          s.body ? h('section', { key: 't', className: 'kasu-section' }, h('div', { className: 'container-x' }, h(Text, { className: 'kasu-body', text: s.body }))) : null,
+          s.body ? h('section', { key: 't', className: 'kasu-section' }, h('div', { className: 'container-x' }, h(Text, { className: 'kasu-body', ...kp('', 'body'), text: s.body }))) : null,
         ]));
     },
   });
 
   const lebensfest = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
-    h('div', { className: 'kasu-hero-meta' }, h('a', null, 'Lebensfeste'), h('span', null, String(Math.floor((s.weight || 10) / 10)).padStart(2, '0') + ' — ' + (s.title || ''))),
-    h('h1', { className: 'kasu-title', dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
-    (s.lead || s.kurzbeschreibung) ? h('p', { className: 'kasu-lead' }, s.lead || s.kurzbeschreibung) : null));
+    h('div', { className: 'kasu-hero-meta' }, h('a', null, 'Lebensfeste'), h('span', kp('', 'title'), String(Math.floor((s.weight || 10) / 10)).padStart(2, '0') + ' — ' + (s.title || ''))),
+    h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
+    (s.lead || s.kurzbeschreibung) ? h('p', { className: 'kasu-lead', ...kp('', s.lead ? 'lead' : 'kurzbeschreibung') }, s.lead || s.kurzbeschreibung) : null));
   const einfach = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
     s.kicker ? h('div', { className: 'kasu-hero-meta' }, h('span', null, s.kicker)) : null,
-    h('h1', { className: 'kasu-title', dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
+    h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
     (s.motto || s.lead || s.subtitle) ? h('p', { className: 'kasu-lead' }, s.motto || s.lead || s.subtitle) : null));
 
   CMS.registerPreviewTemplate('segen', Vorlage(lebensfest, mantelFarbe));
