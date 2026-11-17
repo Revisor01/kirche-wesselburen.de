@@ -220,13 +220,13 @@ collections:
     label_singular: Baustein
     widget: list
     required: false
+    typeKey: typ
     types:
 
     - name: karten
       label: Karten nebeneinander
       summary: 'Karten: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: karten}
       - name: label
         label: Kleine Zeile über der Überschrift
         widget: string
@@ -285,7 +285,6 @@ collections:
       label: Text
       summary: 'Text: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: text}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - name: titel
         label: Überschrift
@@ -325,7 +324,6 @@ collections:
       label: Hinweiskasten (dunkel)
       summary: 'Hinweis: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: hinweis}
       - name: titel
         label: Überschrift
         widget: string
@@ -342,7 +340,6 @@ collections:
       label: Ansprechpersonen
       summary: 'Personen: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: personen}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - name: titel
         label: Überschrift
@@ -363,7 +360,6 @@ collections:
       label: Gut zu wissen (Fragen, Menschen, Hinweis)
       summary: 'Gut zu wissen: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: wissen}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: intro, label: Einleitung, widget: text, required: false}
@@ -399,7 +395,6 @@ collections:
       label: Termine aus ChurchDesk
       summary: 'Termine: {{fields.kategorie}}'
       fields:
-      - {name: typ, widget: hidden, default: termine}
       - name: anker
         label: Sprungmarke
         widget: string
@@ -453,7 +448,6 @@ collections:
       label: Orte und regionale Angebote
       summary: 'Orte: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: orte}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: intro, label: Einleitung, widget: text, required: false}
@@ -467,7 +461,6 @@ collections:
       label: Formular aus ChurchDesk
       summary: 'Formular: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: formular}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: intro, label: Einleitung, widget: text, required: false}
@@ -507,7 +500,6 @@ collections:
       label: Anruf-Kasten (farbig)
       summary: 'Anrufen: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: anruf}
       - name: titel
         label: Überschrift
         widget: string
@@ -531,7 +523,6 @@ collections:
       label: Datenleiste (vier Angaben)
       summary: 'Daten: {{fields.angaben.0.wert}}'
       fields:
-      - {name: typ, widget: hidden, default: datenleiste}
       - name: angaben
         label: Die Angaben
         label_singular: Angabe
@@ -545,7 +536,6 @@ collections:
       label: Erzählung (Text und Bild nebeneinander)
       summary: 'Erzählung: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: erzaehlung}
       - name: titel
         label: Überschrift
         widget: string
@@ -594,7 +584,6 @@ collections:
       label: Wege zu helfen (farbiger Kasten)
       summary: 'Helfen: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: helfen}
       - name: titel
         label: Überschrift
         widget: string
@@ -629,7 +618,6 @@ collections:
       label: Mehrere Bilder
       summary: 'Bilder: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: bilder}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: intro, label: Einleitung, widget: text, required: false}
@@ -673,7 +661,6 @@ collections:
       label: Bild
       summary: 'Bild: {{fields.titel}}'
       fields:
-      - {name: typ, widget: hidden, default: bild}
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false}
       - {name: titel, label: Überschrift, widget: string, required: false}
       - {name: bild, label: Bild, widget: image}

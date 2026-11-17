@@ -64,6 +64,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Behoben
 - Die Redaktion lehnt „Weitere Seiten“ nicht mehr mit einer Fehlermeldung zum Filter ab.
+- Die Redaktion zeigt die Bausteine einer Seite wieder an, statt sie als unbekannten Typ abzulehnen.
 - Verweise auf andere Websites in Karten öffnen in einem neuen Tab.
 - Unter „Andere Lebensfeste“ steht eine Seite nicht mehr als ihre eigene Helgoländer Fassung.
 - Im Menü „Segen“ stehen Taufe, Konfirmation, Trauung und Abschied nicht mehr doppelt; die Helgoländer Fassungen bleiben über die Segen-Seite erreichbar.
