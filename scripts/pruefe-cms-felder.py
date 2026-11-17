@@ -116,6 +116,30 @@ if unbekannt:
         print(f'  - {zeile}')
     sys.exit(1)
 
+# Jedes sichtbare Feld sagt, wo es auf der Seite erscheint; ohne Hinweis rät die Redaktion.
+ohne_hinweis = []
+def sammle_ohne_hinweis(felder, pfad):
+    for f in felder or []:
+        if f.get('widget') == 'hidden':
+            continue
+        name = f"{pfad}/{f['name']}"
+        if not f.get('hint'):
+            ohne_hinweis.append(name)
+        sammle_ohne_hinweis(f.get('fields'), name)
+        if f.get('field'):
+            sammle_ohne_hinweis([f['field']], name)
+        for t in f.get('types') or []:
+            sammle_ohne_hinweis(t.get('fields'), f"{name}<{t['name']}>")
+for sammlung in konfig['collections']:
+    sammle_ohne_hinweis(sammlung.get('fields'), sammlung['name'])
+    for datei in sammlung.get('files') or []:
+        sammle_ohne_hinweis(datei.get('fields'), f"{sammlung['name']}:{datei['name']}")
+if ohne_hinweis:
+    print('Diese Felder sagen nicht, wo sie auf der Seite erscheinen (hint fehlt):')
+    for name in sorted(set(ohne_hinweis))[:30]:
+        print(f'  - {name}')
+    sys.exit(1)
+
 fehlend = sorted(pruefen - cms)
 if fehlend:
     print('Diese Felder werten die Layouts aus, aber im CMS fehlt ein Eingabefeld:')

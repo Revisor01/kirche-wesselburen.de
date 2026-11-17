@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Jedes Feld der Redaktion sagt jetzt, wo genau es auf der Seite erscheint, und die Bausteine tragen beschreibende Namen.
+- Ein Klick auf eine Stelle in der Vorschau springt zum passenden Feld der Redaktion.
 - Die Redaktion zeigt Lebensfeste, Gemeindeseiten und Angebote in der Vorschau so, wie sie auf der Website aussehen, und aktualisiert sie beim Tippen.
 - Abschied, Seelsorge und Rituale folgen dem Muster der Taufseite: Fotoraster oder Bild neben der Überschrift, „Gut zu wissen“ mit Fragen, Begleitung und Hinweis, zum Schluss die Telefonnummern. Der Abschied trägt den Text der bisherigen Website.
 - Die Helgoländer Lebensfeste zeigen ihre Bräuche mit historischen Bildern und das Anmeldeformular in „Gut zu wissen“.
