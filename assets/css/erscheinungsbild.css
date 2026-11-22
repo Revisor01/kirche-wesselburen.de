@@ -794,3 +794,21 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 
 /* Farbige Kästen der Unterseiten rund wie die Karten, sonst stehen sie als einzige eckig da. */
 .m-help-card, .ka-call-card, .kasu-resource { border-radius: var(--rund); overflow: hidden; }
+
+/* Zeichen der Gemeinde auf einem Papierplättchen: so bleibt es auf Foto und Papier unverändert sichtbar, nie eingefärbt. */
+.nav-logo__siegel {
+  flex: none; display: inline-grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; padding: .22rem;
+  background: #FCFAF5; border-radius: var(--rund-klein);
+  box-shadow: 0 0 0 1px rgba(20, 33, 31, .08);
+}
+.nav-logo__siegel img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nav-logo--haus { gap: .8rem; }
+.nav-logo--haus .nav-logo__ort { font-size: 1.15rem; }
+.nav-logo--haus .nav-logo__kirche { opacity: .85; }
+.nav-logo--haus .nav-logo__kirche b { font-weight: 500; }
+.nav.scrolled .nav-logo--haus .nav-logo__kirche b { color: var(--akzent-text, var(--akzent)); }
+.nav-logo--mehrere .nav-logo__siegel { width: 2.1rem; height: 2.1rem; margin-right: -.35rem; }
+@media (max-width: 699px) {
+  .nav-logo--mehrere .nav-logo__siegel { display: none; }
+}

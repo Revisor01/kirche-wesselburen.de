@@ -1,0 +1,4 @@
+{{- /* Gemeinde, deren Farbpaar und Zeichen eine Ausgabe trägt (params.hausGemeinde), sonst nichts. */ -}}
+{{- $haus := "" -}}
+{{- with site.Params.hausGemeinde }}{{ $haus = partial "gemeinde.html" . }}{{ end -}}
+{{- return $haus -}}

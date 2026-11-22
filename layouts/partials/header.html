@@ -1,6 +1,8 @@
 {{- /* Gemeinden gleichberechtigt nebeneinander oder, per Schalter in data/einstellungen.yaml, die Wortmarke Kirchspiel West. */ -}}
 {{- $aktive := partialCached "aktive-gemeinden.html" "alle" -}}
-{{- $kirchspiel := and (gt (len $aktive) 1) (eq hugo.Data.einstellungen.kopf "kirchspiel") -}}
+{{- $haus := partial "haus-gemeinde.html" . -}}
+{{- $kopf := site.Params.kopf | default hugo.Data.einstellungen.kopf -}}
+{{- $kirchspiel := and (not $haus) (gt (len $aktive) 1) (eq $kopf "kirchspiel") -}}
 {{- $projekte := where site.RegularPages "Type" "projekt" -}}
 {{- $projekteNav := slice -}}
 {{- range $projekte -}}
@@ -13,7 +15,19 @@
 <header class="nav" id="nav">
   <div class="container-x nav-inner">
 
-    {{- if $kirchspiel }}
+    {{- if $haus }}{{ with $haus }}
+    {{- /* Absender wie im Briefbogen: Zeichen, Kirche, Ort, Kirchspiel. */ -}}
+    <a href="{{ "/" | relURL }}" class="nav-logo nav-logo--haus">
+      {{- with .logo }}{{ with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}
+      <span class="nav-logo__siegel" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" width="36" height="36"></span>
+      {{- end }}{{ end }}
+      <span class="nav-logo__gemeinde">
+        <span class="nav-logo__ort">{{ .kirche }}</span>
+        <span class="nav-logo__kirche"><b>{{ .name }}</b> · Kirchspiel West</span>
+      </span>
+    </a>
+    {{- end }}
+    {{- else if $kirchspiel }}
     {{- $abc := sort $aktive "name" }}
     <a href="{{ "/" | relURL }}" class="nav-logo nav-logo--kirchspiel">
       <span class="nav-logo__gemeinde">
@@ -28,6 +42,9 @@
     <a href="{{ "/" | relURL }}" class="nav-logo{{ if gt (len $aktive) 1 }} nav-logo--mehrere{{ end }}">
       {{- range $i, $g := $aktive }}
         {{- if gt $i 0 }}<span class="nav-logo__trenner" aria-hidden="true"></span>{{ end }}
+        {{- with $g.logo }}{{ with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}
+        <span class="nav-logo__siegel" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" width="36" height="36"></span>
+        {{- end }}{{ end }}
         <span class="nav-logo__gemeinde">
           <span class="nav-logo__ort">Kirchengemeinde {{ $g.name }}</span>
           <span class="nav-logo__kirche">{{ $g.kirche }}</span>
