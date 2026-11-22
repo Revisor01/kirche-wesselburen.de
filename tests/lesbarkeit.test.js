@@ -102,3 +102,13 @@ test('auf dem Handy stehen die Menschen einer Gemeinde quer über die volle Brei
   const datei = lies('assets/css/sektion-gemeindeseite.css');
   assert.ok(datei.includes('.gemeinde-team .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }'));
 });
+
+test('Formularelemente und der Blätterer nutzen Hausschrift und Tinte', () => {
+  const datei = lies('assets/css/erscheinungsbild.css');
+  assert.match(datei, /\nbutton, input, select, textarea \{ font-family: inherit; \}/);
+  assert.match(datei, /\.df-ui \.df-ui-page, \.df-ui \.df-ui-page label \{ color: var\(--fg\);/);
+});
+
+test('Titel der Lebensfest-Karten werden nicht mitten im Wort getrennt', () => {
+  assert.match(lies('assets/css/erscheinungsbild.css'), /\n\.kasu-name \{ hyphens: manual; overflow-wrap: normal; \}/);
+});

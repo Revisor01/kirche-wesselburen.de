@@ -29,17 +29,7 @@ collections:
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Große Überschrift, Sätze und Bild ganz oben.'
-    - name: heroZeilen
-      label: Große Überschrift, Zeile für Zeile
-      widget: list
-      required: false
-      hint: Jede Zeile wird einzeln eingeblendet. *Kursiv* mit Sternchen.
-    - name: heroTitle
-      label: Große Überschrift
-      widget: string
-      hint: Steht über dem Kopfbild.
-      required: false
+      hint: 'Die kleinen Zeilen und der Satz ganz oben auf der Startseite.'
     - name: heroSub
       label: Satz darunter
       widget: text
@@ -935,6 +925,12 @@ collections:
       value: klarname
     - label: Anonym (keine Namen)
       value: anonym
+  - name: entwurf
+    label: Noch Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: 'Angekreuzt = erscheint nur in der Vorschau, nicht auf den Websites der Gemeinden. Haken weg, sobald der Text fertig ist.'
   - name: abschnitt_social
     label: 3 · Instagram und Facebook
     widget: abschnitt
@@ -1686,11 +1682,6 @@ collections:
         widget: number
         value_type: int
         hint: 'Nummer der Gemeinde in ChurchDesk. Ordnet die Termine dieser Gemeinde zu. Nur ändern, wenn ChurchDesk sie ändert.'
-      - name: blogSiteId
-        label: ChurchDesk-Blog-Kennung
-        widget: number
-        value_type: int
-        hint: 'Wird auf der Website zurzeit nicht genutzt.'
       - name: churchdeskOrg
         label: ChurchDesk-Organisation
         widget: number
@@ -1732,6 +1723,11 @@ collections:
         widget: image
         required: false
         hint: 'Nur wenn allein diese Gemeinde eingeschaltet ist: Foto im Startseiten-Abschnitt über die Gemeinde.'
+      - name: kopfzeile
+        label: Kleine Zeile oben auf der eigenen Website
+        widget: string
+        required: false
+        hint: 'Nur auf der Website dieser einen Gemeinde (etwa kirche-helgoland.de): die kleine Zeile links oben über dem Bildwechsel. Leer = die Zeile der Startseite.'
       - name: claim
         label: Satz auf der Startseite
         widget: text
@@ -1913,12 +1909,7 @@ collections:
     - name: name
       label: Name
       widget: string
-      hint: 'Name des Kirchenbüros. Erscheint zurzeit nirgends sichtbar; die Fußzeile nimmt die Büros darüber.'
-    - name: zusatz
-      label: Zusatz
-      widget: string
-      required: false
-      hint: 'Erscheint zurzeit nirgends sichtbar.'
+      hint: 'Name des Kirchenbüros. Steht unten auf jeder Gemeindeseite über der Anschrift, wenn die Gemeinde kein eigenes Büro hat.'
     - name: strasse
       label: Straße
       widget: string

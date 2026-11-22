@@ -203,4 +203,35 @@ if fehlend:
     print('falls es bewusst nicht redaktionell gepflegt wird, hier ausnehmen.')
     sys.exit(1)
 
-print(f'Alle {len(pruefen)} redaktionellen Felder sind im CMS pflegbar.')
+# Umgekehrt: ein CMS-Feld, das keine Vorlage und kein Skript liest, läuft für die Redaktion ins Leere.
+REDAKTIONSVERMERKE = {'geschichten.namensform', 'geschichten.socialText'}
+quelltext = '\n'.join(open(f, encoding='utf-8').read() for f in
+                      glob.glob('layouts/**/*.html', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('static/admin/*.js'))
+ins_leere = set()
+
+
+def ohne_wirkung(felder, pfad):
+    for f in felder or []:
+        name = f.get('name')
+        if not name or f.get('widget') in ('hidden', 'abschnitt'):
+            continue
+        if name not in ('body', 'title', 'draft', 'weight', 'date') and not re.search(
+                r'\.' + re.escape(name) + r'\b|"' + re.escape(name) + r'"', quelltext):
+            if f'{pfad}.{name}' not in REDAKTIONSVERMERKE:
+                ins_leere.add(f'{pfad}.{name}')
+        ohne_wirkung(f.get('fields'), f'{pfad}.{name}')
+        for typ in f.get('types') or []:
+            ohne_wirkung(typ.get('fields'), f"{pfad}.{name}[{typ.get('name', '')}]")
+
+
+for sammlung in konfig['collections']:
+    ohne_wirkung(sammlung.get('fields'), sammlung['name'])
+    for eintrag in sammlung.get('files') or []:
+        ohne_wirkung(eintrag.get('fields'), f"{sammlung['name']}/{eintrag['name']}")
+if ins_leere:
+    print('Diese CMS-Felder liest keine Vorlage; was die Redaktion dort einträgt, erscheint nirgends:')
+    for feld in sorted(ins_leere):
+        print(f'  - {feld}')
+    sys.exit(1)
+
+print(f'Alle {len(pruefen)} redaktionellen Felder sind im CMS pflegbar, kein CMS-Feld läuft ins Leere.')

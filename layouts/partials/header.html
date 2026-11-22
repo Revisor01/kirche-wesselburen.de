@@ -175,9 +175,12 @@
               <span class="dd-sub">alle Markenzeichen auf einen Blick</span>
             </a>
 
-            {{- range $spalte := slice (seq 0 (sub $umbruch 1)) (seq $umbruch (sub (len $gruppen) 1)) }}
+            {{- /* Eine Gruppe, eine Spalte: seq zählte sonst rückwärts und wiederholte die Gruppe. */ -}}
+            {{- $spalten := slice (dict "gruppen" (seq 0 (sub $umbruch 1))) }}
+            {{- if gt (len $gruppen) $umbruch }}{{ $spalten = $spalten | append (dict "gruppen" (seq $umbruch (sub (len $gruppen) 1))) }}{{ end }}
+            {{- range $spalte := $spalten }}
               <div class="dd-col">
-                {{- range $spalte }}
+                {{- range $spalte.gruppen }}
                   {{- $gr := index $gruppen . }}
                   <div class="nav-dropdown-menu-group">{{ $gr.titel }}</div>
                   {{- range $gr.seiten.ByWeight }}

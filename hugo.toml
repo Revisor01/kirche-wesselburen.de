@@ -29,16 +29,6 @@ disableKinds = ["taxonomy", "term", "rss"]
     iban = "DE22 5206 0410 3306 4031 07"
     hinweis = "Ev.-Luth. Kirchenkreis Dithmarschen"
 
-[params.kontakt]
-  name = "Kirchenbüro Wesselburen & Neuenkirchen"
-  zusatz = "St. Bartholomäus · St. Jacobi"
-  strasse = "Marktstraße 2"
-  ort = "25764 Wesselburen"
-  telefon = "04833 42860"
-  telefonAnzeige = "04833 · 42 860"
-  email = "wesselburen@kirche-dithmarschen.de"
-  oeffnungszeiten = "Di–Fr · 10–12 Uhr"
-
 [security]
   [security.funcs]
     getenv = ['^HUGO_', '^CHURCHDESK_']
