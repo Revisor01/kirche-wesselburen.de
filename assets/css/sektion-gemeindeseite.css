@@ -3,8 +3,8 @@
 
 /* ---------- Kontaktleiste ---------- */
 .b-contact-bar {
-  background: var(--c-this);
-  color: var(--surface);
+  background: var(--flaeche);
+  color: var(--fg);
   padding: clamp(3.5rem, 8vw, 5rem) 0;
 }
 
@@ -23,7 +23,7 @@
   letter-spacing: -0.04em;
 }
 
-.b-contact-title em { font-style: italic; color: var(--bg); }
+.b-contact-title em { font-style: italic; color: var(--a-text, var(--fg)); }
 
 .b-contact-col {
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -39,7 +39,7 @@
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: .14em;
-  opacity: .85;
+  color: var(--a-text, var(--fg));
   margin-bottom: .7rem;
 }
 
@@ -47,28 +47,26 @@
 .b-contact-col p { margin: 0 0 .6rem; }
 
 .b-contact-col a {
-  border-bottom: 1px solid rgba(252, 250, 245, .4);
+  border-bottom: 1px solid var(--border);
   padding-bottom: .1em;
 }
 
-.b-contact-col a:hover { border-color: var(--bg); }
+.b-contact-col a:hover { border-color: var(--a-this, var(--fg)); }
 
 /* ---------- Die Kirche ---------- */
-/* Dunkel, damit sich die Ortsgeschichte abhebt; .m-story allein ist die helle Mohltied-Fassung. */
+/* Auf der Fläche wie die übrigen Abschnitte; Akzente in der abgedunkelten Akzentfarbe, sonst zu blass auf Sand. */
 .gemeinde-story {
-  background: var(--fg);
-  color: var(--surface);
+  background: var(--flaeche);
+  color: var(--fg);
   padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem);
 }
 
-/* Auf dunklem Grund trägt die Akzentfarbe der Gemeinde die Auszeichnungen. */
-.gemeinde-story .section-label { color: var(--a-this, var(--c-this)); }
-.gemeinde-story .m-story-headline em { color: var(--a-this, var(--c-this)); font-style: italic; }
+.gemeinde-story .section-label { color: var(--a-text, var(--fg)); }
+.gemeinde-story .m-story-headline em { color: var(--a-text, var(--fg)); font-style: italic; }
 
-/* Das Zitat steht abgesetzt am linken Rand */
 .gemeinde-story .m-story-pull {
-  border-left: 2px solid var(--a-this, var(--c-this));
-  color: var(--surface);
+  border-left: 2px solid var(--a-this, var(--fg));
+  color: var(--fg);
 }
 
 /* Quelle kleiner und aufrecht: sie ist Beleg, nicht Teil der Aussage. */
@@ -80,17 +78,13 @@
   font-size: .7rem;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--a-this, var(--c-this));
+  color: var(--a-text, var(--fg));
 }
 
-/* Farben aus .seite-body wären auf dunklem Grund nicht lesbar. */
 .gemeinde-story .seite-body h2,
-.gemeinde-story .seite-body h3 { color: var(--surface); }
+.gemeinde-story .seite-body h3 { color: var(--fg); }
 
-.gemeinde-story .seite-body p,
-.gemeinde-story .seite-body li { color: rgba(252, 250, 245, .85); }
-
-.gemeinde-story .seite-body a { color: var(--surface); }
+.gemeinde-story .seite-body a { color: inherit; text-decoration-color: var(--a-this, currentColor); }
 
 /* Bild läuft mit, sonst bliebe neben langem Text eine große leere Fläche. */
 @media (min-width: 900px) {

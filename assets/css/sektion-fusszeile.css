@@ -80,6 +80,11 @@
 
 /* Abstand trennt die drei Themen der letzten Spalte; über der ersten steht schon der Spaltentitel. */
 .footer-col strong + a,
+/* Anschrift hell genug für die dunkle Fußzeile; das allgemeine Grau kam auf 3:1. */
+.footer-col span {
+  color: rgba(252, 250, 245, .76);
+}
+
 .footer-col strong + span { margin-bottom: .1rem; }
 .footer-col a + strong,
 .footer-col span + strong { margin-top: 1.1rem; }
@@ -103,9 +108,9 @@
   opacity: .9;
 }
 
-/* Zeiten zurückgenommen: Randinformation, keine Kontaktmöglichkeit. */
+/* Zeiten etwas kleiner als die Anschrift, aber auf der Tinte noch gut lesbar. */
 .footer-zeiten {
-  opacity: .55;
+  opacity: .85;
   font-size: .8rem;
   margin-top: .4rem;
 }

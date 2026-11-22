@@ -10,7 +10,7 @@
 
 <article class="projekt gemeinde-seite"
          data-farbwelt="{{ with $g }}{{ .slug }}{{ end }}"
-         style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}; --a-this: {{ $akzent }}">
+         style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}; --a-this: {{ $akzent }}; --a-text: color-mix(in srgb, {{ $akzent }} 60%, #14211F)">
 
   {{- /* Kopf in Gemeindefarbe; nur ein wirklich gutes Motiv bekommt kopf: bild. */ -}}
   {{ if eq .Params.kopf "bild" }}
