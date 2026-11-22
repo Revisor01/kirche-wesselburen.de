@@ -812,3 +812,8 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 @media (max-width: 699px) {
   .nav-logo--mehrere .nav-logo__siegel { display: none; }
 }
+
+/* Knöpfe erben die Hausschrift; Browser setzen sonst ihre Systemschrift. */
+button, input, select, textarea { font-family: inherit; }
+/* Seitenzahl im Blätterer in Tinte und Barlow statt hellem Grau (2,8:1). */
+.df-ui .df-ui-page, .df-ui .df-ui-page label { color: var(--fg); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }

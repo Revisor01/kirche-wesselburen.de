@@ -81,3 +81,9 @@ test('Geschichten mit Platzhaltern sind Entwurf und erscheinen auf den Gemeinde-
   assert.ok(lies('layouts/partials/sichtbar.html').includes('{{- if and .Params.entwurf site.Params.entwuerfeAusblenden }}{{ $ok = false }}{{ end -}}'));
   for (const name of ['wesselburen', 'helgoland']) assert.match(lies(`config/${name}/hugo.toml`), /entwuerfeAusblenden = true/, name);
 });
+
+test('das Besonderes-Menü wiederholt bei nur einer Gruppe nichts', () => {
+  const kopf = lies('layouts/partials/header.html');
+  assert.ok(kopf.includes('{{- if gt (len $gruppen) $umbruch }}{{ $spalten = $spalten | append (dict "gruppen" (seq $umbruch (sub (len $gruppen) 1))) }}{{ end }}'));
+  assert.doesNotMatch(kopf, /slice \(seq 0 \(sub \$umbruch 1\)\) \(seq \$umbruch/);
+});
