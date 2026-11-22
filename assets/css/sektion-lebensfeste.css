@@ -284,5 +284,5 @@
 }
 
 
-[data-farbwelt="konfi"] .ka-call-card,
-[data-farbwelt="rituale"] .ka-call-card { color: var(--fg); }
+/* Dunkle Schrift nur auf Ocker; auf Malve liest sich Weiß besser (5,3:1 statt 3,4:1). */
+[data-farbwelt="konfi"] .ka-call-card { color: var(--fg); }

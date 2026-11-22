@@ -22,6 +22,7 @@
   --c-predigt:   #1F3A5C;
   --c-urlauber:  var(--akzent);
   --c-besonderes: var(--akzent);
+  --c-kirchspiel: #14211F;
   --radius:   2px;
   --abschnitt: clamp(3.5rem, 7vw, 6rem);
 }

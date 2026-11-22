@@ -6,6 +6,9 @@
   position: relative; overflow: hidden; isolation: isolate;
 }
 
+/* Rubrik hell: Rostrot auf Dunkelgrün kam nur auf 2,3:1. */
+.k-hero .section-label { color: rgba(252, 250, 245, .8); }
+
 .k-hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
