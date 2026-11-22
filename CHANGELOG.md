@@ -134,6 +134,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Sechs Karten, etwa bei der Seelsorge, und die fünf Büros in der Fußzeile stehen in Dreierreihen; bisher blieb eine Karte allein in der letzten Reihe.
+- Die farbigen Kästen der Unterseiten („Was wir brauchen“, „Einfach anrufen“, Hinweise) haben dieselben runden Ecken wie die Karten.
+- Die Kontaktleiste der Gemeindeseiten steht unter ihrem Titel in drei Spalten und in normaler Schriftgröße.
+- Auf dem Handy stehen die Menschen einer Gemeinde mit Foto links und Angaben rechts über die volle Breite.
 - „Andere Lebensfeste“ am Ende jeder Lebensfest-Seite zeigt alle übrigen als farbige Kacheln mit kurzem Text, auf dem Handy als schlanke farbige Zeilen.
 - Die Taufseite ist kompakter und dient als Muster für die Lebensfeste: „Viele Wege, Ja zu sagen“, ein Bild vom Tauffest am Meer neben „Viele Wege“, Fragen, alle Pastor:innen und Musiker:innen als Bildkreise und der Taufspruch (öffnet in neuem Fenster) in einem Abschnitt „Gut zu wissen“, das Anfrageformular öffnet sich auf Knopfdruck; die Fragen nutzen die volle Spaltenbreite. Die doppelten Orte entfallen.
 - Die Punkte der Hauptnavigation sind größer und besser lesbar.

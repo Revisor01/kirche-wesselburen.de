@@ -782,3 +782,15 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 /* Kurze Aufzählungen im Fließtext der Lebensfeste zweispaltig, sonst wird die Seite unnötig lang. */
 @media (min-width: 900px) { .kasu[data-farbwelt] .kasu-body > ul { columns: 2; column-gap: var(--s6); max-width: 56rem; } }
 .kasu[data-farbwelt] .kasu-body > ul > li { break-inside: avoid; margin-bottom: .35rem; }
+
+/* Fünf, sechs oder neun Einträge in Dreierreihen; bei vier Spalten stünde einer allein in der letzten Reihe. */
+@media (min-width: 1000px) {
+  .kasu-highlights:has(> :nth-child(5):last-child), .kasu-highlights:has(> :nth-child(6):last-child),
+  .kasu-highlights:has(> :nth-child(9):last-child), .kasu[data-farbwelt] .kasu-highlights:has(> :nth-child(5):last-child),
+  .kasu[data-farbwelt] .kasu-highlights:has(> :nth-child(6):last-child), .kasu[data-farbwelt] .kasu-highlights:has(> :nth-child(9):last-child),
+  .footer-cols:has(> :nth-child(5):last-child), .footer-cols:has(> :nth-child(6):last-child),
+  .footer-cols:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Farbige Kästen der Unterseiten rund wie die Karten, sonst stehen sie als einzige eckig da. */
+.m-help-card, .ka-call-card, .kasu-resource { border-radius: var(--rund); overflow: hidden; }
