@@ -67,7 +67,7 @@ bausteine:
   - Simon Luthe
   - Ina Brinkmann
 - typ: anruf
-  titel: Sprecht uns <em>an</em>
+  titel: Sprecht uns an
   text: Kein Formular, keine Anmeldung. Ein Anruf genügt.
   personen:
   - Simon Luthe
