@@ -24,7 +24,7 @@ test('das Erscheinungsbild wird zuletzt eingebunden', () => {
   assert.ok(kopf.indexOf('css/erscheinungsbild.css') > kopf.indexOf('css/haupt.css'));
 });
 
-test('Überschriften in den Inhalten tragen keine Kursiv-Sternchen und keinen einzelnen Schlusspunkt', () => {
+test('Überschriften in den Inhalten tragen kein Kursiv (Sternchen oder <em>) und keinen einzelnen Schlusspunkt', () => {
   const dateien = fs.readdirSync(path.join(__dirname, '../content'), { recursive: true }).filter((f) => f.endsWith('.md'));
   const fehler = [];
   for (const datei of dateien) {
@@ -32,7 +32,7 @@ test('Überschriften in den Inhalten tragen keine Kursiv-Sternchen und keinen ei
     const kopf = text.startsWith('---') ? text.slice(3, text.indexOf('\n---', 3)) : '';
     for (const m of kopf.matchAll(/^\s*-?\s*(?:title|titel|storyTitel|kachelTitel):\s*["']?(.*?)["']?\s*$/gm)) {
       const wert = m[1];
-      if (wert.includes('*')) fehler.push(`${datei}: ${wert}`);
+      if (wert.includes('*') || /<em>/i.test(wert)) fehler.push(`${datei}: ${wert}`);
       if (wert.endsWith('.') && !/[.?!]/.test(wert.slice(0, -1))) fehler.push(`${datei}: ${wert}`);
     }
   }
@@ -433,7 +433,7 @@ test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Must
   assert.ok(a.includes('  titel: Abschied zwischen Marsch und Meer\n'));
   assert.ok(a.includes('  - kicker: Da-Sein\n    titel: Wir hören zu\n'));
   assert.ok(a.includes('{{< frage titel="Wie meldet man eine Trauerfeier an?" >}}'));
-  assert.ok(a.includes('- typ: anruf\n  titel: Wir sind <em>für Sie da</em>\n'));
+  assert.ok(a.includes('- typ: anruf\n  titel: Wir sind für Sie da\n'));
   for (const n of ['abschied', 'seelsorge']) assert.ok(lies(n).includes('  ohneMusik: true\n'), n);
   for (const n of ['taufe', 'trauung', 'konfirmation']) {
     assert.ok(lies(n + '-auf-helgoland').includes(`    ziel: /dokumente/helgoland/anmeldung-${n}.pdf\n`), n);

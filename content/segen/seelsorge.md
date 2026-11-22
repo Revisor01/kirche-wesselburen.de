@@ -72,7 +72,7 @@ bausteine:
     titel: Es gilt das Seelsorgegeheimnis
     text: Was besprochen wird, bleibt hier — auch vor Gericht. Wir dürfen schweigen, und wir tun es.
 - typ: anruf
-  titel: Einfach <em>anrufen</em>
+  titel: Einfach anrufen
   text: Kein Formular, keine Anmeldung. Suchen Sie sich aus, wen Sie mögen.
   personen:
   - Simon Luthe
