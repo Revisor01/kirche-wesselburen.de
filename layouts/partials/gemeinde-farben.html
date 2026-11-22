@@ -8,6 +8,11 @@
 [data-g="{{ .slug }}"]{--gem-farbe:{{ .farbe }}}
 .pill[data-gem="{{ .slug }}"]{--pill-c:{{ .farbe }}}
 {{- end }}
+{{- /* Ausgabe einer Gemeinde: ihr Farbpaar statt der Farben des Kirchspiels, Schrift in der zur Tinte gemischten Akzentfarbe. */ -}}
+{{- with partial "haus-gemeinde.html" . }}
+:root{--akzent:{{ .akzent }};--grund:{{ .farbe }};--akzent-text:color-mix(in srgb,{{ .akzent }} 65%,#14211F);--c-besonderes:{{ .farbe }}}
+.section-label,.kasu-section-label,.kw-section-label,.kw-story-label,.projekt-kicker,.k-day-block.is-today .k-day-date strong{color:var(--akzent-text)}
+{{- end }}
 {{- /* Anthrazit statt --fg (verschwand auf Dunkel); steht hier, weil es inline gegen jede Datei gewinnt. */ -}}
 .pill[data-gem="all"],.pill[data-cat="all"]{--pill-c:#3E4A52}
 </style>

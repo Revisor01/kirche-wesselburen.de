@@ -1,0 +1,61 @@
+// Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const wurzel = path.join(__dirname, '..');
+const lies = (datei) => fs.readFileSync(path.join(wurzel, datei), 'utf8');
+const slugs = [...lies('data/gemeinden.yaml').matchAll(/^- slug: (\S+)/gm)].map((m) => m[1]);
+const liste = (toml, schluessel) => {
+  const m = toml.match(new RegExp(`^\\s*${schluessel} = \\[([^\\]]*)\\]`, 'm'));
+  return m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+};
+const ausgaben = fs.readdirSync(path.join(wurzel, 'config'))
+  .map((name) => ({ name, toml: lies(`config/${name}/hugo.toml`) }));
+
+test('es gibt die Ausgaben Wesselburen/Neuenkirchen, Büsum und Helgoland', () => {
+  assert.deepEqual(ausgaben.map((a) => a.name).sort(), ['buesum', 'helgoland', 'wesselburen']);
+});
+
+test('jede Ausgabe nennt nur Gemeinden, die es gibt, und keine doppelt als nennbar', () => {
+  for (const { name, toml } of ausgaben) {
+    const nur = liste(toml, 'nurGemeinden');
+    assert.ok(nur.length > 0, `${name}: nurGemeinden fehlt`);
+    for (const slug of [...nur, ...liste(toml, 'nennbar')]) assert.ok(slugs.includes(slug), `${name}: ${slug} unbekannt`);
+    for (const slug of liste(toml, 'nennbar')) assert.ok(!nur.includes(slug), `${name}: ${slug} ist aktiv und nennbar`);
+  }
+});
+
+test('eine Hausgemeinde gehört zur Ausgabe; Helgoland und Büsum tragen ihr eigenes Farbpaar', () => {
+  for (const { name, toml } of ausgaben) {
+    const haus = (toml.match(/^\s*hausGemeinde = "([^"]+)"/m) || [])[1];
+    if (haus) assert.ok(liste(toml, 'nurGemeinden').includes(haus), `${name}: ${haus} nicht in nurGemeinden`);
+  }
+  assert.match(lies('config/helgoland/hugo.toml'), /hausGemeinde = "helgoland"/);
+  assert.match(lies('config/buesum/hugo.toml'), /hausGemeinde = "buesum"/);
+  const farben = lies('layouts/partials/gemeinde-farben.html');
+  assert.ok(farben.includes(':root{--akzent:{{ .akzent }};--grund:{{ .farbe }};'));
+});
+
+test('der Kopf einer Hausgemeinde zeigt Zeichen, Kirche, Ort und Kirchspiel wie der Briefbogen', () => {
+  const kopf = lies('layouts/partials/header.html');
+  assert.ok(kopf.includes('class="nav-logo nav-logo--haus"'));
+  assert.ok(kopf.includes('<span class="nav-logo__ort">{{ .kirche }}</span>'));
+  assert.ok(kopf.includes('<span class="nav-logo__kirche"><b>{{ .name }}</b> · Kirchspiel West</span>'));
+  assert.ok(kopf.includes('class="nav-logo__siegel"'));
+});
+
+test('der Fußzeilentitel einer Ausgabe hat ein Leerzeichen vor dem zweiten Satz', () => {
+  for (const { name, toml } of ausgaben) {
+    const titel = (toml.match(/fussTitel = "([^"]*)"/) || [])[1];
+    if (titel) assert.doesNotMatch(titel, /\.<em>/, name);
+  }
+});
+
+test('die Ausgaben ohne eigene Adresse werden in CI gebaut und als Artefakt abgelegt', () => {
+  const ablauf = lies('.github/workflows/deploy.yml');
+  assert.match(ablauf, /ausgabe: \[wesselburen, buesum\]/);
+  assert.match(ablauf, /HUGO_ENVIRONMENT="\$AUSGABE" python3 scripts\/pruefe-ruhende-gemeinden\.py/);
+  assert.match(ablauf, /actions\/upload-artifact@[0-9a-f]{40}/);
+});

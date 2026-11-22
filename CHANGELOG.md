@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Eine Website für eine einzelne Gemeinde trägt deren Farbpaar und oben links den Absender wie im Briefbogen: Zeichen, Kirche, Ort und Kirchspiel West. Helgoland zeigt das schon, Büsum und Wesselburen mit Neuenkirchen liegen als Vorschau bereit.
+- Auf den Websites einzelner Gemeinden steht das Zeichen der Gemeinde neben ihrem Namen.
 - Das Bearbeitungsformular der Redaktion ist in Abschnitte gegliedert: Kopf, Inhalt, Kachel, Google, Sichtbarkeit. Die Bausteine einer Seite stehen eingeklappt als Übersicht da.
 - Häufige Fragen lassen sich in der Redaktion als Formular mit Frage und Antwort bearbeiten statt als Code.
 - Jedes Feld der Redaktion sagt jetzt, wo genau es auf der Seite erscheint, und die Bausteine tragen beschreibende Namen.
@@ -68,6 +70,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf der Helgoländer Website fehlte in der Fußzeile das Leerzeichen in „Eine Insel. Ein Glaube.“
 - Auf den Gemeindeseiten waren die Geschichte der Kirche und die Kontaktleiste kaum zu lesen: helle Schrift auf hellem Grund. Beide stehen jetzt in dunkler Schrift auf der Fläche.
 - Die Kontaktleiste einer Gemeindeseite nennt das Büro dieser Gemeinde; Büsum und die Urlauberseelsorge zeigten bisher das Kirchenbüro Wesselburen.
 - Angebote ohne eigene Gemeinde, etwa Konfizeit, Jugendreise und Meersegen, haben wieder einen dunklen Kopf statt weißer Schrift auf hellem Bild.

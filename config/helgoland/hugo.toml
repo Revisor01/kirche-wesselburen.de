@@ -5,7 +5,8 @@ title = "Kirchengemeinde Helgoland"
 [params]
   description = "Die Ev.-Luth. Kirchengemeinde St. Nicolai auf Helgoland, mitten in der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
   nurGemeinden = ["helgoland"]
-  fussTitel = "Eine Insel.<em>Ein Glaube.</em>"
+  hausGemeinde = "helgoland"
+  fussTitel = "Eine Insel. <em>Ein Glaube.</em>"
   termineAlsListe = true
 
   [params.start]

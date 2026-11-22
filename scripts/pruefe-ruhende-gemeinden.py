@@ -5,17 +5,19 @@ Der Schalter in data/gemeinden.yaml nimmt Navigation, Übersicht und Fußzeile.
 Sätze im Fließtext erfasst er nicht — die meldet Hugo beim lokalen Bauen.
 Diese Prüfung ist die letzte Instanz vor dem Veröffentlichen.
 
-Aufruf:  python3 scripts/pruefe-ruhende-gemeinden.py  (HUGO_ENVIRONMENT=helgoland für die Standort-Ausgabe)
+Aufruf:  python3 scripts/pruefe-ruhende-gemeinden.py  (HUGO_ENVIRONMENT=helgoland usw. für eine Ausgabe)
 """
 import glob, os, re, sys, tomllib, yaml
 
 # Standort-Ausgabe (HUGO_ENVIRONMENT) mit nurGemeinden: aktiv sind genau diese.
-nur = None
+# nennbar: Gemeinden ohne eigene Seite in der Ausgabe, die der Fließtext trotzdem nennen darf.
+nur, nennbar = None, []
 umgebung = os.environ.get('HUGO_ENVIRONMENT', '')
 if umgebung and os.path.exists(f'config/{umgebung}/hugo.toml'):
-    nur = tomllib.load(open(f'config/{umgebung}/hugo.toml', 'rb')).get('params', {}).get('nurGemeinden')
+    params = tomllib.load(open(f'config/{umgebung}/hugo.toml', 'rb')).get('params', {})
+    nur, nennbar = params.get('nurGemeinden'), params.get('nennbar', [])
 ruhend = [g['name'] for g in yaml.safe_load(open('data/gemeinden.yaml'))
-          if (g['slug'] not in nur if nur else not g['aktiv'])]
+          if (g['slug'] not in nur if nur else not g['aktiv']) and g['slug'] not in nennbar]
 
 if not ruhend:
     print('Alle Gemeinden sind sichtbar — nichts zu prüfen.')
