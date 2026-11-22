@@ -123,7 +123,6 @@
 .footer a,
 .footer a { text-decoration: underline; text-underline-offset: .2em; }
 .footer a:hover { color: var(--c-wessel, var(--fg)); }
-.footer-col span { color: var(--muted); }
 
 /* Platz für die feststehende Navigation steht in sektion-unterseite.css. */
 

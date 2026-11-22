@@ -10,7 +10,7 @@ const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#F4F1EA', '#FCFAF5', '#EBE5DA', '#DDD6CB
 
 test('Themenfarben stammen nur aus der Palette der Gemeinden', () => {
   const themen = [...css.matchAll(/--c-[a-z]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase());
-  assert.equal(themen.length, 8);
+  assert.equal(themen.length, 9);
   for (const farbe of themen) assert.ok(PALETTE.includes(farbe), `${farbe} gehört nicht zum CI`);
 });
 

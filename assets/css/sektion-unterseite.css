@@ -258,6 +258,11 @@
 .projekt-mitmachen .person-kontakt { opacity: .72; }
 .projekt-mitmachen a { color: inherit; }
 
+/* Die Personenkarte ist hell; die helle Schrift des Abschnitts machte sie unlesbar. */
+.projekt-mitmachen .member-card {
+  color: var(--fg);
+}
+
 .btn--projekt {
   background: var(--projekt-farbe, var(--c-konfi, #E8A33D));
   color: var(--fg);

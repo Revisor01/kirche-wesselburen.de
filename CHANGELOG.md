@@ -68,6 +68,11 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf den Gemeindeseiten waren die Geschichte der Kirche und die Kontaktleiste kaum zu lesen: helle Schrift auf hellem Grund. Beide stehen jetzt in dunkler Schrift auf der Fläche.
+- Die Kontaktleiste einer Gemeindeseite nennt das Büro dieser Gemeinde; Büsum und die Urlauberseelsorge zeigten bisher das Kirchenbüro Wesselburen.
+- Angebote ohne eigene Gemeinde, etwa Konfizeit, Jugendreise und Meersegen, haben wieder einen dunklen Kopf statt weißer Schrift auf hellem Bild.
+- Die Ansprechpersonen im Abschnitt „Mitmachen“ der Angebote waren unsichtbar: weiße Schrift auf weißer Karte.
+- Anschrift und Bürozeiten in der Fußzeile, die Rubrik im Terminkopf und die Telefonliste bei den Ritualen sind kräftiger und gut lesbar.
 - Lebensfeste, einige Angebote, die Musikseite und die Startseite lassen sich in der Redaktion wieder speichern; leere Pflichtfelder hatten das verhindert.
 - Die Listen unter Verwaltung (Gemeinden, Büros, Orte, Menschen) erscheinen in der Redaktion wieder vollständig statt leer und werden beim Speichern nicht mehr überschrieben.
 - Die Redaktion speichert leere Felder nicht mehr als leere Werte in die Seiten.
