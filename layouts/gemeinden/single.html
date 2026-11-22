@@ -210,13 +210,25 @@
         {{ with $g }}{{ with .oeffnung }}{{ . }}{{ end }}{{ end }}
       </div>
 
+      {{- /* Das Büro der Gemeinde aus bueros.yaml; nur ohne eigenes Büro das der Ausgabe. */ -}}
+      {{ $buero := "" }}
+      {{ with $g }}{{ range hugo.Data.bueros }}{{ if and (not $buero) (in .gemeinden $g.slug) }}{{ $buero = . }}{{ end }}{{ end }}{{ end }}
       <div class="b-contact-col">
-        <strong>Kirchenbüro</strong>
-        {{ with partial "kontakt.html" . }}
+        {{ with $buero }}
+          <strong>{{ .titel }}</strong>
           {{ .strasse }}<br>{{ .ort }}<br>
-          {{ with .oeffnungszeiten }}{{ . }}<br>{{ end }}
-          <a href="mailto:{{ .email }}">{{ .email }}</a><br>
-          <a href="tel:{{ replaceRE `[^+0-9]` "" .telefon }}">{{ .telefonAnzeige | default .telefon }}</a>
+          {{ with .oeffnung }}{{ . }}<br>{{ end }}
+          {{ with .email }}<a href="mailto:{{ . }}">{{ . }}</a><br>{{ end }}
+          {{ with .telefon }}<a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ $buero.telefonAnzeige | default . }}</a><br>{{ end }}
+          {{ with .webseite }}<a href="{{ . }}" rel="noopener">{{ $buero.webseiteText | default . }}</a>{{ end }}
+        {{ else }}
+          <strong>Kirchenbüro</strong>
+          {{ with partial "kontakt.html" $ }}
+            {{ .strasse }}<br>{{ .ort }}<br>
+            {{ with .oeffnungszeiten }}{{ . }}<br>{{ end }}
+            <a href="mailto:{{ .email }}">{{ .email }}</a><br>
+            <a href="tel:{{ replaceRE `[^+0-9]` "" .telefon }}">{{ .telefonAnzeige | default .telefon }}</a>
+          {{ end }}
         {{ end }}
       </div>
 

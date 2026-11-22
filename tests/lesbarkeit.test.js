@@ -67,3 +67,12 @@ test('die Anruf-Karte auf Malve behält ihre helle Schrift', () => {
   assert.doesNotMatch(datei, /\[data-farbwelt="rituale"\] \.ka-call-card/);
   assert.match(datei, /\[data-farbwelt="konfi"\] \.ka-call-card \{ color: var\(--fg\); \}/);
 });
+
+test('die Kontaktleiste einer Gemeindeseite nennt das Büro dieser Gemeinde', () => {
+  const vorlage = lies('layouts/gemeinden/single.html');
+  assert.ok(vorlage.includes('{{ range hugo.Data.bueros }}{{ if and (not $buero) (in .gemeinden $g.slug) }}{{ $buero = . }}{{ end }}{{ end }}'));
+  const bueros = lies('data/bueros.yaml');
+  for (const slug of ['wessel', 'neuen', 'buesum', 'urlauber', 'helgoland']) {
+    assert.match(bueros, new RegExp(`gemeinden: \\[${slug}\\]`), `${slug} hat kein Büro`);
+  }
+});
