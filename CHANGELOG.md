@@ -141,6 +141,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Titel der Lebensfest-Karten werden nicht mehr mitten im Wort getrennt.
 - Anschrift und kleine Kopfzeile der Websites einzelner Gemeinden lassen sich jetzt in der Redaktion ändern (Büros und Gemeinden unter Verwaltung); Felder, die auf der Website nichts bewirkten, sind aus der Redaktion entfernt.
 - Geschichten können ein eigenes Bild für geteilte Links bekommen.
 - Pastorin Ina Brinkmann steht nicht mehr als Ansprechperson bei Wesselburen, den Lebensfesten und Mohltied; ihre Predigten bleiben im Archiv.
@@ -203,4 +204,6 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
 
 ### Sonstiges
+- Alte Adressen der bisherigen Websites von Wesselburen und Helgoland leiten auf die passenden neuen Seiten weiter.
+- Die Website für Wesselburen und Neuenkirchen hat eine eigene Vorschau, wie sie später unter kirche-wesselburen.de erscheint.
 - Für alle, die an der Website mitarbeiten, steht jetzt an einer Stelle, wie das Projekt gestartet wird, wie die Seiten aus Bausteinen entstehen und welche Regeln für Änderungen gelten.

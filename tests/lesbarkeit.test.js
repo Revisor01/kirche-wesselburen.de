@@ -108,3 +108,7 @@ test('Formularelemente und der Blätterer nutzen Hausschrift und Tinte', () => {
   assert.match(datei, /\nbutton, input, select, textarea \{ font-family: inherit; \}/);
   assert.match(datei, /\.df-ui \.df-ui-page, \.df-ui \.df-ui-page label \{ color: var\(--fg\);/);
 });
+
+test('Titel der Lebensfest-Karten werden nicht mitten im Wort getrennt', () => {
+  assert.match(lies('assets/css/erscheinungsbild.css'), /\n\.kasu-name \{ hyphens: manual; overflow-wrap: normal; \}/);
+});

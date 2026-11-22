@@ -53,9 +53,12 @@ test('der Fußzeilentitel einer Ausgabe hat ein Leerzeichen vor dem zweiten Satz
   }
 });
 
-test('die Ausgaben ohne eigene Adresse werden in CI gebaut und als Artefakt abgelegt', () => {
+test('Wesselburen hat eine eigene Vorschau, Büsum bleibt Artefakt, alle Jobs schreiben die Weiterleitungen', () => {
   const ablauf = lies('.github/workflows/deploy.yml');
-  assert.match(ablauf, /ausgabe: \[wesselburen, buesum\]/);
+  assert.match(ablauf, /\n  wesselburen-ausgabe:\n/);
+  assert.match(ablauf, /build-env: \$\{\{ secrets\.BUILD_ENV_AUSGABE_WESSELBUREN \}\}/);
+  assert.match(ablauf, /ausgabe: \[buesum\]/);
+  assert.equal((ablauf.match(/python3 scripts\/weiterleitungen\.py public/g) || []).length, 3);
   assert.match(ablauf, /HUGO_ENVIRONMENT="\$AUSGABE" python3 scripts\/pruefe-ruhende-gemeinden\.py/);
   assert.match(ablauf, /actions\/upload-artifact@[0-9a-f]{40}/);
 });
@@ -86,4 +89,20 @@ test('das Besonderes-Menü wiederholt bei nur einer Gruppe nichts', () => {
   const kopf = lies('layouts/partials/header.html');
   assert.ok(kopf.includes('{{- if gt (len $gruppen) $umbruch }}{{ $spalten = $spalten | append (dict "gruppen" (seq $umbruch (sub (len $gruppen) 1))) }}{{ end }}'));
   assert.doesNotMatch(kopf, /slice \(seq 0 \(sub \$umbruch 1\)\) \(seq \$umbruch/);
+});
+
+test('jede alte Adresse von kirche-wesselburen.de und kirche-helgoland.de hat eine Weiterleitung', () => {
+  const daten = lies('data/weiterleitungen.yaml');
+  const block = (name) => daten.split(/^(\w+):$/m)[daten.split(/^(\w+):$/m).indexOf(name) + 1];
+  // Pfade aus der Sitemap der bisherigen Seite (abgerufen 22.11.2026) und der WordPress-Sicherung vom 03.11.2026.
+  for (const alt of ['/jugendfreizeit', '/blog', '/gottesdienste', '/jugendarbeit', '/haus-der-jugend', '/kindergarten',
+    '/musik/klapmeyer-orgel', '/lebensfeste', '/lebensfeste/taufe', '/lebensfeste/konfizeit-2627', '/lebensfeste/hochzeit',
+    '/lebensfeste/trauerfeier', '/mohltied', '/suenndag', '/kontakt', '/schutzkonzept', '/sicherung', '/blog_details',
+    '/predigt_details', '/details', '/termin_details', '/blog/zwiebel']) {
+    assert.ok(block('wesselburen').includes(`von: ${alt},`), alt);
+  }
+  for (const alt of ['/unsere-kirche', '/wir-ueber-uns', '/kirchenmusik', '/traditionen-auf-helgoland', '/gottesdienstetermine',
+    '/unser-friedhof', '/datenschutzerklaerung', '/kontakt', '/formulare', '/glockengelaeut']) {
+    assert.ok(block('helgoland').includes(`von: ${alt},`), alt);
+  }
 });
