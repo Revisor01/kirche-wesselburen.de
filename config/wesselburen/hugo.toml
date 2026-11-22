@@ -1,0 +1,6 @@
+# Ausgabe Wesselburen und Neuenkirchen: gebaut mit --environment wesselburen, ergänzt hugo.toml.
+[params]
+  nurGemeinden = ["wessel", "neuen"]
+  # Kirchspielweite Angebote (Konfi, Trauungen am Strand) nennen Büsum im Text; eine eigene Seite hat es hier nicht.
+  nennbar = ["buesum", "urlauber"]
+  kopf = "gemeinden"
