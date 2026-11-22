@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Geschichten lassen sich in der Redaktion als „Noch Entwurf“ markieren; sie erscheinen dann nur in der Vorschau, nicht auf den Websites der Gemeinden. Die fünf Geschichten mit Platzhaltern sind so markiert.
 - Eine Website für eine einzelne Gemeinde trägt deren Farbpaar und oben links den Absender wie im Briefbogen: Zeichen, Kirche, Ort und Kirchspiel West. Helgoland zeigt das schon, Büsum und Wesselburen mit Neuenkirchen liegen als Vorschau bereit.
 - Auf den Websites einzelner Gemeinden steht das Zeichen der Gemeinde neben ihrem Namen.
 - Das Bearbeitungsformular der Redaktion ist in Abschnitte gegliedert: Kopf, Inhalt, Kachel, Google, Sichtbarkeit. Die Bausteine einer Seite stehen eingeklappt als Übersicht da.

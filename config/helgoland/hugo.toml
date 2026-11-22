@@ -3,6 +3,8 @@ baseURL = "https://kirche-helgoland.de/"
 title = "Kirchengemeinde Helgoland"
 
 [params]
+  # Entwürfe (etwa Geschichten mit Platzhaltern) erscheinen nur in der Vorschau des Gesamtpakets.
+  entwuerfeAusblenden = true
   description = "Die Ev.-Luth. Kirchengemeinde St. Nicolai auf Helgoland, mitten in der Nordsee. Gottesdienste, Termine, Musik und Begleitung durchs Leben."
   nurGemeinden = ["helgoland"]
   hausGemeinde = "helgoland"

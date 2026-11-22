@@ -925,6 +925,12 @@ collections:
       value: klarname
     - label: Anonym (keine Namen)
       value: anonym
+  - name: entwurf
+    label: Noch Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: 'Angekreuzt = erscheint nur in der Vorschau, nicht auf den Websites der Gemeinden. Haken weg, sobald der Text fertig ist.'
   - name: abschnitt_social
     label: 3 · Instagram und Facebook
     widget: abschnitt
