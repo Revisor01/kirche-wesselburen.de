@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Geschichten lassen sich in der Redaktion als „Noch Entwurf“ markieren; sie erscheinen dann nur in der Vorschau, nicht auf den Websites der Gemeinden. Die fünf Geschichten mit Platzhaltern sind so markiert.
 - Eine Website für eine einzelne Gemeinde trägt deren Farbpaar und oben links den Absender wie im Briefbogen: Zeichen, Kirche, Ort und Kirchspiel West. Helgoland zeigt das schon, Büsum und Wesselburen mit Neuenkirchen liegen als Vorschau bereit.
 - Auf den Websites einzelner Gemeinden steht das Zeichen der Gemeinde neben ihrem Namen.
 - Das Bearbeitungsformular der Redaktion ist in Abschnitte gegliedert: Kopf, Inhalt, Kachel, Google, Sichtbarkeit. Die Bausteine einer Seite stehen eingeklappt als Übersicht da.
@@ -70,6 +71,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf der Helgoländer Website standen die Markenzeichen im Menü „Besonderes“ doppelt.
+- Knöpfe und die Seitenzahl im Magazin-Blätterer nutzen die Hausschrift und sind gut lesbar.
 - „Was bleibt“ bei den Lebensfesten und die Telefon-Kästen bei Abschied, Seelsorge und Ritualen tragen keine kursiven Wörter mehr im Titel, wie alle anderen Überschriften.
 - Auf der Helgoländer Website fehlte in der Fußzeile das Leerzeichen in „Eine Insel. Ein Glaube.“
 - Auf den Gemeindeseiten waren die Geschichte der Kirche und die Kontaktleiste kaum zu lesen: helle Schrift auf hellem Grund. Beide stehen jetzt in dunkler Schrift auf der Fläche.
@@ -138,6 +141,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Titel der Lebensfest-Karten werden nicht mehr mitten im Wort getrennt.
+- Anschrift und kleine Kopfzeile der Websites einzelner Gemeinden lassen sich jetzt in der Redaktion ändern (Büros und Gemeinden unter Verwaltung); Felder, die auf der Website nichts bewirkten, sind aus der Redaktion entfernt.
+- Geschichten können ein eigenes Bild für geteilte Links bekommen.
 - Pastorin Ina Brinkmann steht nicht mehr als Ansprechperson bei Wesselburen, den Lebensfesten und Mohltied; ihre Predigten bleiben im Archiv.
 - Sechs Karten, etwa bei der Seelsorge, und die fünf Büros in der Fußzeile stehen in Dreierreihen; bisher blieb eine Karte allein in der letzten Reihe.
 - Die farbigen Kästen der Unterseiten („Was wir brauchen“, „Einfach anrufen“, Hinweise) haben dieselben runden Ecken wie die Karten.
@@ -198,4 +204,6 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
 
 ### Sonstiges
+- Alte Adressen der bisherigen Websites von Wesselburen und Helgoland leiten auf die passenden neuen Seiten weiter.
+- Die Website für Wesselburen und Neuenkirchen hat eine eigene Vorschau, wie sie später unter kirche-wesselburen.de erscheint.
 - Für alle, die an der Website mitarbeiten, steht jetzt an einer Stelle, wie das Projekt gestartet wird, wie die Seiten aus Bausteinen entstehen und welche Regeln für Änderungen gelten.

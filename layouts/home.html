@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- $haus := partial "haus-gemeinde.html" . }}
 {{ $aktive := partialCached "aktive-gemeinden.html" "alle" }}
 
 {{- /* HERO: Bild je Gemeinde als Folge, darunter Laufband mit den nächsten Terminen. */ -}}
@@ -20,8 +21,8 @@
   <div class="container-x hero-inner">
 
     <div class="hero-top">
-      <div class="hero-overline" data-hero-overline>{{ site.Params.start.heroOverline | default .Params.heroOverline | default "54.2094°N — 8.9264°E · Dithmarschen" }}</div>
-      <div class="hero-top-right hide-sm">{{ site.Params.start.heroTopRight | default .Params.heroTopRight | default "Nordkirche · Kirchenkreis Dithmarschen" }}</div>
+      <div class="hero-overline" data-hero-overline>{{ (and $haus $haus.kopfzeile) | default .Params.heroOverline | default "54.2094°N — 8.9264°E · Dithmarschen" }}</div>
+      <div class="hero-top-right hide-sm">{{ .Params.heroTopRight | default "Nordkirche · Kirchenkreis Dithmarschen" }}</div>
     </div>
 
     <div class="hero-mitte">
@@ -33,7 +34,7 @@
             <span class="hero-kirche">{{ $g.kirche }}</span>
           </h1>
           <p class="hero-sub reveal-line"><span>
-            {{- with $g.claim }}{{ . }}{{ else }}{{ site.Params.start.heroSub | default $.Params.heroSub }}{{ end -}}
+            {{- with $g.claim }}{{ . }}{{ else }}{{ $.Params.heroSub }}{{ end -}}
           </span></p>
           <div class="hero-actions">
             <a href="{{ $g.seite | relURL }}" class="btn btn-solid">

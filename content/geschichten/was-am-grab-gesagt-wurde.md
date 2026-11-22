@@ -1,4 +1,5 @@
 ---
+entwurf: true
 title: "Was am Grab gesagt wurde"
 date: 2026-09-04
 draft: false

@@ -812,3 +812,14 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 @media (max-width: 699px) {
   .nav-logo--mehrere .nav-logo__siegel { display: none; }
 }
+
+/* Knöpfe erben die Hausschrift; Browser setzen sonst ihre Systemschrift. */
+button, input, select, textarea { font-family: inherit; }
+/* Seitenzahl im Blätterer in Tinte und Barlow statt hellem Grau (2,8:1). */
+.df-ui .df-ui-page, .df-ui .df-ui-page label { color: var(--fg); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+
+/* Kartentitel wie „Ein Gespräch“ nicht mitten im Wort trennen; in sechs Spalten kleiner statt zerrissen. */
+.kasu-name { hyphens: manual; overflow-wrap: normal; }
+@media (min-width: 1400px) {
+  .kasu-grid[style*="--anzahl: 6"] .kasu-name, .kasu-grid[style*="--anzahl: 5"] .kasu-name { font-size: clamp(1.7rem, 2.1vw, 2.2rem); }
+}

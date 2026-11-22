@@ -222,8 +222,8 @@
           {{ with .telefon }}<a href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ $buero.telefonAnzeige | default . }}</a><br>{{ end }}
           {{ with .webseite }}<a href="{{ . }}" rel="noopener">{{ $buero.webseiteText | default . }}</a>{{ end }}
         {{ else }}
-          <strong>Kirchenbüro</strong>
           {{ with partial "kontakt.html" $ }}
+            <strong>{{ .name | default "Kirchenbüro" }}</strong>
             {{ .strasse }}<br>{{ .ort }}<br>
             {{ with .oeffnungszeiten }}{{ . }}<br>{{ end }}
             <a href="mailto:{{ .email }}">{{ .email }}</a><br>

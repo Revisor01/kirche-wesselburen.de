@@ -1,2 +1,12 @@
-{{- /* Kirchenbüro der Ausgabe: params.buero einer Standort-Ausgabe geht vor data/kontakt.yaml. */ -}}
-{{- return (site.Params.buero | default hugo.Data.kontakt) -}}
+{{- /* Kirchenbüro der Ausgabe: mit Hausgemeinde ihr Büro aus data/bueros.yaml, sonst data/kontakt.yaml; beides pflegt die Redaktion. */ -}}
+{{- $k := hugo.Data.kontakt -}}
+{{- with site.Params.hausGemeinde -}}
+  {{- $slug := . -}}
+  {{- range hugo.Data.bueros -}}
+    {{- if in .gemeinden $slug -}}
+      {{- $k = dict "name" .titel "strasse" .strasse "ort" .ort "telefon" (.telefon | default "") "telefonAnzeige" (.telefonAnzeige | default "")
+            "email" (.email | default "") "oeffnungszeiten" (.oeffnung | default "") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $k -}}

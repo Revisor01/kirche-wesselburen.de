@@ -1,0 +1,46 @@
+# Adressen der bisherigen Websites und wohin sie auf der neuen führen; Schlüssel ist die Ausgabe.
+# Ziele müssen in der gebauten Ausgabe existieren, sonst bricht der Build ab.
+
+wesselburen:
+  - {von: /jugendfreizeit, nach: /besonderes/jugendreise/}
+  - {von: /blog, nach: /geschichten/}
+  - {von: /blog/zwiebel, nach: "https://zwiebel.kirche-wesselburen.de/"}
+  - {von: /blog_details, nach: /geschichten/}
+  - {von: /gottesdienste, nach: /termine/}
+  - {von: /termin_details, nach: /termine/}
+  - {von: /details, nach: /termine/}
+  - {von: /jugendarbeit, nach: /besonderes/}
+  - {von: /haus-der-jugend, nach: /gemeinden/wesselburen/}
+  - {von: /kindergarten, nach: /gemeinden/wesselburen/}
+  - {von: /musik/klapmeyer-orgel, nach: /gemeinden/wesselburen/}
+  - {von: /lebensfeste, nach: /segen/}
+  - {von: /lebensfeste/taufe, nach: /segen/taufe/}
+  - {von: /lebensfeste/konfizeit-2627, nach: /segen/konfirmation/}
+  - {von: /lebensfeste/hochzeit, nach: /segen/trauung/}
+  - {von: /lebensfeste/trauerfeier, nach: /segen/abschied/}
+  - {von: /predigt_details, nach: /predigten/}
+  - {von: /mohltied, nach: /besonderes/mohltied/}
+  - {von: /suenndag, nach: /}
+  - {von: /kontakt, nach: /gemeinden/wesselburen/}
+  - {von: /schutzkonzept, nach: /}
+  - {von: /sicherung, nach: /}
+
+helgoland:
+  - {von: /unsere-kirche, nach: /gemeinden/helgoland/}
+  - {von: /wir-ueber-uns, nach: /gemeinden/helgoland/}
+  - {von: /wir-ueber-uns/unser-schutzkonzept, nach: /gemeinden/helgoland/}
+  - {von: /wir-ueber-uns/unser-leitbild-2, nach: /gemeinden/helgoland/}
+  - {von: /unser-kirchengemeinderat, nach: /gemeinden/helgoland/}
+  - {von: /virtuelle-nicolai-kirche, nach: /gemeinden/helgoland/}
+  - {von: /glockengelaeut, nach: /gemeinden/helgoland/}
+  - {von: /kontakt, nach: /gemeinden/helgoland/}
+  - {von: /contact, nach: /gemeinden/helgoland/}
+  - {von: /gottesdienstetermine, nach: /termine/}
+  - {von: /traditionen-auf-helgoland, nach: /besonderes/braeuche-der-insel/}
+  - {von: /kirchenmusik, nach: /besonderes/musik-auf-helgoland/}
+  - {von: /unser-friedhof, nach: /segen/abschied-auf-helgoland/}
+  - {von: /formulare, nach: /segen/}
+  - {von: /kirche-am-urlaubsort, nach: /}
+  - {von: /datenschutzerklaerung, nach: /datenschutz/}
+  - {von: /cookie-richtlinie-eu, nach: /datenschutz/}
+  - {von: "/(home|portfolio|blog|shortcodes|beispiel-seite|2017)(/.*)?", nach: /}

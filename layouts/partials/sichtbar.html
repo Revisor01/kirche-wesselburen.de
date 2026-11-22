@@ -7,4 +7,6 @@
   {{- $ok = false -}}
   {{- range $liste }}{{ if partial "gemeinde.html" . }}{{ $ok = true }}{{ end }}{{ end -}}
 {{- end -}}
+{{- /* Entwürfe zeigen nur die Vorschau des Gesamtpakets; die Websites der Gemeinden blenden sie aus. */ -}}
+{{- if and .Params.entwurf site.Params.entwuerfeAusblenden }}{{ $ok = false }}{{ end -}}
 {{- return $ok -}}

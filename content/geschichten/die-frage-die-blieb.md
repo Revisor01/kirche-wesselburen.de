@@ -1,4 +1,5 @@
 ---
+entwurf: true
 title: "Die Frage, die hängen blieb"
 date: 2026-08-24
 draft: false
