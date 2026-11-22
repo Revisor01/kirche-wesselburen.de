@@ -30,8 +30,6 @@ knoepfe:
   schlicht: true
 aufStartseite: true
 inNavigation: true
-kontaktName: Ina Brinkmann
-kontaktRolle: Pastorin
 
 bausteine:
 - typ: datenleiste
@@ -94,8 +92,6 @@ bausteine:
     text: Über das „Kaufhaus mit Herz" der AWO Wesselburen — warme Kleidung und mehr.
   - titel: Geld spenden
     text: "IBAN DE22 5206 0410 3306 4031 07 · Stichwort: Mohltied-Kirche · ab 100 € mit Spendenbescheinigung"
-  personen:
-  - Ina Brinkmann
   weiterePersonen:
   - name: Frauke Düßmann
     rolle: Ehrenamtskoordination
