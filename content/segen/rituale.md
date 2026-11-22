@@ -65,11 +65,9 @@ bausteine:
   personenTitel: Wer mit euch überlegt
   personen:
   - Simon Luthe
-  - Ina Brinkmann
 - typ: anruf
   titel: Sprecht uns an
   text: Kein Formular, keine Anmeldung. Ein Anruf genügt.
   personen:
   - Simon Luthe
-  - Ina Brinkmann
 ---

@@ -129,6 +129,5 @@ bausteine:
     schon vor dem Bestatter zur Aussegnung, für das Trauergespräch, für ein offenes Ohr, für alles, was
     Sie gerade brauchen.
   personen:
-  - Ina Brinkmann
   - Simon Luthe
 ---

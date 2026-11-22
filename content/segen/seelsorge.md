@@ -76,5 +76,4 @@ bausteine:
   text: Kein Formular, keine Anmeldung. Suchen Sie sich aus, wen Sie mögen.
   personen:
   - Simon Luthe
-  - Ina Brinkmann
 ---

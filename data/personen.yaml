@@ -9,15 +9,6 @@
   bild: /images/personen/simon-luthe.webp
   bildCredit: Christine Raczka
 
-- name: Ina Brinkmann
-  rolle: Pastorin
-  gemeinden: [wessel]
-  fokus: "Mohltied · Kita · Familienarbeit"
-  email: pastorin.brinkmann@kirche-dithmarschen.de
-  telefon: "04833 · 42 861"
-  bild: /images/personen/ina-brinkmann.webp
-  bildCredit: Christine Raczka
-
 - name: Christian Verwold
   rolle: Pastor
   gemeinden: [buesum]
