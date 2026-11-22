@@ -76,3 +76,29 @@ test('die Kontaktleiste einer Gemeindeseite nennt das Büro dieser Gemeinde', ()
     assert.match(bueros, new RegExp(`gemeinden: \\[${slug}\\]`), `${slug} hat kein Büro`);
   }
 });
+
+test('Karten und Fußzeile lassen bei fünf, sechs oder neun Einträgen keinen allein in der letzten Reihe', () => {
+  const datei = lies('assets/css/erscheinungsbild.css');
+  for (const raster of ['.kasu-highlights', '.footer-cols']) {
+    for (const n of [5, 6, 9]) {
+      assert.ok(datei.includes(`${raster}:has(> :nth-child(${n}):last-child)`), `${raster} mit ${n}`);
+    }
+  }
+  assert.match(datei, /:has\(> :nth-child\(9\):last-child\) \{ grid-template-columns: repeat\(3, 1fr\); \}/);
+});
+
+test('farbige Kästen auf Unterseiten haben dieselbe Rundung wie die Karten', () => {
+  const datei = lies('assets/css/erscheinungsbild.css');
+  assert.match(datei, /\n\.m-help-card, \.ka-call-card, \.kasu-resource \{ border-radius: var\(--rund\); overflow: hidden; \}/);
+});
+
+test('die Kontaktleiste steht unter ihrem Titel in drei Spalten mit Fließtextgröße', () => {
+  const datei = lies('assets/css/sektion-gemeindeseite.css');
+  assert.match(regel(datei, '.b-contact-col'), /font-size:\s*1rem/);
+  assert.match(datei, /\.b-contact-title \{ grid-column: 1 \/ -1; \}/);
+});
+
+test('auf dem Handy stehen die Menschen einer Gemeinde quer über die volle Breite', () => {
+  const datei = lies('assets/css/sektion-gemeindeseite.css');
+  assert.ok(datei.includes('.gemeinde-team .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }'));
+});
