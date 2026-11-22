@@ -124,7 +124,7 @@ bausteine:
     ziel: tel:+4948334286
     zielText: Kirchenbüro anrufen
 - typ: anruf
-  titel: Wir sind <em>für Sie da</em>
+  titel: Wir sind für Sie da
   text: In schweren Zeiten muss niemand allein sein. Rufen Sie uns an — wir kommen auch zu Ihnen nach Hause,
     schon vor dem Bestatter zur Aussegnung, für das Trauergespräch, für ein offenes Ohr, für alles, was
     Sie gerade brauchen.

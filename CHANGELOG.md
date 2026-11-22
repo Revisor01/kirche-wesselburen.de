@@ -70,6 +70,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- „Was bleibt“ bei den Lebensfesten und die Telefon-Kästen bei Abschied, Seelsorge und Ritualen tragen keine kursiven Wörter mehr im Titel, wie alle anderen Überschriften.
 - Auf der Helgoländer Website fehlte in der Fußzeile das Leerzeichen in „Eine Insel. Ein Glaube.“
 - Auf den Gemeindeseiten waren die Geschichte der Kirche und die Kontaktleiste kaum zu lesen: helle Schrift auf hellem Grund. Beide stehen jetzt in dunkler Schrift auf der Fläche.
 - Die Kontaktleiste einer Gemeindeseite nennt das Büro dieser Gemeinde; Büsum und die Urlauberseelsorge zeigten bisher das Kirchenbüro Wesselburen.
