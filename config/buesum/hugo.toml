@@ -8,32 +8,9 @@ title = "Kirchengemeinde Büsum"
   # Lebensfeste, Termine und Predigten sind noch die des Kirchspiels und nennen Wesselburen und Neuenkirchen.
   nennbar = ["wessel", "neuen"]
 
-  [params.start]
-    heroOverline = "St. Clemens · Büsum"
-    heroTopRight = "Nordkirche · Kirchenkreis Dithmarschen"
-
   # Leere Werte blenden Magazin und Spenden des Kirchspiels in der Fußzeile aus.
   [params.magazin]
     text = ""
   [params.spenden]
     iban = ""
 
-  [params.kontakt]
-    name = "Gemeindebüro Büsum"
-    zusatz = "St. Clemens"
-    strasse = "Kirchenstraße 13"
-    ort = "25761 Büsum"
-    telefon = "04834 93410"
-    telefonAnzeige = "04834 · 93 410"
-    email = "buesum@kirche-dithmarschen.de"
-    oeffnungszeiten = "Mo, Di, Do, Fr · 10–12 Uhr"
-
-  [params.buero]
-    name = "Gemeindebüro Büsum"
-    zusatz = "St. Clemens"
-    strasse = "Kirchenstraße 13"
-    ort = "25761 Büsum"
-    telefon = "04834 93410"
-    telefonAnzeige = "04834 · 93 410"
-    email = "buesum@kirche-dithmarschen.de"
-    oeffnungszeiten = "Mo, Di, Do, Fr · 10–12 Uhr"

@@ -59,3 +59,15 @@ test('die Ausgaben ohne eigene Adresse werden in CI gebaut und als Artefakt abge
   assert.match(ablauf, /HUGO_ENVIRONMENT="\$AUSGABE" python3 scripts\/pruefe-ruhende-gemeinden\.py/);
   assert.match(ablauf, /actions\/upload-artifact@[0-9a-f]{40}/);
 });
+
+test('Kontakt und Startzeile einer Ausgabe kommen aus den Redaktionsdaten, nicht aus der Konfiguration', () => {
+  for (const { name, toml } of ausgaben) {
+    assert.doesNotMatch(toml, /\[params\.(kontakt|buero|start)\]/, name);
+  }
+  assert.doesNotMatch(lies('hugo.toml'), /\[params\.kontakt\]/);
+  const kontakt = lies('layouts/partials/kontakt.html');
+  assert.ok(kontakt.includes('{{- with site.Params.hausGemeinde -}}'));
+  assert.ok(kontakt.includes('{{- range hugo.Data.bueros -}}'));
+  assert.ok(lies('layouts/home.html').includes('(and $haus $haus.kopfzeile) | default .Params.heroOverline'));
+  assert.match(lies('data/gemeinden.yaml'), /kopfzeile: 54\.1823°N — 7\.8853°E · Nordsee/);
+});

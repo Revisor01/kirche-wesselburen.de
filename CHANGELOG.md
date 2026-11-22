@@ -138,6 +138,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Anschrift und kleine Kopfzeile der Websites einzelner Gemeinden lassen sich jetzt in der Redaktion ändern (Büros und Gemeinden unter Verwaltung); Felder, die auf der Website nichts bewirkten, sind aus der Redaktion entfernt.
+- Geschichten können ein eigenes Bild für geteilte Links bekommen.
 - Pastorin Ina Brinkmann steht nicht mehr als Ansprechperson bei Wesselburen, den Lebensfesten und Mohltied; ihre Predigten bleiben im Archiv.
 - Sechs Karten, etwa bei der Seelsorge, und die fünf Büros in der Fußzeile stehen in Dreierreihen; bisher blieb eine Karte allein in der letzten Reihe.
 - Die farbigen Kästen der Unterseiten („Was wir brauchen“, „Einfach anrufen“, Hinweise) haben dieselben runden Ecken wie die Karten.

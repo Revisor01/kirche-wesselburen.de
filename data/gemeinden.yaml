@@ -9,7 +9,6 @@
   farbe: "#123B38"
   akzent: "#B8432A"
   churchdeskId: 78941
-  blogSiteId: 187564
   seite: /gemeinden/wesselburen
   hero: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
   heroCredit: Christine Raczka
@@ -34,7 +33,6 @@
   farbe: "#1F3A5C"
   akzent: "#A8761E"
   churchdeskId: 85154
-  blogSiteId: 187566
   seite: /gemeinden/neuenkirchen
   hero: /images/neuenkirchen/st-jacobi.webp
   heroCredit: Christine Raczka
@@ -57,9 +55,9 @@
   farbe: "#0B5C73"
   akzent: "#B08D5C"
   churchdeskId: 35997
-  blogSiteId: 187567
   seite: /gemeinden/buesum
   hero: /images/buesum/st-clemens.jpg
+  kopfzeile: St. Clemens · Büsum
   claim: Die Fischerkirche auf der Warft, seit 1442 — mit der Bronzetaufe von um 1300 und einem Votivschiff unter der Decke.
   adresse: Kirchenstraße 13, 25761 Büsum
   spendenIban: DE51 5206 0410 0506 4031 07
@@ -74,7 +72,6 @@
   farbe: "#3E8E7E"
   akzent: "#B08D5C"
   churchdeskId: 36433
-  blogSiteId: 187568
   seite: /gemeinden/urlauberseelsorge
   hero: /images/urlauberseelsorge/strandkoerbe.jpg
   heroCredit: Ruben Aster / Unsplash
@@ -91,11 +88,11 @@
   churchdeskId: 36066
   churchdeskOrg: 2934
   gottesdienstKategorie: 77440
-  blogSiteId: 0
   seite: /gemeinden/helgoland
   hero: /images/helgoland/st-nicolai-turm.jpg
   heroCredit: Redeemer, CC BY-SA 4.0, Wikimedia Commons
   teaserBild: /images/helgoland/st-nicolai-turm.jpg
+  kopfzeile: 54.1823°N — 7.8853°E · Nordsee
   claim: Die Inselkirche auf dem Oberland, mitten in der Nordsee. Wieder aufgebaut 1959, mit Votivschiffen unter der Decke.
   adresse: Schulweg 648, 27498 Helgoland
   oeffnung: ""
