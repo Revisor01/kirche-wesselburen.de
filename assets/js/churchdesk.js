@@ -116,8 +116,16 @@
       })(),
       beschreibung: ohneMarker(roh.summary),
       highlight: hatMarke(roh.summary, 'highlight'),
-      slider: hatMarke(roh.summary, 'highlight') || hatMarke(roh.summary, 'slider')
+      slider: hatMarke(roh.summary, 'highlight') || hatMarke(roh.summary, 'slider'),
+      link: zielAusText(roh.summary)
     };
+  }
+
+  /* Eine URL:-Zeile führt die Folie im Kopf auf eine eigene Seite statt in die Terminliste; nur eigene Pfade und https. */
+  function zielAusText(text) {
+    var m = (text || '').match(/URL:\s*([^<\s]+)/i);
+    if (!m) return '';
+    return /^(\/(?!\/)|https:\/\/)/.test(m[1]) ? m[1] : '';
   }
 
   function hatMarke(text, marke) {
