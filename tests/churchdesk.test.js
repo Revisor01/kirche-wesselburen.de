@@ -75,3 +75,17 @@ test('Highlight und Slider aus der KAT-Zeile; Highlights stehen vorn, sonst blei
   assert.deepEqual(cd.nachVorrang([helgoland, brahms, slider, spaet]).map((t) => t.id), [2, 4, 1, 3]);
   assert.deepEqual(cd.nachVorrang([helgoland, slider]).map((t) => t.id), [1, 3]);
 });
+
+test('URL-Zeile führt die Folie auf eine eigene Seite', () => {
+  const roh = Object.assign({}, cd.widgetZuRoh(widget), { summary: 'KAT: Highlight\n\nURL: /haltung/\n\nText' });
+  const t = cd.terminAufbereiten(roh);
+  assert.equal(t.link, '/haltung/');
+  assert.equal(t.slider, true);
+});
+
+test('URL-Zeile mit fremdem Schema wird verworfen', () => {
+  const roh = Object.assign({}, cd.widgetZuRoh(widget), { summary: 'KAT: Slider\n\nURL: javascript:alert(1)' });
+  assert.equal(cd.terminAufbereiten(roh).link, '');
+  const ohne = cd.terminAufbereiten(cd.widgetZuRoh(widget));
+  assert.equal(ohne.link, '');
+});

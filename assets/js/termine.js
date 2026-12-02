@@ -419,7 +419,7 @@
             ort: t.ort,
             bild: t.bild,
             farbe: t.gemeinde ? t.gemeinde.farbe : '',
-            url: '/termine/#' + t.id
+            url: t.link || '/termine/#' + t.id
           };
         }));
       }
