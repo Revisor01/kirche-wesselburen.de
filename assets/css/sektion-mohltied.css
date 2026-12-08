@@ -670,3 +670,274 @@
 }
 
 .projekt-anriss p { margin: 0; }
+
+
+/* Foto im Farbkopf: leicht gekippt wie ein Abzug auf dem Tisch. */
+.m-hero-foto {
+  margin: 0;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  transform: rotate(1.6deg);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 8px rgba(252,250,245,.08);
+  aspect-ratio: 860 / 524;
+}
+.m-hero-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-hero-foto figcaption, .m-hero-foto .bild-nachweis { font-size: .7rem; }
+@media (min-width: 900px) {
+  .m-hero-grid:has(.m-hero-foto) { align-items: center; }
+  .m-hero-grid:has(.m-hero-foto) > div:first-child { grid-row: span 2; }
+  .m-hero-grid:has(.m-hero-foto) .m-hero-side { align-self: start; }
+}
+
+
+/* Kleine Zeile über den Überschriften der Mohltied-Abschnitte. */
+.m-label {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.m-label::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+
+
+/* Stimmen: heller Grund, Hochkant-Videos im Raster; Platz für ein Dutzend. */
+.m-stimmen {
+  background: var(--surface);
+  color: var(--fg);
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+.m-stimmen .m-label { color: var(--c-this); }
+.m-stimmen-grid { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.m-stimmen-kopf { display: grid; gap: 1.2rem 3rem; align-items: end; }
+.m-stimmen-titel {
+  font-family: 'Spectral', serif;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: .98;
+  letter-spacing: -0.035em;
+  margin: 1.2rem 0 0;
+}
+.m-stimmen-intro {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.m-stimmen-hinweis {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1.3rem;
+  border-radius: 999px;
+  background: var(--c-this);
+  color: var(--surface);
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.m-stimmen-hinweis:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(20,25,28,.5); }
+.m-stimmen-reihe {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.4rem, 2.4vw, 2.2rem) clamp(1rem, 2vw, 1.6rem);
+}
+@media (min-width: 700px) { .m-stimmen-reihe { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .m-stimmen-reihe { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) {
+  .m-stimmen-kopf { grid-template-columns: 1fr auto; }
+  .m-stimmen-kopf .m-label, .m-stimmen-titel { grid-column: 1 / -1; }
+}
+.m-stimme { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+.m-stimme-bild {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 20px 40px -24px rgba(20,25,28,.55);
+}
+.m-stimme-bild img, .m-stimme-bild video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.m-stimme-bild video { object-fit: contain; }
+.m-stimme-bild::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.25) 0%, transparent 30%);
+  pointer-events: none;
+}
+.m-stimme-bild.spielt::after { display: none; }
+.m-stimme-bild:hover img { transform: scale(1.04); }
+.m-stimme-play {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: rgba(252,250,245,.92);
+  transition: transform .25s ease;
+}
+.m-stimme-play::after {
+  content: "";
+  position: absolute;
+  left: 1.3rem;
+  top: 1rem;
+  border-style: solid;
+  border-width: .6rem 0 .6rem 1rem;
+  border-color: transparent transparent transparent var(--c-this);
+}
+.m-stimme-bild:hover .m-stimme-play, .m-stimme-bild:focus-visible .m-stimme-play { transform: scale(1.1); }
+.m-stimme-zitat {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  margin-bottom: .5rem;
+}
+.m-stimme-text { display: flex; flex-direction: column; gap: .2rem; }
+.m-stimme-person { font-weight: 600; font-size: 1.02rem; }
+.m-stimme-rolle { font-size: .88rem; color: var(--muted); }
+.m-stimme-insta {
+  margin-top: .35rem;
+  font-size: .85rem;
+  color: var(--c-this);
+  text-underline-offset: 3px;
+}
+.m-stimme video::cue { background: rgba(0,0,0,.72); font-size: .85em; }
+
+
+/* Wendekarte: die gedruckte Postkarte zum Umdrehen, daneben die Woche im Überblick. */
+.m-karte { padding: clamp(4rem, 9vw, 7.5rem) 0; background: var(--bg); }
+.m-karte .m-label { color: var(--c-this); }
+.m-karte-grid { display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+.m-karte-titel {
+  font-family: 'Spectral', serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin: 1.2rem 0 0;
+}
+.m-karte-body { margin-top: 1.4rem; font-size: 1.05rem; line-height: 1.6; }
+.m-karte-body p { margin: 0 0 .9rem; }
+.m-karte-angebote {
+  margin: 1.8rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.m-karte-angebot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.m-karte-angebot dt { font-weight: 600; }
+.m-karte-angebot dd { margin: 0; color: var(--muted); text-align: right; font-size: .95rem; }
+.m-karte-hinweis {
+  margin: 1.6rem 0 0;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--c-this) 9%, var(--surface));
+  border-left: 4px solid var(--c-this);
+}
+.m-wende { perspective: 2200px; }
+.m-wende-karte {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1600 / 1140;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3,.7,.2,1);
+  transform: rotate(-1.5deg);
+}
+.m-wende-karte:hover { transform: rotate(-.5deg) translateY(-4px); }
+.m-wende-karte[aria-pressed="true"] { transform: rotateY(180deg) rotate(1.5deg); }
+.m-wende-seite {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 40px 70px -30px rgba(20,25,28,.55), 0 2px 6px rgba(20,25,28,.12);
+}
+.m-wende-seite img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-wende-hinten { transform: rotateY(180deg); }
+.m-wende-hilfe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin: 1.4rem 0 0;
+  font-size: .88rem;
+  color: var(--muted);
+}
+@media (min-width: 1000px) {
+  .m-karte-grid { grid-template-columns: 5fr 7fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-wende-karte, .m-stimme-bild img { transition: none; }
+}
+
+
+/* Termine als Karten mit Bild, drei nebeneinander; Selektoren stark genug für die späteren Listenregeln. */
+.event-grid.event-grid--karten {
+  border-top: 0;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+@media (min-width: 700px) { .event-grid.event-grid--karten { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .event-grid.event-grid--karten { grid-template-columns: repeat(3, 1fr); } }
+.event-grid.event-grid--karten > .event-card.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -26px rgba(20,25,28,.45);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.event-grid.event-grid--karten > .event-card.event-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface);
+  box-shadow: 0 28px 50px -26px rgba(20,25,28,.55);
+}
+.event-grid.event-grid--karten > .event-card.event-card > .event-img {
+  display: block;
+  order: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: 0;
+  border-bottom: 4px solid var(--c-this);
+}
+.event-grid.event-grid--karten > .event-card.event-card > .event-img img { width: 100%; height: 100%; object-fit: cover; }
+.event-grid.event-grid--karten > .event-card.event-card > .event-body { display: flex; flex-direction: column; gap: .35rem; padding: 1.3rem 1.4rem 1.6rem; }
+.event-grid.event-grid--karten .event-kal { display: flex; align-items: baseline; gap: .6rem; }
+.event-grid.event-grid--karten .event-title { font-size: 1.25rem; line-height: 1.2; margin-top: .3rem; }

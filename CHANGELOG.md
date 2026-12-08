@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Mohltied-Seite zeigt Stimmen zu Mohltied als kurze Videos mit Untertiteln, die gedruckte Postkarte zum Umdrehen mit dem Wochenplan daneben und die drei Lesungen als große Karten.
+- Seiten können Stimmen als Videos, eine Postkarte zum Umdrehen und ausgewählte Termine nach ihrer Nummer aus ChurchDesk zeigen; alles lässt sich in der Redaktion pflegen.
 - Neue Seite zum Haltungspapier der Nordkirche zur Landtagswahl 2027 „Unsere Stimme für Nächstenliebe, Demokratie und Vielfalt“, mit beiden Fassungen zum Herunterladen.
 - Eine Folie im Kopf der Startseite kann auf eine eigene Seite führen statt in die Terminliste; dafür steht im ChurchDesk-Termin eine URL-Zeile.
 - Geschichten lassen sich in der Redaktion als „Noch Entwurf“ markieren; sie erscheinen dann nur in der Vorschau, nicht auf den Websites der Gemeinden. Die fünf Geschichten mit Platzhaltern sind so markiert.
@@ -143,6 +145,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Mohltied-Seite nennt die Daten für 2027 und zeigt im Kopf ein Foto vom Mittagstisch statt eines Archivbilds.
 - Pastorin Ina Brinkmann steht wieder unter „Wer wir sind“; als Ansprechperson bei Lebensfesten und Mohltied bleibt sie ausgetragen.
 - Die Arbeitsvorschau zeigt nur noch Wesselburen und Neuenkirchen, so wie die künftige Website.
 - Die Titel der Lebensfest-Karten werden nicht mehr mitten im Wort getrennt.

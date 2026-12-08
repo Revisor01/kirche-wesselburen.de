@@ -303,7 +303,7 @@
     var nurKategorie = behaelter.dataset.kategorie;
     var nurArt = behaelter.dataset.art;
 
-    var liste = alle.slice();
+    var liste = window.ChurchDesk.nachNummern(alle.slice(), behaelter.dataset.nummern);
     if (nurGemeinde) {
       liste = liste.filter(function (t) { return t.gemeinde && t.gemeinde.slug === nurGemeinde; });
     }
