@@ -1673,6 +1673,61 @@ collections:
     required: false
     default: false
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
+- name: suenndag
+  label: 📰 Sünndag
+  files:
+  - name: ausgaben
+    label: Ausgaben des Magazins
+    file: data/suenndag.yaml
+    description: 'Jede Ausgabe bekommt eine eigene Seite zum Blättern unter /suenndag/. Neue Ausgabe: oben hinzufügen, Titelbild und PDF hochladen.'
+    fields:
+    - name: suenndag
+      label: Ausgaben
+      label_singular: Ausgabe
+      widget: list
+      root: true
+      hint: 'Alle Hefte, das neueste oben.'
+      add_to_top: true
+      summary: '#{{fields.nummer}} · {{fields.jahr}}'
+      fields:
+      - name: nummer
+        label: Nummer
+        widget: number
+        value_type: int
+        hint: 'Laufende Nummer des Hefts, steht im Titel der Seite und in der Adresse.'
+      - name: jahr
+        label: Jahr
+        widget: string
+        hint: 'Erscheinungsjahr, bei Heften über den Jahreswechsel etwa „2024/25“.'
+      - name: titelbild
+        label: Titelbild
+        widget: image
+        media_folder: /assets/images/suenndag
+        public_folder: /images/suenndag
+        hint: 'Titelseite des Hefts, erscheint in der Übersicht und unter „Weitere Ausgaben“.'
+      - name: pdf
+        label: Heft als PDF
+        widget: file
+        media_folder: /static/suenndag/hefte
+        public_folder: /suenndag/hefte
+        hint: 'Das ganze Heft; daraus entsteht das Blätterbuch, und es lässt sich herunterladen.'
+      - name: themen
+        label: Themen
+        label_singular: Thema
+        widget: list
+        required: false
+        summary: '{{fields.stichwort}}'
+        hint: 'Die Themen vom Titel, erscheinen unter dem Blätterbuch und bei der neuen Ausgabe.'
+        fields:
+        - name: stichwort
+          label: Stichwort
+          widget: string
+          hint: 'Das große Wort auf dem Titel, etwa „Festessen“.'
+        - name: text
+          label: Zeile darunter
+          widget: string
+          required: false
+          hint: 'Die kleine Zeile, etwa „»Mohltied« bittet wieder zu Tisch“.'
 - name: verwaltung
   label: ⚙️ Verwaltung
   files:

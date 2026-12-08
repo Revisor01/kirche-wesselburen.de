@@ -1,0 +1,49 @@
+{{ define "main" }}
+<article class="seite kasu sd" style="--c-this: var(--c-besonderes, var(--fg))">
+  {{ partial "farbkopf.html" (dict "seite" . "farbe" "besonderes") }}
+
+  {{- $hefte := partial "sichtbare.html" .Pages.ByWeight }}
+  {{- with index $hefte 0 }}
+  <section class="kasu-section sd-neu">
+    <div class="container-x sd-neu-raster">
+      <a class="sd-neu-bild" href="{{ .RelPermalink }}">
+        {{ partial "bild.html" (dict "src" .Params.titelbild "alt" (printf "Titelseite Sünndag #%d" .Params.nummer)
+             "variante" "inhalt" "sizes" "(min-width: 900px) 420px, 90vw" "lazy" false "seite" .File.Path) }}
+      </a>
+      <div>
+        <div class="kasu-section-label">Neue Ausgabe</div>
+        <h2 class="kasu-section-title"># {{ .Params.nummer }} · {{ .Params.jahr }}</h2>
+        {{- with .Params.themen }}
+          <ul class="sd-themen">
+            {{- range . }}<li><b>{{ .stichwort }}</b>{{ with .text }} {{ . }}{{ end }}</li>{{ end }}
+          </ul>
+        {{- end }}
+        <div class="sd-knoepfe">
+          <a class="btn btn-solid" href="{{ .RelPermalink }}">Jetzt blättern</a>
+          <a class="btn" href="{{ .Params.pdf }}" download>PDF herunterladen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $hefte }}
+  <section class="kasu-section alt">
+    <div class="container-x">
+      <div class="kasu-section-head">
+        <div>
+          <div class="kasu-section-label">Archiv</div>
+          <h2 class="kasu-section-title">Alle Ausgaben</h2>
+        </div>
+      </div>
+      {{- range .GroupByParam "jahr" "desc" }}
+        <h3 class="sd-jahr">{{ .Key }}</h3>
+        <div class="sd-raster">
+          {{- range .Pages.ByWeight }}{{ partial "suenndag-titel.html" . }}{{ end }}
+        </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

@@ -132,6 +132,10 @@
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
       {{- end }}
 
+      {{- with site.GetPage "/suenndag" }}{{ if partial "sichtbar.html" . }}
+      <a href="{{ .RelPermalink }}">Sünndag</a>
+      {{- end }}{{ end }}
+
       {{- if $projekteNav }}
         {{- /* Zwei Spalten nach Gemeinde, sonst wird die Liste der Markenzeichen zur Wand. */ -}}
         {{- $gruppen := slice -}}
