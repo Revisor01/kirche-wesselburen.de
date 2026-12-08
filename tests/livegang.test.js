@@ -28,3 +28,26 @@ test('Mohltied nennt Ina Brinkmann als Ansprechperson', () => {
   assert.match(mohltied, /^kontaktName: Ina Brinkmann$/m);
   assert.match(mohltied, /^  personen:\n  - Ina Brinkmann$/m);
 });
+
+test('Kita, Haus der Jugend und Sünndag haben eigene Seiten mit Ansprechperson', () => {
+  assert.match(lies('content/kita.md'), /personen:\n  - Ina Brinkmann/);
+  assert.match(lies('content/haus-der-jugend.md'), /personen:\n  - Simon Luthe/);
+  assert.match(lies('content/besonderes/suenndag.md'), /^kontaktName: Simon Luthe$/m);
+});
+
+const weiterleitungen = [...lies('data/weiterleitungen.yaml').matchAll(/\{von: (\S+), nach: "?([^"}]+)"?\}/g)]
+  .map((m) => ({ von: m[1], nach: m[2].trim() }));
+
+test('alte Adressen von Kita, Haus der Jugend und Sünndag führen auf die neuen Seiten', () => {
+  const ziel = (von) => (weiterleitungen.find((w) => w.von === von) || {}).nach;
+  assert.equal(ziel('/kindergarten'), '/kita/');
+  assert.equal(ziel('/suenndag'), '/besonderes/suenndag/');
+  assert.equal(ziel('/haus-der-jugend'), undefined, 'die Seite liegt unter derselben Adresse');
+});
+
+test('keine Weiterleitung führt auf ihre eigene Adresse', () => {
+  const ohneStrich = (pfad) => pfad.replace(/^\/|\/$/g, '');
+  for (const { von, nach } of weiterleitungen) {
+    assert.notEqual(ohneStrich(von), ohneStrich(nach), `${von} leitet auf sich selbst`);
+  }
+});

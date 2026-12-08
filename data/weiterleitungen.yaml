@@ -10,8 +10,7 @@ wesselburen:
   - {von: /termin_details, nach: /termine/}
   - {von: /details, nach: /termine/}
   - {von: /jugendarbeit, nach: /besonderes/}
-  - {von: /haus-der-jugend, nach: /gemeinden/wesselburen/}
-  - {von: /kindergarten, nach: /gemeinden/wesselburen/}
+  - {von: /kindergarten, nach: /kita/}
   - {von: /musik/klapmeyer-orgel, nach: /gemeinden/wesselburen/}
   - {von: /lebensfeste, nach: /segen/}
   - {von: /lebensfeste/taufe, nach: /segen/taufe/}
@@ -20,7 +19,7 @@ wesselburen:
   - {von: /lebensfeste/trauerfeier, nach: /segen/abschied/}
   - {von: /predigt_details, nach: /predigten/}
   - {von: /mohltied, nach: /besonderes/mohltied/}
-  - {von: /suenndag, nach: /}
+  - {von: /suenndag, nach: /besonderes/suenndag/}
   - {von: /kontakt, nach: /gemeinden/wesselburen/}
   - {von: /schutzkonzept, nach: /}
   - {von: /sicherung, nach: /}
