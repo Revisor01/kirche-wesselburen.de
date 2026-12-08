@@ -8,7 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
-- Eigene Seiten für das Haus der Jugend, die Kita Tausendfüßler und das Magazin Sünndag; die alten Adressen führen dorthin.
+- Sünndag hat eine eigene Rubrik im Menü: alle Ausgaben seit 2022 mit ihren Themen, jede zum Blättern und als PDF zum Herunterladen; neue Hefte trägt die Redaktion unter „Sünndag“ ein.
+- Eigene Seiten für das Haus der Jugend und die Kita Tausendfüßler; die alten Adressen führen dorthin.
 - Die Mohltied-Seite zeigt Stimmen zu Mohltied als kurze Videos mit Untertiteln, die gedruckte Postkarte zum Umdrehen mit dem Wochenplan daneben und die drei Lesungen als große Karten.
 - Seiten können Stimmen als Videos, eine Postkarte zum Umdrehen und ausgewählte Termine nach ihrer Nummer aus ChurchDesk zeigen; alles lässt sich in der Redaktion pflegen.
 - Neue Seite zum Haltungspapier der Nordkirche zur Landtagswahl 2027 „Unsere Stimme für Nächstenliebe, Demokratie und Vielfalt“, mit beiden Fassungen zum Herunterladen.

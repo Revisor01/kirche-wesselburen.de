@@ -1,0 +1,66 @@
+/* Sünndag: Übersicht der Ausgaben und Leseseite mit dem Blätterbuch. */
+.sd-neu-raster {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (min-width: 800px) {
+  .sd-neu-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.sd-neu-bild {
+  display: block;
+  max-width: 420px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.45);
+}
+.sd-neu-bild img, .sd-heft-bild img { display: block; width: 100%; height: auto; }
+.sd-themen {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+  display: grid;
+  gap: .7rem;
+}
+.sd-themen li { line-height: 1.45; }
+.sd-themen b {
+  display: block;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--c-this);
+}
+.sd-themen--gross { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+.sd-knoepfe { display: flex; flex-wrap: wrap; gap: .8rem; }
+.sd-jahr {
+  font-family: 'Spectral', serif;
+  font-size: 1.6rem;
+  margin: 2.5rem 0 1rem;
+}
+.sd-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+.sd-heft { display: block; color: inherit; text-decoration: none; }
+.sd-heft-bild {
+  display: block;
+  aspect-ratio: 154 / 216;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.5);
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.sd-heft-bild img { height: 100%; object-fit: cover; }
+.sd-heft:hover .sd-heft-bild { transform: translateY(-4px); }
+.sd-heft-nr {
+  display: block;
+  margin-top: .6rem;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+/* Das Blätterbuch braucht die volle Breite; auf der Mohltied-Seite steht es schmal neben dem Text. */
+.sd-leser .m-magazine-wrap { max-width: none; margin: 0; }
+.kasu-hero-meta a { color: inherit; }

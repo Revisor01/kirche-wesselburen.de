@@ -19,7 +19,6 @@ wesselburen:
   - {von: /lebensfeste/trauerfeier, nach: /segen/abschied/}
   - {von: /predigt_details, nach: /predigten/}
   - {von: /mohltied, nach: /besonderes/mohltied/}
-  - {von: /suenndag, nach: /besonderes/suenndag/}
   - {von: /kontakt, nach: /gemeinden/wesselburen/}
   - {von: /schutzkonzept, nach: /}
   - {von: /sicherung, nach: /}
