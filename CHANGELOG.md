@@ -145,6 +145,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Pastorin Ina Brinkmann ist wieder Ansprechperson für Mohltied.
 - Die Gemeindeseite Neuenkirchen nennt die Anschrift von St. Jacobi mit Anfahrt und Karte.
 - Die Mohltied-Seite nennt die Daten für 2027 und zeigt im Kopf ein Foto vom Mittagstisch statt eines Archivbilds.
 - Pastorin Ina Brinkmann steht wieder unter „Wer wir sind“; als Ansprechperson bei Lebensfesten und Mohltied bleibt sie ausgetragen.

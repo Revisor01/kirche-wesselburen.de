@@ -22,3 +22,9 @@ test('Wesselburen und Neuenkirchen nennen Straße, Anreise und Karte', () => {
   }
   assert.match(gemeinde('neuen'), /adresse: Karkenweg 7, 25792 Neuenkirchen/);
 });
+
+test('Mohltied nennt Ina Brinkmann als Ansprechperson', () => {
+  const mohltied = lies('content/besonderes/mohltied.md');
+  assert.match(mohltied, /^kontaktName: Ina Brinkmann$/m);
+  assert.match(mohltied, /^  personen:\n  - Ina Brinkmann$/m);
+});
