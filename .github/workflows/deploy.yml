@@ -21,7 +21,7 @@ concurrency:
 jobs:
   # Vorschau in der Ausgabe Wesselburen/Neuenkirchen (HUGO_ENVIRONMENT aus BUILD_ENV); beim Wechsel fallen viele Seiten weg.
   website:
-    uses: Revisor01/workflows/.github/workflows/website.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/website.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     with:
       probe: ${{ github.event_name == 'pull_request' || inputs.probe == true }}
       generator: hugo
@@ -54,7 +54,7 @@ jobs:
 
   # Standort-Ausgabe Helgoland: gleicher Code, HUGO_ENVIRONMENT=helgoland aus BUILD_ENV_HELGOLAND.
   helgoland:
-    uses: Revisor01/workflows/.github/workflows/website.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/website.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     with:
       probe: ${{ github.event_name == 'pull_request' || inputs.probe == true }}
       generator: hugo
@@ -87,7 +87,7 @@ jobs:
 
   # Ausgabe Wesselburen und Neuenkirchen (künftig kirche-wesselburen.de): HUGO_ENVIRONMENT=wesselburen aus BUILD_ENV_AUSGABE_WESSELBUREN.
   wesselburen-ausgabe:
-    uses: Revisor01/workflows/.github/workflows/website.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
+    uses: Revisor01/workflows/.github/workflows/website.yml@20bd05cfcd9ba14fcc96912d0830ddf1d260252f # 1.5.2
     with:
       probe: ${{ github.event_name == 'pull_request' || inputs.probe == true }}
       generator: hugo
@@ -132,7 +132,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: "0.165.0"
           extended: true
