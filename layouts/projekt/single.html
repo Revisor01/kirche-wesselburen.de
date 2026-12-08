@@ -38,6 +38,14 @@
           {{ end }}
         </div>
 
+        {{- /* Im Farbkopf steht ein Kopfbild als Foto neben dem Text statt als Fläche. */ -}}
+        {{ with .Params.hero }}
+          <figure class="m-hero-foto">
+            {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "") "variante" "inhalt"
+                 "credit" ($.Params.heroCredit | default "") "seite" $.File.Path) }}
+          </figure>
+        {{ end }}
+
         {{ if or .Params.auszeichnung .Params.traeger }}
           <div class="m-hero-side">
             {{ with .Params.auszeichnung }}
