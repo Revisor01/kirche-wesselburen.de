@@ -443,3 +443,8 @@ test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Must
   const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
   assert.match(cms, /- name: ohneMusik\n +label: Nur Pastor:innen\n +widget: boolean\n/);
 });
+
+test('Ina Brinkmann steht unter „Wer wir sind“ bei Wesselburen', () => {
+  const p = fs.readFileSync(path.join(__dirname, '../data/personen.yaml'), 'utf8');
+  assert.match(p, /- name: Ina Brinkmann\n  rolle: Pastorin\n  gemeinden: \[wessel\]\n/);
+});
