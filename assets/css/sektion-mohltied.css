@@ -704,24 +704,15 @@
 .m-label::before { content: ""; width: 24px; height: 1px; background: currentColor; }
 
 
-/* Stimmen: dunkle Bühne, Hochkant-Videos mit dem Satz der Person groß im Bild. */
+/* Stimmen: heller Grund, Hochkant-Videos im Raster; Platz für ein Dutzend. */
 .m-stimmen {
-  background: color-mix(in srgb, var(--c-this) 70%, #050a0a);
-  color: var(--surface);
+  background: var(--surface);
+  color: var(--fg);
   padding: clamp(4rem, 9vw, 7.5rem) 0;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
 }
-.m-stimmen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse 60% 80% at 85% 10%, rgba(252,250,245,.10), transparent 60%);
-}
-.m-stimmen .m-label { color: color-mix(in srgb, var(--surface) 75%, transparent); }
-.m-stimmen-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+.m-stimmen .m-label { color: var(--c-this); }
+.m-stimmen-grid { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+.m-stimmen-kopf { display: grid; gap: 1.2rem 3rem; align-items: end; }
 .m-stimmen-titel {
   font-family: 'Spectral', serif;
   font-weight: 300;
@@ -731,38 +722,39 @@
   margin: 1.2rem 0 0;
 }
 .m-stimmen-intro {
-  margin: 1.4rem 0 0;
-  max-width: 30rem;
+  margin: 0;
+  max-width: 34rem;
   font-size: 1.05rem;
   line-height: 1.55;
-  opacity: .85;
+  color: var(--muted);
 }
 .m-stimmen-hinweis {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: .6rem;
-  margin-top: 2rem;
   padding: .8rem 1.3rem;
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--fg);
+  background: var(--c-this);
+  color: var(--surface);
   font-weight: 600;
   font-size: .95rem;
   text-decoration: none;
   transition: transform .25s ease, box-shadow .25s ease;
 }
-.m-stimmen-hinweis:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(0,0,0,.6); }
+.m-stimmen-hinweis:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px rgba(20,25,28,.5); }
 .m-stimmen-reihe {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(15rem, 1fr);
-  gap: clamp(1rem, 2vw, 1.6rem);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: .5rem;
-  scrollbar-width: thin;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.4rem, 2.4vw, 2.2rem) clamp(1rem, 2vw, 1.6rem);
 }
-.m-stimme { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 700px) { .m-stimmen-reihe { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .m-stimmen-reihe { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) {
+  .m-stimmen-kopf { grid-template-columns: 1fr auto; }
+  .m-stimmen-kopf .m-label, .m-stimmen-titel { grid-column: 1 / -1; }
+}
+.m-stimme { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
 .m-stimme-bild {
   position: relative;
   display: block;
@@ -772,7 +764,7 @@
   background: #000;
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 24px 50px -24px rgba(0,0,0,.8);
+  box-shadow: 0 20px 40px -24px rgba(20,25,28,.55);
 }
 .m-stimme-bild img, .m-stimme-bild video {
   width: 100%;
@@ -816,27 +808,21 @@
   font-family: 'Spectral', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   line-height: 1.15;
   text-wrap: balance;
   margin-bottom: .5rem;
 }
 .m-stimme-text { display: flex; flex-direction: column; gap: .2rem; }
 .m-stimme-person { font-weight: 600; font-size: 1.02rem; }
-.m-stimme-rolle { font-size: .88rem; opacity: .7; }
+.m-stimme-rolle { font-size: .88rem; color: var(--muted); }
 .m-stimme-insta {
   margin-top: .35rem;
   font-size: .85rem;
-  color: inherit;
-  opacity: .8;
+  color: var(--c-this);
   text-underline-offset: 3px;
 }
-.m-stimme-insta:hover { opacity: 1; }
 .m-stimme video::cue { background: rgba(0,0,0,.72); font-size: .85em; }
-@media (min-width: 1000px) {
-  .m-stimmen-grid { grid-template-columns: minmax(18rem, 1fr) 2fr; align-items: end; }
-  .m-stimmen-reihe { --sp: min(var(--anzahl), 3); grid-auto-columns: minmax(15rem, calc((100% - (var(--sp) - 1) * 1.6rem) / var(--sp))); }
-}
 
 
 /* Wendekarte: die gedruckte Postkarte zum Umdrehen, daneben die Woche im Überblick. */

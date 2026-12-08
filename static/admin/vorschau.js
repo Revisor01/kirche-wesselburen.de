@@ -155,7 +155,7 @@
           b.titel ? h('h2', { className: 'm-stimmen-titel', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null,
           b.intro ? h('p', { className: 'm-stimmen-intro', ...kp(p, 'intro') }, b.intro) : null,
           b.hinweis && b.hinweis.ziel ? h('span', { className: 'm-stimmen-hinweis', ...kp(p, 'hinweis') }, b.hinweis.text || 'Mehr auf Instagram') : null),
-        h('div', { className: 'm-stimmen-reihe', style: { '--anzahl': videos.length } }, videos.map((v, i) => h('figure', { className: 'm-stimme', key: i, ...kp(p, 'videos.' + i + '.person') },
+        h('div', { className: 'm-stimmen-reihe' }, videos.map((v, i) => h('figure', { className: 'm-stimme', key: i, ...kp(p, 'videos.' + i + '.person') },
           h('span', { className: 'm-stimme-bild' }, v.vorschau ? h(Bild, { src: v.vorschau, alt: '', getAsset: g }) : null, h('span', { className: 'm-stimme-play' })),
           h('figcaption', { className: 'm-stimme-text' },
             v.zitat ? h('span', { className: 'm-stimme-zitat' }, '„' + v.zitat + '“') : null,
