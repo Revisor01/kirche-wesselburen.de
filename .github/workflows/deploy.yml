@@ -19,12 +19,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Vorschau in der Ausgabe Wesselburen/Neuenkirchen (HUGO_ENVIRONMENT aus BUILD_ENV); beim Wechsel fallen viele Seiten weg.
   website:
     uses: Revisor01/workflows/.github/workflows/website.yml@3ec878449b89e1a69714b87381cb8effd7075fef # 1.5.1
     with:
       probe: ${{ github.event_name == 'pull_request' || inputs.probe == true }}
       generator: hugo
       hugo-version: "0.165.0"
+      max-loeschungen: 400
       cache-pfad: resources/_gen
       cache-dateien: assets/images/**
       build-befehl: |

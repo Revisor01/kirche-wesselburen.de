@@ -146,6 +146,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Geändert
 - Die Mohltied-Seite nennt die Daten für 2027 und zeigt im Kopf ein Foto vom Mittagstisch statt eines Archivbilds.
+- Pastorin Ina Brinkmann steht wieder unter „Wer wir sind“; als Ansprechperson bei Lebensfesten und Mohltied bleibt sie ausgetragen.
+- Die Arbeitsvorschau zeigt nur noch Wesselburen und Neuenkirchen, so wie die künftige Website.
 - Die Titel der Lebensfest-Karten werden nicht mehr mitten im Wort getrennt.
 - Anschrift und kleine Kopfzeile der Websites einzelner Gemeinden lassen sich jetzt in der Redaktion ändern (Büros und Gemeinden unter Verwaltung); Felder, die auf der Website nichts bewirkten, sind aus der Redaktion entfernt.
 - Geschichten können ein eigenes Bild für geteilte Links bekommen.
