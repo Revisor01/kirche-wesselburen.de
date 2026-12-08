@@ -143,6 +143,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Pastorin Ina Brinkmann steht wieder unter „Wer wir sind“; als Ansprechperson bei Lebensfesten und Mohltied bleibt sie ausgetragen.
 - Die Arbeitsvorschau zeigt nur noch Wesselburen und Neuenkirchen, so wie die künftige Website.
 - Die Titel der Lebensfest-Karten werden nicht mehr mitten im Wort getrennt.
 - Anschrift und kleine Kopfzeile der Websites einzelner Gemeinden lassen sich jetzt in der Redaktion ändern (Büros und Gemeinden unter Verwaltung); Felder, die auf der Website nichts bewirkten, sind aus der Redaktion entfernt.
