@@ -138,6 +138,13 @@
       .concat(liste.filter(function (t) { return !t.highlight; }));
   }
 
+  /* Ausgewählte Termine nach ihrer Nummer aus ChurchDesk; die Zeitfolge der Liste bleibt. */
+  function nachNummern(liste, nummern) {
+    var gesucht = String(nummern || '').split(/[^0-9]+/).filter(Boolean);
+    if (!gesucht.length) return liste;
+    return liste.filter(function (t) { return gesucht.indexOf(String(t.id)) !== -1; });
+  }
+
   /* Gemeinden in einer anderen ChurchDesk-Organisation haben keinen
      Partner-Token; sie kommen über den öffentlichen Kalender der Widgets. */
   function orgVon(g) { return g.churchdeskOrg || ORG; }
@@ -342,8 +349,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang };
+  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, nachVorrang: nachVorrang };
+    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();

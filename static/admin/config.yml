@@ -417,7 +417,14 @@ collections:
           value: raster
         - label: Reihe — zum Wischen, mit Knöpfen
           value: reihe
-        hint: 'Raster: Kacheln in Reihen untereinander. Reihe: eine Zeile zum Wischen mit Pfeilknöpfen, gut für viele Konzerte.'
+        - label: Karten — große Bilder, drei nebeneinander
+          value: karten
+        hint: 'Raster: Kacheln in Reihen untereinander. Reihe: eine Zeile zum Wischen mit Pfeilknöpfen, gut für viele Konzerte. Karten: wenige ausgewählte Termine mit großem Bild.'
+      - name: nummern
+        label: Nur diese Termine (Nummern aus ChurchDesk)
+        widget: string
+        required: false
+        hint: 'Termin-Nummern aus ChurchDesk, mit Komma getrennt, etwa „55313200, 55313004“. Die Nummer steht in der Adresse des Termins. Leer = nach Kategorie und Gemeinde.'
       - name: ortsfilter
         label: Knöpfe zum Filtern nach Ort
         widget: boolean
@@ -561,6 +568,62 @@ collections:
           max: 1200
           hint: 'Wie hoch das Blätter-Fenster ist. Größer = Seiten besser lesbar.'
         - {name: ladenText, label: Beschriftung des Verweises, widget: string, required: false, hint: 'Beschriftung des Verweises unter dem Heft zum Herunterladen.'}
+
+    - name: stimmen
+      label: Stimmen — kurze Videos von Menschen mit einem Satz im Bild
+      summary: 'Stimmen: {{fields.titel}}'
+      fields:
+      - {name: anker, label: Sprungmarke, widget: string, required: false, hint: 'Kurzes Wort ohne Leerzeichen für Knöpfe wie #stimmen. Leer = „stimmen“.'}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift links. Leer = „Stimmen“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift links neben den Videos.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis zwei Sätze unter der Überschrift.'}
+      - name: hinweis
+        label: Knopf unter der Einleitung
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Heller runder Knopf links unter dem Text, etwa zum Instagram-Konto.'
+        fields:
+        - {name: text, label: Beschriftung, widget: string, required: false, hint: 'Beschriftung des Knopfes.'}
+        - {name: ziel, label: Adresse, widget: string, required: false, hint: 'Volle Adresse, beginnt mit https://.'}
+      - name: videos
+        label: Die Videos
+        label_singular: Video
+        widget: list
+        summary: '{{fields.person}}: {{fields.zitat}}'
+        hint: 'Rechts nebeneinander, zum Wischen. Erscheinen nur mit Haken bei „Zeigen“.'
+        fields:
+        - {name: person, label: Name, widget: string, hint: 'Fett unter dem Video.'}
+        - {name: rolle, label: Aufgabe, widget: string, required: false, hint: 'Klein unter dem Namen.'}
+        - {name: zitat, label: Satz im Bild, widget: string, required: false, hint: 'Steht groß unten im Vorschaubild, in Anführungszeichen.'}
+        - {name: video, label: Videodatei, widget: file, media_folder: /static/videos, public_folder: /videos, hint: 'Das Video als MP4, am besten hochkant 4:5.'}
+        - {name: vorschau, label: Vorschaubild, widget: file, required: false, media_folder: /static/videos, public_folder: /videos, hint: 'Standbild vor dem Abspielen, hochkant 4:5.'}
+        - {name: untertitel, label: Untertitel, widget: file, required: false, media_folder: /static/videos, public_folder: /videos, hint: 'Untertitel als VTT-Datei. Erscheinen beim Abspielen eingeschaltet.'}
+        - {name: instagram, label: Beitrag auf Instagram, widget: string, required: false, hint: 'Adresse des Beitrags; dann steht unter dem Video „Auf Instagram ansehen“.'}
+        - {name: sichtbar, label: Zeigen, widget: boolean, required: false, default: true, hint: 'Ohne Haken bleibt das Video vorbereitet, aber unsichtbar, etwa bis es auf Instagram erschienen ist.'}
+
+    - name: postkarte
+      label: Postkarte — Karte zum Umdrehen, daneben Text und Wochenplan
+      summary: 'Postkarte: {{fields.titel}}'
+      fields:
+      - {name: anker, label: Sprungmarke, widget: string, required: false, hint: 'Kurzes Wort ohne Leerzeichen für Knöpfe wie #auf-einen-blick.'}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift links. Leer = „Auf einen Blick“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift links neben der Karte.'}
+      - {name: text, label: Text, widget: markdown, required: false, hint: 'Links unter der Überschrift.'}
+      - name: angebote
+        label: Wochenplan
+        label_singular: Angebot
+        widget: list
+        required: false
+        hint: 'Links unter dem Text als Liste: links das Angebot, rechts wann.'
+        fields:
+        - {name: titel, label: Angebot, widget: string, hint: 'Fett links in der Zeile.'}
+        - {name: wann, label: Wann, widget: string, hint: 'Rechts in der Zeile, etwa „Di · 14.30 Uhr“.'}
+      - {name: hinweis, label: Hinweis im Kasten, widget: string, required: false, hint: 'Farbig hinterlegter Kasten unter dem Wochenplan, etwa Fahrdienst. Fettdruck mit zwei Sternchen.'}
+      - {name: vorderseite, label: Vorderseite der Karte, widget: image, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Rechts groß. Querformat.'}
+      - {name: vorderseiteAlt, label: Beschreibung der Vorderseite, widget: string, required: false, hint: 'Was auf der Vorderseite steht, für Menschen, die nicht sehen können.'}
+      - {name: rueckseite, label: Rückseite der Karte, widget: image, required: false, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Erscheint beim Antippen der Karte. Ohne Rückseite lässt sich die Karte nicht umdrehen.'}
+      - {name: rueckseiteAlt, label: Beschreibung der Rückseite, widget: string, required: false, hint: 'Was auf der Rückseite steht, für Menschen, die nicht sehen können.'}
 
     - name: helfen
       label: Helfen — farbiger Kasten mit Wegen und Menschen
