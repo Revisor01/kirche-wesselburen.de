@@ -29,6 +29,8 @@ for datei in glob.glob('public/**/*.html', recursive=True):
     # Gesperrte Seiten ruhender Gemeinden tragen nur noch ihre Adresse.
     if 'data-ruhend' in text:
         continue
+    # Themen der Sünndag-Hefte sind Artikeltitel; ein Ort darin sagt nichts über die Gemeinde.
+    text = re.sub(r'<ul class="?sd-themen.*?</ul>', '', text, flags=re.S)
     for name in ruhend:
         if re.search(re.escape(name), text, re.I):
             treffer.append((name, datei))

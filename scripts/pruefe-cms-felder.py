@@ -34,6 +34,9 @@ for sammlung in konfig['collections']:
     for datei in sammlung.get('files', []):
         for feld in datei.get('fields', []):
             cms.add(feld['name'])
+            # Eine Liste mit root: true ist die ganze Datei; ihre Einträge können eigene Seiten werden.
+            if feld.get('root'):
+                cms |= {f['name'] for f in feld.get('fields', [])}
 
 # Kurzform {label: A, B, value: c} zerfaellt in YAML am Komma; das leere Restfeld
 # laesst die Redaktionsoberflaeche die ganze Konfiguration verwerfen.
@@ -206,7 +209,7 @@ if fehlend:
 # Umgekehrt: ein CMS-Feld, das keine Vorlage und kein Skript liest, läuft für die Redaktion ins Leere.
 REDAKTIONSVERMERKE = {'geschichten.namensform', 'geschichten.socialText'}
 quelltext = '\n'.join(open(f, encoding='utf-8').read() for f in
-                      glob.glob('layouts/**/*.html', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('static/admin/*.js'))
+                      glob.glob('layouts/**/*.html', recursive=True) + glob.glob('content/**/_content.gotmpl', recursive=True) + glob.glob('assets/js/*.js') + glob.glob('static/admin/*.js'))
 ins_leere = set()
 
 

@@ -1,0 +1,54 @@
+{{ define "main" }}
+<article class="seite kasu sd" style="--c-this: var(--c-besonderes, var(--fg))">
+  <section class="kasu-hero" data-farbwelt="besonderes">
+    <div class="container-x">
+      <div class="kasu-hero-meta"><span><a href="{{ "/suenndag/" | relURL }}">Sünndag</a> · Das Magazin</span></div>
+      <h1 class="kasu-title">Ausgabe {{ .Params.nummer }} · {{ .Params.jahr }}</h1>
+    </div>
+  </section>
+
+  <section class="kasu-section sd-leser">
+    <div class="container-x">
+      {{ partial "magazin.html" (dict "m" (dict "datei" .Params.pdf "hoehe" 760 "ladenText" "PDF herunterladen") "seite" .) }}
+    </div>
+  </section>
+
+  {{- with .Params.themen }}
+  <section class="kasu-section alt">
+    <div class="container-x">
+      <div class="kasu-section-head">
+        <div>
+          <div class="kasu-section-label">In diesem Heft</div>
+          <h2 class="kasu-section-title">Themen</h2>
+        </div>
+      </div>
+      <ul class="sd-themen sd-themen--gross">
+        {{- range . }}<li><b>{{ .stichwort }}</b>{{ with .text }} {{ . }}{{ end }}</li>{{ end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- $hier := .RelPermalink }}
+  {{- with .Parent }}
+  {{- $andere := slice }}
+  {{- range partial "sichtbare.html" .Pages.ByWeight }}{{ if ne .RelPermalink $hier }}{{ $andere = $andere | append . }}{{ end }}{{ end }}
+  {{- with first 6 $andere }}
+  <section class="kasu-section">
+    <div class="container-x">
+      <div class="kasu-section-head">
+        <div>
+          <div class="kasu-section-label">Weiterlesen</div>
+          <h2 class="kasu-section-title">Weitere Ausgaben</h2>
+        </div>
+        <a class="btn" href="{{ "/suenndag/" | relURL }}">Alle Ausgaben</a>
+      </div>
+      <div class="sd-raster">
+        {{- range . }}{{ partial "suenndag-titel.html" . }}{{ end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+  {{- end }}
+</article>
+{{ end }}
