@@ -1688,7 +1688,7 @@ collections:
       root: true
       hint: 'Alle Hefte, das neueste oben.'
       add_to_top: true
-      summary: '#{{fields.nummer}} · {{fields.jahr}}'
+      summary: '#{{fields.nummer}} · {{fields.jahr}} · {{fields.titel}}'
       fields:
       - name: nummer
         label: Nummer
@@ -1699,6 +1699,15 @@ collections:
         label: Jahr
         widget: string
         hint: 'Erscheinungsjahr, bei Heften über den Jahreswechsel etwa „2024/25“.'
+      - name: titel
+        label: Titelthema
+        widget: string
+        hint: 'Die große Überschrift auf dem Titelbild, etwa „Wie heißt du?“; sie wird der Titel der Seite.'
+      - name: untertitel
+        label: Unterzeile
+        widget: string
+        required: false
+        hint: 'Die Zeile unter der Überschrift, etwa „Warum uns Namen fürs Leben prägen“.'
       - name: titelbild
         label: Titelbild
         widget: image

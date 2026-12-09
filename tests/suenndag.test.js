@@ -9,6 +9,7 @@ const lies = (datei) => fs.readFileSync(path.join(wurzel, datei), 'utf8');
 const ausgaben = lies('data/suenndag.yaml').split(/^- /m).slice(1).map((block) => ({
   nummer: Number((block.match(/^(?:  )?nummer: (\d+)$/m) || [])[1]),
   jahr: (block.match(/^  jahr: "([^"]+)"$/m) || [])[1],
+  titel: (block.match(/^  titel: "([^"]+)"$/m) || [])[1],
   titelbild: (block.match(/^  titelbild: (\S+)$/m) || [])[1],
   pdf: (block.match(/^  pdf: (\S+)$/m) || [])[1],
 }));
@@ -36,9 +37,20 @@ test('die Redaktion legt Titelbilder und PDFs dort ab, wo die Website sie sucht'
   assert.match(block, /file: data\/suenndag\.yaml/);
   assert.match(block, /media_folder: \/assets\/images\/suenndag\n\s+public_folder: \/images\/suenndag/);
   assert.match(block, /media_folder: \/static\/suenndag\/hefte\n\s+public_folder: \/suenndag\/hefte/);
-  for (const feld of ['nummer', 'jahr', 'titelbild', 'pdf', 'themen', 'stichwort', 'text']) {
+  for (const feld of ['nummer', 'jahr', 'titel', 'untertitel', 'titelbild', 'pdf', 'themen', 'stichwort', 'text']) {
     assert.match(block, new RegExp(`- name: ${feld}\\n`), feld);
   }
+});
+
+test('jede Ausgabe heißt wie das Thema auf ihrem Titelbild', () => {
+  for (const a of ausgaben) assert.ok(a.titel, `#${a.nummer}: Titelthema fehlt`);
+  assert.equal(ausgaben.find((a) => a.nummer === 17).titel, 'Wie heißt du?');
+  assert.equal(ausgaben.find((a) => a.nummer === 1).titel, 'Der heilige Tag');
+  assert.match(lies('content/suenndag/_content.gotmpl'), /"title" \(\.titel \| default/);
+  assert.match(lies('layouts/suenndag/single.html'), /<h1 class="kasu-title">\{\{ \.Title \}\}<\/h1>/);
+  assert.doesNotMatch(lies('layouts/suenndag/single.html'), /Ausgabe \{\{ \.Params\.nummer/);
+  assert.match(lies('layouts/partials/head.html'), /printf "%s · Sünndag #%d" \$reinerTitel \.Params\.nummer/);
+  assert.match(lies('layouts/partials/suenndag-titel.html'), /<span class="sd-heft-titel">\{\{ \.Title \}\}<\/span>/);
 });
 
 test('jede Ausgabe wird eine eigene Seite mit dem Blätterbuch', () => {
