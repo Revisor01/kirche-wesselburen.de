@@ -1,8 +1,9 @@
-{{- /* Titelbild einer Sünndag-Ausgabe als Kachel mit Nummer und Jahr. Aufruf: {{ partial "suenndag-titel.html" $ausgabeSeite }} */ -}}
+{{- /* Titelbild einer Sünndag-Ausgabe als Kachel mit Heftthema, Nummer und Jahr. Aufruf: {{ partial "suenndag-titel.html" $ausgabeSeite }} */ -}}
 <a class="sd-heft" href="{{ .RelPermalink }}">
   <span class="sd-heft-bild">
     {{- partial "bild.html" (dict "src" .Params.titelbild "alt" (printf "Titelseite Sünndag #%d" .Params.nummer)
          "variante" "kachel" "sizes" "(min-width: 900px) 220px, 42vw" "seite" .File.Path) }}
   </span>
+  <span class="sd-heft-titel">{{ .Title }}</span>
   <span class="sd-heft-nr"># {{ .Params.nummer }} · {{ .Params.jahr }}</span>
 </a>

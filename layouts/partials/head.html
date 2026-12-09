@@ -9,6 +9,8 @@
 
 {{- /* Sternchen für Kursives gehören nicht in Reiter und geteilte Links: markdownify, dann plainify. */ -}}
 {{- $reinerTitel := .Title | markdownify | plainify | htmlUnescape }}
+{{- /* Ein Heftthema wie „raus!“ sagt im Reiter allein nicht, wo man ist. */ -}}
+{{- if and (eq .Section "suenndag") .Params.nummer }}{{ $reinerTitel = printf "%s · Sünndag #%d" $reinerTitel .Params.nummer }}{{ end }}
 {{- $sichtbar := partial "sichtbar.html" . }}
 {{- if not $sichtbar }}{{ $reinerTitel = "Nicht freigeschaltet" }}{{ end }}
 {{- $titel := cond .IsHome site.Title (printf "%s — %s" $reinerTitel site.Title) }}

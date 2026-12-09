@@ -1,6 +1,8 @@
 # Ausgaben des Magazins Sünndag, neueste zuerst; gepflegt in der Redaktion unter „Sünndag“.
 - nummer: 17
   jahr: "2026/27"
+  titel: "Wie heißt du?"
+  untertitel: "Warum uns Namen fürs Leben prägen"
   titelbild: /images/suenndag/suenndag-17-2026-27.jpg
   pdf: /suenndag/hefte/suenndag-17-2026-27.pdf
   themen:
@@ -14,6 +16,8 @@
     text: "Lebenszeichen von der Front"
 - nummer: 16
   jahr: "2026"
+  titel: "Hoffnung"
+  untertitel: "Was uns hält, wenn alle Stricke reißen"
   titelbild: /images/suenndag/suenndag-16-2026.jpg
   pdf: /suenndag/hefte/suenndag-16-2026.pdf
   themen:
@@ -27,6 +31,8 @@
     text: "Das Ende der Büsumer Werft"
 - nummer: 15
   jahr: "2026"
+  titel: "Fofftein!"
+  untertitel: "Wenn der Alltag Pause macht"
   titelbild: /images/suenndag/suenndag-15-2026.jpg
   pdf: /suenndag/hefte/suenndag-15-2026.pdf
   themen:
@@ -40,6 +46,8 @@
     text: "Unterwegs auf Jakobs Spuren"
 - nummer: 14
   jahr: "2025"
+  titel: "Festmachen"
+  untertitel: "Weihnachten: Unser Wunsch nach Harmonie"
   titelbild: /images/suenndag/suenndag-14-2025.jpg
   pdf: /suenndag/hefte/suenndag-14-2025.pdf
   themen:
@@ -53,6 +61,8 @@
     text: "Frühschicht bei Bäcker Menzel"
 - nummer: 13
   jahr: "2025"
+  titel: "Löppt!"
+  untertitel: "Was uns steht und trägt"
   titelbild: /images/suenndag/suenndag-13-2025.jpg
   pdf: /suenndag/hefte/suenndag-13-2025.pdf
   themen:
@@ -66,6 +76,8 @@
     text: "anderen Perspektive in Hillgroven LÖPPT!"
 - nummer: 12
   jahr: "2025"
+  titel: "raus!"
+  untertitel: "Lust auf Tapetenwechsel"
   titelbild: /images/suenndag/suenndag-12-2025.jpg
   pdf: /suenndag/hefte/suenndag-12-2025.pdf
   themen:
@@ -73,6 +85,8 @@
     text: "Wir feiern die Jugend in unserem Kirchspiel"
 - nummer: 11
   jahr: "2024/25"
+  titel: "Zufrieden"
+  untertitel: "Was uns versöhnt"
   titelbild: /images/suenndag/suenndag-11-2024-25.jpg
   pdf: /suenndag/hefte/suenndag-11-2024-25.pdf
   themen:
@@ -80,6 +94,8 @@
     text: "Zu Gast bei Wilhelm Hollmann"
 - nummer: 10
   jahr: "2024"
+  titel: "Zu Gast"
+  untertitel: "Sommerfrische vs. Hochbetrieb"
   titelbild: /images/suenndag/suenndag-10-2024.jpg
   pdf: /suenndag/hefte/suenndag-10-2024.pdf
   themen:
@@ -93,6 +109,8 @@
     text: "Die Fensterbilder von St. Clemens"
 - nummer: 9
   jahr: "2024"
+  titel: "Jugend"
+  untertitel: "Wenn das Leben Fahrt aufnimmt"
   titelbild: /images/suenndag/suenndag-9-2024.jpg
   pdf: /suenndag/hefte/suenndag-9-2024.pdf
   themen:
@@ -106,6 +124,8 @@
     text: "Geschichtsstudentin auf Spurensuche"
 - nummer: 8
   jahr: "2023"
+  titel: "Stille Nacht"
+  untertitel: "Wenn Ruhe einkehren darf"
   titelbild: /images/suenndag/suenndag-8-2023.jpg
   pdf: /suenndag/hefte/suenndag-8-2023.pdf
   themen:
@@ -117,6 +137,8 @@
     text: "Wesselburens Jugend in Kenia"
 - nummer: 7
   jahr: "2023"
+  titel: "eten & beten"
+  untertitel: "Was Leib und Seele zusammenhält"
   titelbild: /images/suenndag/suenndag-7-2023.jpg
   pdf: /suenndag/hefte/suenndag-7-2023.pdf
   themen:
@@ -124,6 +146,8 @@
     text: "Wehrmeiers in Neuenkirchen"
 - nummer: 6
   jahr: "2023"
+  titel: "Land in Sicht"
+  untertitel: "Wenn alles anders werden darf"
   titelbild: /images/suenndag/suenndag-6-2023.jpg
   pdf: /suenndag/hefte/suenndag-6-2023.pdf
   themen:
@@ -135,6 +159,8 @@
     text: "aus Leidenschaft Hochwertig"
 - nummer: 5
   jahr: "2023"
+  titel: "Am Wasser"
+  untertitel: "Leben zwischen Himmel und Flut"
   titelbild: /images/suenndag/suenndag-5-2023.jpg
   pdf: /suenndag/hefte/suenndag-5-2023.pdf
   themen:
@@ -144,6 +170,8 @@
     text: "Wie einst: Treffpunkt »Ulmenklause«"
 - nummer: 4
   jahr: "2022"
+  titel: "Licht an!"
+  untertitel: "Über die Liebe und was uns erhellt"
   titelbild: /images/suenndag/suenndag-4-2022.jpg
   pdf: /suenndag/hefte/suenndag-4-2022.pdf
   themen:
@@ -157,6 +185,8 @@
     text: "Der selbstlose Fischer Hans Reiher"
 - nummer: 3
   jahr: "2022"
+  titel: "Heimat"
+  untertitel: "Was uns Halt gibt"
   titelbild: /images/suenndag/suenndag-3-2022.jpg
   pdf: /suenndag/hefte/suenndag-3-2022.pdf
   themen:
@@ -168,6 +198,8 @@
     text: "Loblied für eine besondere Orgel"
 - nummer: 2
   jahr: "2022"
+  titel: "Helfen!"
+  untertitel: "Wenn du weißt, was zu tun ist"
   titelbild: /images/suenndag/suenndag-2-2022.jpg
   pdf: /suenndag/hefte/suenndag-2-2022.pdf
   themen:
@@ -181,6 +213,8 @@
     text: "Wenn du weißt, was zu tun ist"
 - nummer: 1
   jahr: "2022"
+  titel: "Der heilige Tag"
+  untertitel: "Wenn die Zeit einfach stehen bleiben darf"
   titelbild: /images/suenndag/suenndag-1-2022.jpg
   pdf: /suenndag/hefte/suenndag-1-2022.pdf
   themen:
