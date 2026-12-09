@@ -45,11 +45,11 @@
   - stichwort: "Kulturweg"
     text: "Unterwegs auf Jakobs Spuren"
 - nummer: 14
-  jahr: "2025"
+  jahr: "2025/26"
   titel: "Festmachen"
   untertitel: "Weihnachten: Unser Wunsch nach Harmonie"
-  titelbild: /images/suenndag/suenndag-14-2025.jpg
-  pdf: /suenndag/hefte/suenndag-14-2025.pdf
+  titelbild: /images/suenndag/suenndag-14-2025-26.jpg
+  pdf: /suenndag/hefte/suenndag-14-2025-26.pdf
   themen:
   - stichwort: "Werkschau"
     text: "Neues Gesangbuch wird erprobt"
@@ -71,9 +71,9 @@
   - stichwort: "Klartext"
     text: "Bischöfin, geboren in Dithmarschen"
   - stichwort: "Kindermund"
-    text: "Küstengemüse Kirche aus der"
-  - stichwort: "Landwirtschaft"
-    text: "anderen Perspektive in Hillgroven LÖPPT!"
+    text: "Kirche aus der anderen Perspektive"
+  - stichwort: "Küstengemüse"
+    text: "Landwirtschaft in Hillgroven"
 - nummer: 12
   jahr: "2025"
   titel: "raus!"
@@ -83,6 +83,12 @@
   themen:
   - stichwort: "Konfirmation"
     text: "Wir feiern die Jugend in unserem Kirchspiel"
+  - stichwort: "Kein Museum"
+    text: "Ein Gesangbuch für die Gegenwart"
+  - stichwort: "Kaffeetermin"
+    text: "Zu Gast bei Annika Appeldorn"
+  - stichwort: "Kontakt zu Gott"
+    text: "Auf den Spuren der Evangelisten"
 - nummer: 11
   jahr: "2024/25"
   titel: "Zufrieden"
@@ -92,6 +98,12 @@
   themen:
   - stichwort: "Amtsvorsteher"
     text: "Zu Gast bei Wilhelm Hollmann"
+  - stichwort: "Aller Anfang"
+    text: "125 Jahre Küstenschutz"
+  - stichwort: "Aktuelles"
+    text: "Alle Gottesdienste, Lesungen, Konzerte"
+  - stichwort: "Akribie"
+    text: "Uhrmacher Thorsten Kremin"
 - nummer: 10
   jahr: "2024"
   titel: "Zu Gast"
@@ -123,11 +135,11 @@
   - stichwort: "Friedhof"
     text: "Geschichtsstudentin auf Spurensuche"
 - nummer: 8
-  jahr: "2023"
+  jahr: "2023/24"
   titel: "Stille Nacht"
   untertitel: "Wenn Ruhe einkehren darf"
-  titelbild: /images/suenndag/suenndag-8-2023.jpg
-  pdf: /suenndag/hefte/suenndag-8-2023.pdf
+  titelbild: /images/suenndag/suenndag-8-2023-24.jpg
+  pdf: /suenndag/hefte/suenndag-8-2023-24.pdf
   themen:
   - stichwort: "Bauersfrau"
     text: "»Mootje« aus Hedwigenkoog"
@@ -135,6 +147,8 @@
     text: "Drei Generationen und ihr Handwerk"
   - stichwort: "Begegnung"
     text: "Wesselburens Jugend in Kenia"
+  - stichwort: "Beaufort 12"
+    text: "Erinnerung an die Sturmflut von 1962"
 - nummer: 7
   jahr: "2023"
   titel: "eten & beten"
@@ -144,6 +158,12 @@
   themen:
   - stichwort: "Angekommen"
     text: "Wehrmeiers in Neuenkirchen"
+  - stichwort: "Allens anners"
+    text: "Hanne Ohms Lebenswerk"
+  - stichwort: "Aufgabe"
+    text: "Wie wir KI sinnvoll nutzen sollten"
+  - stichwort: "Abenteuer"
+    text: "Büsums Kindergärten feiern runde Jubiläen"
 - nummer: 6
   jahr: "2023"
   titel: "Land in Sicht"
@@ -154,9 +174,11 @@
   - stichwort: "Hundert"
     text: "Zu Gast bei Joachim Laabs"
   - stichwort: "Highlights"
-    text: "SommermusikKonzerte allerbest Hege zum Trost"
-  - stichwort: "Friedhofsgärtnern"
-    text: "aus Leidenschaft Hochwertig"
+    text: "Sommermusik-Konzerte allerbest"
+  - stichwort: "Hege zum Trost"
+    text: "Friedhofsgärtnern aus Leidenschaft"
+  - stichwort: "Hochwertig"
+    text: "Neues Label setzt auf Nachhaltigkeit"
 - nummer: 5
   jahr: "2023"
   titel: "Am Wasser"
@@ -165,15 +187,19 @@
   pdf: /suenndag/hefte/suenndag-5-2023.pdf
   themen:
   - stichwort: "Musikmacher"
-    text: "Mein Gott Militärseelsorge"
+    text: "Was Gunnar Sundebo alles kann"
+  - stichwort: "Mein Gott"
+    text: "Konfi-Jugend und ihr Blick auf Jesus"
+  - stichwort: "Militärseelsorge"
+    text: "Aufbau-Arbeit in Krieg und Frieden"
   - stichwort: "Miteinander"
     text: "Wie einst: Treffpunkt »Ulmenklause«"
 - nummer: 4
-  jahr: "2022"
+  jahr: "2022/23"
   titel: "Licht an!"
   untertitel: "Über die Liebe und was uns erhellt"
-  titelbild: /images/suenndag/suenndag-4-2022.jpg
-  pdf: /suenndag/hefte/suenndag-4-2022.pdf
+  titelbild: /images/suenndag/suenndag-4-2022-23.jpg
+  pdf: /suenndag/hefte/suenndag-4-2022-23.pdf
   themen:
   - stichwort: "Leuchtturmleben"
     text: "Von Helgoland zurück nach Büsum"
@@ -196,6 +222,8 @@
     text: "Auf den Spuren Jesu durch Israel"
   - stichwort: "Perfektion"
     text: "Loblied für eine besondere Orgel"
+  - stichwort: "Pfadfinder"
+    text: "Wo alte Werte ihr Comeback feiern"
 - nummer: 2
   jahr: "2022"
   titel: "Helfen!"
@@ -204,13 +232,13 @@
   pdf: /suenndag/hefte/suenndag-2-2022.pdf
   themen:
   - stichwort: "Freude"
-    text: "Singen,Tanzen und Musizieren"
+    text: "Singen, Tanzen und Musizieren"
   - stichwort: "Feuerwehr"
     text: "Auf dem Weg zum Wehrführer"
   - stichwort: "Ferien"
     text: "Was macht die Urlauberseelsorge?"
-  - stichwort: "Helfen!"
-    text: "Wenn du weißt, was zu tun ist"
+  - stichwort: "Friedrich Hebbel"
+    text: "Seine Jugend in Wesselburen"
 - nummer: 1
   jahr: "2022"
   titel: "Der heilige Tag"

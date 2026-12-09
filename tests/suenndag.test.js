@@ -12,6 +12,7 @@ const ausgaben = lies('data/suenndag.yaml').split(/^- /m).slice(1).map((block) =
   titel: (block.match(/^  titel: "([^"]+)"$/m) || [])[1],
   titelbild: (block.match(/^  titelbild: (\S+)$/m) || [])[1],
   pdf: (block.match(/^  pdf: (\S+)$/m) || [])[1],
+  themen: (block.match(/^  - stichwort: /gm) || []).length,
 }));
 
 test('es gibt alle 17 Ausgaben, jede Nummer einmal, die neueste zuerst', () => {
@@ -51,6 +52,15 @@ test('jede Ausgabe heißt wie das Thema auf ihrem Titelbild', () => {
   assert.doesNotMatch(lies('layouts/suenndag/single.html'), /Ausgabe \{\{ \.Params\.nummer/);
   assert.match(lies('layouts/partials/head.html'), /printf "%s · Sünndag #%d" \$reinerTitel \.Params\.nummer/);
   assert.match(lies('layouts/partials/suenndag-titel.html'), /<span class="sd-heft-titel">\{\{ \.Title \}\}<\/span>/);
+});
+
+test('jede Ausgabe hat die vier Themen von ihrem Titelbild', () => {
+  for (const a of ausgaben) assert.equal(a.themen, 4, `#${a.nummer}`);
+});
+
+test('Hefte über den Jahreswechsel tragen beide Jahre wie auf dem Titelbild', () => {
+  const jahre = Object.fromEntries(ausgaben.map((a) => [a.nummer, a.jahr]));
+  assert.deepEqual([jahre[4], jahre[8], jahre[11], jahre[14], jahre[17]], ['2022/23', '2023/24', '2024/25', '2025/26', '2026/27']);
 });
 
 test('jede Ausgabe wird eine eigene Seite mit dem Blätterbuch', () => {
