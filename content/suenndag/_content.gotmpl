@@ -3,15 +3,16 @@
   {{- $kennung := printf "%d-%s" (int .nummer) (replace (string .jahr) "/" "-") -}}
   {{- $.AddPage (dict
         "path" $kennung
-        "title" (printf "Sünndag #%d · %s" (int .nummer) (string .jahr))
+        "title" (.titel | default (printf "Sünndag #%d · %s" (int .nummer) (string .jahr)))
         "kind" "page"
         "weight" (sub 1000 (int .nummer))
         "params" (dict
           "nummer" (int .nummer)
           "jahr" (string .jahr)
+          "untertitel" .untertitel
           "titelbild" .titelbild
           "pdf" .pdf
           "themen" (.themen | default slice)
           "gemeinden" (slice "wessel" "neuen" "buesum" "urlauber")
-          "description" (printf "Sünndag, Ausgabe %d aus %s: online blättern und als PDF herunterladen." (int .nummer) (string .jahr)))) -}}
+          "description" (printf "Sünndag #%d · %s%s: online blättern und als PDF herunterladen." (int .nummer) (string .jahr) (cond (isset . "titel") (printf " – %s" .titel) "")))) -}}
 {{- end -}}

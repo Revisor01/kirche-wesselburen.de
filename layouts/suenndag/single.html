@@ -2,8 +2,11 @@
 <article class="seite kasu sd" style="--c-this: var(--c-besonderes, var(--fg))">
   <section class="kasu-hero" data-farbwelt="besonderes">
     <div class="container-x">
-      <div class="kasu-hero-meta"><span><a href="{{ "/suenndag/" | relURL }}">Sünndag</a> · Das Magazin</span></div>
-      <h1 class="kasu-title">Ausgabe {{ .Params.nummer }} · {{ .Params.jahr }}</h1>
+      <div class="kasu-hero-meta"><span><a href="{{ "/suenndag/" | relURL }}">Sünndag</a> · # {{ .Params.nummer }} · {{ .Params.jahr }}</span></div>
+      <h1 class="kasu-title">{{ .Title }}</h1>
+      {{- with .Params.untertitel }}
+      <p class="kasu-lead">{{ . }}</p>
+      {{- end }}
     </div>
   </section>
 
