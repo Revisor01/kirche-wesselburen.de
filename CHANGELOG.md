@@ -78,6 +78,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Bei den Sünndag-Heften stimmen Jahr und Themen jetzt mit dem Titelbild überein: Hefte über den Jahreswechsel tragen beide Jahre, und jedes zeigt seine vier Themen vollständig.
 - Auf der Helgoländer Website standen die Markenzeichen im Menü „Besonderes“ doppelt.
 - Knöpfe und die Seitenzahl im Magazin-Blätterer nutzen die Hausschrift und sind gut lesbar.
 - „Was bleibt“ bei den Lebensfesten und die Telefon-Kästen bei Abschied, Seelsorge und Ritualen tragen keine kursiven Wörter mehr im Titel, wie alle anderen Überschriften.
