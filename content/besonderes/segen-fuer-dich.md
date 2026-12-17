@@ -4,7 +4,6 @@ kachelTitel: "Segen für dich"
 kachelBild: /images/uploads/unsplash-schulabgaenger-1523580494.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Gottesdienst
-type: projekt
 weight: 60
 kicker: Schulabgänger
 gemeinde: wessel

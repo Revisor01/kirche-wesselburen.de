@@ -245,7 +245,16 @@
     h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
     (s.motto || s.lead || s.subtitle) ? h('p', { className: 'kasu-lead' }, s.motto || s.lead || s.subtitle) : null));
 
+  const uebersicht = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
+    s.overline ? h('div', { className: 'kasu-hero-meta', ...kp('', 'overline') }, h('span', null, s.overline)) : null,
+    h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
+    (s.lead || s.subtitle) ? h('p', { className: 'kasu-lead', ...kp('', s.lead ? 'lead' : 'subtitle') }, s.lead || s.subtitle) : null));
+  const mantelKopf = (s, kinder) => h('article', { className: 'kasu', style: { '--c-this': `var(--c-${s.kopffarbe || 'besonderes'}, var(--fg))` } }, ...kinder);
+
   CMS.registerPreviewTemplate('segen', Vorlage(lebensfest, mantelFarbe));
+  for (const name of ['besonderes', 'geschichten', 'gemeinden', 'predigten', 'termine', 'suenndag']) {
+    CMS.registerPreviewTemplate('uebersicht-' + name, Vorlage(uebersicht, mantelKopf));
+  }
   CMS.registerPreviewTemplate('gemeinden', Vorlage(einfach, mantelSchlicht));
   CMS.registerPreviewTemplate('besonderes', Vorlage(einfach, mantelSchlicht));
   CMS.registerPreviewTemplate('seiten', Vorlage(einfach, mantelSchlicht));

@@ -29,7 +29,7 @@
           {{ with $g }}<span class="projekt-ort">{{ .kirche }}</span>{{ end }}
         </p>
         <h1>{{ .Title }}</h1>
-        {{ with (.Params.motto | default (and $g $g.claim)) }}<p class="projekt-motto">{{ . }}</p>{{ end }}
+        {{ with (and $g $g.claim) }}<p class="projekt-motto">{{ . }}</p>{{ end }}
         {{ with .Params.intro }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
       </div>
     </header>
@@ -37,11 +37,11 @@
     <section class="m-hero">
       <div class="container-x m-hero-grid">
         <div>
-          <div class="m-overline">{{ .Params.kicker | default "Unsere Gemeinden" }}</div>
-          <h1 class="m-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
+          <div class="m-overline">Unsere Gemeinden</div>
+          <h1 class="m-title">{{ .Title }}</h1>
 
           {{- /* Claim aus dem Datensatz der Gemeinde, dieselbe Zeile wie auf der Startseiten-Kachel. */ -}}
-          {{ with (.Params.motto | default (and $g $g.claim)) }}
+          {{ with (and $g $g.claim) }}
             <p class="m-claim">{{ . }}</p>
           {{ end }}
 
@@ -74,31 +74,27 @@
         <div class="m-info-item">Kirche<br><b>{{ $g.kirche }}</b></div>
         {{ with $g.adresse }}<div class="m-info-item">Wo<br><b>{{ . }}</b></div>{{ end }}
         {{ with $g.oeffnung }}<div class="m-info-item">Geöffnet<br><b>{{ . }}</b></div>{{ end }}
-        {{- /* Aus data/personen.yaml, damit keine zweite Liste auseinanderläuft; kontaktName hat Vorrang. */ -}}
-        {{ if .Params.kontaktName }}
-          <div class="m-info-item">{{ .Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ .Params.kontaktName }}</b></div>
-        {{ else }}
-          {{- $pastorinnen := slice }}
-          {{- $musik := slice }}
-          {{- range hugo.Data.personen }}
-            {{- if in (.gemeinden | default slice) $g.slug }}
-              {{- if hasPrefix .rolle "Pastor" }}
-                {{- $pastorinnen = $pastorinnen | append .name }}
-              {{- else if hasPrefix .rolle "Kirchenmusik" }}
-                {{- $musik = $musik | append .name }}
-              {{- end }}
+        {{- /* Aus data/personen.yaml, damit keine zweite Liste auseinanderläuft. */ -}}
+        {{- $pastorinnen := slice }}
+        {{- $musik := slice }}
+        {{- range hugo.Data.personen }}
+          {{- if in (.gemeinden | default slice) $g.slug }}
+            {{- if hasPrefix .rolle "Pastor" }}
+              {{- $pastorinnen = $pastorinnen | append .name }}
+            {{- else if hasPrefix .rolle "Kirchenmusik" }}
+              {{- $musik = $musik | append .name }}
             {{- end }}
           {{- end }}
-          {{ with $pastorinnen }}
-            <div class="m-info-item">{{ cond (gt (len .) 1) "Pastor:innen" "Pastor:in" }}<br><b>{{ delimit . " · " }}</b></div>
-          {{ end }}
-          {{ with $musik }}
-            <div class="m-info-item">Kirchenmusik<br><b>{{ delimit . " · " }}</b></div>
-          {{ end }}
-          {{ if and (not $pastorinnen) (not $musik) }}
-            {{ with (partial "kontakt.html" .).telefonAnzeige }}
-              <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
-            {{ end }}
+        {{- end }}
+        {{ with $pastorinnen }}
+          <div class="m-info-item">{{ cond (gt (len .) 1) "Pastor:innen" "Pastor:in" }}<br><b>{{ delimit . " · " }}</b></div>
+        {{ end }}
+        {{ with $musik }}
+          <div class="m-info-item">Kirchenmusik<br><b>{{ delimit . " · " }}</b></div>
+        {{ end }}
+        {{ if and (not $pastorinnen) (not $musik) }}
+          {{ with (partial "kontakt.html" .).telefonAnzeige }}
+            <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
           {{ end }}
         {{ end }}
       </div>

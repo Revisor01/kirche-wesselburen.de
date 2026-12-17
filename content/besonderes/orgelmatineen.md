@@ -2,7 +2,6 @@
 title: Orgelmatineen
 kachelTitel: "Orgelmatineen"
 kachelCta: Zu den Matineen
-type: projekt
 weight: 90
 kicker: Konzertreihe
 gemeinde: buesum

@@ -237,4 +237,60 @@ if ins_leere:
         print(f'  - {feld}')
     sys.exit(1)
 
+# Jede Inhaltsdatei gehört zu einer Sammlung; _index.md blendet die Redaktion in Ordnern aus, sie braucht einen Dateieintrag.
+erreichbar = set()
+for sammlung in konfig['collections']:
+    if sammlung.get('folder'):
+        erreichbar |= {d for d in glob.glob(f"{sammlung['folder']}/*.md") if not d.endswith('/_index.md')}
+    erreichbar |= {e['file'] for e in sammlung.get('files') or []}
+unerreichbar = sorted(set(glob.glob('content/**/*.md', recursive=True)) - erreichbar)
+if unerreichbar:
+    print('Diese Seiten kann die Redaktion nicht öffnen:')
+    for datei in unerreichbar:
+        print(f'  - {datei}')
+    sys.exit(1)
+
+# Je Sammlung: Felder, die ihre Seitenvorlage selbst auswertet, müssen in genau diesem Formular stehen.
+VORLAGEN = {
+    'gemeinden': 'layouts/gemeinden/single.html',
+    'besonderes': 'layouts/projekt/single.html',
+    'segen': 'layouts/segen/single.html',
+    'predigten': 'layouts/predigt/single.html',
+}
+luecken = []
+for sammlung in konfig['collections']:
+    vorlage = VORLAGEN.get(sammlung['name'])
+    if not vorlage:
+        continue
+    text = re.sub(r'\bsite\.Params\.[A-Za-z0-9_.]*', '', open(vorlage, encoding='utf-8').read())
+    gelesen = set(re.findall(r'(?<![A-Za-z$])(?:\$\.|\.)Params\.([A-Za-z][A-Za-z0-9_]*)', text)) - site
+    felder = {f['name'] for f in sammlung.get('fields', [])}
+    luecken += [f"{sammlung['name']}: {feld}" for feld in sorted(gelesen - felder)]
+if luecken:
+    print('Diese Felder wertet die Seitenvorlage aus, ihr Formular bietet sie aber nicht an:')
+    for zeile in luecken:
+        print(f'  - {zeile}')
+    sys.exit(1)
+
+# Ein Schlüssel ohne Feld im Formular kann beim Speichern in der Redaktion verloren gehen.
+ohne_feld = []
+def kopf_von(datei):
+    teile = open(datei, encoding='utf-8').read().split('---', 2)
+    return (yaml.safe_load(teile[1]) or {}) if len(teile) == 3 else {}
+for sammlung in konfig['collections']:
+    if sammlung.get('folder'):
+        felder = {f['name'] for f in sammlung['fields']}
+        for datei in glob.glob(f"{sammlung['folder']}/*.md"):
+            if not datei.endswith('/_index.md'):
+                ohne_feld += [f'{datei}: {k}' for k in kopf_von(datei) if k not in felder]
+    for eintrag in sammlung.get('files') or []:
+        if eintrag['file'].endswith('.md'):
+            felder = {f['name'] for f in eintrag.get('fields') or []}
+            ohne_feld += [f"{eintrag['file']}: {k}" for k in kopf_von(eintrag['file']) if k not in felder]
+if ohne_feld:
+    print('Diese Angaben haben kein Feld in der Redaktion und können beim Speichern verloren gehen:')
+    for zeile in sorted(ohne_feld)[:30]:
+        print(f'  - {zeile}')
+    sys.exit(1)
+
 print(f'Alle {len(pruefen)} redaktionellen Felder sind im CMS pflegbar, kein CMS-Feld läuft ins Leere.')

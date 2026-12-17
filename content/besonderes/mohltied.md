@@ -4,7 +4,6 @@ kachelTitel: "Mohltied"
 kachelBild: /images/uploads/mohltied-mittagstisch.jpg
 kachelBildCredit: ABE Film
 kachelCta: Zum Mohltied
-type: projekt
 weight: 10
 kicker: Vesperkirche
 gemeinde: wessel

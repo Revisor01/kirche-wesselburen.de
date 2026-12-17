@@ -4,7 +4,6 @@ kachelTitel: "Konfi Ball"
 kachelBild: /images/uploads/unsplash-ball-1492684223.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Konfi Ball
-type: projekt
 weight: 120
 kicker: Konfi-Höhepunkt
 gemeinde: buesum

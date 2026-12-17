@@ -3,7 +3,6 @@ title: Musik auf der Insel
 kachelTitel: "Musik auf der Insel"
 kachelBild: /images/helgoland/emporenorgel.jpg
 kachelCta: Mitmachen
-type: projekt
 weight: 300
 kicker: Kirchenmusik in St. Nicolai
 gemeinde: helgoland

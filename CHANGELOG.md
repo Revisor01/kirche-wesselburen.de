@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Redaktion hat einen Bereich „Übersichtsseiten“: Kopf und Text der Seiten für Markenzeichen, Geschichten, Gemeinden, Predigten, Termine und Sünndag lassen sich dort bearbeiten, mit Vorschau.
 - Sünndag hat eine eigene Rubrik im Menü: alle Ausgaben seit 2022 mit ihren Themen, jede zum Blättern und als PDF zum Herunterladen; neue Hefte trägt die Redaktion unter „Sünndag“ ein.
 - Jede Sünndag-Ausgabe heißt wie das Thema auf ihrem Titelbild, etwa „Wie heißt du?“, mit der Unterzeile darunter; Nummer und Jahr stehen klein dabei.
 - Eigene Seiten für das Haus der Jugend und die Kita Tausendfüßler; die alten Adressen führen dorthin.
@@ -78,6 +79,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Haus der Jugend, Kita und Musik zeigen in der Redaktion ihre Abschnitte und lassen sich bearbeiten, ohne dass beim Speichern etwas verloren geht.
+- Bei einem Markenzeichen lässt sich in der Redaktion die Gemeinde wählen, die Farbe und Platz auf der Gemeindeseite bestimmt; das wirkungslose Feld „Farbe der Kachel“ ist entfallen.
+- Im Gemeinde-Formular lassen sich Art des Kopfes und ein Anriss eintragen; das wirkungslose Feld „Termine aus Kategorie“ ist entfallen, und die Farbnamen in den Auswahllisten stimmen mit den Farben der Website überein.
 - Predigten tragen ihr Datum wieder mit deutschen Monatsnamen, etwa „31. Mai 2026“ statt „31. May 2026“.
 - Bei den Sünndag-Heften stimmen Jahr und Themen jetzt mit dem Titelbild überein: Hefte über den Jahreswechsel tragen beide Jahre, und jedes zeigt seine vier Themen vollständig.
 - Auf der Helgoländer Website standen die Markenzeichen im Menü „Besonderes“ doppelt.

@@ -4,7 +4,6 @@ title: Konfi-Zeit
 kachelTitel: "Konfizeit"
 kachelBild: /images/uploads/konfi-italien.jpg
 kachelCta: Zur Konfi-Zeit
-type: projekt
 weight: 50
 kicker: Konfirmation
 gemeinde: ""

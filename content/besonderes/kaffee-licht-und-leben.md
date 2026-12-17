@@ -4,7 +4,6 @@ kachelTitel: "Kaffee, Licht und Leben"
 kachelBild: /images/uploads/unsplash-trauer-1465056836.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Treffpunkt
-type: projekt
 weight: 80
 kicker: Trauerbegleitung
 gemeinde: buesum
