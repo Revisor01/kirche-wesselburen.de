@@ -50,6 +50,7 @@
           <span class="nav-logo__kirche">{{ $g.kirche }}</span>
         </span>
       {{- end }}
+      {{- if gt (len $aktive) 1 }}<span class="nav-logo__kurz">{{ delimit (apply $aktive "index" "." "name") " · " }}</span>{{ end }}
     </a>
     {{- end }}
 

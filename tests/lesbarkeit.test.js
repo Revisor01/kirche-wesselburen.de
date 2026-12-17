@@ -110,5 +110,5 @@ test('Formularelemente und der Blätterer nutzen Hausschrift und Tinte', () => {
 });
 
 test('Titel der Lebensfest-Karten werden nicht mitten im Wort getrennt', () => {
-  assert.match(lies('assets/css/erscheinungsbild.css'), /\n\.kasu-name \{ hyphens: manual; overflow-wrap: normal; \}/);
+  assert.match(lies('assets/css/erscheinungsbild.css'), /\n\.kasu-name, \.ka-name \{ hyphens: manual; overflow-wrap: normal; \}/);
 });

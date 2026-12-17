@@ -225,8 +225,8 @@ test('Neuenkirchen verankert das Bild links, Helgoland zeigt die Kirche mit Nach
 test('Wesselburen zeigt bei „Unsere Gemeinden“ die Kirche von außen', () => {
   const g = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
   assert.match(g, /kachelBild: \/images\/wesselburen\/kirche-st-bartholomaeus-8451\.jpg/);
-  const start = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
-  assert.ok(start.includes('{{ with ($g.kachelBild | default $g.hero) }}'));
+  const kacheln = fs.readFileSync(path.join(__dirname, '../layouts/partials/gemeinde-kacheln.html'), 'utf8');
+  assert.ok(kacheln.includes('{{ with ($g.kachelBild | default $g.hero) }}'));
 });
 
 test('Kirchenkiste nennt Ulrike Verwold und Malte Jericke', () => {
