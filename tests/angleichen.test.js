@@ -62,3 +62,9 @@ test('Haus der Jugend, Kita und Haltung haben den Farbkopf wie Musik', () => {
     assert.match(text.split('---')[1], /^kopffarbe: [a-z]+$/m, seite);
   }
 });
+
+test('Ansprechpersonen ohne Datensatz bekommen dieselbe Personenkarte', () => {
+  assert.ok(!fs.existsSync(path.join(wurzel, 'layouts/partials/person.html')));
+  assert.match(lies('layouts/projekt/single.html'), /partial "person-karte\.html" \(dict "person" \(\.daten \| default \(dict "name" \.name "rolle" \.rolle\)\)\)/);
+  assert.doesNotMatch(lies('assets/css/haupt.css'), /^\.person \{/m);
+});

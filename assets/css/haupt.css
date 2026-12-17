@@ -65,12 +65,6 @@
 
 
 
-/* Person -------------------------------------------------------- */
-.person { display: flex; gap: 1rem; align-items: center; margin: 1.25rem 0; }
-.person img { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
-.person__text { display: flex; flex-direction: column; gap: .1rem; font-size: .9rem; }
-.person__text span { color: var(--muted); }
-
 /* Termine (werden nachgeladen) ---------------------------------- */
 .cd-lade { color: var(--muted); font-size: .9rem; }
 
