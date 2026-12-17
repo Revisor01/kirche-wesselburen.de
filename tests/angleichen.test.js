@@ -16,3 +16,14 @@ test('Monatsnamen kommen auf Deutsch: kein .Format mit Monatsnamen', () => {
   }
   assert.deepEqual(treffer, []);
 });
+
+const css = alleDateien('assets/css', '.css').map(lies).join('\n');
+
+test('die Gemeindefarbe trägt alle Rubriken der Gemeindeseite, nicht nur den Kirchenabschnitt', () => {
+  assert.match(css, /\n\.gemeinde-seite \.section-label \{ color: var\(--a-text, var\(--akzent\)\); \}/);
+});
+
+test('die Infozeile bricht nicht bei fünf Angaben um: Spalten richten sich nach der Zahl der Angaben', () => {
+  assert.doesNotMatch(css, /\.m-info-grid \{\s*grid-template-columns: repeat\(4, 1fr\);/);
+  assert.match(css, /\.m-info-grid \{\s*grid-template-columns: repeat\(auto-fit, minmax\(9rem, 1fr\)\);/);
+});

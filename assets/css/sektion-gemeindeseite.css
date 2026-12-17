@@ -60,7 +60,8 @@
   padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 8rem);
 }
 
-.gemeinde-story .section-label { color: var(--a-text, var(--fg)); }
+/* Alle Rubriken der Seite in der Gemeindefarbe, sonst trägt Neuenkirchen das Rot der Hausgemeinde. */
+.gemeinde-seite .section-label { color: var(--a-text, var(--akzent)); }
 .gemeinde-story .m-story-headline em { color: var(--a-text, var(--fg)); font-style: italic; }
 
 .gemeinde-story .m-story-pull {

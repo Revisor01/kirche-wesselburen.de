@@ -150,6 +150,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Auf der Neuenkirchen-Seite tragen alle Rubriken das Gold der Gemeinde, nicht mehr teils das Rot von Wesselburen.
+- Die Zeile unter dem Kopf einer Gemeinde- oder Angebotsseite zeigt alle Angaben nebeneinander; in Wesselburen rutscht die Kirchenmusik nicht mehr allein in eine zweite Zeile.
 - Pastorin Ina Brinkmann ist wieder Ansprechperson für Mohltied.
 - Die Gemeindeseite Neuenkirchen nennt die Anschrift von St. Jacobi mit Anfahrt und Karte.
 - Die Mohltied-Seite nennt die Daten für 2027 und zeigt im Kopf ein Foto vom Mittagstisch statt eines Archivbilds.
