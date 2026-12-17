@@ -68,9 +68,6 @@
 /* index.html:326 */  /* [BUESUM] */
 .gem-card[data-gem="urlauber"] { --c-card: var(--c-urlauber); }
 
-/* index.html:327 */
-.gem-num { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem; text-transform: uppercase; letter-spacing:.16em; opacity:.85; color: var(--surface); }
-
 /* index.html:328 */
 .gem-info { color: var(--surface); }
 

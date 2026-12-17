@@ -818,8 +818,31 @@ button, input, select, textarea { font-family: inherit; }
 /* Seitenzahl im Blätterer in Tinte und Barlow statt hellem Grau (2,8:1). */
 .df-ui .df-ui-page, .df-ui .df-ui-page label { color: var(--fg); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
 
-/* Kartentitel wie „Ein Gespräch“ nicht mitten im Wort trennen; in sechs Spalten kleiner statt zerrissen. */
-.kasu-name { hyphens: manual; overflow-wrap: normal; }
-@media (min-width: 1400px) {
-  .kasu-grid[style*="--anzahl: 6"] .kasu-name, .kasu-grid[style*="--anzahl: 5"] .kasu-name { font-size: clamp(1.7rem, 2.1vw, 2.2rem); }
+/* Kartentitel wie „Ein Gespräch“ nicht mitten im Wort trennen. */
+.kasu-name, .ka-name { hyphens: manual; overflow-wrap: normal; }
+
+/* Markenzeichen: feste Spalten; eine allein übrige Karte liegt quer über die ganze Reihe statt verloren links. */
+@media (min-width: 700px) {
+  .usps .usps-grid { grid-template-columns: repeat(2, 1fr); }
+  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) {
+    grid-column: 1 / -1; flex-direction: row;
+  }
+  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) .usp-image {
+    flex: 0 0 50%; aspect-ratio: auto; min-height: 16rem;
+  }
 }
+@media (min-width: 1000px) {
+  .usps .usps-grid { grid-template-columns: repeat(3, 1fr); }
+  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) { grid-column: auto; flex-direction: column; }
+  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) .usp-image { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+  .usps .usp-card:nth-child(3n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) {
+    grid-column: 1 / -1; flex-direction: row;
+  }
+  .usps .usp-card:nth-child(3n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) .usp-image {
+    flex: 0 0 calc((100% - 2 * var(--s3)) / 3 * 2 + var(--s3)); aspect-ratio: auto; min-height: 18rem;
+  }
+}
+
+/* Gemeinden-Übersicht: Kacheln mit Leitsatz auf Papiergrund. */
+.gemeinden-uebersicht { padding-block: var(--abschnitt); }
+.gem-info-claim { margin: .6rem 0 0; font-size: .95rem; line-height: 1.45; opacity: .92; max-width: 28rem; }

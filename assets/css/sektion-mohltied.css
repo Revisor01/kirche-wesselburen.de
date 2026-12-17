@@ -533,8 +533,9 @@
   grid-template-columns: 1.4fr 1fr;
   gap: 5rem;
 }
+/* So viele Spalten wie Angaben: fünf passen in eine Zeile, keine bleibt allein darunter. */
 .m-info-grid {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 }
 }
 

@@ -1,0 +1,51 @@
+// Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const wurzel = path.join(__dirname, '..');
+const lies = (datei) => fs.readFileSync(path.join(wurzel, datei), 'utf8');
+const alleDateien = (ordner, endung) => fs.readdirSync(path.join(wurzel, ordner), { recursive: true })
+  .filter((f) => f.endsWith(endung)).map((f) => path.join(ordner, f));
+
+test('Monatsnamen kommen auf Deutsch: kein .Format mit Monatsnamen', () => {
+  const treffer = [];
+  for (const datei of alleDateien('layouts', '.html')) {
+    for (const m of lies(datei).matchAll(/(?<!time)\.Format "([^"]*(?:Jan|January)[^"]*)"/g)) treffer.push(`${datei}: ${m[1]}`);
+  }
+  assert.deepEqual(treffer, []);
+});
+
+const css = alleDateien('assets/css', '.css').map(lies).join('\n');
+
+test('die Gemeindefarbe trägt alle Rubriken der Gemeindeseite, nicht nur den Kirchenabschnitt', () => {
+  assert.match(css, /\n\.gemeinde-seite \.section-label \{ color: var\(--a-text, var\(--akzent\)\); \}/);
+});
+
+test('die Infozeile bricht nicht bei fünf Angaben um: Spalten richten sich nach der Zahl der Angaben', () => {
+  assert.doesNotMatch(css, /\.m-info-grid \{\s*grid-template-columns: repeat\(4, 1fr\);/);
+  assert.match(css, /\.m-info-grid \{\s*grid-template-columns: repeat\(auto-fit, minmax\(9rem, 1fr\)\);/);
+});
+
+const vorlagen = alleDateien('layouts', '.html').map(lies).join('\n');
+
+test('Lebensfeste stehen höchstens zu dritt in einer Reihe, nie in sechs schmalen Spalten', () => {
+  assert.doesNotMatch(css, /grid-template-columns: repeat\(var\(--anzahl\), 1fr\)/);
+});
+
+test('eine allein übrige Markenzeichen-Karte liegt quer über die ganze Reihe', () => {
+  assert.match(css, /\.usps \.usp-card:nth-child\(3n\+1 of \.usp-card:not\(\[hidden\]\)\):nth-last-child\(1 of \.usp-card:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
+  assert.match(css, /\.usps \.usp-card:nth-child\(2n\+1 of \.usp-card:not\(\[hidden\]\)\):nth-last-child\(1 of \.usp-card:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
+});
+
+test('Gemeindekacheln ohne Laufnummer, und die Übersicht /gemeinden/ zeigt dieselben Kacheln', () => {
+  assert.doesNotMatch(vorlagen, /gem-num/);
+  assert.match(lies('layouts/home.html'), /partial "gemeinde-kacheln\.html"/);
+  assert.match(lies('layouts/gemeinden/section.html'), /partial "gemeinde-kacheln\.html" \(dict "gemeinden" [^)]+\) "mitClaim" true\)/);
+});
+
+test('der Kopf auf dem Telefon nennt die Gemeinden der Website, nicht „Kirchspiel West“', () => {
+  assert.doesNotMatch(css, /content: 'Kirchspiel West'/);
+  assert.match(lies('layouts/partials/header.html'), /<span class="nav-logo__kurz">\{\{ delimit \(apply \$aktive "index" "\." "name"\) " · " \}\}<\/span>/);
+});
