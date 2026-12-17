@@ -150,6 +150,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Auf dem Telefon steht oben „Wesselburen · Neuenkirchen“ statt „Kirchspiel West“, wie die Gemeinden auch auf dem großen Bildschirm genannt werden.
 - Die Lebensfeste stehen auf Startseite und Segen-Übersicht zu dritt in zwei Reihen; Überschriften wie „Ein Gespräch“ werden nicht mehr getrennt.
 - Bleibt bei den Markenzeichen eine Karte allein in der letzten Reihe, liegt sie quer über die ganze Breite, etwa die Wohnzimmerkirche auf der Neuenkirchen-Seite.
 - „Unsere Gemeinden“ zeigt beide Kirchen als große Bildkacheln mit ihrem Leitsatz statt einer schlichten Liste; auf der Startseite sind die Laufnummern auf den Kacheln entfallen.

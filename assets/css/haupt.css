@@ -620,6 +620,7 @@
 }
 
 /* ---- Kopfleiste auf schmalen Geräten ---------------------------- */
+.nav-logo__kurz { display: none; }
 /* Schmal nur die Wortmarke: beide Namen (nowrap, 452 px) schoben den Burger aus dem Bild. */
 @media (max-width: 699px) {
   .nav-logo--mehrere .nav-logo__gemeinde,
@@ -627,10 +628,10 @@
   .nav-logo--kirchspiel .nav-logo__kirche,
   .nav-logo--kirchspiel .nav-logo__zeichen { display: none; }
 
-  .nav-logo--mehrere::before {
-    content: 'Kirchspiel West';
+  .nav-logo--mehrere .nav-logo__kurz {
+    display: inline;
     font-family: 'Spectral', Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 400;
     letter-spacing: -.02em;
     white-space: nowrap;

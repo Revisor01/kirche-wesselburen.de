@@ -44,3 +44,8 @@ test('Gemeindekacheln ohne Laufnummer, und die Übersicht /gemeinden/ zeigt dies
   assert.match(lies('layouts/home.html'), /partial "gemeinde-kacheln\.html"/);
   assert.match(lies('layouts/gemeinden/section.html'), /partial "gemeinde-kacheln\.html" \(dict "gemeinden" [^)]+\) "mitClaim" true\)/);
 });
+
+test('der Kopf auf dem Telefon nennt die Gemeinden der Website, nicht „Kirchspiel West“', () => {
+  assert.doesNotMatch(css, /content: 'Kirchspiel West'/);
+  assert.match(lies('layouts/partials/header.html'), /<span class="nav-logo__kurz">\{\{ delimit \(apply \$aktive "index" "\." "name"\) " · " \}\}<\/span>/);
+});
