@@ -1,5 +1,6 @@
 ---
-title: "Von der Würde und so manchem Widerstand - Eröffnung der Predigtreihe zur Aktion Mohltied 2025"
+title: "Von der Würde und so manchem Widerstand"
+anlass: "Eröffnung der Predigtreihe zur Aktion Mohltied 2025"
 date: 2025-01-12
 prediger: "Bischöfin Nora Steen"
 bibeltext: "Matthäus 3, 13-17"

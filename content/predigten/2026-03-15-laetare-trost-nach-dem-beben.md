@@ -1,5 +1,6 @@
 ---
-title: "Laetare — Trost nach dem Beben"
+title: "Trost nach dem Beben"
+anlass: "Laetare"
 date: 2026-03-15
 prediger: "Ina Brinkmann"
 bibeltext: "Jesaja 66,10-14"

@@ -1,5 +1,6 @@
 ---
-title: "Von der Würde und so mancher Scham - Predigtreihe zur Aktion Mohltied 2025"
+title: "Von der Würde und so mancher Scham"
+anlass: "Predigtreihe zur Aktion Mohltied 2025"
 date: 2025-01-26
 prediger: "Nicolas Moumouni - Referent für Interkulturelle Kirchenentwicklung der Nordkirche"
 bibeltext: "Genesis 1, 26-27"

@@ -1,5 +1,6 @@
 ---
-title: "Nicht stumm bleiben - Ewigkeitssonntag"
+title: "Nicht stumm bleiben"
+anlass: "Ewigkeitssonntag"
 date: 2024-11-24
 prediger: "Ina Brinkmann"
 heroExtern: "https://edge.churchdesk.com/blog-171009/span12_16-9/public/o/2729/4-predigtreihen.png?c=NNN"

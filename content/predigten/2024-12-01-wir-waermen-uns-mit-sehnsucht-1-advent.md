@@ -1,5 +1,6 @@
 ---
-title: "Wir wärmen uns mit Sehnsucht - 1. Advent"
+title: "Wir wärmen uns mit Sehnsucht"
+anlass: "1. Advent"
 date: 2024-12-01
 prediger: "Ina Brinkmann"
 bibeltext: "Mt. 21, 1-11"

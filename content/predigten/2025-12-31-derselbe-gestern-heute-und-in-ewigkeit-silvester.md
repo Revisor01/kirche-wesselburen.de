@@ -1,5 +1,6 @@
 ---
-title: "Derselbe: Gestern, Heute und in Ewigkeit - Silvester"
+title: "Derselbe: Gestern, Heute und in Ewigkeit"
+anlass: "Silvester"
 date: 2025-12-31
 prediger: "Simon Luthe"
 bibeltext: "Hebräer 13, 8-9a"

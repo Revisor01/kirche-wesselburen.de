@@ -68,3 +68,16 @@ test('Ansprechpersonen ohne Datensatz bekommen dieselbe Personenkarte', () => {
   assert.match(lies('layouts/projekt/single.html'), /partial "person-karte\.html" \(dict "person" \(\.daten \| default \(dict "name" \.name "rolle" \.rolle\)\)\)/);
   assert.doesNotMatch(lies('assets/css/haupt.css'), /^\.person \{/m);
 });
+
+test('Predigttitel ohne Sonntag oder Anlass, der steht im eigenen Feld', () => {
+  const dateien = fs.readdirSync(path.join(wurzel, 'content/predigten')).filter((d) => /^\d/.test(d));
+  assert.ok(dateien.length >= 32);
+  for (const d of dateien) {
+    const titel = lies(`content/predigten/${d}`).match(/^title: (.*)$/m)[1];
+    assert.doesNotMatch(titel, / - | — /, d);
+  }
+  for (const vorlage of ['layouts/predigt/single.html', 'layouts/predigten/list.html', 'layouts/partials/letzte-predigt.html']) {
+    assert.match(lies(vorlage), /\.Params\.anlass/, vorlage);
+  }
+  assert.ok(!fs.existsSync(path.join(wurzel, 'data/predigten.json')));
+});

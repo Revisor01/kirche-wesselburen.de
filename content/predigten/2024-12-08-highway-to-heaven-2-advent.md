@@ -1,5 +1,6 @@
 ---
-title: "Highway to Heaven - 2. Advent"
+title: "Highway to Heaven"
+anlass: "2. Advent"
 date: 2024-12-08
 prediger: "Simon Luthe"
 bibeltext: "Jesaja 35, 3-10"
