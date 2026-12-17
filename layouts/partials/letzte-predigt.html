@@ -9,7 +9,7 @@
         <h2 class="week-title">Die letzte Predigt</h2>
         <h3 class="sermon-title">{{ .Title }}</h3>
         <div class="sermon-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2. January 2006" }}</time>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format "2. January 2006" .Date }}</time>
           {{ with .Params.bibeltext }} · {{ . }}{{ end }}
           · {{ .Params.prediger }}
         </div>

@@ -78,6 +78,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Predigten tragen ihr Datum wieder mit deutschen Monatsnamen, etwa „31. Mai 2026“ statt „31. May 2026“.
 - Bei den Sünndag-Heften stimmen Jahr und Themen jetzt mit dem Titelbild überein: Hefte über den Jahreswechsel tragen beide Jahre, und jedes zeigt seine vier Themen vollständig.
 - Auf der Helgoländer Website standen die Markenzeichen im Menü „Besonderes“ doppelt.
 - Knöpfe und die Seitenzahl im Magazin-Blätterer nutzen die Hausschrift und sind gut lesbar.
