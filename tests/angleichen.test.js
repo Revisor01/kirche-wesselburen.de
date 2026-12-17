@@ -88,3 +88,9 @@ test('Gemeindeseiten zeigen Termine ohne wöchentliche Gruppen, Besonderes zuers
   for (const t of ['Kinderflötenunterricht', 'Pfadfindertreffen', 'Kinderchor', 'Kantorei', 'Café International', 'Café Clemens – dor mutt ick hen!']) assert.ok(muster.test(t), t);
   for (const t of ['Christvesper', 'Gottesdienst zum 4. Advent', 'Orgelführung', 'Mohltied-Gottesdienst']) assert.ok(!muster.test(t), t);
 });
+
+test('Eine allein stehende Geschichte läuft quer über die Reihe', () => {
+  const css = lies('assets/css/erscheinungsbild.css');
+  assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(3n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
+  assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(2n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
+});
