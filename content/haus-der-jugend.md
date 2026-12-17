@@ -1,6 +1,9 @@
 ---
 gemeinden: [wessel]
 title: Haus der Jugend
+overline: Jugend in Wesselburen
+kopf: farbe
+kopffarbe: konfi
 subtitle: Treffpunkt für Kinder und Jugendliche von 10 bis 20 Jahren
 description: Das Haus der Jugend am Markt in Wesselburen, offener Treff für Kinder und Jugendliche von 10 bis 20 Jahren, mit Öffnungszeiten und Ansprechperson.
 bausteine:

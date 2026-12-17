@@ -1,6 +1,9 @@
 ---
 gemeinden: [wessel, neuen, buesum, urlauber]
 title: Unsere Stimme für Nächstenliebe, Demokratie und Vielfalt
+overline: Zur Landtagswahl 2027
+kopf: farbe
+kopffarbe: kirchspiel
 description: Das Haltungspapier der Nordkirche zur Landtagswahl am 18. April 2027 in Schleswig-Holstein, beschlossen von der Synode des Kirchenkreises Dithmarschen.
 ---
 
