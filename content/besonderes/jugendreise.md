@@ -5,7 +5,6 @@ kachelTitel: Jugendreise
 kachelBild: /images/uploads/unsplash-reise-1530541930.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zur Jugendreise
-type: projekt
 weight: 20
 kicker: Jugend unterwegs
 gemeinde: ""

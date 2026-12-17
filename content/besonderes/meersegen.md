@@ -4,7 +4,6 @@ title: Meersegen
 kachelTitel: "Meersegen"
 kachelBild: /images/uploads/meersegen-tauffest.jpg
 kachelCta: Zum Meersegen
-type: projekt
 weight: 140
 kicker: Tauffest am Meer
 # Ortsangabe, keine Gemeinde: Das Tauffest liegt in der Perlebucht,

@@ -3,7 +3,6 @@ title: Glaube und Gabel
 kachelTitel: "Glaube und Gabel"
 kachelBild: /images/uploads/st-clemens-bi-karkens.jpg
 kachelCta: Zum Gottesdienst
-type: projekt
 weight: 110
 kicker: Familiengottesdienst
 gemeinde: buesum

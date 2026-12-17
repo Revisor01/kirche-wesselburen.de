@@ -5,7 +5,6 @@ kachelBild: /images/helgoland/votivschiff.jpg
 hero: /images/helgoland/votivschiff.jpg
 heroAlt: Ein weißes Börteboot als Votivschiff unter der Kirchendecke
 kachelCta: Zu den Votivschiffen
-type: projekt
 weight: 310
 kicker: Votivschiffe in St. Nicolai
 gemeinde: helgoland

@@ -4,7 +4,6 @@ kachelTitel: "Kirchenkiste"
 kachelBild: /images/uploads/unsplash-fallback-urlauber-1507525428.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zur Kirchenkiste
-type: projekt
 weight: 150
 kicker: Kirche an der Familienlagune
 gemeinde: urlauber

@@ -3,7 +3,6 @@ title: Kinder-Kirchen-Übernachtung
 kachelTitel: "Übernachtung"
 kachelBild: /images/uploads/klapmeyer-orgel.jpg
 kachelCta: Zur Übernachtung
-type: projekt
 weight: 40
 kicker: Kinderkirche
 gemeinde: wessel

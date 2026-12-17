@@ -4,7 +4,6 @@ kachelTitel: "Orgelsommer"
 kachelBild: /images/uploads/orgel-josh-applegate.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Orgelsommer
-type: projekt
 weight: 30
 kicker: Konzertreihe
 gemeinde: wessel

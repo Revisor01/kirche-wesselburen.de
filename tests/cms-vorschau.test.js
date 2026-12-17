@@ -38,7 +38,7 @@ test('Jede Sammlung mit Bausteinen hat eine Vorschau mit dem Stylesheet der Webs
     if (m) aktuell = m[1];
     if (/^  - (&|\*)bausteine$/.test(zeile)) sammlungen.push(aktuell);
   }
-  assert.deepEqual(sammlungen.sort(), ['besonderes', 'gemeinden', 'segen']);
+  assert.deepEqual(sammlungen.sort(), ['besonderes', 'gemeinden', 'segen', 'seiten']);
   for (const s of sammlungen) assert.ok(vorlagen[s], s);
   assert.ok(stile.includes('/admin/vorschau.css'));
   assert.ok(fs.readFileSync(path.join(wurzel, 'static/admin/index.html'), 'utf8').includes('<script src="vorschau.js">'));

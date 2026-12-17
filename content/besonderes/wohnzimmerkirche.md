@@ -3,7 +3,6 @@ title: Wohnzimmerkirche
 kachelTitel: "Wohnzimmerkirche"
 kachelBild: /images/uploads/wohnzimmerkirche.jpg
 kachelCta: Zur Wohnzimmerkirche
-type: projekt
 weight: 70
 kicker: Gottesdienst anders
 gemeinde: neuen

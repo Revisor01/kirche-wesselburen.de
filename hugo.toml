@@ -29,6 +29,24 @@ disableKinds = ["taxonomy", "term", "rss"]
     iban = "DE22 5206 0410 3306 4031 07"
     hinweis = "Ev.-Luth. Kirchenkreis Dithmarschen"
 
+# Layout und Gemeinden der Rubriken stehen hier statt in deren _index.md: die Redaktion pflegt dort nur Texte.
+[[cascade]]
+  type = "projekt"
+  [cascade.target]
+    path = "{/besonderes,/besonderes/**}"
+[[cascade]]
+  type = "geschichte"
+  [cascade.params]
+    gemeinden = ["wessel", "neuen", "buesum", "urlauber"]
+  [cascade.target]
+    path = "{/geschichten,/geschichten/**}"
+[[cascade]]
+  type = "predigt"
+  [cascade.params]
+    gemeinden = ["wessel", "neuen", "buesum", "urlauber"]
+  [cascade.target]
+    path = "/predigten/**"
+
 [security]
   [security.funcs]
     getenv = ['^HUGO_', '^CHURCHDESK_']
