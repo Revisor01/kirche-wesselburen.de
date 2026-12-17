@@ -150,6 +150,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Bildergalerie von St. Bartholomäus zeigt neun verschiedene Motive, darunter Turm und Außenansicht, statt doppelter Orgelfotos und des Bildes, das schon neben dem Text steht.
+- Die Neuenkirchen-Seite erzählt die Wohnzimmerkirche nur noch kurz und verweist auf ihre eigene Seite; dort stehen jetzt beide Formen, in St. Jacobi und bei Ihnen zu Hause. „Kommen Sie vorbei“ steht nur noch einmal auf der Seite.
 - Auf der Neuenkirchen-Seite tragen alle Rubriken das Gold der Gemeinde, nicht mehr teils das Rot von Wesselburen.
 - Die Zeile unter dem Kopf einer Gemeinde- oder Angebotsseite zeigt alle Angaben nebeneinander; in Wesselburen rutscht die Kirchenmusik nicht mehr allein in eine zweite Zeile.
 - Pastorin Ina Brinkmann ist wieder Ansprechperson für Mohltied.
