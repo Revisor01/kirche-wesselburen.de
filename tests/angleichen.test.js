@@ -81,3 +81,10 @@ test('Predigttitel ohne Sonntag oder Anlass, der steht im eigenen Feld', () => {
   }
   assert.ok(!fs.existsSync(path.join(wurzel, 'data/predigten.json')));
 });
+
+test('Gemeindeseiten zeigen Termine ohne wöchentliche Gruppen, Besonderes zuerst', () => {
+  assert.match(lies('layouts/gemeinden/single.html'), /<div class="event-grid" data-termine data-ohne-gruppen data-highlights-zuerst\n/);
+  const muster = new RegExp(lies('assets/js/termine.js').match(/var REGELMAESSIG = \/(.*)\/i;/)[1], 'i');
+  for (const t of ['Kinderflötenunterricht', 'Pfadfindertreffen', 'Kinderchor', 'Kantorei', 'Café International', 'Café Clemens – dor mutt ick hen!']) assert.ok(muster.test(t), t);
+  for (const t of ['Christvesper', 'Gottesdienst zum 4. Advent', 'Orgelführung', 'Mohltied-Gottesdienst']) assert.ok(!muster.test(t), t);
+});

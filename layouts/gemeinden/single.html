@@ -160,7 +160,7 @@
       <div class="container-x">
         <div class="section-label">Was ansteht</div>
         <h2 class="week-title">Diese Tage{{ with $g }} bei {{ $g.kirche }}{{ end }}</h2>
-        <div class="event-grid" data-termine
+        <div class="event-grid" data-termine data-ohne-gruppen data-highlights-zuerst
              data-gemeinde="{{ . }}"
              data-anzahl="{{ $.Params.termineAnzahl | default 6 }}">
           <p class="cd-lade">Termine werden geladen …</p>
