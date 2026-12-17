@@ -49,3 +49,48 @@ test('der Kopf auf dem Telefon nennt die Gemeinden der Website, nicht „Kirchsp
   assert.doesNotMatch(css, /content: 'Kirchspiel West'/);
   assert.match(lies('layouts/partials/header.html'), /<span class="nav-logo__kurz">\{\{ delimit \(apply \$aktive "index" "\." "name"\) " · " \}\}<\/span>/);
 });
+
+test('Lesetext der Gemeinde- und Musikseiten in der Grundschrift, nur der Anriss in Spectral', () => {
+  const css = fs.readFileSync(path.join(wurzel, 'assets/css/erscheinungsbild.css'), 'utf8');
+  assert.match(css, /\.m-story-text > p:not\(:first-child\), \.m-story-text > ul, \.m-story-text > ol \{\n  font-family: 'Barlow'/);
+});
+
+test('Haus der Jugend, Kita und Haltung haben den Farbkopf wie Musik', () => {
+  for (const seite of ['haus-der-jugend', 'kita', 'haltung', 'musik']) {
+    const text = fs.readFileSync(path.join(wurzel, `content/${seite}.md`), 'utf8');
+    assert.match(text.split('---')[1], /^kopf: farbe$/m, seite);
+    assert.match(text.split('---')[1], /^kopffarbe: [a-z]+$/m, seite);
+  }
+});
+
+test('Ansprechpersonen ohne Datensatz bekommen dieselbe Personenkarte', () => {
+  assert.ok(!fs.existsSync(path.join(wurzel, 'layouts/partials/person.html')));
+  assert.match(lies('layouts/projekt/single.html'), /partial "person-karte\.html" \(dict "person" \(\.daten \| default \(dict "name" \.name "rolle" \.rolle\)\)\)/);
+  assert.doesNotMatch(lies('assets/css/haupt.css'), /^\.person \{/m);
+});
+
+test('Predigttitel ohne Sonntag oder Anlass, der steht im eigenen Feld', () => {
+  const dateien = fs.readdirSync(path.join(wurzel, 'content/predigten')).filter((d) => /^\d/.test(d));
+  assert.ok(dateien.length >= 32);
+  for (const d of dateien) {
+    const titel = lies(`content/predigten/${d}`).match(/^title: (.*)$/m)[1];
+    assert.doesNotMatch(titel, / - | — /, d);
+  }
+  for (const vorlage of ['layouts/predigt/single.html', 'layouts/predigten/list.html', 'layouts/partials/letzte-predigt.html']) {
+    assert.match(lies(vorlage), /\.Params\.anlass/, vorlage);
+  }
+  assert.ok(!fs.existsSync(path.join(wurzel, 'data/predigten.json')));
+});
+
+test('Gemeindeseiten zeigen Termine ohne wöchentliche Gruppen, Besonderes zuerst', () => {
+  assert.match(lies('layouts/gemeinden/single.html'), /<div class="event-grid" data-termine data-ohne-gruppen data-highlights-zuerst\n/);
+  const muster = new RegExp(lies('assets/js/termine.js').match(/var REGELMAESSIG = \/(.*)\/i;/)[1], 'i');
+  for (const t of ['Kinderflötenunterricht', 'Pfadfindertreffen', 'Kinderchor', 'Kantorei', 'Café International', 'Café Clemens – dor mutt ick hen!']) assert.ok(muster.test(t), t);
+  for (const t of ['Christvesper', 'Gottesdienst zum 4. Advent', 'Orgelführung', 'Mohltied-Gottesdienst']) assert.ok(!muster.test(t), t);
+});
+
+test('Eine allein stehende Geschichte läuft quer über die Reihe', () => {
+  const css = lies('assets/css/erscheinungsbild.css');
+  assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(3n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
+  assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(2n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
+});

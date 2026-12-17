@@ -1,5 +1,6 @@
 ---
-title: "Jubilate — Bleiben oder gehen"
+title: "Bleiben oder gehen"
+anlass: "Jubilate"
 date: 2026-04-26
 prediger: "Ina Brinkmann"
 bibeltext: "Johannes 15,1-8"

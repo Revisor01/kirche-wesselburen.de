@@ -1,5 +1,6 @@
 ---
-title: "Haben oder nicht Haben? - 2. Sonntag nach dem Christfest"
+title: "Haben oder nicht Haben?"
+anlass: "2. Sonntag nach dem Christfest"
 date: 2025-01-05
 prediger: "Simon Luthe"
 bibeltext: "1. Johannes 5, 11-13"

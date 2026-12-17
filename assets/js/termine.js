@@ -2,8 +2,8 @@
 (function () {
   'use strict';
 
-  /* Im vollen Kalender ja, auf der Startseite nicht: dort verdrängen sie die besonderen Termine. */
-  var REGELMAESSIG = /kinderchor|kantorei|gospelchor|fl(ö|oe)te|pfadfinder|probe/i;
+  /* Im vollen Kalender ja, auf Start- und Gemeindeseiten nicht: dort verdrängen sie die besonderen Termine. */
+  var REGELMAESSIG = /kinderchor|kantorei|gospelchor|fl(ö|oe)te|pfadfinder|probe|caf(é|e) international|caf(é|e) clemens/i;
 
   /* Konzerte nach Kategorie ODER Titel: die Kategorie Konzert trägt fast kein echtes Konzert. */
   var KONZERT_TITEL = /konzert|musikalische mittagspause|wort und musik|orgelsommer|matinee|adventssingen|musikfestival|marienvesper|requiem|kantate/i;

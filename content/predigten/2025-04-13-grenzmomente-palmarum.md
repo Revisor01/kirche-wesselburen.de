@@ -1,5 +1,6 @@
 ---
-title: "Grenzmomente - Palmarum"
+title: "Grenzmomente"
+anlass: "Palmarum"
 date: 2025-04-13
 prediger: "Ina Brinkmann"
 bibeltext: "Johannes 12"

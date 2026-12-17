@@ -1,5 +1,6 @@
 ---
-title: "הִנֵּנִי (Hineni) – Hier bin ich - Letzter Sonntag nach Epiphanias"
+title: "הִנֵּנִי (Hineni) – Hier bin ich"
+anlass: "Letzter Sonntag nach Epiphanias"
 date: 2025-02-02
 prediger: "Simon Luthe"
 bibeltext: "Exodus 3"

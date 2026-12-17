@@ -1,6 +1,9 @@
 ---
 gemeinden: [wessel]
 title: Kita Tausendfüßler
+overline: Kinder in Wesselburen
+kopf: farbe
+kopffarbe: taufe
 subtitle: Evangelischer Kindergarten in Wesselburen
 description: Der evangelische Kindergarten Tausendfüßler in Wesselburen, mit Anschrift, Kontakt und Kinderkirche in der Kita.
 bausteine:

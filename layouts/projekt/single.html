@@ -146,8 +146,8 @@
       {{ with $kontakte }}
         <div class="team-grid projekt-person">
         {{- range . }}
-          {{- if .daten }}{{ partial "person-karte.html" (dict "person" .daten) }}
-          {{- else }}{{ partial "person.html" (dict "name" .name "rolle" .rolle) }}{{ end }}
+          {{- /* Ohne Datensatz dieselbe Karte mit Name und Rolle, damit es nur eine Form gibt. */ -}}
+          {{- partial "person-karte.html" (dict "person" (.daten | default (dict "name" .name "rolle" .rolle))) }}
         {{- end }}
         </div>
       {{ end }}

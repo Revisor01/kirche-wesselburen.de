@@ -10,6 +10,7 @@
     <div class="container-x">
       <div class="section-label">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format "2. January 2006" .Date }}</time>
+        {{ with .Params.anlass }} · {{ . }}{{ end }}
         {{ with .Params.bibeltext }} · {{ . }}{{ end }}
       </div>
       <h1 class="week-title">{{ .Title }}</h1>

@@ -1,5 +1,6 @@
 ---
-title: "Apfel – Think Different - Invocavit"
+title: "Apfel – Think Different"
+anlass: "Invocavit"
 date: 2025-03-09
 prediger: "Simon Luthe"
 bibeltext: "Genesis 3"

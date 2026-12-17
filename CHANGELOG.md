@@ -154,6 +154,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Haus der Jugend, Kita und das Haltungspapier haben einen farbigen Kopf wie die Musikseite.
+- Der Lesetext steht auf allen Seiten in derselben Schrift; die Serifenschrift bleibt Überschriften, Zitaten und dem Anriss.
+- Predigten tragen einen eigenen Titel; Sonntag oder Anlass stehen klein neben Datum und Bibeltext.
+- Auf den Gemeindeseiten stehen besondere Termine vorn, wöchentliche Gruppen wie Flötenunterricht oder Pfadfinder nur noch im vollen Kalender.
+- Eine einzelne Geschichte steht quer über die ganze Breite statt allein in einer Ecke.
+- Ansprechpersonen erscheinen überall in derselben Personenkarte.
 - Auf dem Telefon steht oben „Wesselburen · Neuenkirchen“ statt „Kirchspiel West“, wie die Gemeinden auch auf dem großen Bildschirm genannt werden.
 - Die Lebensfeste stehen auf Startseite und Segen-Übersicht zu dritt in zwei Reihen; Überschriften wie „Ein Gespräch“ werden nicht mehr getrennt.
 - Bleibt bei den Markenzeichen eine Karte allein in der letzten Reihe, liegt sie quer über die ganze Breite, etwa die Wohnzimmerkirche auf der Neuenkirchen-Seite.

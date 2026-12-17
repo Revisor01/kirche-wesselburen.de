@@ -1,5 +1,6 @@
 ---
-title: "Meine Zeit steht in deinen Händen - Altjahresabend"
+title: "Meine Zeit steht in deinen Händen"
+anlass: "Altjahresabend"
 date: 2024-12-31
 prediger: "Ina Brinkmann"
 bibeltext: "Jesaja 51, 1-8"

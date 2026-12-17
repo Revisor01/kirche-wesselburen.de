@@ -1,5 +1,6 @@
 ---
-title: "Jenseits der Mauer - Judika"
+title: "Jenseits der Mauer"
+anlass: "Judika"
 date: 2025-04-06
 prediger: "Simon Luthe"
 bibeltext: "Johannes 18,28 - 19,5"

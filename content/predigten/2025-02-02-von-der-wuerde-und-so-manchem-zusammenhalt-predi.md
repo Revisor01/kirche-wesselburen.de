@@ -1,5 +1,6 @@
 ---
-title: "Von der Würde und so manchem Zusammenhalt - Predigtreihe zur Aktion Mohltied 2025"
+title: "Von der Würde und so manchem Zusammenhalt"
+anlass: "Predigtreihe zur Aktion Mohltied 2025"
 date: 2025-02-02
 prediger: "Propst Dr. Andreas Crystall"
 bibeltext: "Markus 6"

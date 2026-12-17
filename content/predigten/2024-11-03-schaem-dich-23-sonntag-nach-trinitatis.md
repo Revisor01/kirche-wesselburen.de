@@ -1,5 +1,6 @@
 ---
-title: "Schäm dich! - 23. Sonntag nach Trinitatis"
+title: "Schäm dich!"
+anlass: "23. Sonntag nach Trinitatis"
 date: 2024-11-03
 prediger: "Simon Luthe"
 bibeltext: "Matthäus 22, 15-22"

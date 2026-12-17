@@ -67,8 +67,7 @@ kirche-wesselburen.de
 ├── content/     — Seiten: Gemeinden, Lebensfeste, Markenzeichen, Geschichten, Predigten, Termine
 ├── data/        — Gemeinden, Orte, Personen, Büros, Kontakt, Predigten
 ├── layouts/     — eigene Layouts ohne Theme, Bausteine in partials/
-├── scrape/      — Material aus dem bisherigen Auftritt und dessen Aufbereitung
-├── scripts/     — die beiden Prüfskripte
+├── scripts/     — Prüfskripte
 └── static/      — Redaktionsoberfläche (admin/), Blätterer und Magazin
 ```
 

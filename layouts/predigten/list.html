@@ -39,6 +39,7 @@
               </time>
               <span class="pred-titel">{{ .Title }}</span>
               <span class="pred-meta">
+                {{ with .Params.anlass }}<span class="pred-anlass">{{ . }}</span>{{ end }}
                 {{ with .Params.bibeltext }}<span class="pred-bibel">{{ . }}</span>{{ end }}
                 <span class="pred-person">{{ .Params.prediger }}</span>
               </span>

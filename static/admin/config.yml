@@ -1851,7 +1851,12 @@ collections:
   - name: title
     label: Titel
     widget: string
-    hint: 'Überschrift der Predigt, groß im Kopf.'
+    hint: 'Überschrift der Predigt, groß im Kopf. Ohne Sonntag oder Anlass, die stehen im Feld darunter.'
+  - name: anlass
+    label: Anlass
+    widget: string
+    required: false
+    hint: 'Sonntag oder Anlass, z. B. „Laetare“ oder „Predigtreihe zur Aktion Mohltied“. Steht klein neben dem Datum, nicht im Titel.'
   - name: date
     label: Datum
     widget: datetime
