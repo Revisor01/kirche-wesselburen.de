@@ -49,3 +49,16 @@ test('der Kopf auf dem Telefon nennt die Gemeinden der Website, nicht „Kirchsp
   assert.doesNotMatch(css, /content: 'Kirchspiel West'/);
   assert.match(lies('layouts/partials/header.html'), /<span class="nav-logo__kurz">\{\{ delimit \(apply \$aktive "index" "\." "name"\) " · " \}\}<\/span>/);
 });
+
+test('Lesetext der Gemeinde- und Musikseiten in der Grundschrift, nur der Anriss in Spectral', () => {
+  const css = fs.readFileSync(path.join(wurzel, 'assets/css/erscheinungsbild.css'), 'utf8');
+  assert.match(css, /\.m-story-text > p:not\(:first-child\), \.m-story-text > ul, \.m-story-text > ol \{\n  font-family: 'Barlow'/);
+});
+
+test('Haus der Jugend, Kita und Haltung haben den Farbkopf wie Musik', () => {
+  for (const seite of ['haus-der-jugend', 'kita', 'haltung', 'musik']) {
+    const text = fs.readFileSync(path.join(wurzel, `content/${seite}.md`), 'utf8');
+    assert.match(text.split('---')[1], /^kopf: farbe$/m, seite);
+    assert.match(text.split('---')[1], /^kopffarbe: [a-z]+$/m, seite);
+  }
+});
