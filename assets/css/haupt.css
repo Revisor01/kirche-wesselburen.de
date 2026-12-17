@@ -774,12 +774,9 @@
 /* Ansprechperson eines Angebots als Personenkarte */
 .projekt-person { max-width: 22rem; margin-top: 1.5rem; grid-template-columns: 1fr !important; }
 
-/* Lebensfeste: bis sechs Karten in einer Reihe, darüber in zwei Reihen, damit keine Karte zu schmal wird. */
+/* Lebensfeste: höchstens drei Karten je Reihe; in sechs Spalten wurden Überschriften wie „Gespräch“ getrennt. */
 @media (min-width: 900px) {
   .ka-picker-grid[style*="--anzahl"], .kasu-grid[style*="--anzahl"] { grid-template-columns: repeat(var(--anzahl-mitte), 1fr); }
-}
-@media (min-width: 1400px) {
-  .ka-picker-grid[style*="--anzahl"], .kasu-grid[style*="--anzahl"] { grid-template-columns: repeat(var(--anzahl), 1fr); }
 }
 
 /* Wortmarke Kirchspiel West: neutral, Farbe tragen nur die Zeichen der Gemeinden. */

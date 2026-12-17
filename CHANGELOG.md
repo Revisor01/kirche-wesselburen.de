@@ -150,6 +150,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Lebensfeste stehen auf Startseite und Segen-Übersicht zu dritt in zwei Reihen; Überschriften wie „Ein Gespräch“ werden nicht mehr getrennt.
+- Bleibt bei den Markenzeichen eine Karte allein in der letzten Reihe, liegt sie quer über die ganze Breite, etwa die Wohnzimmerkirche auf der Neuenkirchen-Seite.
+- „Unsere Gemeinden“ zeigt beide Kirchen als große Bildkacheln mit ihrem Leitsatz statt einer schlichten Liste; auf der Startseite sind die Laufnummern auf den Kacheln entfallen.
 - Die Bildergalerie von St. Bartholomäus zeigt neun verschiedene Motive, darunter Turm und Außenansicht, statt doppelter Orgelfotos und des Bildes, das schon neben dem Text steht.
 - Die Neuenkirchen-Seite erzählt die Wohnzimmerkirche nur noch kurz und verweist auf ihre eigene Seite; dort stehen jetzt beide Formen, in St. Jacobi und bei Ihnen zu Hause. „Kommen Sie vorbei“ steht nur noch einmal auf der Seite.
 - Auf der Neuenkirchen-Seite tragen alle Rubriken das Gold der Gemeinde, nicht mehr teils das Rot von Wesselburen.

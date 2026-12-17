@@ -27,3 +27,20 @@ test('die Infozeile bricht nicht bei fünf Angaben um: Spalten richten sich nach
   assert.doesNotMatch(css, /\.m-info-grid \{\s*grid-template-columns: repeat\(4, 1fr\);/);
   assert.match(css, /\.m-info-grid \{\s*grid-template-columns: repeat\(auto-fit, minmax\(9rem, 1fr\)\);/);
 });
+
+const vorlagen = alleDateien('layouts', '.html').map(lies).join('\n');
+
+test('Lebensfeste stehen höchstens zu dritt in einer Reihe, nie in sechs schmalen Spalten', () => {
+  assert.doesNotMatch(css, /grid-template-columns: repeat\(var\(--anzahl\), 1fr\)/);
+});
+
+test('eine allein übrige Markenzeichen-Karte liegt quer über die ganze Reihe', () => {
+  assert.match(css, /\.usps \.usp-card:nth-child\(3n\+1 of \.usp-card:not\(\[hidden\]\)\):nth-last-child\(1 of \.usp-card:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
+  assert.match(css, /\.usps \.usp-card:nth-child\(2n\+1 of \.usp-card:not\(\[hidden\]\)\):nth-last-child\(1 of \.usp-card:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
+});
+
+test('Gemeindekacheln ohne Laufnummer, und die Übersicht /gemeinden/ zeigt dieselben Kacheln', () => {
+  assert.doesNotMatch(vorlagen, /gem-num/);
+  assert.match(lies('layouts/home.html'), /partial "gemeinde-kacheln\.html"/);
+  assert.match(lies('layouts/gemeinden/section.html'), /partial "gemeinde-kacheln\.html" \(dict "gemeinden" [^)]+\) "mitClaim" true\)/);
+});

@@ -1,0 +1,24 @@
+{{- /* Bildkacheln der aktiven Gemeinden für Startseite und Übersicht.
+   Aufruf: {{ partial "gemeinde-kacheln.html" (dict "gemeinden" $aktive "mitClaim" true) }} */ -}}
+<div class="gem-grid">
+  {{- range $g := .gemeinden }}
+    <a class="gem-card" href="{{ $g.seite | relURL }}" data-gem="{{ $g.slug }}"
+       style="--c-card: {{ $g.farbe }}">
+      {{- /* Die Kachel darf ein eigenes Bild tragen, etwa außen, wenn das Startbild den Innenraum zeigt. */}}
+      {{ with ($g.kachelBild | default $g.hero) }}
+        {{ partial "bild.html" (dict "src" . "alt" $g.name "variante" "kachel"
+             "credit" ($g.heroCredit | default "") "ohneNachweis" true
+             "style" (cond (ne $g.heroFokus nil) (printf "object-position: %s" $g.heroFokus) "")) }}
+      {{ end }}
+      <div class="gem-info">
+        <div class="gem-info-church">{{ $g.kirche }}</div>
+        <div class="gem-info-name">{{ $g.name }}</div>
+        {{ if $.mitClaim }}{{ with $g.claim }}<p class="gem-info-claim">{{ . }}</p>{{ end }}{{ end }}
+        <div class="gem-info-arrow">
+          Mehr
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+  {{- end }}
+</div>
