@@ -5,12 +5,12 @@ kachelBild: /images/uploads/unsplash-schulabgaenger-1523580494.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Gottesdienst
 weight: 60
-kicker: Schulabgänger
+overline: Schulabgänger
 gemeinde: wessel
 motto: Für alle, die aufbrechen.
 rhythmus: Nach den Sommerferien
 kurzbeschreibung: Ein Gottesdienst für alle, die nach den Sommerferien aufbrechen — vom Mut zum Losgehen.
-intro: |
+lead: |
   Ein Gottesdienst für alle, die nach den Sommerferien etwas Neues anfangen.
   Vom Gehen-lassen-Lernen und vom Mut zum Losgehen.
 kontaktName: Ulrike Verwold

@@ -3,12 +3,12 @@ title: Orgelmatineen
 kachelTitel: "Orgelmatineen"
 kachelCta: Zu den Matineen
 weight: 90
-kicker: Konzertreihe
+overline: Konzertreihe
 gemeinde: buesum
 motto: Eine halbe Stunde Orgelmusik.
 rhythmus: Samstags im August
 kurzbeschreibung: Im August jeden Samstag um 11 Uhr eine halbe Stunde Orgelmusik bei freiem Eintritt.
-intro: |
+lead: |
   Im August erklingt jeden Samstag um 11 Uhr eine halbe Stunde lang die
   Marcussen-Orgel — bei freiem Eintritt.
 aufStartseite: true

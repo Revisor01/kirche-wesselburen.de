@@ -291,3 +291,6 @@
 }
 
 .gesch-kanal svg { width: 15px; height: 15px; }
+
+/* Abstand zum Farbkopf, sonst kleben die Filterknöpfe an der Fläche. */
+.gesch-liste { padding-top: clamp(2rem, 4vw, 3rem); }

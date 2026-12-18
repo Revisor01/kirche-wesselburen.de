@@ -5,12 +5,12 @@ kachelBild: /images/uploads/mohltied-mittagstisch.jpg
 kachelBildCredit: ABE Film
 kachelCta: Zum Mohltied
 weight: 10
-kicker: Vesperkirche
+overline: Vesperkirche
 gemeinde: wessel
 motto: Erst der Tisch, dann das Gespräch.
 rhythmus: Jeden Januar
 kurzbeschreibung: Drei Wochen lang ein warmes Essen für alle, die kommen mögen — ohne Anmeldung, ohne festen Beitrag.
-intro: |
+lead: |
   Vom 11. bis 29. Januar 2027 wird St. Bartholomäus wieder zum Tisch für die
   ganze Stadt: montags bis freitags Mittagessen an gedeckten Tischen, danach
   Kaffee, Kuchen und Zeit füreinander. Wer kann, gibt etwas. Wer nicht kann,

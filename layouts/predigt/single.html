@@ -1,26 +1,19 @@
 {{ define "main" }}
-<article class="seite predigt">
-  <header class="seite-hero">
-    {{ with .Params.heroExtern }}
-      <div class="predigt-bild">
-        <img src="{{ . }}" alt="" loading="eager" fetchpriority="high" decoding="async">
-        {{ with $.Params.heroCredit }}<span class="bildnachweis">Foto: {{ . }}</span>{{ end }}
-      </div>
-    {{ end }}
-    <div class="container-x">
-      <div class="section-label">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format "2. January 2006" .Date }}</time>
-        {{ with .Params.anlass }} · {{ . }}{{ end }}
-        {{ with .Params.bibeltext }} · {{ . }}{{ end }}
-      </div>
-      <h1 class="week-title">{{ .Title }}</h1>
-      <p class="predigt-person">
-        {{ .Params.prediger }}
-        {{- with .Params.predigerWeitere }} und {{ delimit . " und " }}{{ end }}
-        {{- with .Params.predigerZusatz }}<span class="predigt-rolle">{{ . }}</span>{{ end }}
-      </p>
-    </div>
-  </header>
+<article class="seite kasu predigt" style="--c-this: var(--c-predigt, var(--fg))">
+  {{- $zeile := printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (time.Format "2. January 2006" .Date) }}
+  {{- with .Params.anlass }}{{ $zeile = printf "%s · %s" $zeile . }}{{ end }}
+  {{- with .Params.bibeltext }}{{ $zeile = printf "%s · %s" $zeile . }}{{ end }}
+  {{- $person := .Params.prediger }}
+  {{- with .Params.predigerWeitere }}{{ $person = printf "%s und %s" $person (delimit . " und ") }}{{ end }}
+  {{- with .Params.predigerZusatz }}{{ $person = printf "%s · %s" $person . }}{{ end }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt" "titel" .Title "overline" ($zeile | safeHTML) "anriss" $person) }}
+
+  {{ with .Params.heroExtern }}
+    <figure class="container-x predigt-bild">
+      <img src="{{ . }}" alt="" loading="eager" fetchpriority="high" decoding="async">
+      {{ with $.Params.heroCredit }}<figcaption class="bildnachweis">Foto: {{ . }}</figcaption>{{ end }}
+    </figure>
+  {{ end }}
 
   <div class="container-x seite-body predigt-text">{{ .Content }}</div>
 

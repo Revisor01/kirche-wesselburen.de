@@ -4,12 +4,12 @@ kachelTitel: "Sommermusiken"
 kachelBild: /images/uploads/cello-auf-abwegen.jpg
 kachelCta: Zu den Sommermusiken
 weight: 100
-kicker: Kammerkonzerte
+overline: Kammerkonzerte
 gemeinde: buesum
 motto: Sonntags um sechs.
 rhythmus: Juni bis September
 kurzbeschreibung: Von Mitte Juni bis Anfang September Kammerkonzerte, sonntags um 18 Uhr.
-intro: |
+lead: |
   Von Mitte Juni bis Anfang September finden sonntags um 18 Uhr Kammerkonzerte
   in St. Clemens statt.
 aufStartseite: true

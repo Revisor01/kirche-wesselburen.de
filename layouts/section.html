@@ -5,18 +5,11 @@
 <article class="seite{{ if $farbkopf }} kasu{{ end }}"
   {{- if $farbkopf }} style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))"{{ end }}>
   {{- if $farbkopf }}
-    {{ partial "farbkopf.html" (dict "seite" . "farbe" $farbwelt) }}
+    {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt) }}
   {{- else }}
-  <header class="seite-hero">
-    {{ with .Params.hero }}
-      {{ partial "bild.html" (dict "src" . "alt" "" "variante" "hero"
-           "credit" ($.Params.heroCredit | default "") "seite" $.File.Path) }}
-    {{ end }}
-    <div class="container-x">
-      <h1>{{ .Title }}</h1>
-      {{ with .Params.subtitle }}<p class="seite-sub">{{ . }}</p>{{ end }}
-    </div>
-  </header>
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "papier" "titel" .Title
+         "bild" (cond (ne .Params.hero nil) (dict "src" .Params.hero "alt" ""
+           "credit" (.Params.heroCredit | default "") "seite" .File.Path) false)) }}
   {{- end }}
   {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
 

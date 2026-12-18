@@ -5,12 +5,12 @@ kachelBild: /images/uploads/unsplash-ball-1492684223.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Konfi Ball
 weight: 120
-kicker: Konfi-Höhepunkt
+overline: Konfi-Höhepunkt
 gemeinde: buesum
 motto: Ein Abend wie ein eigener Abiball.
 rhythmus: Einmal im Jahr
 kurzbeschreibung: Live-Musik, Tanz, Festkleidung — ein großer Ball für die Konfis im Kirchspiel.
-intro: |
+lead: |
   Einmal im Jahr ein großer Ball für die Konfis im Kirchspiel: Live-Musik,
   Tanz, Festkleidung.
 kontaktName: Simon Luthe

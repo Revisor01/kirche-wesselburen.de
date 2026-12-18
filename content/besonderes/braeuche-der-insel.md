@@ -4,12 +4,12 @@ kachelTitel: "Bräuche der Insel"
 kachelBild: /images/helgoland/historisch-tracht.jpg
 kachelCta: Zu den Bräuchen
 weight: 320
-kicker: Aus dem alten Helgoland
+overline: Aus dem alten Helgoland
 gemeinde: helgoland
 motto: Ik wenske freeli Naiijooar.
 rhythmus: Das ganze Jahr
 kurzbeschreibung: Wünschertag, Umlaufen, Taufwasser, Flaggenhissen, Trauerzug. Was auf Helgoland dazugehört.
-intro: |
+lead: |
   Manche Bräuche gibt es nur hier. Einige leben bis heute, andere kennt man
   nur noch aus Erzählungen der Älteren. Nacherzählt nach Mina Borcherts Buch
   „Das alte Helgoland“.

@@ -7,20 +7,9 @@
 
 <article class="kasu" data-farbwelt="{{ $farbe }}" style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
 
-  <section class="kasu-hero">
-    <div class="container-x">
-      <div class="kasu-hero-meta">
-        <a href="/segen/">Lebensfeste</a>
-        <span>{{ $nummer }} — {{ .Title }}</span>
-      </div>
-
-      <h1 class="kasu-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
-
-      {{- with (.Params.lead | default .Params.kurzbeschreibung) }}
-        <p class="kasu-lead">{{ . }}</p>
-      {{- end }}
-    </div>
-  </section>
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbe
+       "zurueck" (dict "ziel" "/segen/" "text" "Lebensfeste") "overline" (printf "%s — %s" $nummer .Title)
+       "anriss" (.Params.lead | default .Params.kurzbeschreibung)) }}
 
   {{- /* Die Bausteine, in der Reihenfolge, in der sie gepflegt sind */ -}}
   {{ range .Params.bausteine }}

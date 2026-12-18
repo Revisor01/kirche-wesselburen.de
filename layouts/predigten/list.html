@@ -2,8 +2,8 @@
 {{- /* Predigtarchiv im Repo: die ChurchDesk-Schnittstelle liefert nur die 20 jüngsten Beiträge. */ -}}
 <article class="seite kasu" style="--c-this: var(--c-predigt, var(--c-seelsorge))">
   {{- /* Untertitel als kleine Zeile oben, damit er nicht zweimal im Kopf steht. */ -}}
-  {{ partial "farbkopf.html" (dict "seite" . "farbe" "predigt"
-       "meta" (.Params.subtitle | default "Zum Nachlesen") "ohneLead" true) }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt"
+       "overline" (.Params.subtitle | default "Zum Nachlesen") "anriss" "") }}
   {{ with .Content }}<div class="container-x seite-intro">{{ . }}</div>{{ end }}
 
   <div class="container-x">

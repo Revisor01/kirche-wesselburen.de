@@ -241,9 +241,9 @@
     h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
     (s.lead || s.kurzbeschreibung) ? h('p', { className: 'kasu-lead', ...kp('', s.lead ? 'lead' : 'kurzbeschreibung') }, s.lead || s.kurzbeschreibung) : null));
   const einfach = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
-    s.kicker ? h('div', { className: 'kasu-hero-meta' }, h('span', null, s.kicker)) : null,
+    s.overline ? h('div', { className: 'kasu-hero-meta', ...kp('', 'overline') }, h('span', null, s.overline)) : null,
     h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
-    (s.motto || s.lead || s.subtitle) ? h('p', { className: 'kasu-lead' }, s.motto || s.lead || s.subtitle) : null));
+    (s.motto || s.lead || s.subtitle) ? h('p', { className: 'kasu-lead', ...kp('', s.motto ? 'motto' : s.lead ? 'lead' : 'subtitle') }, s.motto || s.lead || s.subtitle) : null));
 
   const uebersicht = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
     s.overline ? h('div', { className: 'kasu-hero-meta', ...kp('', 'overline') }, h('span', null, s.overline)) : null,

@@ -6,12 +6,12 @@ kachelBildCredit: Christine Raczka
 heroAlt: Die Klapmeyer-Orgel von 1741 in St. Bartholomäus
 kachelCta: Zum Festival
 weight: 45
-kicker: Konzert von Rang
+overline: Konzert von Rang
 gemeinde: wessel
 motto: Die Klapmeyer-Orgel zieht das Festival nach Wesselburen.
 rhythmus: Jeden Sommer
 kurzbeschreibung: Das Schleswig-Holstein Musik Festival ist regelmäßig zu Gast in St. Bartholomäus.
-intro: |
+lead: |
   Die rekonstruierte Klapmeyer-Orgel von 1741 ist ein Instrument von Rang.
   Sie zieht das Schleswig-Holstein Musik Festival regelmäßig nach Wesselburen.
 aufStartseite: true

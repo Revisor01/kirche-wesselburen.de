@@ -5,12 +5,12 @@ kachelBild: /images/uploads/orgel-josh-applegate.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Orgelsommer
 weight: 30
-kicker: Konzertreihe
+overline: Konzertreihe
 gemeinde: wessel
 motto: Ein Barockinstrument, wie man es selten hört.
 rhythmus: Jeden Sommer
 kurzbeschreibung: In den Sommermonaten erklingt die rekonstruierte Klapmeyer-Orgel von 1741 in einer Konzertreihe.
-intro: |
+lead: |
   Die Klapmeyer-Orgel in St. Bartholomäus ist ein seltenes Instrument. Im
   Sommer ist sie nicht nur im Gottesdienst zu hören, sondern in einer eigenen
   Konzertreihe.

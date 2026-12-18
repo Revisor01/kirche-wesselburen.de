@@ -4,12 +4,12 @@ kachelTitel: "Wohnzimmerkirche"
 kachelBild: /images/uploads/wohnzimmerkirche.jpg
 kachelCta: Zur Wohnzimmerkirche
 weight: 70
-kicker: Gottesdienst anders
+overline: Gottesdienst anders
 gemeinde: neuen
 motto: St. Jacobi wird zum Wohnzimmer.
 rhythmus: Mehrmals im Jahr
 kurzbeschreibung: Sofas statt Bänke, Live-Musik, moderne Songs und vertraute Choräle — und der Fragomat.
-intro: |
+lead: |
   Eine Erfindung aus Neuenkirchen, die heute weit über das Kirchspiel hinaus
   Schule macht. Sie geht in zwei Richtungen.
 aufStartseite: true

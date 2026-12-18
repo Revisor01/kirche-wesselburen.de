@@ -1,15 +1,10 @@
 {{ define "main" }}
 {{- /* Raster statt Jahrgangsarchiv: Geschichten liest man, weil sie interessieren, nicht wegen des Jahrs. */ -}}
-<article class="seite">
-  <header class="seite-hero">
-    <div class="container-x">
-      <div class="section-label">{{ .Params.overline | default "Aus dem Kirchspiel" }}</div>
-      <h1 class="week-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
-      {{- with .Params.lead }}<p class="seite-intro">{{ . | markdownify }}</p>{{ end }}
-    </div>
-  </header>
+{{- $farbwelt := .Params.kopffarbe | default "kirchspiel" -}}
+<article class="seite kasu" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt "overline" (.Params.overline | default "Aus dem Kirchspiel")) }}
 
-  <div class="container-x">
+  <div class="container-x gesch-liste">
     {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
     {{- $aktive := partialCached "aktive-gemeinden.html" "alle" }}
 

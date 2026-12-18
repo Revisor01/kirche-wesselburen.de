@@ -4,12 +4,12 @@ kachelTitel: "Musik auf der Insel"
 kachelBild: /images/helgoland/emporenorgel.jpg
 kachelCta: Mitmachen
 weight: 300
-kicker: Kirchenmusik in St. Nicolai
+overline: Kirchenmusik in St. Nicolai
 gemeinde: helgoland
 motto: Mitmachen ohne Vorkenntnisse.
 rhythmus: Jede Woche
 kurzbeschreibung: Posaunenchor, Flötenkreis, Trommeln und eine Singgruppe für Grundschulkinder, dazu zwei Orgeln.
-intro: |
+lead: |
   Auf der Insel wird gesungen, geblasen, getrommelt und gespielt. Wer
   mitmachen will, ist willkommen, auch ohne Vorkenntnisse.
 termineKategorie: Konzerte

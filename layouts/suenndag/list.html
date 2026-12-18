@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="seite kasu sd" style="--c-this: var(--c-besonderes, var(--fg))">
-  {{ partial "farbkopf.html" (dict "seite" . "farbe" "besonderes") }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" "besonderes") }}
 
   {{- $hefte := partial "sichtbare.html" .Pages.ByWeight }}
   {{- with index $hefte 0 }}

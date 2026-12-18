@@ -4,12 +4,12 @@ kachelTitel: "Übernachtung"
 kachelBild: /images/uploads/klapmeyer-orgel.jpg
 kachelCta: Zur Übernachtung
 weight: 40
-kicker: Kinderkirche
+overline: Kinderkirche
 gemeinde: wessel
 motto: Eine Nacht in der Kirche.
 rhythmus: Jeden Juni
 kurzbeschreibung: Die Kinderkirche übernachtet in St. Bartholomäus — mit Hüpfburg, Spielen und Andacht.
-intro: |
+lead: |
   Einmal im Jahr im Juni bleibt die Kinderkirche über Nacht. Mit Hüpfburg in
   der Kirche, mit Spielen, mit einer Andacht — und mit Zeit für Gespräche,
   weil die Eltern mit dabei sind.
