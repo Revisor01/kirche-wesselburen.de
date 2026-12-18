@@ -114,3 +114,26 @@ test('Der Hinweis-Knopf in „Gut zu wissen“ darf auf eine Telefonnummer zeige
   assert.match(lies('layouts/partials/baustein.html'), /<a class="kasu-wissen__knopf" href="\{\{ \. \| safeURL \}\}"/);
   assert.match(lies('content/segen/abschied.md'), /ziel: tel:\+4948334286/);
 });
+
+test('Karten und Köpfe zählen nicht mit 01, 02, 03 durch', () => {
+  for (const f of ['layouts/partials/kasualien.html', 'layouts/partials/lebensfest-karte.html', 'layouts/segen/single.html', 'layouts/partials/baustein.html']) {
+    assert.ok(!lies(f).includes('%02d'), f);
+  }
+  assert.ok(!lies('static/admin/vorschau.js').includes("padStart(2, '0') + ' — '"));
+});
+
+test('Der Hero trägt keine Koordinaten- und Kirchenkreiszeile und keine Tafel', () => {
+  const home = lies('layouts/home.html');
+  assert.ok(!home.includes('54.2094'));
+  assert.ok(!home.includes('hero-top-right'));
+  assert.ok(home.includes('<a href="#woche" class="hero-link">Was diese Woche ansteht</a>'));
+  assert.ok(!lies('assets/css/erscheinungsbild.css').includes('background: var(--tafel'));
+});
+
+test('Startseiten-Abschnitte wiederholen ihre Überschrift nicht in einer Überzeile', () => {
+  for (const [f, zeile] of [['layouts/home.html', 'Als Nächstes'], ['layouts/home.html', 'Was uns ausmacht'], ['layouts/home.html', 'Unsere Kirchen'],
+    ['layouts/partials/geschichten-start.html', 'Aktuelles'], ['layouts/partials/letzte-predigt.html', 'Zum Nachlesen'], ['layouts/partials/team.html', 'Wer wir sind']]) {
+    assert.ok(!lies(f).includes(`<div class="section-label">${zeile}</div>`), `${f}: ${zeile}`);
+  }
+  assert.ok(!lies('layouts/partials/geschichten-start.html').includes('nicht in Zahlen'));
+});

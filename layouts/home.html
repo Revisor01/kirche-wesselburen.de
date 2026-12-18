@@ -20,10 +20,8 @@
 
   <div class="container-x hero-inner">
 
-    <div class="hero-top">
-      <div class="hero-overline" data-hero-overline>{{ (and $haus $haus.kopfzeile) | default .Params.heroOverline | default "54.2094°N — 8.9264°E · Dithmarschen" }}</div>
-      <div class="hero-top-right hide-sm">{{ .Params.heroTopRight | default "Nordkirche · Kirchenkreis Dithmarschen" }}</div>
-    </div>
+    {{- /* Nur Ausgaben mit einer Gemeinde tragen eine Kopfzeile; sonst sagt die Folie selbst, wo man ist. */ -}}
+    {{ with and $haus $haus.kopfzeile }}<div class="hero-top"><div class="hero-overline">{{ . }}</div></div>{{ end }}
 
     <div class="hero-mitte">
       {{- range $i, $g := $aktive }}
@@ -41,7 +39,7 @@
               Zur Gemeinde
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </a>
-            <a href="#woche" class="btn">Diese Woche</a>
+            <a href="#woche" class="hero-link">Was diese Woche ansteht</a>
           </div>
         </div>
       {{- end }}
@@ -68,7 +66,6 @@
   <div class="container-x">
     <div class="week-head">
       <div>
-        <div class="section-label">Als Nächstes</div>
         <h2 class="week-title">Was ansteht</h2>
       </div>
     </div>
@@ -101,7 +98,6 @@
   <section class="usps" id="besonderes">
     <div class="container-x">
       <div class="usps-head">
-        <div class="section-label">Was uns ausmacht</div>
         <h2 class="usps-title">Unsere Markenzeichen</h2>
       </div>
       <div class="usps-grid">
@@ -149,7 +145,6 @@
       {{ end }}
     </a>
     <div class="gem-einzeln__text">
-      <div class="section-label">Unsere Kirche</div>
       <h2 class="week-title">{{ $g.kirche }}</h2>
       {{ with $g.claim }}<p class="gem-einzeln__claim">{{ . }}</p>{{ end }}
       {{ with $g.adresse }}<p class="gem-einzeln__ort">{{ . }}</p>{{ end }}
@@ -163,7 +158,6 @@
 {{- else }}
 <section class="gem-section" id="gemeinden">
   <div class="container-x">
-    <div class="section-label">Unsere Kirchen</div>
     <h2 class="week-title">{{ if eq (len $aktive) 2 }}Zwei Gemeinden{{ else }}Unsere Gemeinden{{ end }}</h2>
 
     {{ partial "gemeinde-kacheln.html" (dict "gemeinden" $aktive) }}

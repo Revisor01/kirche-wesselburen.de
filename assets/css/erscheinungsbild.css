@@ -137,25 +137,25 @@ h1 em, h2 em, h3 em,
   border-bottom: 1px solid var(--border);
 }
 
-/* Startseite: Foto ohne Farbschleier, Name auf einer Tafel in der Grundfarbe der Gemeinde. */
+/* Startseite: Name steht direkt auf dem Foto; ein Schatten von unten trägt die Schrift statt einer Tafel. */
 .hero::after { content: none; }
 .hero-bg img { filter: none; }
 .hero-folie::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20,33,31,.45) 0%, rgba(20,33,31,0) 22%);
+  background:
+    linear-gradient(180deg, rgba(20,33,31,.45) 0%, rgba(20,33,31,0) 22%),
+    linear-gradient(0deg, rgba(14,24,23,.82) 0%, rgba(14,24,23,.5) 30%, rgba(14,24,23,0) 58%);
   pointer-events: none;
 }
 .hero, .hero-inner { min-height: 86svh; }
 .hero-inner { justify-content: space-between; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
 .hero-mitte { margin-top: auto; align-items: end; }
 .hero-text {
-  background: var(--tafel, var(--grund));
   color: #fff;
   max-width: 40rem;
-  padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1.4rem, 2.8vw, 2.4rem);
-  border-top: 4px solid var(--tafel-akzent, var(--akzent));
+  padding: 0;
   align-self: end;
 }
 .hero-title {
@@ -185,7 +185,14 @@ h1 em, h2 em, h3 em,
   margin-top: 1.1rem;
   color: rgba(255,255,255,.9);
 }
-.hero-actions { margin-top: 1.6rem; }
+.hero-actions { margin-top: 1.6rem; align-items: center; gap: 1.5rem; }
+.hero-link {
+  font-family: 'Barlow', system-ui, sans-serif; font-weight: 500;
+  color: #fff; text-decoration: underline; text-underline-offset: .3em;
+  text-decoration-color: rgba(255,255,255,.55);
+  padding-block: .6rem;
+}
+.hero-link:hover { text-decoration-color: #fff; }
 .hero .btn { color: #fff; border-color: rgba(255,255,255,.7); }
 .hero .btn:hover { background: #fff; color: var(--fg); border-color: #fff; }
 .hero .btn-solid { background: #fff; color: var(--fg); border-color: #fff; }
@@ -251,7 +258,7 @@ h1 em, h2 em, h3 em,
 }
 /* Predigttitel steht unter dem großen Abschnittstitel und bleibt deshalb eine Stufe kleiner. */
 .sermon-title { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.05; }
-/* Lange Wörter auf der Tafel umbrechen statt abschneiden. */
+/* Lange Wörter im Hero umbrechen statt abschneiden. */
 .hero-title { hyphens: auto; overflow-wrap: break-word; font-size: clamp(2.4rem, 5.6vw, 4.6rem); }
 .hero-text { max-width: 44rem; }
 /* Der dunkle Gemeindeblock folgt auf das Team und braucht trotzdem eigenen Abstand nach oben. */
@@ -426,7 +433,7 @@ h1 em, h2 em, h3 em,
 
 /* Bilder und Karten mit runden Ecken. */
 .event-grid > .event-card.feature, .event-grid > .event-card > .event-img, .gesch-karte, .kasu-card,
-.member-card, .gem-card, .hero-text, .sermon-img, .sermon-media, .k-event-image,
+.member-card, .gem-card, .sermon-img, .sermon-media, .k-event-image,
 .gem-einzeln__bild { border-radius: var(--rund); overflow: hidden; }
 .event-grid > .event-card > .event-img { border-radius: var(--rund-klein); }
 .k-event-image { border-radius: var(--rund-klein); }
@@ -435,7 +442,6 @@ h1 em, h2 em, h3 em,
 .event-grid > .event-card { border-bottom-color: var(--linie); }
 .k-day-block { border-top-color: var(--linie); }
 .k-day-block.is-today { border-radius: var(--rund); border-top: 0; }
-.hero-text { border-top: 0; box-shadow: inset 0 4px 0 var(--tafel-akzent, var(--akzent)); }
 
 /* Markenzeichen als Mosaik in zwei Spalten statt vierzehn gleicher Bänder untereinander. */
 /* Drei Spalten und flache Bilder: zweispaltig wurden die Bilder übergroß. */
@@ -555,7 +561,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, .btn:focus-visible 
 html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-card--auswahl { display: none; }
 .ka-gruppe { margin: var(--s6) 0 var(--s3); font-size: clamp(1.5rem, 2.4vw, 2rem); }
 
-/* Folienstriche unter der Tafel statt darin, weiß statt in Gemeindefarbe: auf der Tafel gleicher Farbe waren sie unsichtbar. */
+/* Folienstriche unter dem Text, weiß statt in Gemeindefarbe: auf dem Foto sonst unsichtbar. */
 .hero-punkte {
   position: static; transform: none;
   margin-top: var(--s2);
@@ -571,16 +577,15 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 }
 .hero-punkt.ist-aktiv { width: 44px; background-color: #fff; }
 
-/* Handy: kleine Tafel, damit das Foto die Bühne behält; Vorspann und zweiter Knopf entfallen dort. */
+/* Handy: das Foto behält die Bühne; Vorspann und Textlink entfallen dort. */
 @media (max-width: 699px) {
-  .hero-text { padding: 1rem 1.1rem 1.1rem; max-width: none; }
+  .hero-text { max-width: none; }
   .hero-title { font-size: clamp(2rem, 9vw, 2.6rem); }
   .hero-kirche { margin-top: .4rem; }
   .hero-sub { display: none; }
   .hero-actions { margin-top: .9rem; }
-  .hero-actions .btn:not(.btn-solid) { display: none; }
+  .hero-actions .hero-link { display: none; }
   .hero-actions .btn { padding: .65rem 1.1rem; }
-  .hero-top-right { display: none; }
 }
 /* Andocken an die gemessene Leistenhöhe (assets/js/haupt.js), ohne Skript an den alten Näherungswert. */
 .switcher-section, .nav.scrolled ~ .switcher-section, body:has(.nav.scrolled) .switcher-section { top: var(--nav-hoehe, 4.6rem); }

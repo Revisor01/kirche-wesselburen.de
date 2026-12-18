@@ -36,7 +36,7 @@
       {{- $n := len $allgemein }}
       <div class="ka-picker-grid" style="--anzahl: {{ cond (le $n 6) $n (int (math.Ceil (div (float $n) 2))) }}; --anzahl-mitte: {{ cond (le $n 4) $n 3 }}">
         {{- range $i, $s := $allgemein }}
-          {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
+          {{ partial "lebensfest-karte.html" (dict "seite" $s) }}
         {{- end }}
       </div>
       {{- range $g := partialCached "aktive-gemeinden.html" "alle" }}
@@ -47,7 +47,7 @@
           <h3 class="ka-gruppe">Auf {{ $g.name }}</h3>
           <div class="ka-picker-grid" style="--anzahl: {{ cond (le $m 6) $m (int (math.Ceil (div (float $m) 2))) }}; --anzahl-mitte: {{ cond (le $m 4) $m 3 }}">
             {{- range $i, $s := . }}
-              {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" (add $i 1)) }}
+              {{ partial "lebensfest-karte.html" (dict "seite" $s) }}
             {{- end }}
           </div>
         {{- end }}

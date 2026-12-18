@@ -157,6 +157,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Auf der Startseite steht der Gemeindename direkt auf dem Kirchenfoto statt in einem Kasten; die Zeile mit Koordinaten und Kirchenkreis entfällt, „Was diese Woche ansteht“ ist ein schlichter Link.
+- Karten und Seitenköpfe der Lebensfeste zählen nicht mehr mit 01, 02, 03 durch, sondern nennen nur das Lebensfest.
+- Die Abschnitte der Startseite tragen keine kleine Zeile mehr, die ihre Überschrift wiederholt; Füllsätze unter „Aus dem Kirchspiel“ und „Was bleibt“ und der Leitspruch in der Fußzeile sind gestrichen.
 - Die Übersicht der Geschichten und jede einzelne Predigt haben einen farbigen Kopf wie die übrigen Übersichten; das Bild einer Predigt steht im Kopf neben dem Titel.
 - Haus der Jugend, Kita und das Haltungspapier haben einen farbigen Kopf wie die Musikseite.
 - Der Lesetext steht auf allen Seiten in derselben Schrift; die Serifenschrift bleibt Überschriften, Zitaten und dem Anriss.

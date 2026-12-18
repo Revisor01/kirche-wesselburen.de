@@ -89,9 +89,10 @@ test('kleinste Schrift auf der Startseite ist 13 px', () => {
   assert.match(regel[1], /font-size: \.8125rem;/);
 });
 
-test('Fußzeile setzt ein Leerzeichen zwischen die beiden Sätze', () => {
+test('Fußzeile erzeugt keinen Leitspruch, nur ein gesetzter Titel erscheint', () => {
   const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
-  assert.ok(fuss.includes('"%s %s. <em>Ein Glaube.</em>"'));
+  assert.ok(!fuss.includes('Ein Glaube'));
+  assert.ok(fuss.includes('{{- with site.Params.fussTitel }}'));
 });
 
 test('Markenzeichen-Bilder bleiben flach, Personen bleiben Kacheln ohne Kreis', () => {
@@ -155,16 +156,16 @@ test('Gesichter bei den Markenzeichen füllen ihren Ring', () => {
   assert.ok(!css.includes('.usps .usp-person img { width: 40px'));
 });
 
-test('Folienstriche stehen unter der Tafel und sind weiß', () => {
+test('Folienstriche stehen unter dem Text und sind weiß', () => {
   assert.match(css, /\.hero-punkte \{\s*position: static; transform: none;/);
   assert.match(css, /\.hero-punkt\.ist-aktiv \{ width: 44px; background-color: #fff; \}/);
 });
 
-test('auf dem Handy bleibt die Tafel klein: ohne Vorspann und zweiten Knopf', () => {
+test('auf dem Handy bleibt der Hero knapp: ohne Vorspann und Textlink', () => {
   const block = css.match(/@media \(max-width: 699px\) \{\s*\.hero-text \{[\s\S]*?\n\}/);
   assert.ok(block);
   assert.match(block[0], /\.hero-sub \{ display: none; \}/);
-  assert.match(block[0], /\.hero-actions \.btn:not\(\.btn-solid\) \{ display: none; \}/);
+  assert.match(block[0], /\.hero-actions \.hero-link \{ display: none; \}/);
 });
 
 test('Gemeindeauswähler dockt ohne Lücke an die gemessene Leistenhöhe an', () => {

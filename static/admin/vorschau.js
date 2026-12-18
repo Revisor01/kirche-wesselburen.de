@@ -237,7 +237,7 @@
   });
 
   const lebensfest = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
-    h('div', { className: 'kasu-hero-meta' }, h('a', null, 'Lebensfeste'), h('span', kp('', 'title'), String(Math.floor((s.weight || 10) / 10)).padStart(2, '0') + ' — ' + (s.title || ''))),
+    h('div', { className: 'kasu-hero-meta' }, h('a', null, 'Lebensfeste'), h('span', kp('', 'title'), s.title || '')),
     h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
     (s.lead || s.kurzbeschreibung) ? h('p', { className: 'kasu-lead', ...kp('', s.lead ? 'lead' : 'kurzbeschreibung') }, s.lead || s.kurzbeschreibung) : null));
   const einfach = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },

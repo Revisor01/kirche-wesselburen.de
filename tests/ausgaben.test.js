@@ -71,7 +71,7 @@ test('Kontakt und Startzeile einer Ausgabe kommen aus den Redaktionsdaten, nicht
   const kontakt = lies('layouts/partials/kontakt.html');
   assert.ok(kontakt.includes('{{- with site.Params.hausGemeinde -}}'));
   assert.ok(kontakt.includes('{{- range hugo.Data.bueros -}}'));
-  assert.ok(lies('layouts/home.html').includes('(and $haus $haus.kopfzeile) | default .Params.heroOverline'));
+  assert.ok(lies('layouts/home.html').includes('{{ with and $haus $haus.kopfzeile }}'));
   assert.match(lies('data/gemeinden.yaml'), /kopfzeile: 54\.1823°N — 7\.8853°E · Nordsee/);
 });
 
