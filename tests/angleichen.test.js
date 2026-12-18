@@ -137,3 +137,7 @@ test('Startseiten-Abschnitte wiederholen ihre Überschrift nicht in einer Überz
   }
   assert.ok(!lies('layouts/partials/geschichten-start.html').includes('nicht in Zahlen'));
 });
+
+test('Der Gottesdienstknopf ragt bei zwei Gemeindenamen nicht aus der Leiste', () => {
+  assert.match(lies('assets/css/sektion-navigation.css'), /@media \(max-width: 1559px\) \{ \.nav-inner:has\(\.nav-logo--mehrere\) \.nav-live \{ display: none !important; \} \}/);
+});
