@@ -58,7 +58,7 @@
 </header>
 
 {{- else -}}
-<section class="m-hero"{{ with .farbe }} style="--c-this: {{ . }}"{{ end }}>
+<section class="m-hero"{{ with .farbe }} style="--c-this: {{ . | safeCSS }}"{{ end }}>
   <div class="container-x m-hero-grid">
     <div>
       {{ with $overline }}<div class="m-overline">{{ . }}</div>{{ end }}
@@ -78,7 +78,13 @@
     {{- /* Im Farbkopf steht ein Kopfbild als Foto neben dem Text statt als Fläche. */ -}}
     {{ with .foto }}
       <figure class="m-hero-foto">
-        {{ partial "bild.html" (merge . (dict "variante" "inhalt")) }}
+        {{- /* Bilder aus ChurchDesk liegen nicht im Repo und lassen sich nicht umrechnen. */ -}}
+        {{ if .extern }}
+          <img src="{{ .extern }}" alt="{{ .alt }}" loading="eager" fetchpriority="high" decoding="async">
+          {{ with .credit }}<figcaption class="bildnachweis">Foto: {{ . }}</figcaption>{{ end }}
+        {{ else }}
+          {{ partial "bild.html" (merge . (dict "variante" "inhalt")) }}
+        {{ end }}
       </figure>
     {{ end }}
 

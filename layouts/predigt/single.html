@@ -6,13 +6,13 @@
   {{- $person := .Params.prediger }}
   {{- with .Params.predigerWeitere }}{{ $person = printf "%s und %s" $person (delimit . " und ") }}{{ end }}
   {{- with .Params.predigerZusatz }}{{ $person = printf "%s · %s" $person . }}{{ end }}
-  {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt" "titel" .Title "overline" ($zeile | safeHTML) "anriss" $person) }}
-
+  {{- /* Mit Bild der Farbkopf mit Foto daneben wie bei den Markenzeichen, sonst der schlichte. */ -}}
   {{ with .Params.heroExtern }}
-    <figure class="container-x predigt-bild">
-      <img src="{{ . }}" alt="" loading="eager" fetchpriority="high" decoding="async">
-      {{ with $.Params.heroCredit }}<figcaption class="bildnachweis">Foto: {{ . }}</figcaption>{{ end }}
-    </figure>
+    {{ partial "seitenkopf.html" (dict "seite" $ "art" "farbe" "farbe" "var(--c-predigt)" "titel" $.Title
+         "overline" ($zeile | safeHTML) "anriss" $person
+         "foto" (dict "extern" . "alt" "" "credit" ($.Params.heroCredit | default ""))) }}
+  {{ else }}
+    {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt" "titel" .Title "overline" ($zeile | safeHTML) "anriss" $person) }}
   {{ end }}
 
   <div class="container-x seite-body predigt-text">{{ .Content }}</div>

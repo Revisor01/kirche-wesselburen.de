@@ -98,3 +98,23 @@ test('Eine allein stehende Geschichte läuft quer über die Reihe', () => {
 test('Die Karfreitagspredigt 2025 erscheint ohne das Augenfoto', () => {
   assert.doesNotMatch(lies('content/predigten/2025-04-18-letzte-worte-erste-traenen-karfreitag.md'), /th-1_1\.jpg/);
 });
+
+test('Das Bild einer Predigt steht im Farbkopf neben dem Text, nicht darunter', () => {
+  const l = lies('layouts/predigt/single.html');
+  assert.match(l, /"art" "farbe" "farbe" "var\(--c-predigt\)"[\s\S]*"foto" \(dict "extern" \./);
+  assert.doesNotMatch(l, /predigt-bild/);
+  assert.match(lies('layouts/partials/seitenkopf.html'), /\{\{ if \.extern \}\}\n\s+<img src="\{\{ \.extern \}\}"/);
+});
+
+test('Die Kopffarbe im Farbkopf kommt als CSS an, nicht als ZgotmplZ', () => {
+  assert.match(lies('layouts/partials/seitenkopf.html'), /style="--c-this: \{\{ \. \| safeCSS \}\}"/);
+});
+
+test('Die Farbe der Personenkarte kommt als CSS an, nicht als ZgotmplZ', () => {
+  assert.match(lies('layouts/partials/person-karte.html'), /style="--member-c: \{\{ \$farbe \| default "var\(--fg\)" \| safeCSS \}\}"/);
+});
+
+test('Der Hinweis-Knopf in „Gut zu wissen“ darf auf eine Telefonnummer zeigen', () => {
+  assert.match(lies('layouts/partials/baustein.html'), /<a class="kasu-wissen__knopf" href="\{\{ \. \| safeURL \}\}"/);
+  assert.match(lies('content/segen/abschied.md'), /ziel: tel:\+4948334286/);
+});
