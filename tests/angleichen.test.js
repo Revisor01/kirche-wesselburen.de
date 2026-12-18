@@ -94,3 +94,7 @@ test('Eine allein stehende Geschichte läuft quer über die Reihe', () => {
   assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(3n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
   assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(2n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
 });
+
+test('Die Karfreitagspredigt 2025 erscheint ohne das Augenfoto', () => {
+  assert.doesNotMatch(lies('content/predigten/2025-04-18-letzte-worte-erste-traenen-karfreitag.md'), /th-1_1\.jpg/);
+});
