@@ -79,6 +79,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Der Knopf „Kirchenbüro anrufen“ auf der Abschiedsseite wählt wieder die Nummer statt ins Leere zu führen.
+- Personenkarten zeigen die Farbe ihrer Gemeinde auch für Büsum und die Urlauberseelsorge.
 - Haus der Jugend, Kita und Musik zeigen in der Redaktion ihre Abschnitte und lassen sich bearbeiten, ohne dass beim Speichern etwas verloren geht.
 - Bei einem Markenzeichen lässt sich in der Redaktion die Gemeinde wählen, die Farbe und Platz auf der Gemeindeseite bestimmt; das wirkungslose Feld „Farbe der Kachel“ ist entfallen.
 - Im Gemeinde-Formular lassen sich Art des Kopfes und ein Anriss eintragen; das wirkungslose Feld „Termine aus Kategorie“ ist entfallen, und die Farbnamen in den Auswahllisten stimmen mit den Farben der Website überein.
@@ -155,7 +157,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Geändert
 - Die Karfreitagspredigt 2025 erscheint ohne das Foto des tränenden Auges.
-- Die Übersicht der Geschichten und jede einzelne Predigt haben einen farbigen Kopf wie die übrigen Übersichten; das Bild einer Predigt steht darunter.
+- Die Übersicht der Geschichten und jede einzelne Predigt haben einen farbigen Kopf wie die übrigen Übersichten; das Bild einer Predigt steht im Kopf neben dem Titel.
 - Haus der Jugend, Kita und das Haltungspapier haben einen farbigen Kopf wie die Musikseite.
 - Der Lesetext steht auf allen Seiten in derselben Schrift; die Serifenschrift bleibt Überschriften, Zitaten und dem Anriss.
 - Predigten tragen einen eigenen Titel; Sonntag oder Anlass stehen klein neben Datum und Bibeltext.
