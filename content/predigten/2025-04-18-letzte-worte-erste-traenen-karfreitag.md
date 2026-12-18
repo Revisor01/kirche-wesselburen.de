@@ -4,6 +4,7 @@ anlass: "Karfreitag"
 date: 2025-04-18
 prediger: "Ina Brinkmann"
 bibeltext: "Johannes 19, 5-16"
+heroExtern: "https://edge.churchdesk.com/blog-183790/span12_16-9/public/o/2729/th-1_1.jpg?c=NNN"
 description: "Seht die Tränen, liebe Freunde in Christus, seht sie, die Tränen dieser Welt. In dieser Stunde scheinen sie besonders zu laufen. Die Tränen laufen und laufen, und sie sprechen ihre"
 cdId: 183790
 ---
