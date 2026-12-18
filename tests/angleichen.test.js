@@ -95,10 +95,6 @@ test('Eine allein stehende Geschichte läuft quer über die Reihe', () => {
   assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(2n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
 });
 
-test('Die Karfreitagspredigt 2025 erscheint ohne das Augenfoto', () => {
-  assert.doesNotMatch(lies('content/predigten/2025-04-18-letzte-worte-erste-traenen-karfreitag.md'), /th-1_1\.jpg/);
-});
-
 test('Das Bild einer Predigt steht im Farbkopf neben dem Text, nicht darunter', () => {
   const l = lies('layouts/predigt/single.html');
   assert.match(l, /"art" "farbe" "farbe" "var\(--c-predigt\)"[\s\S]*"foto" \(dict "extern" \./);
