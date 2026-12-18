@@ -29,22 +29,12 @@ collections:
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Die kleinen Zeilen und der Satz ganz oben auf der Startseite.'
+      hint: 'Der Satz ganz oben auf der Startseite.'
     - name: heroSub
       label: Satz darunter
       widget: text
       required: false
       hint: 'Satz unter der großen Überschrift im Kopf der Startseite. Gilt nur, solange die Gemeinde keinen eigenen Leitsatz hat (Verwaltung → Gemeinden).'
-    - name: heroOverline
-      label: Kleine Zeile ganz oben
-      widget: string
-      required: false
-      hint: 'Ganz klein oben links im Kopfbild der Startseite.'
-    - name: heroTopRight
-      label: Kleine Zeile oben rechts
-      widget: string
-      required: false
-      hint: 'Ganz klein oben rechts im Kopfbild der Startseite (nicht auf dem Telefon).'
     - name: hero
       label: Kopfbild
       widget: image
@@ -241,7 +231,7 @@ collections:
           label: Kleine Zeile
           widget: string
           required: false
-          hint: 'Ganz klein oben auf dem Kärtchen, etwa ein Ort oder Stichwort. Leer = fortlaufende Nummer 01, 02, 03.'
+          hint: 'Ganz klein oben auf dem Kärtchen, etwa ein Ort oder Stichwort. Leer = keine Zeile.'
         - name: titel
           label: Überschrift
           widget: string

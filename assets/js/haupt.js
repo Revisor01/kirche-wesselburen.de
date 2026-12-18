@@ -94,7 +94,7 @@
             (t.ort ? ' · ' + t.ort : '') + '</span></p>' +
           (t.url ? '<div class="hero-actions"><a href="' + t.url +
             '" class="btn btn-solid">Zum Termin</a>' +
-            '<a href="#woche" class="btn">Alle Termine</a></div>' : '');
+            '<a href="#woche" class="hero-link">Alle Termine</a></div>' : '');
         mitte.appendChild(text);
       });
       punkteNeu();

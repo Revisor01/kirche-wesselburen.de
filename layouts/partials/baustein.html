@@ -14,10 +14,10 @@
       {{- with $b.karten }}
         <div class="kasu-highlights">
           {{- range $i, $k := . }}
-            {{- $num := $k.kicker | default (printf "%02d" (add $i 1)) -}}
+            {{- $num := $k.kicker -}}
             {{- if $k.ziel }}
               <a class="kasu-hl" href="{{ $k.ziel }}"{{ if hasPrefix $k.ziel "http" }} target="_blank" rel="noopener"{{ end }}>
-                <div class="kasu-hl-num">{{ $num }}</div>
+                {{- with $num }}<div class="kasu-hl-num">{{ . }}</div>{{ end }}
                 <h3 class="kasu-hl-title">{{ $k.titel | markdownify }}</h3>
                 {{- with $k.text }}<p class="kasu-hl-text">{{ . }}</p>{{ end }}
                 <span class="kasu-hl-link">{{ $k.zielText | default "Mehr dazu" }}
@@ -26,7 +26,7 @@
               </a>
             {{- else }}
               <div class="kasu-hl">
-                <div class="kasu-hl-num">{{ $num }}</div>
+                {{- with $num }}<div class="kasu-hl-num">{{ . }}</div>{{ end }}
                 <h3 class="kasu-hl-title">{{ $k.titel | markdownify }}</h3>
                 {{- with $k.text }}<p class="kasu-hl-text">{{ . }}</p>{{ end }}
               </div>
