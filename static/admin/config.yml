@@ -102,20 +102,20 @@ collections:
     label: Name
     widget: string
     hint: Kurz und einprägsam — z. B. „Mohltied“.
-  - name: kicker
+  - name: overline
     label: Worum geht es?
     widget: string
-    hint: Zwei bis drei Wörter über dem Namen. Z. B. „Essen und Gemeinschaft“.
+    hint: 'Zwei bis drei Wörter, klein über dem Namen im Kopf. Z. B. „Essen und Gemeinschaft“.'
   - name: motto
     label: Leitsatz
     widget: string
     required: false
     hint: Ein Satz, der es auf den Punkt bringt. Erscheint groß.
-  - name: intro
+  - name: lead
     label: Einleitung
     widget: text
     required: false
-    hint: Steht hervorgehoben über dem Haupttext.
+    hint: 'Ein, zwei Sätze im Kopf unter Name und Leitsatz. Leer = die Kurzbeschreibung der Kachel.'
   - name: rhythmus
     label: Wie oft?
     widget: string
@@ -1071,7 +1071,7 @@ collections:
     options:
     - {label: Farbig, value: farbe}
     - {label: Mit Bild, value: bild}
-  - name: intro
+  - name: lead
     label: Anriss im Kopf
     widget: text
     required: false
@@ -1391,6 +1391,20 @@ collections:
       widget: string
       required: false
       hint: 'Kurzer Satz unter der Überschrift, wenn kein Anriss eingetragen ist; steht auch im Menü.'
+    - name: kopffarbe
+      label: Farbe des Kopfes
+      widget: select
+      required: false
+      options:
+      - {label: Kirchspiel (dunkel), value: kirchspiel}
+      - {label: Musik (grün), value: musik}
+      - {label: Predigten (blau), value: predigt}
+      - {label: Markenzeichen (Akzentfarbe der Website), value: besonderes}
+      - {label: Taufe (petrol), value: taufe}
+      - {label: Konfi (ocker), value: konfi}
+      - {label: Seelsorge (blau), value: seelsorge}
+      - {label: Rituale (malve), value: rituale}
+      hint: 'Die Farbe der Fläche oben.'
     - name: abschnitt_google
       label: 3 · Name im Menü und bei Google
       widget: abschnitt

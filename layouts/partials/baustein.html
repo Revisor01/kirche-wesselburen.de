@@ -223,18 +223,7 @@
 
 {{- else if eq $art "datenleiste" -}}
   {{- /* Datenleiste: die wichtigsten Daten auf einen Blick direkt unter dem Kopf. */ -}}
-  {{- with $b.angaben }}
-    <section class="m-info-strip">
-      <div class="container-x m-info-grid">
-        {{- range . }}
-          {{- /* Wert in <b>, weil das übernommene CSS nur dort die Serifenschrift setzt. */ -}}
-          <div class="m-info-item">
-            {{ .label }}<br><b>{{ .wert }}</b>
-          </div>
-        {{- end }}
-      </div>
-    </section>
-  {{- end }}
+  {{- partial "infozeile.html" $b.angaben }}
 
 {{- else if eq $art "erzaehlung" -}}
   <section class="m-story"{{ if $b.magazin }} id="magazin"{{ end }}>

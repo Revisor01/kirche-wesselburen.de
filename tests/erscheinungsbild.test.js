@@ -198,7 +198,7 @@ test('Fußzeile auf dem Handy kompakt: Anschrift und Zeiten ausgeblendet', () =>
 
 test('Mohltied ohne Urheberzeile im Kicker', () => {
   const text = fs.readFileSync(path.join(__dirname, '../content/besonderes/mohltied.md'), 'utf8');
-  assert.match(text, /^kicker: Vesperkirche$/m);
+  assert.match(text, /^overline: Vesperkirche$/m);
   assert.ok(!text.includes('Eine Idee von'));
 });
 

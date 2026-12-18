@@ -16,100 +16,34 @@
     {{ with .Params.kopffarbe }}
       {{ if hasPrefix . "#" }}{{ $kopffarbe = . }}{{ else }}{{ $kopffarbe = printf "var(--c-%s)" . }}{{ end }}
     {{ end }}
-    <section class="m-hero"{{ with $kopffarbe }} style="--c-this: {{ . }}"{{ end }}>
-      <div class="container-x m-hero-grid">
-        <div>
-          {{ with .Params.kicker }}<div class="m-overline">{{ . }}</div>{{ end }}
-          <h1 class="m-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
-
-          {{ with .Params.motto }}<p class="m-claim">{{ . }}</p>{{ end }}
-
-          {{ with (.Params.intro | default .Params.kurzbeschreibung) }}
-            <p class="m-sub">{{ . | markdownify }}</p>
-          {{ end }}
-
-          {{ with .Params.knoepfe }}
-            <div class="m-actions">
-              {{ range . }}
-                <a class="btn{{ if not .schlicht }} btn-solid{{ end }}" href="{{ .ziel }}">{{ .text }}
-                  {{- if not .schlicht }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>{{ end }}</a>
-              {{ end }}
-            </div>
-          {{ end }}
-        </div>
-
-        {{- /* Im Farbkopf steht ein Kopfbild als Foto neben dem Text statt als Fläche. */ -}}
-        {{ with .Params.hero }}
-          <figure class="m-hero-foto">
-            {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "") "variante" "inhalt"
-                 "credit" ($.Params.heroCredit | default "") "seite" $.File.Path) }}
-          </figure>
-        {{ end }}
-
-        {{ if or .Params.auszeichnung .Params.traeger }}
-          <div class="m-hero-side">
-            {{ with .Params.auszeichnung }}
-              <div class="m-hero-preis">{{ . | markdownify }}</div>
-            {{ end }}
-            {{ with .Params.traeger }}
-              <div class="m-hero-traeger">{{ . | markdownify }}</div>
-            {{ end }}
-          </div>
-        {{ end }}
-      </div>
-    </section>
-
+    {{ $preis := "" }}{{ with .Params.auszeichnung }}{{ $preis = markdownify . }}{{ end }}
+    {{ $traeger := "" }}{{ with .Params.traeger }}{{ $traeger = markdownify . }}{{ end }}
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "farbe" $kopffarbe
+         "claim" .Params.motto "anriss" (.Params.lead | default .Params.kurzbeschreibung)
+         "knoepfe" .Params.knoepfe
+         "foto" (cond (ne .Params.hero nil) (dict "src" .Params.hero "alt" (.Params.heroAlt | default "")
+           "credit" (.Params.heroCredit | default "") "seite" .File.Path) false)
+         "spalte" (dict "oben" $preis "unten" $traeger)) }}
   {{ else }}
-  <header class="projekt-hero">
-      {{- /* Ohne eigenes Kopfbild das Bild der Kachel: besser als ein leerer Kopf, eine Pflegestelle weniger. */ -}}
-      {{ with (.Params.hero | default .Params.kachelBild) }}
-        <div class="projekt-hero__bild">
-          {{ partial "bild.html" (dict
-               "src" . "alt" ($.Params.heroAlt | default "")
-               "variante" "hero"
-               "credit" ($.Params.heroCredit | default $.Params.kachelBildCredit | default "")
-               "ohneNachweis" true) }}
-        </div>
-      {{ end }}
-  
-      <div class="projekt-hero__text container-x">
-        <p class="projekt-kicker">
-          {{ with .Params.kicker }}{{ . }}{{ else }}Was uns besonders macht{{ end }}
-          {{ with $g }}<span class="projekt-ort">{{ .name }}</span>{{ end }}
-        </p>
-  
-        <h1>{{ .Title }}</h1>
-  
-        {{ with .Params.motto }}<p class="projekt-motto">{{ . }}</p>{{ end }}
-
-      {{- /* Anriss im Kopf, sonst schöbe er sich zwischen Kopf und die Angaben auf einen Blick. */ -}}
-      {{ with .Params.intro }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
-  
-        {{ with .Params.rhythmus }}
-          <p class="projekt-rhythmus">{{ . }}</p>
-        {{ end }}
-      </div>
-    </header>
+    {{- /* Ohne eigenes Kopfbild das Bild der Kachel: besser als ein leerer Kopf, eine Pflegestelle weniger. */ -}}
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "bild" "overline" (.Params.overline | default "Was uns besonders macht")
+         "ort" (and $g $g.name) "titel" .Title "claim" .Params.motto "zusatz" .Params.rhythmus
+         "bild" (cond (ne (.Params.hero | default .Params.kachelBild) nil) (dict "src" (.Params.hero | default .Params.kachelBild)
+           "alt" (.Params.heroAlt | default "")
+           "credit" (.Params.heroCredit | default .Params.kachelBildCredit | default "")) false)) }}
   {{ end }}
 
   {{- /* Ohne eigene Datenleiste entsteht eine aus Rhythmus, Ort und Ansprechperson. */ -}}
   {{ $hatLeiste := false }}
   {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
   {{ $kontakte := partial "projekt-kontakte.html" . }}
-  {{ if and (not $hatLeiste) (or .Params.rhythmus $g $kontakte) }}
-    <section class="m-info-strip">
-      <div class="container-x m-info-grid">
-        {{ with .Params.rhythmus }}
-          <div class="m-info-item">Wann<br><b>{{ . }}</b></div>
-        {{ end }}
-        {{ with $g }}
-          <div class="m-info-item">Wo<br><b>{{ .kirche }} {{ .name }}</b></div>
-        {{ end }}
-        {{ with $kontakte }}
-          <div class="m-info-item">{{ cond (gt (len .) 1) "Ansprechpersonen" ((index . 0).rolle | default "Ansprechperson") }}<br><b>{{ delimit (apply . "index" "." "name") ", " " & " }}</b></div>
-        {{ end }}
-      </div>
-    </section>
+  {{ if not $hatLeiste }}
+    {{ $wo := "" }}{{ with $g }}{{ $wo = printf "%s %s" .kirche .name }}{{ end }}
+    {{ $angaben := slice (dict "label" "Wann" "wert" .Params.rhythmus) (dict "label" "Wo" "wert" $wo) }}
+    {{ with $kontakte }}
+      {{ $angaben = $angaben | append (dict "label" (cond (gt (len .) 1) "Ansprechpersonen" ((index . 0).rolle | default "Ansprechperson")) "wert" (delimit (apply . "index" "." "name") ", " " & ")) }}
+    {{ end }}
+    {{ if or .Params.rhythmus $g $kontakte }}{{ partial "infozeile.html" $angaben }}{{ end }}
   {{ end }}
 
   {{ range .Params.bausteine }}

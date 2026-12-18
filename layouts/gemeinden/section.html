@@ -2,7 +2,7 @@
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 <article class="seite kasu" style="--c-this: var(--c-{{ .Params.kopffarbe | default "kirchspiel" }}, var(--fg))">
-  {{ partial "farbkopf.html" (dict "seite" . "farbe" (.Params.kopffarbe | default "kirchspiel")) }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" (.Params.kopffarbe | default "kirchspiel")) }}
   {{ with .Content }}<div class="container-x seite-body gemeinden-text">{{ . }}</div>{{ end }}
   <section class="gemeinden-uebersicht">
     <div class="container-x">

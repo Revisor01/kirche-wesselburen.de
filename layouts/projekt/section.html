@@ -3,7 +3,7 @@
 {{ partial "pruefe-gemeinden.html" . }}
 {{- $farbwelt := .Params.kopffarbe | default .File.ContentBaseName -}}
 <article class="seite kasu" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
-  {{ partial "farbkopf.html" (dict "seite" . "farbe" $farbwelt) }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt) }}
   {{ partial "gemeinde-switcher.html" . }}
   {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
 

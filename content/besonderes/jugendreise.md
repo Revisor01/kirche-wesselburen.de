@@ -6,12 +6,12 @@ kachelBild: /images/uploads/unsplash-reise-1530541930.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zur Jugendreise
 weight: 20
-kicker: Jugend unterwegs
+overline: Jugend unterwegs
 gemeinde: ""
 motto: Einmal im Jahr eine Woche raus.
 rhythmus: Einmal im Jahr
 kurzbeschreibung: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
-intro: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
+lead: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
 kontaktName: Simon Luthe
 kontaktRolle: Pastor
 weitereKontakte:

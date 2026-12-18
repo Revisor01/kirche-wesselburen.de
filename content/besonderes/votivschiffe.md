@@ -6,12 +6,12 @@ hero: /images/helgoland/votivschiff.jpg
 heroAlt: Ein weißes Börteboot als Votivschiff unter der Kirchendecke
 kachelCta: Zu den Votivschiffen
 weight: 310
-kicker: Votivschiffe in St. Nicolai
+overline: Votivschiffe in St. Nicolai
 gemeinde: helgoland
 motto: Dank für die Rettung aus Seenot.
 rhythmus: Immer zu sehen
 kurzbeschreibung: Modelle echter Boote, gestiftet von Kapitänen, und ein Heiliger, der zu Seeleuten passt.
-intro: |
+lead: |
   Wer in St. Nicolai nach oben schaut, sieht Schiffe. Jedes steht für eine
   Rettung aus Seenot.
 aufStartseite: true

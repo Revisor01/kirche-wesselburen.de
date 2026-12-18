@@ -9,7 +9,7 @@
   <div class="usp-content">
     <div>
       <div class="usp-overline">
-        {{- with .Params.kicker }}{{ . }}{{ else }}Besonderes{{ end -}}
+        {{- with .Params.overline }}{{ . }}{{ else }}Besonderes{{ end -}}
         {{- with $g }} · {{ .name }}{{ end -}}
         {{- with .Params.rhythmus }}<span class="usp-rhythmus">{{ . }}</span>{{ end -}}
       </div>

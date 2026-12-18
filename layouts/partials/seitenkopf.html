@@ -1,0 +1,93 @@
+{{- /* Kopf jeder Seite in vier Arten: schlicht (Farbfläche), farbe (Farbfläche mit Seitenspalte), bild (Foto über die volle Breite) oder papier (Rechtliches).
+   Aufruf: {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "titel" "…" …) }}; fehlende Angaben kommen aus den Feldern der Seite. */ -}}
+{{- $s := .seite -}}
+{{- $art := .art | default "schlicht" -}}
+{{- $overline := .overline | default $s.Params.overline -}}
+{{- $titel := .titel | default (($s.Params.kachelTitel | default $s.Title) | markdownify) -}}
+{{- $anriss := "" -}}
+{{- if isset . "anriss" }}{{ $anriss = .anriss }}{{ else }}{{ $anriss = $s.Params.lead }}{{ end -}}
+
+{{- if eq $art "schlicht" -}}
+{{- $farbe := .farbe | default $s.File.ContentBaseName -}}
+{{- if not (isset . "anriss") }}{{ $anriss = $s.Params.lead | default $s.Params.subtitle }}{{ end -}}
+<section class="kasu-hero" data-farbwelt="{{ $farbe }}"
+         style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
+  <div class="container-x">
+    {{- if or $overline .zurueck }}
+      <div class="kasu-hero-meta">
+        {{- with .zurueck }}<a href="{{ .ziel }}">{{ .text }}</a>{{ end -}}
+        {{- with $overline }}<span>{{ . }}</span>{{ end -}}
+      </div>
+    {{- end }}
+    <h1 class="kasu-title">{{ $titel }}</h1>
+    {{- with $anriss }}
+      <p class="kasu-lead">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+
+{{- else if eq $art "papier" -}}
+<header class="seite-hero">
+  {{ with .bild }}
+    {{ partial "bild.html" (merge . (dict "variante" "hero")) }}
+  {{ end }}
+  <div class="container-x">
+    {{ with .ort }}<p class="seite-ort">{{ . }}</p>{{ end }}
+    <h1>{{ $titel }}</h1>
+    {{ with $s.Params.subtitle }}<p class="seite-sub">{{ . }}</p>{{ end }}
+  </div>
+</header>
+
+{{- else if eq $art "bild" -}}
+<header class="projekt-hero">
+  {{- with .bild }}
+    <div class="projekt-hero__bild">
+      {{ partial "bild.html" (merge . (dict "variante" "hero" "ohneNachweis" true)) }}
+    </div>
+  {{- end }}
+  <div class="projekt-hero__text container-x">
+    <p class="projekt-kicker">
+      {{ $overline }}
+      {{ with .ort }}<span class="projekt-ort">{{ . }}</span>{{ end }}
+    </p>
+    <h1>{{ $titel }}</h1>
+    {{ with .claim }}<p class="projekt-motto">{{ . }}</p>{{ end }}
+    {{ with $anriss }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
+    {{ with .zusatz }}<p class="projekt-rhythmus">{{ . }}</p>{{ end }}
+  </div>
+</header>
+
+{{- else -}}
+<section class="m-hero"{{ with .farbe }} style="--c-this: {{ . }}"{{ end }}>
+  <div class="container-x m-hero-grid">
+    <div>
+      {{ with $overline }}<div class="m-overline">{{ . }}</div>{{ end }}
+      <h1 class="m-title">{{ $titel }}</h1>
+      {{ with .claim }}<p class="m-claim">{{ . }}</p>{{ end }}
+      {{ with $anriss }}<p class="m-sub">{{ . | markdownify }}</p>{{ end }}
+      {{ with .knoepfe }}
+        <div class="m-actions">
+          {{ range . }}
+            <a class="btn{{ if not .schlicht }} btn-solid{{ end }}" href="{{ .ziel }}">{{ .text }}
+              {{- if not .schlicht }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>{{ end }}</a>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+
+    {{- /* Im Farbkopf steht ein Kopfbild als Foto neben dem Text statt als Fläche. */ -}}
+    {{ with .foto }}
+      <figure class="m-hero-foto">
+        {{ partial "bild.html" (merge . (dict "variante" "inhalt")) }}
+      </figure>
+    {{ end }}
+
+    {{ with .spalte }}{{ if or .oben .unten }}
+      <div class="m-hero-side">
+        {{ with .oben }}<div class="m-hero-preis">{{ . }}</div>{{ end }}
+        {{ with .unten }}<div class="m-hero-traeger">{{ . }}</div>{{ end }}
+      </div>
+    {{ end }}{{ end }}
+  </div>
+</section>
+{{- end -}}

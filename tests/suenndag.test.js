@@ -48,7 +48,7 @@ test('jede Ausgabe heißt wie das Thema auf ihrem Titelbild', () => {
   assert.equal(ausgaben.find((a) => a.nummer === 17).titel, 'Wie heißt du?');
   assert.equal(ausgaben.find((a) => a.nummer === 1).titel, 'Der heilige Tag');
   assert.match(lies('content/suenndag/_content.gotmpl'), /"title" \(\.titel \| default/);
-  assert.match(lies('layouts/suenndag/single.html'), /<h1 class="kasu-title">\{\{ \.Title \}\}<\/h1>/);
+  assert.match(lies('layouts/suenndag/single.html'), /partial "seitenkopf\.html" \(dict "seite" \. "farbe" "besonderes" "titel" \.Title /);
   assert.doesNotMatch(lies('layouts/suenndag/single.html'), /Ausgabe \{\{ \.Params\.nummer/);
   assert.match(lies('layouts/partials/head.html'), /printf "%s · Sünndag #%d" \$reinerTitel \.Params\.nummer/);
   assert.match(lies('layouts/partials/suenndag-titel.html'), /<span class="sd-heft-titel">\{\{ \.Title \}\}<\/span>/);

@@ -1,14 +1,7 @@
 {{ define "main" }}
 <article class="seite kasu sd" style="--c-this: var(--c-besonderes, var(--fg))">
-  <section class="kasu-hero" data-farbwelt="besonderes">
-    <div class="container-x">
-      <div class="kasu-hero-meta"><span><a href="{{ "/suenndag/" | relURL }}">Sünndag</a> · # {{ .Params.nummer }} · {{ .Params.jahr }}</span></div>
-      <h1 class="kasu-title">{{ .Title }}</h1>
-      {{- with .Params.untertitel }}
-      <p class="kasu-lead">{{ . }}</p>
-      {{- end }}
-    </div>
-  </section>
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" "besonderes" "titel" .Title "anriss" .Params.untertitel
+       "overline" (printf `<a href="%s">Sünndag</a> · # %v · %v` ("/suenndag/" | relURL) .Params.nummer .Params.jahr | safeHTML)) }}
 
   <section class="kasu-section sd-leser">
     <div class="container-x">
