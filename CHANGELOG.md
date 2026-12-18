@@ -154,6 +154,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Karfreitagspredigt 2025 erscheint ohne das Foto des tränenden Auges.
 - Die Übersicht der Geschichten und jede einzelne Predigt haben einen farbigen Kopf wie die übrigen Übersichten; das Bild einer Predigt steht darunter.
 - Haus der Jugend, Kita und das Haltungspapier haben einen farbigen Kopf wie die Musikseite.
 - Der Lesetext steht auf allen Seiten in derselben Schrift; die Serifenschrift bleibt Überschriften, Zitaten und dem Anriss.
