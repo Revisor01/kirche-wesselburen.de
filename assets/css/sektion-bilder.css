@@ -29,10 +29,8 @@
 }
 
 .bilder__nachweis {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .6rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
 }
 
 
@@ -118,9 +116,8 @@
 .bilder__knopf:disabled { opacity: .35; cursor: default; }
 
 .bilder__stand {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .7rem;
-  letter-spacing: .12em;
   color: var(--muted);
 }
 

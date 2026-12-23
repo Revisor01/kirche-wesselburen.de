@@ -33,11 +33,9 @@
 
 .b-contact-col strong {
   display: block;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-weight: 500;
   font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   color: var(--a-text, var(--fg));
   margin-bottom: .7rem;
 }
@@ -73,11 +71,9 @@
 .gemeinde-story .m-story-pull cite {
   display: block;
   margin-top: .9rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-style: normal;
   font-size: .7rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
   color: var(--a-text, var(--fg));
 }
 
@@ -116,9 +112,8 @@
 .member-tel {
   display: block;
   margin-top: .5rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .78rem;
-  letter-spacing: .04em;
   color: var(--member-c, var(--fg));
 }
 

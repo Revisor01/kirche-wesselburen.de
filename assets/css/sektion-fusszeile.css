@@ -42,10 +42,8 @@
   align-items: flex-start;
 }
 .footer-col-title {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .65rem;
-  text-transform: uppercase;
-  letter-spacing: .16em;
   opacity: .55;
   margin-bottom: 1rem;
   display: flex;
@@ -117,9 +115,8 @@
 
 /* Die IBAN wird abgetippt; gleich breite Ziffern lesen sich sicherer. */
 .footer-iban {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .72rem;
-  letter-spacing: .04em;
   opacity: .8;
 }
 .footer-socials {
@@ -174,11 +171,9 @@
   gap:1rem;
   justify-content:space-between;
   align-items: center;
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .68rem;
   opacity:.55;
-  text-transform: uppercase;
-  letter-spacing: .12em;
 }
 
 @media(min-width: 700px){

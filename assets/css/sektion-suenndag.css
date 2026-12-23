@@ -23,11 +23,9 @@
 .sd-themen li { line-height: 1.45; }
 .sd-themen b {
   display: block;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .78rem;
   font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
   color: var(--c-this);
 }
 .sd-themen--gross { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
@@ -65,10 +63,8 @@
   display: block;
   margin-top: .25rem;
   opacity: .7;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .8rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 /* Das Blätterbuch braucht die volle Breite; auf der Mohltied-Seite steht es schmal neben dem Text. */
 .sd-leser .m-magazine-wrap { max-width: none; margin: 0; }

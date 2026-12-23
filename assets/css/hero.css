@@ -24,8 +24,7 @@
 .hero-top { display:flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
 
 .hero-overline {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
-  text-transform: uppercase; letter-spacing: .16em;
+  font-family:'Barlow', system-ui, sans-serif; font-size:.7rem;
   color: rgba(252,250,245,.85);
   display: inline-flex; align-items: center; gap: 1rem;
   margin-bottom: 1.5rem;

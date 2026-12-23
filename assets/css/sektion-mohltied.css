@@ -23,10 +23,8 @@
   align-items: end;
 }
 .m-overline {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.78rem;
-  text-transform: uppercase;
-  letter-spacing: .2em;
   opacity:.85;
   display:inline-flex;
   align-items:center;
@@ -95,10 +93,8 @@
   gap: 1.5rem 2.5rem;
 }
 .m-info-item {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.7rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   color: var(--muted);
 }
 .m-info-item b {
@@ -211,10 +207,8 @@
     radial-gradient(ellipse at bottom left, rgba(20,25,28,.45), transparent 60%);
 }
 .m-cover-art-tag {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.7rem;
-  text-transform: uppercase;
-  letter-spacing:.2em;
   opacity: .85;
 }
 .m-cover-art-title {
@@ -230,10 +224,8 @@
   color: var(--surface);
 }
 .m-cover-art-foot {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.66rem;
-  text-transform: uppercase;
-  letter-spacing:.16em;
   opacity: .85;
   border-top: 1px solid rgba(252,250,245,.3);
   padding-top: 1rem;
@@ -246,10 +238,8 @@
   padding: 1.2rem 1.5rem;
   background: linear-gradient(180deg, transparent, rgba(20,25,28,.85));
   color: var(--surface);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.7rem;
-  text-transform: uppercase;
-  letter-spacing:.14em;
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -304,10 +294,8 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .72rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
 }
 .m-magazine-btn {
   background: transparent;
@@ -345,10 +333,8 @@
 .m-magazine-loading {
   padding: 5rem 1rem;
   color: var(--muted);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .72rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   text-align: center;
 }
 .m-magazine-fallback {
@@ -391,10 +377,8 @@
   padding: .7rem 1.1rem;
   background: var(--c-this);
   color: var(--surface);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .68rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   font-weight: 500;
   transition: background .25s, gap .35s;
 }
@@ -447,10 +431,8 @@
   border-color: var(--c-this);
 }
 .m-event-date {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.65rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   color: var(--c-this);
 }
 .m-event-title {
@@ -462,10 +444,8 @@
   margin: 0;
 }
 .m-event-people {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.65rem;
-  text-transform: uppercase;
-  letter-spacing: .12em;
   color: var(--muted);
 }
 .m-help {
@@ -502,10 +482,8 @@
 }
 .m-help-item small {
   display: block;
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size: .65rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   opacity: .8;
   margin-top: .25rem;
   font-weight: 400;
@@ -567,10 +545,8 @@
 }
 
 .m-magazine-titel {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .68rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
   color: var(--muted);
   margin-bottom: .9rem;
 }
@@ -653,9 +629,8 @@
 .m-story-bild .bildnachweis {
   display: block;
   margin-top: .6rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .6rem;
-  letter-spacing: .08em;
   color: var(--muted);
 }
 
@@ -694,10 +669,8 @@
 
 /* Kleine Zeile über den Überschriften der Mohltied-Abschnitte. */
 .m-label {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .18em;
   display: flex;
   align-items: center;
   gap: .75rem;

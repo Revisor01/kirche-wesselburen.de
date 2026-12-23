@@ -65,18 +65,16 @@ h1 em, h2 em, h3 em,
   letter-spacing: -0.03em;
 }
 
-/* Rubrik: Barlow Condensed in der Akzentfarbe über einer Haarlinie, wie die Rubriken im Gottesdienstzettel. */
+/* Rubrik in der Akzentfarbe, in Satzschreibung: gesperrte Versalien wirkten wie ein Baukasten. */
 .section-label, .kasu-section-label, .kw-section-label, .kw-story-label, .jk-overline,
 .ka-overline, .m-overline, .special-overline, .projekt-kicker {
   display: flex;
   align-items: baseline;
   gap: .6rem;
   width: 100%;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-weight: 500;
   font-size: .82rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
   color: var(--akzent);
   padding-bottom: .45rem;
   margin-bottom: 1.1rem;
@@ -104,7 +102,6 @@ h1 em, h2 em, h3 em,
   padding: .8rem 1.25rem;
   font-weight: 600;
   font-size: .9rem;
-  letter-spacing: .01em;
   border: 1px solid currentColor;
   transition: background-color .2s, color .2s, border-color .2s;
 }
@@ -115,8 +112,7 @@ h1 em, h2 em, h3 em,
 
 .pill {
   border-radius: var(--radius);
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  letter-spacing: .1em;
+  font-family: 'Barlow', system-ui, sans-serif;
 }
 .pill:hover { transform: none; }
 
@@ -167,11 +163,9 @@ h1 em, h2 em, h3 em,
 .hero-kirche {
   display: block;
   margin-top: .9rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-weight: 500;
   font-size: clamp(.85rem, 1.2vw, 1rem);
-  letter-spacing: .16em;
-  text-transform: uppercase;
   color: rgba(255,255,255,.88);
 }
 .hero-sub {
@@ -225,7 +219,7 @@ h1 em, h2 em, h3 em,
 
 /* Fußzeile: Tinte statt Schwarz, Rubriken in der Akzentfarbe des Kirchspiels. */
 .site-footer { background: var(--fg); box-shadow: none; padding-top: var(--abschnitt); }
-.footer-col-title { opacity: 1; color: rgba(255,255,255,.62); letter-spacing: .13em; font-size: .72rem; }
+.footer-col-title { opacity: 1; color: rgba(255,255,255,.62); font-size: .72rem; }
 .footer-col-title::before { border-radius: 0; width: .9rem; height: 3px; }
 
 /* Bewegungsarm, wo gewünscht. */
@@ -291,7 +285,7 @@ h1 em, h2 em, h3 em,
 .event-grid > .event-card {
   grid-column: auto;
   display: grid;
-  grid-template-columns: 5.2rem 1fr auto;
+  grid-template-columns: 6rem 1fr auto;
   align-items: start;
   gap: .35rem 1.1rem;
   padding: 1.15rem .5rem 1.15rem 0;
@@ -323,8 +317,8 @@ h1 em, h2 em, h3 em,
   color: var(--c-event, var(--fg));
 }
 .event-kal span {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: .74rem; color: var(--muted);
 }
 .event-grid > .event-card .event-title,
 .event-grid > .event-card .event-meta,
@@ -370,7 +364,7 @@ h1 em, h2 em, h3 em,
 .k-day-block.is-today .k-day-date strong { color: var(--akzent); }
 .k-day-date strong { font-weight: 400; letter-spacing: -0.02em; white-space: nowrap; font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
 .k-day-date .k-heute { align-self: flex-start; margin-top: .3rem; padding: .25rem .55rem; background: var(--akzent); color: #fff; }
-.k-day-date span { color: var(--fg); letter-spacing: .12em; }
+.k-day-date span { color: var(--fg); }
 .k-event {
   grid-template-columns: 4.5rem 1fr auto;
   gap: 1.2rem;
@@ -489,7 +483,6 @@ body { background: var(--bg); }
 .event-kal span, .k-event-cat, .k-event-gem, .kasu-num, .kasu-cta, .member-role, .person-card-tag, .tag, .event-person,
 .footer-col-title, .hero-overline, .hero-kirche, .k-day-date span, .gem-info-church {
   font-size: .8125rem;
-  letter-spacing: .1em;
 }
 .event-meta, .member-focus, .member-tel, .member-mail, .kasu-text { font-size: .9375rem; line-height: 1.55; }
 
@@ -582,7 +575,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 /* Spendenkonten je Gemeinde: Name, IBAN, Inhaber untereinander, gut kopierbar. */
 .footer-spende { display: flex; flex-direction: column; margin-bottom: .7rem; line-height: 1.4; }
 .footer-spende b { font-weight: 600; color: #fff; }
-.footer-spende .footer-iban { font-family: "Barlow", system-ui, sans-serif; font-size: .875rem; color: rgba(255,255,255,.88); opacity: 1; text-transform: none; font-variant-numeric: tabular-nums; letter-spacing: .02em; user-select: all; }
+.footer-spende .footer-iban { font-family: "Barlow", system-ui, sans-serif; font-size: .875rem; color: rgba(255,255,255,.88); opacity: 1; text-transform: none; font-variant-numeric: tabular-nums; user-select: all; }
 .footer-spende small { font-size: .8125rem; color: rgba(255,255,255,.62); opacity: 1; }
 /* Fünf Orte: Kacheln in einer Reihe; die Ortszeile unter der Wortmarke bricht nicht um und weicht schmaleren Kopfleisten. */
 @media (min-width: 1100px) { .gem-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); } }
@@ -629,7 +622,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .event-grid > .event-card.feature .event-anriss { font-size: 1rem; max-width: 40rem; }
 .event-grid > .event-card.feature .event-person { color: var(--c-event, var(--fg)); }
 @media (max-width: 699px) {
-  .event-grid > .event-card.feature { grid-template-columns: 5.2rem 1fr; }
+  .event-grid > .event-card.feature { grid-template-columns: 6rem 1fr; }
   .event-grid > .event-card.feature > .event-img { grid-column: 1 / -1; grid-row: 1; width: 100%; margin-bottom: .6rem; }
   .event-grid > .event-card.feature .event-kal { grid-row: 2 / span 4; }
   .event-grid > .event-card.feature .event-kal strong { font-size: 3.2rem; }
@@ -637,7 +630,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 
 /* Spendenkonto in der Bürospalte: abgesetzt unter Anschrift und Zeiten, auch in der knappen Handyfassung sichtbar. */
 .footer-col > .footer-spende { margin: var(--s3) 0 0; padding-top: var(--s2); border-top: 1px solid rgba(255,255,255,.12); }
-.footer-col > .footer-spende b { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 500; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.footer-col > .footer-spende b { font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; font-size: .8125rem; color: rgba(255,255,255,.62); }
 
 /* Übersicht der Markenzeichen: alle Karten in einem Raster. */
 .usps--uebersicht { padding-top: var(--s6); }
@@ -645,7 +638,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 /* Hauptnavigation lesbar: 14 px statt 11 px, Abstand etwas enger, damit alles in eine Zeile passt. */
 .nav-links { gap: 1.6rem; }
 .nav-links > a,
-.nav-dropdown > a { font-size: .875rem; letter-spacing: .1em; }
+.nav-dropdown > a { font-size: .875rem; }
 
 /* ---------- Lebensfest-Seite als Muster: kompakt, ein Grund, Überschrift über die volle Breite ---------- */
 .kasu[data-farbwelt] .kasu-section,
@@ -680,7 +673,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .kasu-wissen__person a { display: block; font-size: .875rem; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
 .kasu-wissen__person a:hover { color: var(--c-this); }
 .kasu-wissen__name { font-weight: 600; }
-.kasu-wissen__rolle { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--c-this); }
+.kasu-wissen__rolle { font-family: 'Barlow', system-ui, sans-serif; font-size: .8125rem; color: var(--c-this); }
 .kasu-wissen__hinweis { background: var(--c-this); color: #fff; }
 .kasu-wissen__hinweis p { margin: 0; font-size: .94rem; line-height: 1.5; color: rgba(255,255,255,.88); }
 .kasu-wissen__knopf { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #fff; color: var(--c-this); font-weight: 600; text-decoration: none; }
@@ -784,7 +777,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 /* Knöpfe erben die Hausschrift; Browser setzen sonst ihre Systemschrift. */
 button, input, select, textarea { font-family: inherit; }
 /* Seitenzahl im Blätterer in Tinte und Barlow statt hellem Grau (2,8:1). */
-.df-ui .df-ui-page, .df-ui .df-ui-page label { color: var(--fg); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+.df-ui .df-ui-page, .df-ui .df-ui-page label { color: var(--fg); font-family: 'Barlow', system-ui, sans-serif; }
 
 /* Kartentitel wie „Ein Gespräch“ nicht mitten im Wort trennen. */
 .kasu-name, .ka-name { hyphens: manual; overflow-wrap: normal; }
@@ -830,4 +823,41 @@ button, input, select, textarea { font-family: inherit; }
   .kasu-contact-mail, .kasu-contact-tel, .m-help-item-text a, .m-stimme-insta, .termin-weg, .ka-call-row-tel a, .kasu-hero-meta a { min-height: 2.75rem; }
 }
 /* Unter 16 px zoomt das iPhone beim Antippen in die Seite. */
-@media (max-width: 699px) { .switcher-auswahl select { font-size: 1rem; letter-spacing: .04em; } }
+@media (max-width: 699px) { .switcher-auswahl select { font-size: 1rem; } }
+
+/* ---- Fünf Schriftstufen für die ganze Seite: Titel, groß, Karte, Text, klein. ---- */
+:root {
+  --t-titel: clamp(2.75rem, 6vw, 5rem);
+  --t-gross: clamp(1.9rem, 3.2vw, 2.75rem);
+  --t-karte: 1.625rem;
+  --t-text: 1.0625rem;
+  --t-klein: .9375rem;
+}
+.week-title, .usps-title, .hero .hero-title { font-size: var(--t-titel); line-height: 1; letter-spacing: -.025em; font-weight: 400; }
+.sermon .sermon-title, .event-grid > .event-card.feature.feature .event-title, .event-grid > .event-card .event-kal strong { font-size: var(--t-gross); line-height: 1.1; font-weight: 400; }
+.event-grid > .event-card .event-title, .gesch-karte .gesch-karte-titel, .mz .mz-name,
+.member-card .member-name, .gem-card .gem-info-name, .kasu-card .kasu-name { font-size: var(--t-karte); line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
+.event-anriss, .event-grid > .event-card .event-anriss, .gesch-karte-anriss, .mz-kurz, .kasu-card .kasu-text, .sermon .sermon-lead, .hero .hero-sub,
+.mz-personname, .hero-link, .nav-logo__ort, .nav-logo__kurz { font-size: var(--t-text); line-height: 1.5; }
+.nav-links > a, .nav-links > .nav-dropdown > a, .nav-logo__kirche, .nav-dropdown-menu-group, .nav-dropdown-menu-title, .dd-sub, .nav-live, .nav-live *,
+.hero-kicker, .hero .hero-kirche, .switcher-label, .switcher-auswahl select, .pill, .btn, .section-label, .kasu-section-label,
+.event-grid .event-kal span, .event-grid > .event-card .event-meta, .event-grid > .event-card .event-person, .event-meta span,
+.gesch-karte-label, .mz-wann, .mz-termin, .mz-rolle, .mz-mehr, .sermon-meta, .kasu-card .kasu-num, .kasu-card .kasu-cta,
+.member-role, .member-tag, .member-focus, .member-tel, .member-mail, .gem-info-church, .gem-info-arrow,
+.footer-col, .footer-col a, .footer-col p, .footer-col span, .footer-col-title, .footer-zeiten, .footer-spende, .footer-spende *, .footer-iban, .footer-bottom, .footer-bottom span { font-size: var(--t-klein); }
+@media (max-width: 699px) { .switcher-auswahl select { font-size: 1rem; } }
+.event-grid .event-kal span, .dd-sub, .nav-dropdown-menu-group, .mobile-nav-sub-group, .footer-iban, .footer-spende.footer-spende * { font-size: var(--t-klein); }
+.event-grid .event-kal span { white-space: nowrap; }
+.event-grid > .event-card .event-anriss, .dd-main { font-size: var(--t-text); }
+.mobile-nav-logo, .mobile-nav-toggle, .mobile-nav-item { font-size: var(--t-karte); }
+.nav-logo { flex: none; }
+.nav-links { white-space: nowrap; }
+.nav-inner:has(.nav-logo--mehrere) { gap: 1.25rem; }
+.nav-inner:has(.nav-logo--mehrere) .nav-links { gap: 1rem; }
+.hero .hero-kirche { letter-spacing: 0; }
+@media (max-width: 699px) {
+  :root { --t-karte: 1.3125rem; }
+  .event-grid > .event-card, .event-grid > .event-card.feature { grid-template-columns: 5rem minmax(0, 1fr); column-gap: .9rem; }
+}
+.event-grid > .event-card .event-title { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 16 5 5; }
+.kasu-card .kasu-text { hyphens: manual; }
