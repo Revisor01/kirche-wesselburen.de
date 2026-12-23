@@ -27,10 +27,11 @@
       {{- range $i, $g := $aktive }}
         <div class="hero-text{{ if eq $i 0 }} ist-aktiv{{ end }}" data-hero-text="{{ $i }}"
              style="--tafel: {{ $g.farbe }}; --tafel-akzent: {{ $g.akzent | default $g.farbe }}">
-          <h1 class="hero-title">
+          {{- /* Eine Hauptüberschrift je Seite, die weiteren Folien tragen h2. */}}
+          {{ if eq $i 0 }}<h1 class="hero-title">{{ else }}<h2 class="hero-title">{{ end }}
             <span class="reveal-line"><span>{{ $g.name }}</span></span>
             <span class="hero-kirche">{{ $g.kirche }}</span>
-          </h1>
+          {{ if eq $i 0 }}</h1>{{ else }}</h2>{{ end }}
           <p class="hero-sub reveal-line"><span>
             {{- with $g.claim }}{{ . }}{{ else }}{{ $.Params.heroSub }}{{ end -}}
           </span></p>

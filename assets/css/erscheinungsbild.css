@@ -6,7 +6,7 @@
   --surface:  #FFFFFF;
   --flaeche:  #ECF0EC;
   --fg:       #14211F;
-  --muted:    #5C6B66;
+  --muted:    #53615D;
   --border:   #D6DBD5;
   --linie:    #E0E5E0;
   --akzent:   #B8432A;
@@ -798,3 +798,36 @@ button, input, select, textarea { font-family: inherit; }
   font-family: 'Barlow', system-ui, sans-serif; font-weight: 400; font-size: 1.08rem; line-height: 1.72;
 }
 
+
+/* ---- Untergrenzen: nichts Lesbares unter 12 px, Kontrast 4,5:1, Tippflächen 44 px (Maus 40 px). ---- */
+.kasu-hero-meta, .m-magazine-open, .m-magazine-titel, .m-story .m-story-pull cite, blockquote.m-story-pull cite, .gem-info-arrow, .ka-num, .ka-cta, .ka-call-row-label,
+.kasu-contact-role, .kasu-hl-num, .kasu-hl-link, .kasu-xref-num, .m-info-item, .switcher-label, .k-filter-label,
+.bildnachweis, .seite-body .bildnachweis, .projekt-body .bildnachweis, .m-story-bild .bildnachweis, .bilder__nachweis,
+.event-credit, .event-day, .event-time, .footer-bottom, .footer-bottom span, .member-tag, .nav-logo__kirche, .pred-datum { font-size: .8125rem; }
+.kasu-hero[data-farbwelt="musik"], .ka-hero { background-color: color-mix(in srgb, var(--c-this) 76%, var(--fg)); }
+.m-overline, .ka-overline, .kasu-hero-meta, .kasu-hero-meta a, .ka-sub, .kasu-lead { color: var(--surface); opacity: 1; }
+.kasu-hl-num, .kasu-hl-link, .kasu-contact-role { color: color-mix(in srgb, var(--c-this) 72%, var(--fg)); }
+.kasu[data-farbwelt] .kasu-xref-num, .kasu[data-farbwelt] .kasu-xref-card:hover .kasu-xref-num { color: #fff; }
+.kasualien .section-label, .kasu-section-label { color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
+.footer-col-title { color: rgba(255,255,255,.72); }
+[data-farbwelt="konfi"] .ka-call-card { background: color-mix(in srgb, var(--c-this) 76%, var(--fg)); color: var(--surface); }
+.ka-call-row-label { color: inherit; }
+/* Der Nachweis lag unter dem Bild und fiel dem runden Rahmen zum Opfer; jetzt liegt er darauf. */
+.m-hero-foto figcaption.bildnachweis, .m-hero-foto .bildnachweis { font-size: .8125rem; position: absolute; right: .6rem; bottom: .6rem; margin: 0; padding: .15rem .55rem; border-radius: var(--rund-klein); background: rgba(20,33,31,.78); color: #fff; }
+
+.pill, .switcher-auswahl select, .m-magazine-open { min-height: 2.5rem; }
+.nav-links > a, .nav-links > .nav-dropdown > a, .nav-logo { min-height: 2.5rem; min-width: 2.5rem; display: inline-flex; align-items: center; justify-content: center; }
+.footer-col a:not(.footer-socials a), .member-tel, .member-mail, .b-contact-col a, .kasu-contact-mail, .kasu-contact-tel,
+.m-help-item-text a, .m-stimme-insta, .termin-weg, .ka-call-row-tel a, .kasu-hero-meta a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.termin-weg { display: flex; width: fit-content; }
+.footer-socials a { min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; }
+.footer-socials { gap: 0; margin-left: -.7rem; }
+.hero-punkte { gap: 0; margin-left: -.5rem; }
+.hero-punkt, .hero-punkt.ist-aktiv { width: 44px; height: 44px; padding: 20px 8px; }
+.hero-punkt.ist-aktiv { width: 60px; }
+@media (pointer: coarse) {
+  .pill, .switcher-auswahl select, .m-magazine-open, .nav-logo, .footer-col a:not(.footer-socials a), .member-tel, .member-mail, .b-contact-col a,
+  .kasu-contact-mail, .kasu-contact-tel, .m-help-item-text a, .m-stimme-insta, .termin-weg, .ka-call-row-tel a, .kasu-hero-meta a { min-height: 2.75rem; }
+}
+/* Unter 16 px zoomt das iPhone beim Antippen in die Seite. */
+@media (max-width: 699px) { .switcher-auswahl select { font-size: 1rem; letter-spacing: .04em; } }

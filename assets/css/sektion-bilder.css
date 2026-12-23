@@ -67,7 +67,7 @@
   font-size: .85rem;
   pointer-events: none;
 }
-.bilder--collage .bilder__nachweis { opacity: .8; }
+.bilder--collage .bilder__nachweis { opacity: 1; }
 
 /* Karussell: ohne Skript per seitlichem Scrollen erreichbar, die Knöpfe bleiben verborgen. */
 

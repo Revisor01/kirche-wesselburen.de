@@ -89,7 +89,7 @@
         text.className = 'hero-text';
         text.innerHTML =
           '<p class="hero-kicker">' + (t.kicker || 'Als Nächstes') + '</p>' +
-          '<h1 class="hero-title"><span class="reveal-line"><span>' + t.titel + '</span></span></h1>' +
+          '<h2 class="hero-title"><span class="reveal-line"><span>' + t.titel + '</span></span></h2>' +
           '<p class="hero-sub reveal-line"><span>' + (t.wann || '') +
             (t.ort ? ' · ' + t.ort : '') + '</span></p>' +
           (t.url ? '<div class="hero-actions"><a href="' + t.url +
