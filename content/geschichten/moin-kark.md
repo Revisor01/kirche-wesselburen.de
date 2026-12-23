@@ -11,7 +11,7 @@ bildCredit: "Moin Kark"
 namensform: anonym
 ---
 
-Moin Kark ist da: Die Kirche in Dithmarschen hat jetzt eine eigene App. Auf einer Karte siehst du, was in den Gemeinden los ist, von Brunsbüttel bis Helgoland: Gottesdienste, Konzerte, Gruppen und Veranstaltungen. Wesselburen ist natürlich dabei.
+Moin Kark ist da: Die Kirche in Dithmarschen hat jetzt eine eigene App. Auf einer Karte siehst du, was in den Gemeinden los ist: Gottesdienste, Konzerte, Gruppen und Veranstaltungen. Wesselburen ist natürlich dabei.
 
 Gerade zu Weihnachten hilft das: Such zum Beispiel nach „Krippenspiel“, lass dich am Vorabend erinnern oder nimm den Termin in deinen Kalender.
 
