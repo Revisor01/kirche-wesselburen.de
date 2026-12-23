@@ -77,9 +77,10 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
 });
 
-test('Startseite: Markenzeichen als gleichmäßiges Raster mit höchstens sechs Karten, Knöpfe rund', () => {
-  assert.match(css, /\.usps \.usps-grid \{\s*display: grid; columns: auto;/);
-  assert.match(css, /\.usps:not\(\.usps--uebersicht\) \.usp-card:nth-child\(n\+7 of \.usp-card:not\(\[hidden\]\)\) \{ display: none; \}/);
+test('Startseite: ein führendes Markenzeichen und drei weitere, Knöpfe rund', () => {
+  const mz = fs.readFileSync(path.join(__dirname, '../assets/css/sektion-usps.css'), 'utf8');
+  assert.ok(mz.includes('.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+5 of .mz:not([hidden])) { display: none; }'));
+  assert.match(mz, /\.mz:nth-child\(1 of \.mz:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
   assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
 });
 
@@ -95,8 +96,7 @@ test('Fußzeile erzeugt keinen Leitspruch, nur ein gesetzter Titel erscheint', (
   assert.ok(fuss.includes('{{- with site.Params.fussTitel }}'));
 });
 
-test('Markenzeichen-Bilder bleiben flach, Personen bleiben Kacheln ohne Kreis', () => {
-  assert.match(css, /\.usps \.usp-image \{[^}]*aspect-ratio: 16 \/ 10;/);
+test('Personen bleiben Kacheln ohne Kreis', () => {
   assert.ok(!/\.member-img \{[^}]*border-radius: 50%/.test(css), 'Porträts sind wieder Kreise');
 });
 
@@ -150,12 +150,6 @@ test('Büro Wesselburen hat dieselben Zeiten wie im Briefbogen', () => {
   assert.match(bueros, /email: wesselburen@kirche-dithmarschen\.de\n  oeffnung: Di–Do · 10–12 Uhr/);
 });
 
-test('Gesichter bei den Markenzeichen füllen ihren Ring', () => {
-  assert.match(css, /\.usps \.usp-person picture \{ width: 3rem; height: 3rem;[^}]*overflow: hidden;/);
-  assert.match(css, /\.usps \.usp-person picture img \{ width: 100%; height: 100%; border: 0;/);
-  assert.ok(!css.includes('.usps .usp-person img { width: 40px'));
-});
-
 test('Folienstriche stehen unter dem Text und sind weiß', () => {
   assert.match(css, /\.hero-punkte \{\s*position: static; transform: none;/);
   assert.match(css, /\.hero-punkt\.ist-aktiv \{ width: 44px; background-color: #fff; \}/);
@@ -179,7 +173,6 @@ test('Markenzeichen können mehrere Ansprechpersonen tragen', () => {
   const lies = (d) => fs.readFileSync(path.join(__dirname, '..', d), 'utf8');
   assert.match(lies('content/besonderes/jugendreise.md'), /kontaktName: Simon Luthe\nkontaktRolle: Pastor\nweitereKontakte:\n- name: Ulrike Verwold\n  rolle: Pastorin\n/);
   assert.match(lies('content/besonderes/kaffee-licht-und-leben.md'), /kontaktName: Christian Verwold\nkontaktRolle: Pastor\n/);
-  assert.ok(lies('layouts/partials/projekt-kachel.html').includes('partial "projekt-kontakte.html" .'));
   assert.ok(lies('layouts/projekt/single.html').includes('$kontakte := partial "projekt-kontakte.html" .'));
   assert.ok(lies('static/admin/config.yml').includes('name: weitereKontakte'));
 });
@@ -274,14 +267,14 @@ test('Fußzeile: Spendenkonto in der Spalte seines Büros, kein Sünndag, keine 
   assert.match(konfig, /\[params\.magazin\]\n    text = ""\n/);
 });
 
-test('Übersicht der Markenzeichen: alle Karten in einem Raster, alphabetisch, ohne Sechser-Grenze', () => {
+test('Übersicht der Markenzeichen: das wichtigste führt, die übrigen alphabetisch und vollzählig', () => {
   const v = fs.readFileSync(path.join(__dirname, '../layouts/projekt/section.html'), 'utf8');
   assert.ok(v.includes('{{ partial "gemeinde-switcher.html" . }}'));
   assert.ok(v.includes('<section class="usps usps--uebersicht">'));
   assert.ok(v.includes('{{- $schluessel := lower (replace $titel "*" "") | replaceRE "ä" "a" | replaceRE "ö" "o" | replaceRE "ü" "u" | replaceRE "ß" "ss" }}'));
-  assert.ok(v.includes('{{- range sort $liste "schluessel" }}'));
+  assert.ok(v.includes('{{- range sort $liste "schluessel" }}{{ if ne .seite $erstes }}'));
+  assert.ok(v.includes('{{- $erstes := index $alle 0 }}'));
   assert.ok(!v.includes('ka-gruppe'));
-  assert.ok(css.includes('.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }'));
 });
 
 test('Ansprechpersonen der Markenzeichen nach Absprache, auch ohne Eintrag in der Personenliste', () => {
@@ -301,9 +294,6 @@ test('Ansprechpersonen der Markenzeichen nach Absprache, auch ohne Eintrag in de
   }
   const kontakte = fs.readFileSync(path.join(__dirname, '../layouts/partials/projekt-kontakte.html'), 'utf8');
   assert.ok(kontakte.includes('{{- if and (not $rolle) $daten }}{{ $rolle = index $daten "rolle" | default "" }}{{ end -}}'));
-  const kachel = fs.readFileSync(path.join(__dirname, '../layouts/partials/projekt-kachel.html'), 'utf8');
-  assert.ok(kachel.includes('{{ delimit (apply $kontakte "index" "." "name") ", " " & " }}'));
-  assert.ok(kachel.includes('{{ with .rolle }}{{ if not (in $rollen .) }}'));
 });
 
 test('Swantje Luthe steht in der Personenliste, ohne Gemeinde des Kirchspiels, und fährt bei der Jugendreise mit', () => {

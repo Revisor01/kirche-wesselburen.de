@@ -924,99 +924,6 @@ a { color: inherit; text-decoration: none; }
 .usps-head { margin-bottom: 4rem; }
 .usps-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
 .usps-title em { font-style: italic; font-weight: 400; }
-.usps-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-.usp-card {
-  position: relative;
-  background: var(--c-usp, var(--fg));
-  color: var(--surface);
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 1fr;
-  min-height: 460px;
-  max-height: 600px;
-  transition: transform .55s cubic-bezier(.2,.7,.2,1);
-}
-@media (min-width: 800px) {
-  .usp-card { grid-template-columns: 1.2fr 1fr; min-height: 500px; max-height: 600px; }
-}
-.usp-card:hover { transform: translateY(-4px); }
-.usp-card[data-c="buesum"]   { --c-usp: var(--c-buesum); }
-.usp-card[data-c="wessel"]   { --c-usp: var(--c-wessel); }
-.usp-card[data-c="neuen"]    { --c-usp: var(--c-neuen); }
-.usp-card[data-c="urlauber"] { --c-usp: var(--c-urlauber); }
-.usp-content {
-  padding: clamp(2rem, 4vw, 3.5rem);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
-  position: relative; z-index: 2;
-}
-.usp-overline {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
-  text-transform: uppercase; letter-spacing: .18em; opacity: .85;
-  display: inline-flex; align-items: center; gap: .55rem;
-}
-.usp-overline::before { content:""; width:.55rem; height:.55rem; border-radius:99px; background: var(--surface); }
-.usp-name {
-  font-family:'Spectral', serif; font-weight: 300;
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
-  margin: 1rem 0;
-}
-.usp-name em { font-style: italic; }
-.usp-desc {
-  max-width: 32rem; line-height: 1.55; font-size: 1.05rem;
-  opacity: .92; margin: 0 0 1rem;
-}
-.usp-cta {
-  display: inline-flex; align-items: center; gap: .6rem;
-  align-self: start;
-  padding: .9rem 1.4rem;
-  background: var(--surface); color: var(--c-usp);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
-  text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
-  transition: gap .35s;
-}
-.usp-card:hover .usp-cta { gap: 1.1rem; }
-.usp-meta {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; flex-wrap: wrap;
-  margin-top: 1.2rem; padding-top: 1.2rem;
-  border-top: 1px solid rgba(252,250,245,.18);
-}
-.usp-traeger {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
-  text-transform: uppercase; letter-spacing: .14em;
-  opacity: .85;
-  display: inline-flex; align-items: center; gap: .55rem;
-}
-.usp-traeger::before { content: ""; width: 18px; height: 1px; background: currentColor; }
-.usp-avatars { display: flex; align-items: center; }
-.usp-avatar {
-  width: 54px; height: 54px;
-  border-radius: 999px;
-  border: 2px solid var(--c-usp, var(--fg));
-  background: var(--surface);
-  margin-left: -14px;
-  overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family:'Spectral', serif; font-style: italic; font-weight: 400;
-  font-size: 1.1rem; color: var(--c-usp, var(--fg));
-  transition: transform .35s, z-index 0s;
-  position: relative; z-index: 1;
-}
-.usp-avatar:first-child { margin-left: 0; }
-.usp-avatar:hover { transform: translateY(-3px) scale(1.08); z-index: 2; }
-.usp-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.usp-image {
-  position: relative; overflow: hidden; min-height: 280px;
-  background: rgba(0,0,0,.15);
-}
-.usp-image img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
-  filter: saturate(.95);
-}
-.usp-card:hover .usp-image img { transform: scale(1.04); }
 
 /* ============================ */
 /* Member-Card (Personen)       */
@@ -1608,7 +1515,6 @@ a { color: inherit; text-decoration: none; }
   .section-label { font-size: .62rem; letter-spacing: .12em; }
   .b-section-title, .kw-story-headline { font-size: clamp(1.9rem, 7vw, 3rem) !important; }
 }
-
 
 /* === KW.FILTER FEEDBACK === */
 /* Sanfter Fade beim Filtern. card.style.display = 'none' / '' bleibt — wir blenden Cards die NICHT 'none' sind sanft ein. */

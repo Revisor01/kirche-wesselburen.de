@@ -1,4 +1,4 @@
-{{- /* Übersicht der Markenzeichen im Raster der Startseite, alle zusammen nach dem Alphabet. */ -}}
+{{- /* Übersicht der Markenzeichen: das mit der kleinsten Reihenfolge führt, die übrigen folgen nach dem Alphabet. */ -}}
 {{ define "main" }}
 {{ partial "pruefe-gemeinden.html" . }}
 {{- $farbwelt := .Params.kopffarbe | default .File.ContentBaseName -}}
@@ -17,8 +17,10 @@
         {{- $schluessel := lower (replace $titel "*" "") | replaceRE "ä" "a" | replaceRE "ö" "o" | replaceRE "ü" "u" | replaceRE "ß" "ss" }}
         {{- $liste = $liste | append (dict "schluessel" $schluessel "seite" .) }}
       {{- end }}
-      <div class="usps-grid">
-        {{- range sort $liste "schluessel" }}{{ partial "projekt-kachel.html" .seite }}{{ end }}
+      <div class="mz-raster">
+        {{- $erstes := index $alle 0 }}
+        {{- with $erstes }}{{ partial "projekt-kachel.html" . }}{{ end }}
+        {{- range sort $liste "schluessel" }}{{ if ne .seite $erstes }}{{ partial "projekt-kachel.html" .seite }}{{ end }}{{ end }}
       </div>
     </div>
   </section>

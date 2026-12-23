@@ -1,331 +1,45 @@
-/* Markenzeichen-Karten; --c-usp und --tag-c kommen aus :root.
-   Mit [BUESUM] markierte Regeln bleiben für die Rückkehr von Büsum. */
-
-/* index.html:396 */
-/* ============================ */
-/* USPs                         */
-/* ============================ */
-.usps { padding: clamp(3.5rem, 8vw, 7.0rem) 0 clamp(3rem, 7vw, 6.0rem); }
-
-/* index.html:401 */
-.usps-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-
-/* index.html:402 */
-.usps-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
-
-/* index.html:403 */
-.usps-title em { font-style: italic; font-weight: 400; color: var(--c-konfi); }
-
-/* index.html:404 */
-.usps-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-
-/* index.html:405 */
-.usp-card {
-  position: relative;
-  background: var(--c-usp, var(--fg));
-  color: var(--surface);
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 1fr;
-  min-height: 460px;
-  max-height: 600px;
-  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+/* Markenzeichen: das erste sichtbare führt groß im Farbkopf-Stil, die übrigen zeigen nur Foto, Name und Satz. */
+.mz-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s3); }
+.mz { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.25rem; align-items: start; color: var(--fg); text-decoration: none; }
+.mz[hidden] { display: none; }
+.mz-bild { position: relative; aspect-ratio: 1; border-radius: var(--rund-klein); overflow: hidden; background: var(--c-mz, var(--fg)); }
+.mz-bild picture { display: block; height: 100%; }
+.mz-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mz-name { margin: 0; font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; hyphens: auto; }
+.mz-wann { margin: .35rem 0 0; font-size: .9375rem; color: var(--muted); }
+.mz-kurz { margin: .6rem 0 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.mz-termin { margin: .6rem 0 0; font-size: .9375rem; font-weight: 600; color: var(--c-mz, var(--fg)); }
+.mz-knopf { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .mz:hover .mz-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 }
-
-/* index.html:422 */
-.usp-card:hover { transform: translateY(-4px); }
-
-/* index.html:423 */  /* [BUESUM] */
-.usp-card[data-c="buesum"]   { --c-usp: var(--c-buesum); }
-
-/* index.html:424 */
-.usp-card[data-c="wessel"]   { --c-usp: var(--c-wessel); }
-
-/* index.html:425 */
-.usp-card[data-c="neuen"]    { --c-usp: var(--c-neuen); }
-
-/* index.html:426 */  /* [BUESUM] */
-.usp-card[data-c="urlauber"] { --c-usp: var(--c-urlauber); }
-
-/* index.html:427 */
-.usp-content {
-  padding: clamp(2rem, 4vw, 3.5rem);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
-  position: relative; z-index: 2;
+@media (min-width: 700px) {
+  .mz-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s3); }
+  .mz { grid-template-columns: 1fr; align-content: start; gap: 1rem; }
+  .mz-bild { aspect-ratio: 3 / 2; border-radius: var(--rund); }
 }
+@media (min-width: 1000px) { .mz-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* index.html:433 */
-.usp-overline {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
-  text-transform: uppercase; letter-spacing: .18em; opacity: .85;
-  display: inline-flex; align-items: center; gap: .55rem;
+.mz:nth-child(1 of .mz:not([hidden])) {
+  grid-column: 1 / -1; grid-template-columns: 1fr; gap: 2rem;
+  padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: var(--rund);
+  background: var(--c-mz, var(--fg)); color: var(--surface);
 }
-
-/* index.html:438 */
-.usp-overline::before { content:""; width:.55rem; height:.55rem; border-radius:99px; background: var(--surface); }
-
-/* index.html:439 */
-.usp-name {
-  font-family:'Spectral', serif; font-weight: 300;
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
-  margin: 1rem 0;
+.mz:nth-child(1 of .mz:not([hidden])) .mz-bild {
+  order: 1; aspect-ratio: 3 / 2; border-radius: 14px; transform: rotate(1.6deg);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 8px rgba(252,250,245,.08);
 }
-
-/* index.html:444 */
-.usp-name em { font-style: italic; }
-
-/* index.html:445 */
-.usp-desc {
-  max-width: 32rem; line-height: 1.55; font-size: 1.05rem;
-  opacity: .92; margin: 0 0 1rem;
+.mz:nth-child(1 of .mz:not([hidden])) .mz-name { font-weight: 300; font-size: clamp(2.6rem, 5.5vw, 4.6rem); line-height: 1; letter-spacing: -.025em; }
+.mz:nth-child(1 of .mz:not([hidden])) .mz-wann { margin-top: 1rem; font-size: 1.1rem; color: inherit; opacity: .85; }
+.mz:nth-child(1 of .mz:not([hidden])) .mz-kurz { margin-top: 1.25rem; max-width: 30rem; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.mz:nth-child(1 of .mz:not([hidden])) .mz-termin { margin-top: 1.25rem; font-size: 1.05rem; color: inherit; }
+.mz:nth-child(1 of .mz:not([hidden])) .mz-knopf {
+  display: inline-block; margin-top: 2rem; padding: .8rem 1.5rem; border-radius: 999px;
+  background: var(--surface); color: var(--fg); font-weight: 600; font-size: .95rem;
 }
-
-/* index.html:449 */
-.usp-cta {
-  display: inline-flex; align-items: center; gap: .6rem;
-  align-self: start;
-  padding: .9rem 1.4rem;
-  background: var(--surface); color: var(--c-usp);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
-  text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
-  transition: gap .35s;
+.mz:nth-child(1 of .mz:not([hidden])):hover .mz-name { text-decoration: none; }
+@media (min-width: 900px) {
+  .mz:nth-child(1 of .mz:not([hidden])) { grid-template-columns: 1fr 1.1fr; align-items: center; align-content: center; gap: 4rem; }
 }
-
-/* index.html:458 */
-.usp-card:hover .usp-cta { gap: 1.1rem; }
-
-/* index.html:459 */
-/* Träger-Pille + Personen-Avatare unten in der Card */
-.usp-meta {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; flex-wrap: wrap;
-  margin-top: 1.2rem; padding-top: 1.2rem;
-  border-top: 1px solid rgba(252,250,245,.18);
-}
-
-/* index.html:467 */
-.usp-traeger {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
-  text-transform: uppercase; letter-spacing: .14em;
-  opacity: .85;
-  display: inline-flex; align-items: center; gap: .55rem;
-}
-
-/* index.html:473 */
-.usp-traeger::before {
-  content: ""; width: 18px; height: 1px; background: currentColor;
-}
-
-/* index.html:476 */
-.usp-avatars {
-  display: flex; align-items: center;
-}
-
-/* index.html:479 */
-.usp-avatar {
-  width: 54px; height: 54px;
-  border-radius: 999px;
-  border: 2px solid var(--c-usp, var(--fg));
-  background: var(--surface);
-  margin-left: -14px;
-  overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family:'Spectral', serif; font-style: italic; font-weight: 400;
-  font-size: 1.1rem; color: var(--c-usp, var(--fg));
-  transition: transform .35s, z-index 0s;
-  position: relative; z-index: 1;
-}
-
-/* index.html:492 */
-.usp-avatar:first-child { margin-left: 0; }
-
-/* index.html:493 */
-.usp-avatar:hover { transform: translateY(-3px) scale(1.08); z-index: 2; }
-
-/* index.html:494 */
-.usp-avatar img { width: 100%; height: 100%; object-fit: cover; }
-
-/* index.html:495 */
-.usp-image {
-  position: relative; overflow: hidden; min-height: 280px;
-  background: rgba(0,0,0,.15);
-}
-
-/* index.html:500 */
-.usp-image img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
-  filter: saturate(.95);
-}
-
-/* index.html:505 */
-.usp-card:hover .usp-image img { transform: scale(1.04); }
-
-/* shared.css:914 */
-/* ============================ */
-/* USPs (auf jeder Seite)       */
-/* ============================ */
-.usps { padding: 7rem 0 6rem; }
-
-/* shared.css:919 */
-.usps-head { margin-bottom: 4rem; }
-
-/* shared.css:920 */
-.usps-title { font-family:'Spectral', serif; font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height:.92; letter-spacing: -0.04em; }
-
-/* shared.css:921 */
-.usps-title em { font-style: italic; font-weight: 400; }
-
-/* shared.css:922 */
-.usps-grid { display: flex; flex-direction: column; gap: 1.5rem; }
-
-/* shared.css:923 */
-.usp-card {
-  position: relative;
-  background: var(--c-usp, var(--fg));
-  color: var(--surface);
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 1fr;
-  min-height: 460px;
-  max-height: 600px;
-  transition: transform .55s cubic-bezier(.2,.7,.2,1);
-}
-
-/* shared.css:939 */
-.usp-card:hover { transform: translateY(-4px); }
-
-/* shared.css:940 */  /* [BUESUM] */
-.usp-card[data-c="buesum"]   { --c-usp: var(--c-buesum); }
-
-/* shared.css:941 */
-.usp-card[data-c="wessel"]   { --c-usp: var(--c-wessel); }
-
-/* shared.css:942 */
-.usp-card[data-c="neuen"]    { --c-usp: var(--c-neuen); }
-
-/* shared.css:943 */  /* [BUESUM] */
-.usp-card[data-c="urlauber"] { --c-usp: var(--c-urlauber); }
-
-/* shared.css:944 */
-.usp-content {
-  padding: clamp(2rem, 4vw, 3.5rem);
-  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
-  position: relative; z-index: 2;
-}
-
-/* shared.css:949 */
-.usp-overline {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
-  text-transform: uppercase; letter-spacing: .18em; opacity: .85;
-  display: inline-flex; align-items: center; gap: .55rem;
-}
-
-/* shared.css:954 */
-.usp-overline::before { content:""; width:.55rem; height:.55rem; border-radius:99px; background: var(--surface); }
-
-/* shared.css:955 */
-.usp-name {
-  font-family:'Spectral', serif; font-weight: 300;
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height:.95; letter-spacing: -0.04em;
-  margin: 1rem 0;
-}
-
-/* shared.css:960 */
-.usp-name em { font-style: italic; }
-
-/* shared.css:961 */
-.usp-desc {
-  max-width: 32rem; line-height: 1.55; font-size: 1.05rem;
-  opacity: .92; margin: 0 0 1rem;
-}
-
-/* shared.css:965 */
-.usp-cta {
-  display: inline-flex; align-items: center; gap: .6rem;
-  align-self: start;
-  padding: .9rem 1.4rem;
-  background: var(--surface); color: var(--c-usp);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem;
-  text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
-  transition: gap .35s;
-}
-
-/* shared.css:974 */
-.usp-card:hover .usp-cta { gap: 1.1rem; }
-
-/* shared.css:975 */
-.usp-meta {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; flex-wrap: wrap;
-  margin-top: 1.2rem; padding-top: 1.2rem;
-  border-top: 1px solid rgba(252,250,245,.18);
-}
-
-/* shared.css:981 */
-.usp-traeger {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.62rem;
-  text-transform: uppercase; letter-spacing: .14em;
-  opacity: .85;
-  display: inline-flex; align-items: center; gap: .55rem;
-}
-
-/* shared.css:987 */
-.usp-traeger::before { content: ""; width: 18px; height: 1px; background: currentColor; }
-
-/* shared.css:988 */
-.usp-avatars { display: flex; align-items: center; }
-
-/* shared.css:989 */
-.usp-avatar {
-  width: 54px; height: 54px;
-  border-radius: 999px;
-  border: 2px solid var(--c-usp, var(--fg));
-  background: var(--surface);
-  margin-left: -14px;
-  overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family:'Spectral', serif; font-style: italic; font-weight: 400;
-  font-size: 1.1rem; color: var(--c-usp, var(--fg));
-  transition: transform .35s, z-index 0s;
-  position: relative; z-index: 1;
-}
-
-/* shared.css:1002 */
-.usp-avatar:first-child { margin-left: 0; }
-
-/* shared.css:1003 */
-.usp-avatar:hover { transform: translateY(-3px) scale(1.08); z-index: 2; }
-
-/* shared.css:1004 */
-.usp-avatar img { width: 100%; height: 100%; object-fit: cover; }
-
-/* shared.css:1005 */
-.usp-image {
-  position: relative; overflow: hidden; min-height: 280px;
-  background: rgba(0,0,0,.15);
-}
-
-/* shared.css:1009 */
-.usp-image img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
-  filter: saturate(.95);
-}
-
-/* shared.css:1014 */
-.usp-card:hover .usp-image img { transform: scale(1.04); }
-
-
-@media (min-width: 800px) {
-  /* index.html:420 */
-  .usp-card { grid-template-columns: 1.2fr 1fr; min-height: 500px; max-height: 600px; }
-
-  /* shared.css:937 */
-  .usp-card { grid-template-columns: 1.2fr 1fr; min-height: 500px; max-height: 600px; }
-
-}
+/* Auf der Startseite das führende und drei weitere; alle stehen in der Übersicht. */
+.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+5 of .mz:not([hidden])) { display: none; }

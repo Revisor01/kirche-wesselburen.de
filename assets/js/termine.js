@@ -402,12 +402,29 @@
   window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel,
     istRegelmaessig: function (t) { return REGELMAESSIG.test(t.titel); } };
 
+  /* Der nächste passende Termin auf jedem Markenzeichen; ohne Treffer bleibt die Zeile weg. */
+  function markenzeichenTermine(alle) {
+    var karten = {};
+    document.querySelectorAll('[data-markenzeichen]').forEach(function (k) { karten[k.getAttribute('href')] = k; });
+    alle.forEach(function (t) {
+      var m = t.abgesagt || t.beginn < new Date() ? null : motivFuer(t);
+      var k = m && karten[m.url];
+      if (!k) return;
+      delete karten[m.url];
+      var zeile = k.querySelector('[data-mz-termin]');
+      zeile.textContent = 'Nächster Termin: ' + WOCHENTAG_LANG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] +
+        (t.ganztags ? '' : ', ' + uhrzeit(t.beginn));
+      zeile.hidden = false;
+    });
+  }
+
   function start() {
     var behaelter = document.querySelectorAll('[data-termine]');
-    if (!behaelter.length || !window.ChurchDesk) return;
+    if ((!behaelter.length && !document.querySelector('[data-markenzeichen]')) || !window.ChurchDesk) return;
 
     window.ChurchDesk.termine().then(function (alle) {
       behaelter.forEach(function (b) { fuellen(b, alle); });
+      markenzeichenTermine(alle);
 
       /* Die ersten Termine wandern als weitere Folien in den Kopf. */
       if (typeof window.heroTermineAnhaengen === 'function') {

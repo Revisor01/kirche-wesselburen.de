@@ -36,7 +36,7 @@ h1, h2, h3,
 .gem-title, .jk-title, .jk-name, .k-title, .k-month-title, .kasu-title, .kasu-name,
 .kasu-section-title, .kasu-hl-title, .kasu-resource-title, .kasu-xref-name, .kw-hero-title,
 .kw-card-title, .kw-cta-title, .kw-people-title, .kw-story-headline, .footer-headline,
-.b-contact-title, .gesch-titel, .usp-name, .special-name, .m-story-headline,
+.b-contact-title, .gesch-titel, .special-name, .m-story-headline,
 .projekt-hero__text h1, .seite-hero h1, .event-title {
   font-family: 'Spectral', serif;
   font-weight: 500;
@@ -48,7 +48,7 @@ h1 em, h2 em, h3 em,
 .jk-title em, .jk-name em, .k-title em, .k-month-title em, .kasu-title em, .kasu-name em,
 .kasu-section-title em, .kasu-hl-title em, .kasu-resource-title em, .kasu-xref-name em,
 .kasu-body h2 em, .kw-hero-title em, .kw-card-title em, .kw-cta-title em, .kw-people-title em,
-.kw-story-headline em, .footer-headline em, .b-contact-title em, .gesch-titel em, .usp-name em,
+.kw-story-headline em, .footer-headline em, .b-contact-title em, .gesch-titel em,
 .special-name em, .m-story-headline em, .gemeinde-story .m-story-headline em,
 .projekt-hero__text h1 em, .nav-logo span {
   font-style: normal;
@@ -67,7 +67,7 @@ h1 em, h2 em, h3 em,
 
 /* Rubrik: Barlow Condensed in der Akzentfarbe über einer Haarlinie, wie die Rubriken im Gottesdienstzettel. */
 .section-label, .kasu-section-label, .kw-section-label, .kw-story-label, .jk-overline,
-.ka-overline, .m-overline, .usp-overline, .special-overline, .projekt-kicker {
+.ka-overline, .m-overline, .special-overline, .projekt-kicker {
   display: flex;
   align-items: baseline;
   gap: .6rem;
@@ -83,12 +83,12 @@ h1 em, h2 em, h3 em,
   border-bottom: 1px solid var(--border);
 }
 /* Auf Farbflächen der Gemeinde trägt die Rubrik Weiß, Akzent auf Grundfarbe wäre zu kontrastarm. */
-.usp-overline, .jk-overline, .m-overline, .special-overline, .ka-overline {
+.jk-overline, .m-overline, .special-overline, .ka-overline {
   color: rgba(255,255,255,.78);
   border-bottom-color: rgba(255,255,255,.22);
 }
 .section-label::before, .kasu-section-label::before, .kw-section-label::before, .jk-overline::before,
-.ka-overline::before, .m-overline::before, .usp-overline::before, .special-overline::before {
+.ka-overline::before, .m-overline::before, .special-overline::before {
   content: none;
 }
 
@@ -234,7 +234,7 @@ h1 em, h2 em, h3 em,
 }
 
 /* Schalter und Marken eckig wie die Farbfelder im Gestaltungspaket; Porträts bleiben rund. */
-.nav-live, .switcher-auswahl select, .k-event-cat, .tag, .person-card-tag, .usp-rhythmus,
+.nav-live, .switcher-auswahl select, .k-event-cat, .tag, .person-card-tag,
 .m-magazine-bar, .m-magazine-btn {
   border-radius: var(--radius);
 }
@@ -408,7 +408,7 @@ h1 em, h2 em, h3 em,
 .section-label::before, .kasu-section-label::before, .kw-section-label::before {
   content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center;
 }
-.usp-overline, .jk-overline, .m-overline, .special-overline, .ka-overline { border-bottom: 0; padding-bottom: 0; }
+.jk-overline, .m-overline, .special-overline, .ka-overline { border-bottom: 0; padding-bottom: 0; }
 
 /* Knöpfe rund wie Kiesel, nicht wie Formularfelder. */
 .btn, .pill, .switcher-auswahl select, .nav-live { border-radius: 999px; }
@@ -443,22 +443,6 @@ h1 em, h2 em, h3 em,
 .k-day-block { border-top-color: var(--linie); }
 .k-day-block.is-today { border-radius: var(--rund); border-top: 0; }
 
-/* Markenzeichen als Mosaik in zwei Spalten statt vierzehn gleicher Bänder untereinander. */
-/* Drei Spalten und flache Bilder: zweispaltig wurden die Bilder übergroß. */
-.usps .usps-grid { display: block; columns: 3 17rem; column-gap: 1.4rem; }
-.usps .usp-card {
-  display: flex; flex-direction: column;
-  break-inside: avoid; margin-bottom: 1.4rem;
-  min-height: 0; max-height: none;
-  border-radius: var(--rund);
-}
-.usps .usp-card:hover { transform: translateY(-3px); }
-.usps .usp-image { order: -1; aspect-ratio: 16 / 10; min-height: 0; flex: none; }
-.usps .usp-content { padding: 1.3rem 1.4rem 1.5rem; gap: .9rem; }
-.usps .usp-name { font-size: clamp(1.5rem, 2vw, 1.9rem); }
-.usps .usp-desc { font-size: .98rem; }
-.usps .usp-meta { border-top: 0; padding-top: 0; }
-
 /* Lebensfeste als lose Karten mit Abstand statt als Tabelle. */
 .kasu-grid { gap: 1rem; background: transparent; }
 .kasu-card { border: 0; box-shadow: 0 1px 0 var(--linie); transition: transform .3s, box-shadow .3s; }
@@ -469,8 +453,7 @@ h1 em, h2 em, h3 em,
 
 /* Menschen als Kacheln: Foto oben bündig, Karte hell auf dem Papier. */
 .member-card { background: var(--surface); border: 1px solid var(--linie); }
-/* Ohne Gemeinde fehlt --c-usp; dann trug der Knopf Weiß auf Weiß. */
-.usp-cta { color: var(--c-usp, var(--grund)); border-radius: 999px; }
+
 /* Warmer Papiergrund wie zu Beginn: die Seite liegt auf Papier, Karten heller darauf. */
 body { background: var(--bg); }
 .week:not(.gesch-start):not(.seite-termine), .usps, .team, .gemeinde-usps, .gemeinde-team, .kasu-section { background: var(--bg); }
@@ -506,41 +489,29 @@ body { background: var(--bg); }
 .week-foot { margin-top: var(--s6); padding-top: 0; border-top: 0; }
 
 /* Kleinste Schrift 13 px: die Versalzeilen in 10–11 px waren kaum lesbar und wirkten fummelig. */
-.event-kal span, .k-event-cat, .k-event-gem, .usp-overline, .usp-rhythmus, .usp-cta, .kasu-num, .kasu-cta,
-.gesch-karte-label, .member-role, .person-card-tag, .tag, .event-person, .usp-person__rolle,
+.event-kal span, .k-event-cat, .k-event-gem, .kasu-num, .kasu-cta,
+.gesch-karte-label, .member-role, .person-card-tag, .tag, .event-person,
 .footer-col-title, .hero-overline, .hero-kirche, .k-day-date span, .gem-info-church {
   font-size: .8125rem;
   letter-spacing: .1em;
 }
-.event-meta, .member-focus, .member-tel, .member-mail, .kasu-text, .gesch-karte-anriss, .usp-desc { font-size: .9375rem; line-height: 1.55; }
+.event-meta, .member-focus, .member-tel, .member-mail, .kasu-text, .gesch-karte-anriss { font-size: .9375rem; line-height: 1.55; }
 
 /* Eine Kartenform für alles: helle Fläche, feine Kante, 12 px Rundung, sanftes Anheben. */
-.gesch-karte, .kasu-card, .member-card, .usp-card, .event-grid > .event-card.feature, .gem-card {
+.gesch-karte, .kasu-card, .member-card, .event-grid > .event-card.feature, .gem-card {
   border-radius: var(--rund);
   overflow: hidden;
   transition: transform var(--dauer) ease-out, box-shadow var(--dauer) ease-out;
 }
 .gesch-karte, .kasu-card, .member-card { background: var(--surface); border: 1px solid var(--linie); box-shadow: none; }
-.gesch-karte:hover, .kasu-card:hover, .member-card:hover, .usp-card:hover, .gem-card:hover,
+.gesch-karte:hover, .kasu-card:hover, .member-card:hover, .gem-card:hover,
 .event-grid > .event-card.feature:hover { transform: translateY(-2px); box-shadow: var(--schatten-hover); }
 .member-img, .gesch-karte-bild { border-radius: 0; }
 .gesch-karte-bild { aspect-ratio: 16 / 10; overflow: hidden; }
 .gesch-karte-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gesch-karte-text { padding: var(--s3); }
 
-/* Markenzeichen: gleichmäßiges Raster mit gleich hohen Karten, auf der Startseite höchstens sechs. */
-.usps .usps-grid {
-  display: grid; columns: auto;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: var(--s3);
-}
-.usps .usp-card { margin: 0; height: 100%; }
-.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }
-.usps .usp-content { padding: var(--s3); flex: 1; min-height: 0; justify-content: space-between; }
-.usps .usp-cta { background: transparent; color: #fff; padding: 0; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: .2rem; }
 /* Rahmen am Container, das Foto füllt ihn ganz: sonst saß ein kleines Gesicht im großen Ring. */
-.usps .usp-person picture { width: 3rem; height: 3rem; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,255,255,.55); }
-.usps .usp-person picture img { width: 100%; height: 100%; border: 0; border-radius: 0; }
 
 /* Knöpfe: mindestens 44 px hoch, eine gefüllte Hauptaktion, sonst Kontur. */
 .btn { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; }
@@ -554,8 +525,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, .btn:focus-visible 
 .switcher-section { background: var(--bg); box-shadow: none; border-bottom: 1px solid var(--linie); }
 
 @media (prefers-reduced-motion: reduce) {
-  .gesch-karte, .kasu-card, .member-card, .usp-card, .gem-card, .event-card { transition: none; }
-  .gesch-karte:hover, .kasu-card:hover, .member-card:hover, .usp-card:hover, .gem-card:hover { transform: none; }
+  .gesch-karte, .kasu-card, .member-card, .gem-card, .event-card { transition: none; }
+  .gesch-karte:hover, .kasu-card:hover, .member-card:hover, .gem-card:hover { transform: none; }
 }
 /* Lebensfeste nur einer Gemeinde zeigen sich erst, wenn diese Gemeinde gewählt ist. */
 html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-card--auswahl { display: none; }
@@ -590,8 +561,7 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 /* Andocken an die gemessene Leistenhöhe (assets/js/haupt.js), ohne Skript an den alten Näherungswert. */
 .switcher-section, .nav.scrolled ~ .switcher-section, body:has(.nav.scrolled) .switcher-section { top: var(--nav-hoehe, 4.6rem); }
 /* Zwei Ansprechpersonen: Gesichter leicht überlappend, auf der Projektseite zwei Karten nebeneinander. */
-.usp-person__bilder { display: flex; flex: none; }
-.usp-person--mehrere .usp-person__bilder picture + picture { margin-left: -.8rem; }
+
 .projekt-person:has(> :nth-child(2)) { max-width: 46rem; grid-template-columns: repeat(2, 1fr) !important; }
 @media (max-width: 599px) { .projekt-person:has(> :nth-child(2)) { grid-template-columns: 1fr !important; } }
 
@@ -825,28 +795,6 @@ button, input, select, textarea { font-family: inherit; }
 
 /* Kartentitel wie „Ein Gespräch“ nicht mitten im Wort trennen. */
 .kasu-name, .ka-name { hyphens: manual; overflow-wrap: normal; }
-
-/* Markenzeichen: feste Spalten; eine allein übrige Karte liegt quer über die ganze Reihe statt verloren links. */
-@media (min-width: 700px) {
-  .usps .usps-grid { grid-template-columns: repeat(2, 1fr); }
-  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) {
-    grid-column: 1 / -1; flex-direction: row;
-  }
-  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) .usp-image {
-    flex: 0 0 50%; aspect-ratio: auto; min-height: 16rem;
-  }
-}
-@media (min-width: 1000px) {
-  .usps .usps-grid { grid-template-columns: repeat(3, 1fr); }
-  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) { grid-column: auto; flex-direction: column; }
-  .usps .usp-card:nth-child(2n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) .usp-image { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
-  .usps .usp-card:nth-child(3n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) {
-    grid-column: 1 / -1; flex-direction: row;
-  }
-  .usps .usp-card:nth-child(3n+1 of .usp-card:not([hidden])):nth-last-child(1 of .usp-card:not([hidden])) .usp-image {
-    flex: 0 0 calc((100% - 2 * var(--s3)) / 3 * 2 + var(--s3)); aspect-ratio: auto; min-height: 18rem;
-  }
-}
 
 /* Gemeinden-Übersicht: Kacheln mit Leitsatz auf Papiergrund. */
 .gemeinden-uebersicht { padding-block: var(--abschnitt); }

@@ -160,6 +160,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Markenzeichen sind neu gestaltet: eines führt groß mit Foto im Farbfeld, die übrigen zeigen ruhig Foto, Name und einen Satz; auf dem Handy ist die Seite deutlich kürzer. Die Ansprechpersonen stehen auf der jeweiligen Seite.
+- Markenzeichen zeigen von selbst ihren nächsten Termin.
 - Auf der Startseite steht der Gemeindename direkt auf dem Kirchenfoto statt in einem Kasten; die Zeile mit Koordinaten und Kirchenkreis entfällt, „Was diese Woche ansteht“ ist ein schlichter Link.
 - Karten und Seitenköpfe der Lebensfeste zählen nicht mehr mit 01, 02, 03 durch, sondern nennen nur das Lebensfest.
 - Die Abschnitte der Startseite tragen keine kleine Zeile mehr, die ihre Überschrift wiederholt; Füllsätze unter „Aus dem Kirchspiel“ und „Was bleibt“ und der Leitspruch in der Fußzeile sind gestrichen.
