@@ -54,7 +54,7 @@
   window.CD_KIRCHEN = {{ $kirchen | jsonify | safeJS }};
 </script>
 
-{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/termin.js") (resources.Get "js/haupt.js") (resources.Get "js/bilder.js") (resources.Get "js/navi.js") (resources.Get "js/medien.js") }}
+{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/termin.js") (resources.Get "js/geschichten.js") (resources.Get "js/haupt.js") (resources.Get "js/bilder.js") (resources.Get "js/navi.js") (resources.Get "js/medien.js") }}
 {{- with $js | resources.Concat "js/seite.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ .RelPermalink }}" defer></script>
 {{- end }}

@@ -1,0 +1,4 @@
+{{- /* Nummer des ChurchDesk-Beitrags, aus dem eine Geschichte übernommen wurde; sie steckt in der Bildadresse. */ -}}
+{{- $nummer := "" -}}
+{{- with .Params.bild }}{{ with findRESubmatch `churchdesk\.com/blog-(\d+)/` . 1 }}{{ $nummer = index (index . 0) 1 }}{{ end }}{{ end -}}
+{{- return $nummer -}}

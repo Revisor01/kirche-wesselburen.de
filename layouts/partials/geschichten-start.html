@@ -1,4 +1,4 @@
-{{- /* Geschichten statt ChurchDesk-Blog: sie sollen bleiben, statt nach zwanzig Einträgen herauszufallen. */ -}}
+{{- /* Die drei neuesten Geschichten; geschichten.js mischt neue Blogbeiträge aus ChurchDesk darunter. */ -}}
 {{- $alle := partial "sichtbare.html" (where site.RegularPages "Type" "geschichte") -}}
 {{- with first 3 $alle.ByDate.Reverse }}
 <section class="week gesch-start" id="aktuelles">
@@ -9,7 +9,7 @@
       </div>
     </div>
 
-    <div class="gesch-raster gesch-raster--start">
+    <div class="gesch-raster gesch-raster--start" data-geschichten="{{ partial "blognummern.html" . | jsonify }}" data-hoechstens="3">
       {{- range . }}
         {{ partial "geschichte-karte.html" . }}
       {{- end }}

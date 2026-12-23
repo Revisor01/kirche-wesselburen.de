@@ -15,7 +15,7 @@
   /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
      Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
      noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v6';
+  var ABRUF_VERSION = 'v7';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -285,7 +285,7 @@
 
 
   /* ---------- Beiträge ----------
-     Öffentlich nur die 20 jüngsten Beiträge, ohne Paginierung; das Predigtarchiv liegt daher im Repo. */
+     Je Abruf höchstens 50 Beiträge, egal was limit sagt; weiter geht es über offset. */
 
   var laufendBlogs = null;
 
@@ -296,6 +296,7 @@
     return (roh || '')
       .replace(new RegExp('<p>\\s*(' + MARKER + '):[^<]*<\\/p>', 'gi'), '')
       .replace(new RegExp('^\\s*(' + MARKER + '):[^\\n<]*', 'gim'), '')
+      .replace(/<\/?(strong|em|b|i|u|span|a)\b[^>]*>/gi, '')
       .replace(/<[^>]*>/g, ' ')
       .replace(new RegExp('(^|\\s)(' + MARKER + '):[^\\n]*', 'gi'), '$1')
       .replace(/\s+/g, ' ')
@@ -338,7 +339,11 @@
 
     return {
       id: roh.id,
-      titel: roh.title || '',
+      titel: anfuehrung(roh.title),
+      langtext: ohneMarkerAbsaetze(roh.body),
+      ablauf: roh.scheduleUnpublish ? new Date(roh.scheduleUnpublish) : null,
+      link: zielAusText(text),
+      formular: (/EMBED:\s*(https:\/\/forms\.churchdesk\.com\/[^<\s]+)/i.exec(text) || [])[1] || '',
       /* Das Feld heißt publishDate, nicht publishedAt. */
       datum: roh.publishDate ? new Date(roh.publishDate) : null,
       kategorien: kategorienAusText(text),
@@ -351,6 +356,21 @@
     };
   }
 
+  function beitragsseiten(offset, bisher) {
+    return fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
+                 '&partnerToken=' + encodeURIComponent(TOKEN) + '&limit=50&offset=' + offset,
+                 { headers: { Accept: 'application/json' } })
+      .then(function (a) {
+        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
+        return a.json();
+      })
+      .then(function (d) {
+        var seite = Array.isArray(d) ? d : (d.items || []);
+        var alle = bisher.concat(seite);
+        return seite.length === 50 && offset < 1000 ? beitragsseiten(offset + 50, alle) : alle;
+      });
+  }
+
   function beitraege() {
     if (laufendBlogs) return laufendBlogs;
 
@@ -358,20 +378,17 @@
     if (zwischen) {
       laufendBlogs = Promise.resolve(zwischen.map(function (b) {
         b.datum = b.datum ? new Date(b.datum) : null;
+        b.ablauf = b.ablauf ? new Date(b.ablauf) : null;
         return b;
       }));
       return laufendBlogs;
     }
 
-    laufendBlogs = fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
-                         '&partnerToken=' + TOKEN + '&limit=100&offset=0',
-                         { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
-      .then(function (d) {
-        var alle = (Array.isArray(d) ? d : (d.items || []))
+    if (!TOKEN) return (laufendBlogs = Promise.resolve([]));
+
+    laufendBlogs = beitragsseiten(0, [])
+      .then(function (roh) {
+        var alle = roh
           .map(beitragAufbereiten)
           .filter(function (b) { return b.datum; })
           .sort(function (a, b) { return b.datum - a.datum; });
@@ -388,6 +405,6 @@
 
   window.ChurchDesk = { termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
+    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();
