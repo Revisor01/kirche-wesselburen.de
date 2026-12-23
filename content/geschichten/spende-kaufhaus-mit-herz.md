@@ -7,7 +7,7 @@ gemeinde: "wessel"
 vorspann: "Das AWO-Kaufhaus mit Herz hat unser Projekt Mohltied auch in diesem Jahr mit einer Spende bedacht."
 bild: https://edge.churchdesk.com/blog-247803/span12_16-9/public/o/2729/tmp4ubzqatq_mohltied-spende-2.jpg
 bildAlt: "Zwei Frauen halten einen großen Scheck über 300 Euro für Mohltied"
-bildCredit: ""
+bildCredit: "Ina Brinkmann"
 namensform: anonym
 ---
 

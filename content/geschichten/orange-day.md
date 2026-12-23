@@ -7,7 +7,7 @@ gemeinde: "wessel"
 vorspann: "Die Kita Tausendfüßler hat sich wieder am Aktionstag gegen häusliche Gewalt beteiligt – mit Brötchentüten der Bäckerei Menzel."
 bild: https://edge.churchdesk.com/blog-244845/span12_16-9/public/o/2729/tmpfjhkgzhe_orange-16zu9.jpg
 bildAlt: "Zwei Frauen in der Bäckerei zeigen bedruckte Brötchentüten zum Aktionstag"
-bildCredit: ""
+bildCredit: "Ina Brinkmann"
 namensform: anonym
 ---
 

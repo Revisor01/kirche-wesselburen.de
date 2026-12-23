@@ -126,7 +126,7 @@ test('jede Geschichte hat ein Bild mit Beschreibung und Nachweis', () => {
     /* Fotos mit erkennbaren Menschen bleiben in ChurchDesk; das Repository ist öffentlich und vergisst nichts. */
     if (bild[1].startsWith('https://')) {
       assert.match(bild[1], /^https:\/\/edge\.churchdesk\.com\/blog-\d+\/span12_16-9\//, datei);
-      assert.match(text, /^bildCredit: /m, datei);
+      assert.match(text, /^bildCredit: "[^"]+"$/m, datei);
     } else {
       assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
       assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
