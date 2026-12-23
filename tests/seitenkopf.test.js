@@ -43,3 +43,10 @@ test('Kleine Zeile und Anriss heißen überall overline und lead', () => {
   }
   for (const datei of vorlagen('layouts')) assert.doesNotMatch(lies(datei), /\.Params\.(kicker|intro)\b/, datei);
 });
+
+test('Der Bildkopf nennt den Fotonachweis und wiederholt den Rhythmus nicht', () => {
+  const kopf = lies('layouts/partials/seitenkopf.html');
+  const bildkopf = kopf.slice(kopf.indexOf('<header class="projekt-hero">'), kopf.indexOf('<section class="m-hero"'));
+  assert.match(bildkopf, /class="bildnachweis">Foto: /);
+  assert.doesNotMatch(bildkopf, /projekt-rhythmus|\.zusatz/);
+});

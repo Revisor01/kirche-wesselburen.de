@@ -53,8 +53,8 @@
     <h1>{{ $titel }}</h1>
     {{ with .claim }}<p class="projekt-motto">{{ . }}</p>{{ end }}
     {{ with $anriss }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
-    {{ with .zusatz }}<p class="projekt-rhythmus">{{ . }}</p>{{ end }}
   </div>
+  {{ with .bild }}{{ with .credit }}<span class="bildnachweis">Foto: {{ . }}</span>{{ end }}{{ end }}
 </header>
 
 {{- else -}}

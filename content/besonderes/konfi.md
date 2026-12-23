@@ -4,6 +4,7 @@ title: Konfi-Zeit
 kachelTitel: "Konfizeit"
 kachelBild: /images/uploads/konfi-italien.jpg
 kachelCta: Zur Konfi-Zeit
+kopf: bild
 weight: 50
 overline: Konfirmation
 gemeinde: ""

@@ -4,6 +4,7 @@ title: Meersegen
 kachelTitel: "Meersegen"
 kachelBild: /images/uploads/meersegen-tauffest.jpg
 kachelCta: Zum Meersegen
+kopf: bild
 weight: 140
 overline: Tauffest am Meer
 # Ortsangabe, keine Gemeinde: Das Tauffest liegt in der Perlebucht,

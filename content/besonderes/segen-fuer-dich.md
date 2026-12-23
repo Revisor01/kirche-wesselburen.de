@@ -4,6 +4,7 @@ kachelTitel: "Segen für dich"
 kachelBild: /images/uploads/unsplash-schulabgaenger-1523580494.jpg
 kachelBildCredit: Unsplash
 kachelCta: Zum Gottesdienst
+kopf: bild
 weight: 60
 overline: Schulabgänger
 gemeinde: wessel
