@@ -50,10 +50,8 @@
 }
 
 .ort-art {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .6rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   color: var(--muted);
 }
 
@@ -75,9 +73,8 @@
 
 .ort-mehr {
   margin-top: .3rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .65rem;
-  letter-spacing: .1em;
   color: var(--c-urlauber);
 }
 
@@ -101,10 +98,8 @@
 }
 
 .gesch-kanaele-label {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .62rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   color: var(--muted);
 }
 

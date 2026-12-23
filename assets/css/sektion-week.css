@@ -82,8 +82,7 @@
   position: absolute; top: 1rem; left: 1rem; z-index: 2;
   background: var(--bg); color: var(--fg);
   padding: .55rem .8rem; border-radius: 4px;
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .68rem;
-  text-transform: uppercase; letter-spacing: .12em;
+  font-family:'Barlow', system-ui, sans-serif; font-size: .68rem;
   display:flex; align-items:center; gap:.5rem;
 }
 
@@ -104,8 +103,7 @@
 
 /* index.html:265 */
 .event-time {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.78rem;
-  text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+  font-family:'Barlow', system-ui, sans-serif; font-size:.78rem; color: var(--muted);
 }
 
 /* index.html:269 */
@@ -120,8 +118,7 @@
 
 /* index.html:275 */
 .event-people {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .68rem;
-  text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+  font-family:'Barlow', system-ui, sans-serif; font-size: .68rem; color: var(--muted);
 }
 
 /* index.html:279 */  /* [BUESUM] */

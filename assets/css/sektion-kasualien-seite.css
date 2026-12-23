@@ -18,8 +18,7 @@
 }
 
 .kasu-hero-meta {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
-  text-transform: uppercase; letter-spacing:.16em;
+  font-family:'Barlow', system-ui, sans-serif; font-size:.7rem;
   color: rgba(252,250,245,.85);
   display:flex; align-items:center; gap: 1rem;
   margin-bottom: 1.5rem;
@@ -62,8 +61,7 @@
   margin-bottom: clamp(1.6rem, 3.5vw, 3.0rem);
 }
 .kasu-section-label {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.7rem;
-  text-transform: uppercase; letter-spacing:.16em; color: var(--c-this);
+  font-family:'Barlow', system-ui, sans-serif; font-size:.7rem; color: var(--c-this);
   display: flex; align-items: center; gap: .75rem;
 }
 .kasu-section-label::before { content:""; width: 24px; height: 1px; background: currentColor; }
@@ -94,8 +92,7 @@
 }
 .kasu-hl:hover { transform: translateY(-3px); border-color: var(--c-this); }
 .kasu-hl-num {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem;
-  text-transform: uppercase; letter-spacing:.14em; color: var(--c-this);
+  font-family:'Barlow', system-ui, sans-serif; font-size:.65rem; color: var(--c-this);
 }
 .kasu-hl-title {
   font-family:'Spectral', serif; font-weight: 400;
@@ -105,8 +102,8 @@
 .kasu-hl-text { color: var(--muted); line-height: 1.55; font-size: .98rem; }
 /* Link am Kartenboden, damit unterschiedlich lange Texte ihn nicht versetzen. */
 .kasu-hl-link {
-  margin-top: auto; font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size:.7rem; text-transform: uppercase; letter-spacing:.14em;
+  margin-top: auto; font-family:'Barlow', system-ui, sans-serif;
+  font-size:.7rem;
   color: var(--c-this); display: inline-flex; gap: .5rem; align-items: center;
   transition: gap .35s;
 }
@@ -125,8 +122,7 @@
   margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
 }
 .kasu-form-meta-label {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem;
-  text-transform: uppercase; letter-spacing:.14em; color: var(--muted);
+  font-family:'Barlow', system-ui, sans-serif; font-size:.65rem; color: var(--muted);
 }
 /* Feste Höhe, weil die eingebettete Seite ihre Höhe nicht meldet und scrolling="no" gilt.
    Zu knapp, und der Absenden-Knopf ist unerreichbar; je Baustein per --form-h überschreibbar. */
@@ -164,15 +160,14 @@
 }
 .kasu-contact-card:hover { transform: translateY(-2px); border-color: var(--c-this); }
 .kasu-contact-role {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem;
-  text-transform: uppercase; letter-spacing:.14em; color: var(--c-this);
+  font-family:'Barlow', system-ui, sans-serif; font-size:.65rem; color: var(--c-this);
 }
 .kasu-contact-name {
   font-family:'Spectral', serif; font-size: 1.5rem; line-height: 1.1;
   letter-spacing: -0.02em;
 }
 .kasu-contact-tel {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.95rem;
+  font-family:'Barlow', system-ui, sans-serif; font-size:.95rem;
   color: var(--fg);
 }
 /* break-all, weil lange Dienstadressen sonst aus der Karte laufen. */
@@ -199,8 +194,7 @@
 .kasu-resource-cta {
   display: inline-flex; align-items: center; gap: .65rem;
   padding: 1rem 1.4rem; background: var(--c-this); color: var(--surface);
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.75rem;
-  text-transform: uppercase; letter-spacing:.14em;
+  font-family:'Barlow', system-ui, sans-serif; font-size:.75rem;
   transition: gap .35s;
 }
 .kasu-resource-cta:hover { gap: 1.1rem; }
@@ -231,7 +225,7 @@
 .kasu-xref-card:hover::before { transform: translateY(0); }
 /* Hebt den Inhalt ueber die einfahrende Fuellung. */
 .kasu-xref-card > * { position: relative; z-index: 1; }
-.kasu-xref-num { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.65rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); }
+.kasu-xref-num { font-family:'Barlow', system-ui, sans-serif; font-size:.65rem; color: var(--muted); }
 .kasu-xref-card:hover .kasu-xref-num { color: rgba(252,250,245,.7); }
 .kasu-xref-name { font-family:'Spectral', serif; font-size: 1.5rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
 .kasu-xref-name em { font-style: italic; }

@@ -6,7 +6,6 @@
 .bildnachweis {
   display: inline-block;
   font-size: .68rem;
-  letter-spacing: .02em;
   color: var(--muted);
   margin-top: .35rem;
 }
@@ -54,8 +53,6 @@
 .projekt-kachel__text { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
 .projekt-kachel__kicker {
   font-size: .68rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
   color: var(--projekt-farbe, var(--muted));
   font-weight: 600;
 }
@@ -153,10 +150,8 @@
   overflow: hidden;
 }
 .hero-ticker__label {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .62rem;
-  text-transform: uppercase;
-  letter-spacing: .18em;
   color: rgba(252,250,245,.6);
   white-space: nowrap;
   flex: none;
@@ -177,9 +172,8 @@
   font-size: .85rem;
 }
 .hero-ticker__zeit {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .68rem;
-  letter-spacing: .06em;
   color: var(--tick-farbe, rgba(252,250,245,.65));
 }
 @keyframes hero-lauf { to { transform: translateX(-50%); } }
@@ -277,10 +271,8 @@
 .hero-text.ist-aktiv { opacity: 1; visibility: visible; }
 
 .hero-kicker {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .66rem;
-  text-transform: uppercase;
-  letter-spacing: .18em;
   color: rgba(252,250,245,.7);
   margin: 0 0 .9rem;
 }
@@ -299,8 +291,8 @@
 /* Bildnachweis im Bild, weil die Unterschrift den Titel trägt; bei geliehenen Motiven Pflicht. */
 .event-credit {
   position: absolute; right: .5rem; bottom: .5rem; z-index: 2;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: .58rem; letter-spacing: .08em; text-transform: uppercase;
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: .58rem;
   color: rgba(252,250,245,.82);
   text-shadow: 0 1px 3px rgba(0,0,0,.55);
   pointer-events: none;
@@ -315,10 +307,9 @@
 /* Predigtarchiv --------------------------------------------------- */
 .pred-jahrgang { margin: 3rem 0; }
 .pred-jahr {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .78rem;
   font-weight: 500;
-  letter-spacing: .18em;
   color: var(--muted);
   margin: 0 0 1rem;
   padding-bottom: .6rem;
@@ -346,7 +337,7 @@
 .pred-eintrag[hidden] { display: none; }
 
 .pred-datum {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .72rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -468,10 +459,8 @@
   align-items: center;
   gap: .4rem;
   margin-top: .8rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .66rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
   color: var(--c-event, var(--fg));
 }
 .event-card:hover .event-cta svg { transform: translateX(3px); }
@@ -546,10 +535,8 @@
   white-space: nowrap;
 }
 .nav-logo__kirche {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .58rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
   opacity: .7;
 }
 .nav-logo__trenner {
@@ -587,10 +574,8 @@
 /* Die Navigationspunkte in derselben Schrift wie die Marginalien. */
 .nav-links > a,
 .nav-dropdown > a {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .68rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
   text-decoration: none;
   color: inherit;
 }
@@ -606,10 +591,8 @@
 .event-person {
   display: block;
   margin-top: .5rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .6rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
   color: var(--c-event, var(--muted));
 }
 
@@ -659,7 +642,7 @@
 .gem-einzeln__bild:hover img { transform: scale(1.04); }
 .gem-einzeln__text .week-title em { color: var(--c-card); font-style: normal; }
 .gem-einzeln__claim { font-size: 1.15rem; line-height: 1.55; opacity: .9; max-width: 32rem; margin: 1.2rem 0; }
-.gem-einzeln__ort { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin: 0 0 2rem; }
+.gem-einzeln__ort { font-family: 'Barlow', system-ui, sans-serif; font-size: .72rem; opacity: .7; margin: 0 0 2rem; }
 
 /* Ansprechperson eines Angebots als Personenkarte */
 .projekt-person { max-width: 22rem; margin-top: 1.5rem; grid-template-columns: 1fr !important; }

@@ -54,10 +54,8 @@
 /* ---------- Zeile über dem Titel ---------- */
 
 .projekt-kicker {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .72rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
   color: var(--c-konfi, #E8A33D);
   font-weight: 500;
   margin: 0 0 1.2rem;
@@ -109,10 +107,8 @@
 
 .projekt-rhythmus {
   display: inline-block;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .68rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
   padding: .45rem .9rem;
   border: 1px solid currentColor;
   border-radius: 0;
@@ -271,10 +267,8 @@
   align-items: center;
   gap: .5rem;
   padding: .9rem 1.6rem;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .7rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
   text-decoration: none;
   transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
@@ -370,10 +364,8 @@
 /* ---------- Ortszeile über dem Titel ---------- */
 
 .seite-ort {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .72rem;
-  letter-spacing: .16em;
-  text-transform: uppercase;
   color: var(--c-konfi, #E8A33D);
   font-weight: 500;
   margin: 0 0 1.2rem;
@@ -417,7 +409,7 @@
   right: .2rem;
   top: 50%;
   transform: translateY(-50%);
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   color: var(--muted);
   transition: transform .3s, color .3s;
 }
@@ -454,9 +446,8 @@
 .seite-body .bildnachweis,
 .projekt-body .bildnachweis {
   display: block;
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', system-ui, sans-serif;
   font-size: .62rem;
-  letter-spacing: .08em;
   color: var(--muted);
   margin: -2rem 0 2.5rem;
 }

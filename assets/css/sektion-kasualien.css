@@ -34,7 +34,7 @@
 
 .kasu-card > * { position: relative; z-index: 1; }
 
-.kasu-num { font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.72rem; text-transform: uppercase; letter-spacing:.14em; color: var(--muted); margin-bottom: 1rem; }
+.kasu-num { font-family:'Barlow', system-ui, sans-serif; font-size:.72rem; color: var(--muted); margin-bottom: 1rem; }
 
 .kasu-card:hover .kasu-num { color: rgba(252,250,245,.8); }
 
@@ -46,7 +46,7 @@
 
 .kasu-card:hover .kasu-text { color: rgba(252,250,245,.85); }
 
-.kasu-cta { margin-top: auto; font-family:'Barlow Condensed', 'Arial Narrow', sans-serif; font-size:.74rem; text-transform: uppercase; letter-spacing:.14em; display:inline-flex; align-items:center; gap:.5rem; transition: gap .35s; }
+.kasu-cta { margin-top: auto; font-family:'Barlow', system-ui, sans-serif; font-size:.74rem; display:inline-flex; align-items:center; gap:.5rem; transition: gap .35s; }
 
 .kasu-card:hover .kasu-cta { gap: 1rem; }
 
