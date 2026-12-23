@@ -1,12 +1,11 @@
-{{- /* Ein Markenzeichen im Raster; welches groß führt, entscheidet das CSS, damit der Gemeindefilter mitwirkt.
+{{- /* Karte eines Markenzeichens.
    Aufruf: {{ partial "projekt-kachel.html" $seite }} */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
 <a class="mz" href="{{ .RelPermalink }}" data-gemeinden="{{ .Params.gemeinde }}" data-markenzeichen
    {{- with $g }} style="--c-mz: {{ .farbe }}"{{ end }}>
   <div class="mz-bild">
     {{- with (.Params.kachelBild | default .Params.hero) }}
-      {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel" "sizes" "(min-width: 900px) 50vw, 90vw"
-           "credit" ($.Params.kachelBildCredit | default $.Params.heroCredit | default "")
+      {{ partial "bild.html" (dict "src" . "alt" "" "variante" "kachel" "credit" ($.Params.kachelBildCredit | default $.Params.heroCredit | default "")
            "ohneNachweis" true) }}
     {{- end }}
   </div>
@@ -20,6 +19,23 @@
     {{- end }}
     {{- /* termine.js füllt die Zeile, sobald ChurchDesk einen passenden Termin kennt. */}}
     <p class="mz-termin" data-mz-termin hidden></p>
-    <span class="mz-knopf">{{ .Params.kachelCta | default "Mehr dazu" }}</span>
+    <div class="mz-fuss">
+      {{- with partial "projekt-kontakte.html" . }}
+        {{- $kontakte := . }}
+        <div class="mz-person">
+          <span class="mz-gesichter">
+          {{- range $kontakte }}{{ with .daten }}{{ with .bild }}
+            {{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait" "credit" "" "ohneNachweis" true) }}
+          {{ end }}{{ end }}{{ end }}
+          </span>
+          <span>
+            <span class="mz-personname">{{ delimit (apply $kontakte "index" "." "name") ", " " & " }}</span>
+            {{- $rollen := slice }}{{ range $kontakte }}{{ with .rolle }}{{ if not (in $rollen .) }}{{ $rollen = $rollen | append . }}{{ end }}{{ end }}{{ end }}
+            {{- with delimit $rollen ", " " und " }}<span class="mz-rolle">{{ . }}</span>{{ end }}
+          </span>
+        </div>
+      {{- end }}
+      <span class="mz-mehr">{{ .Params.kachelCta | default "Mehr dazu" }}</span>
+    </div>
   </div>
 </a>

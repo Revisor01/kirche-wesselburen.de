@@ -77,10 +77,11 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
 });
 
-test('Startseite: ein führendes Markenzeichen und drei weitere, Knöpfe rund', () => {
+test('Startseite: sechs gleichwertige Markenzeichen-Karten, Knöpfe rund', () => {
   const mz = fs.readFileSync(path.join(__dirname, '../assets/css/sektion-usps.css'), 'utf8');
-  assert.ok(mz.includes('.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+5 of .mz:not([hidden])) { display: none; }'));
-  assert.match(mz, /\.mz:nth-child\(1 of \.mz:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
+  assert.ok(mz.includes('.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+7 of .mz:not([hidden])) { display: none; }'));
+  assert.ok(!mz.includes('.mz:nth-child(1 of'), 'kein Markenzeichen wird herausgehoben');
+  assert.match(mz, /\.mz \{[^}]*background: var\(--c-mz, var\(--fg\)\);/);
   assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
 });
 
@@ -179,6 +180,7 @@ test('Markenzeichen können mehrere Ansprechpersonen tragen', () => {
   const lies = (d) => fs.readFileSync(path.join(__dirname, '..', d), 'utf8');
   assert.match(lies('content/besonderes/jugendreise.md'), /kontaktName: Simon Luthe\nkontaktRolle: Pastor\nweitereKontakte:\n- name: Ulrike Verwold\n  rolle: Pastorin\n/);
   assert.match(lies('content/besonderes/kaffee-licht-und-leben.md'), /kontaktName: Christian Verwold\nkontaktRolle: Pastor\n/);
+  assert.ok(lies('layouts/partials/projekt-kachel.html').includes('partial "projekt-kontakte.html" .'));
   assert.ok(lies('layouts/projekt/single.html').includes('$kontakte := partial "projekt-kontakte.html" .'));
   assert.ok(lies('static/admin/config.yml').includes('name: weitereKontakte'));
 });
@@ -273,13 +275,12 @@ test('Fußzeile: Spendenkonto in der Spalte seines Büros, kein Sünndag, keine 
   assert.match(konfig, /\[params\.magazin\]\n    text = ""\n/);
 });
 
-test('Übersicht der Markenzeichen: das wichtigste führt, die übrigen alphabetisch und vollzählig', () => {
+test('Übersicht der Markenzeichen: alle Karten in einem Raster, alphabetisch und vollzählig', () => {
   const v = fs.readFileSync(path.join(__dirname, '../layouts/projekt/section.html'), 'utf8');
   assert.ok(v.includes('{{ partial "gemeinde-switcher.html" . }}'));
   assert.ok(v.includes('<section class="usps usps--uebersicht">'));
   assert.ok(v.includes('{{- $schluessel := lower (replace $titel "*" "") | replaceRE "ä" "a" | replaceRE "ö" "o" | replaceRE "ü" "u" | replaceRE "ß" "ss" }}'));
-  assert.ok(v.includes('{{- range sort $liste "schluessel" }}{{ if ne .seite $erstes }}'));
-  assert.ok(v.includes('{{- $erstes := index $alle 0 }}'));
+  assert.ok(v.includes('{{- range sort $liste "schluessel" }}{{ partial "projekt-kachel.html" .seite }}'));
   assert.ok(!v.includes('ka-gruppe'));
 });
 
