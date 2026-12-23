@@ -1,23 +1,22 @@
-{{- /* Kachel einer Geschichte; ein Ort für alle drei Verwendungen, sonst driften sie auseinander.
+{{- /* Kachel einer Geschichte; ein Ort für alle Verwendungen, sonst driften sie auseinander.
    Aufruf: {{ partial "geschichte-karte.html" . }} mit der Seite. */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
 <a class="gesch-karte" href="{{ .RelPermalink }}"
    {{ with $g }}data-gem="{{ .slug }}" style="--c-gesch: {{ .farbe }}"{{ end }}>
   <div class="gesch-karte-bild">
     {{- with .Params.bild }}
-      {{ partial "bild.html" (dict "src" . "alt" ($.Params.bildAlt | default "")
-           "variante" "kachel" "credit" ($.Params.bildCredit | default "")
-           "seite" $.File.Path) }}
-    {{- else }}
-      {{- /* Ohne Bild die Gemeindefarbe: besser als ein leeres Feld, und die Zuordnung bleibt. */ -}}
-      <div class="gesch-karte-bild--leer"></div>
+      {{- /* Fotos mit erkennbaren Menschen bleiben in ChurchDesk, damit sie sich zurückziehen lassen. */ -}}
+      {{- if hasPrefix . "https://" }}
+        <img src="{{ . }}" alt="{{ $.Params.bildAlt }}" loading="lazy" decoding="async">
+      {{- else }}
+        {{ partial "bild.html" (dict "src" . "alt" ($.Params.bildAlt | default "")
+             "variante" "kachel" "credit" ($.Params.bildCredit | default "") "ohneNachweis" true
+             "sizes" "(min-width: 1000px) 60vw, 90vw" "seite" $.File.Path) }}
+      {{- end }}
     {{- end }}
   </div>
   <div class="gesch-karte-text">
-    <div class="gesch-karte-label">
-      {{ with .Params.anlass }}{{ . }}{{ else }}Eine Geschichte{{ end }}
-      {{- with $g }} · {{ .name }}{{ end }}
-    </div>
+    {{- with .Params.anlass }}<div class="gesch-karte-label">{{ . }}</div>{{ end }}
     <h3 class="gesch-karte-titel">{{ .Title | markdownify }}</h3>
     {{- with .Params.vorspann }}
       <p class="gesch-karte-anriss">{{ . | plainify | truncate 150 }}</p>

@@ -909,7 +909,7 @@ collections:
     widget: datetime
     date_format: DD.MM.YYYY
     time_format: false
-    hint: Bestimmt die Reihenfolge. Das Datum steht nicht auf der Seite — eine gute Geschichte veraltet nicht.
+    hint: Bestimmt die Reihenfolge. Am Ende der Geschichte stehen Monat und Jahr, im Kopf steht kein Datum.
   - name: anlass
     label: Worum geht es?
     widget: string

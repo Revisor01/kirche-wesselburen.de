@@ -66,7 +66,7 @@ test('Terminbilder sind rechteckig und ohne Schatten, Termine stehen nicht in KÃ
   assert.ok(bild);
   assert.match(bild[1], /border-radius:\s*0/);
   assert.match(bild[1], /box-shadow:\s*none/);
-  const kasten = css.match(/\n\.gesch-karte, [^{]*\{/);
+  const kasten = css.match(/\n\.kasu-card, [^{]*\{/);
   assert.ok(kasten);
   assert.ok(!kasten[0].includes('.event-card') && !kasten[0].includes('.k-event'), kasten[0]);
 });
@@ -122,9 +122,15 @@ test('jede Geschichte hat ein Bild mit Beschreibung und Nachweis', () => {
     const text = fs.readFileSync(path.join(ordner, datei), 'utf8');
     const bild = text.match(/^bild: (.+)$/m);
     assert.ok(bild, `${datei} ohne Bild`);
-    assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
     assert.match(text, /^bildAlt: .{10,}$/m, datei);
-    assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
+    /* Fotos mit erkennbaren Menschen bleiben in ChurchDesk; das Repository ist Ã¶ffentlich und vergisst nichts. */
+    if (bild[1].startsWith('https://')) {
+      assert.match(bild[1], /^https:\/\/edge\.churchdesk\.com\/blog-\d+\/span12_16-9\//, datei);
+      assert.match(text, /^bildCredit: /m, datei);
+    } else {
+      assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
+      assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
+    }
   }
 });
 

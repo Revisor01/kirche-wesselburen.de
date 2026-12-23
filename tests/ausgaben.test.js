@@ -79,7 +79,7 @@ test('Geschichten mit Platzhaltern sind Entwurf und erscheinen auf den Gemeinde-
   const ordner = path.join(wurzel, 'content/geschichten');
   for (const datei of fs.readdirSync(ordner).filter((f) => f.endsWith('.md') && f !== '_index.md')) {
     const text = fs.readFileSync(path.join(ordner, datei), 'utf8');
-    if (/\[[^\]\n]{3,}\]/.test(text)) assert.match(text, /^entwurf: true$/m, datei);
+    if (/\[[^\]\n]{3,}\](?!\()/.test(text)) assert.match(text, /^entwurf: true$/m, datei);
   }
   assert.ok(lies('layouts/partials/sichtbar.html').includes('{{- if and .Params.entwurf site.Params.entwuerfeAusblenden }}{{ $ok = false }}{{ end -}}'));
   for (const name of ['wesselburen', 'helgoland']) assert.match(lies(`config/${name}/hugo.toml`), /entwuerfeAusblenden = true/, name);

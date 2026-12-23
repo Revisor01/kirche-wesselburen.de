@@ -246,7 +246,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 .termin-einzeln, .ein-termin .termin-liste { display: none; }
 .ein-termin .termin-einzeln { display: block; }
 .termin-einzeln .m-hero-grid > * { min-width: 0; }
-.termin-einzeln .m-title { hyphens: auto; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; }
+.termin-einzeln .m-title { hyphens: auto; hyphenate-limit-chars: 12 4 4; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; }
 .termin-wann { margin: 1.5rem 0 2rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
 /* Terminbilder sind oft Plakate mit Schrift: nichts abschneiden. */
 .m-hero-foto.termin-foto { aspect-ratio: 16 / 9; }

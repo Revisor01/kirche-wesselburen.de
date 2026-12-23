@@ -84,10 +84,16 @@ test('Gemeindeseiten zeigen Termine ohne wöchentliche Gruppen, Besonderes zuers
   for (const t of ['Christvesper', 'Gottesdienst zum 4. Advent', 'Orgelführung', 'Mohltied-Gottesdienst']) assert.ok(!muster.test(t), t);
 });
 
-test('Eine allein stehende Geschichte läuft quer über die Reihe', () => {
-  const css = lies('assets/css/erscheinungsbild.css');
-  assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(3n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
-  assert.match(css, /\.gesch-raster > \.gesch-karte:nth-child\(2n\+1\):last-child \{ grid-column: 1 \/ -1; flex-direction: row; \}/);
+test('In der Übersicht führt die neueste Geschichte über die ganze Breite, auch nach dem Filtern', () => {
+  const css = lies('assets/css/sektion-geschichten.css');
+  assert.ok(css.includes('.gesch-raster:not(.gesch-raster--start) .gesch-karte:nth-child(1 of .gesch-karte:not([hidden])) { grid-column: 1 / -1; }'));
+});
+
+test('Eine Geschichte trägt den Farbkopf mit Foto, Monat und Jahr stehen am Ende', () => {
+  const v = lies('layouts/geschichte/single.html');
+  assert.match(v, /partial "seitenkopf\.html" \(dict "seite" \. "art" "farbe"/);
+  assert.ok(v.includes('{{ time.Format "January 2006" .Date -}}'));
+  assert.ok(!v.includes('gesch-kopf'));
 });
 
 test('Das Bild einer Predigt steht im Farbkopf neben dem Text, nicht darunter', () => {
@@ -141,4 +147,8 @@ test('Markenzeichen zeigen den nächsten Termin aus ChurchDesk und tragen keine 
   assert.ok(lies('layouts/partials/projekt-kachel.html').includes('<p class="mz-termin" data-mz-termin hidden></p>'));
   assert.ok(lies('assets/js/termine.js').includes("zeile.textContent = 'Nächster Termin: '"));
   for (const f of alleDateien('assets/css', '.css')) assert.ok(!/\.usp-/.test(lies(f)), f);
+});
+
+test('Der Gemeindefilter der Geschichten bietet nur Gemeinden mit Geschichten an', () => {
+  assert.ok(lies('layouts/geschichte/list.html').includes('{{- if where $alle "Params.gemeinde" .slug }}{{ $aktive = $aktive | append . }}{{ end }}'));
 });
