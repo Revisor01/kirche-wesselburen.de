@@ -6,9 +6,12 @@
 
   <div class="container-x gesch-liste">
     {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
-    {{- $aktive := partialCached "aktive-gemeinden.html" "alle" }}
+    {{- $aktive := slice }}
+    {{- range partialCached "aktive-gemeinden.html" "alle" }}
+      {{- if where $alle "Params.gemeinde" .slug }}{{ $aktive = $aktive | append . }}{{ end }}
+    {{- end }}
 
-    {{- /* Der Filter lohnt erst, wenn mehr als eine Gemeinde aktiv ist. */ -}}
+    {{- /* Der Filter lohnt erst, wenn mehr als eine Gemeinde Geschichten hat; sonst führte ein Knopf ins Leere. */ -}}
     {{- if gt (len $aktive) 1 }}
       <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern">
         <button class="pill active" data-gesch="" type="button">Alle</button>

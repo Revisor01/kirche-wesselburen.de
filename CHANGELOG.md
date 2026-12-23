@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Sechs Geschichten aus dem Gemeindeleben: Frauenhilfe, Spende für Mohltied, Orange Day der Kita, Zwiebelturm und Glocken, Stimmen zu Mohltied und die App Moin Kark.
 - Jeder Termin hat eine eigene Seite mit Bild, Beschreibung, Uhrzeit, Ort und Weg, Mitwirkenden und Eintritt; er lässt sich in den eigenen Kalender übernehmen und teilen. Die Seiten füllen sich von selbst aus ChurchDesk.
 - Abgesagte Termine stehen im Kalender mit dem Hinweis „Fällt aus“ und nicht mehr auf der Startseite.
 - Drei neue Predigten von Simon Luthe aus dem Advent 2026: „Bereitet den Weg“, „Es begab sich aber zu der Zeit“ und „Wo würde Jesus heute geboren?“.
@@ -160,6 +161,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Geschichten haben denselben farbigen Kopf mit Foto wie Predigten und Termine; in der Übersicht führt die neueste groß, am Ende jeder Geschichte stehen Monat und Jahr.
 - Die Markenzeichen sind neu gestaltet: eines führt groß mit Foto im Farbfeld, die übrigen zeigen ruhig Foto, Name und einen Satz; auf dem Handy ist die Seite deutlich kürzer. Die Ansprechpersonen stehen auf der jeweiligen Seite.
 - Markenzeichen zeigen von selbst ihren nächsten Termin.
 - Auf der Startseite steht der Gemeindename direkt auf dem Kirchenfoto statt in einem Kasten; die Zeile mit Koordinaten und Kirchenkreis entfällt, „Was diese Woche ansteht“ ist ein schlichter Link.

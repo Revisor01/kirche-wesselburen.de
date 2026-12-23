@@ -1,63 +1,14 @@
 /* Geschichten: bewusst ruhiger gebaut, nichts lenkt vom Lesen ab. */
 
-/* ---- Kopf einer Geschichte ---------------------------------- */
-
-.gesch-kopf { position: relative; }
-
-.gesch-kopf--bild .gesch-kopf-bild {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  max-height: 70svh;
-  overflow: hidden;
-  background: var(--fg);
-}
-
-.gesch-kopf--bild .gesch-kopf-bild img {
-  width: 100%; height: 100%; object-fit: cover;
-}
-
-.gesch-kopf-text {
-  /* Platz für die feste Kopfleiste, gleiches Maß wie in sektion-unterseite.css. */
-  padding-top: clamp(7rem, 12vw, 10rem);
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  max-width: 46rem;
-}
-
-/* Mit Bild darüber trägt das Bild den Abstand — dann reicht wenig. */
-.gesch-kopf--bild .gesch-kopf-text {
-  padding-top: clamp(2rem, 5vw, 4rem);
-}
-
-.gesch-titel {
-  font-family: 'Spectral', Georgia, serif;
-  font-size: clamp(2.2rem, 5.5vw, 4rem);
-  font-weight: 300;
-  letter-spacing: -.03em;
-  line-height: 1.02;
-  margin: .6rem 0 0;
-}
-
-.gesch-titel em { font-style: italic; color: var(--c-seite, var(--c-urlauber)); }
-
-/* Vorspann größer als der Fließtext: er trägt den Sog. */
-.gesch-vorspann {
-  font-family: 'Spectral', Georgia, serif;
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-  font-weight: 300;
-  line-height: 1.5;
-  color: var(--muted);
-  margin: 1.2rem 0 0;
-}
-
 /* ---- Der Text ----------------------------------------------- */
 
 /* Lesbare Zeilenlänge von etwa 65 Zeichen. */
 .gesch-text {
-  max-width: 40rem;
-  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
   font-size: 1.05rem;
   line-height: 1.75;
 }
+.gesch-text > * { max-width: 40rem; }
 
 .gesch-text p + p { margin-top: 1.1em; }
 
@@ -72,114 +23,7 @@
   line-height: 1.45;
 }
 
-.gesch-autor {
-  max-width: 40rem;
-  padding-bottom: clamp(2rem, 5vw, 4rem);
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: .7rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  color: var(--muted);
-}
-
-/* ---- Kacheln ------------------------------------------------ */
-
-.gesch-raster {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  padding-bottom: clamp(3rem, 7vw, 6rem);
-}
-
-@media (min-width: 640px) {
-  .gesch-raster { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (min-width: 1000px) {
-  .gesch-raster { grid-template-columns: repeat(3, 1fr); }
-}
-
-.gesch-karte {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  /* Gemeindefarbe als schmale Kante: zeigt die Zuordnung, ohne mit dem Bild zu konkurrieren. */
-  border-top: 3px solid var(--c-gesch, var(--border));
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  transition: transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s;
-}
-
-.gesch-karte:hover {
-  transform: translateY(-4px);
-  border-color: var(--c-gesch, var(--fg));
-}
-
-.gesch-karte-bild {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--border);
-}
-
-.gesch-karte-bild img { width: 100%; height: 100%; object-fit: cover; }
-
-.gesch-karte-bild--leer {
-  width: 100%; height: 100%;
-  background: var(--c-gesch, var(--border));
-}
-
-.gesch-karte-text {
-  padding: clamp(1.1rem, 2.2vw, 1.6rem);
-  display: flex;
-  flex-direction: column;
-  gap: .5rem;
-  flex: 1;
-}
-
-.gesch-karte-label {
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: .62rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  color: var(--c-gesch, var(--muted));
-}
-
-.gesch-karte-titel {
-  font-family: 'Spectral', Georgia, serif;
-  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
-  font-weight: 300;
-  letter-spacing: -.02em;
-  line-height: 1.12;
-  margin: 0;
-}
-
-.gesch-karte-anriss {
-  font-size: .9rem;
-  line-height: 1.6;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* ---- Weiterlesen unter einer Geschichte --------------------- */
-
-.gesch-weiter {
-  border-top: 1px solid var(--border);
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-}
-
-.gesch-weiter-liste {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(1.2rem, 2.5vw, 2rem);
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 700px) {
-  .gesch-weiter-liste { grid-template-columns: repeat(2, 1fr); }
-}
+.gesch-autor { padding-bottom: 1rem; font-size: .9375rem; color: var(--muted); }
 
 /* Orte und regionale Angebote: kleiner als Angebotskarten, ein Ort ist Angabe, kein Format. */
 
@@ -239,12 +83,6 @@
 
 /* ---- Aktuelles aus dem Kirchspiel (Startseite) --------------- */
 
-/* Übernimmt den Kopf der Terminsektion; enger, weil drei Geschichten statt sechs Termine. */
-.gesch-raster--start {
-  padding-bottom: 0;
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-
 .week-intro {
   max-width: 34rem;
   color: var(--muted);
@@ -255,7 +93,6 @@
 /* ---- Wo die Geschichte sonst noch steht ---------------------- */
 
 .gesch-kanaele {
-  max-width: 40rem;
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   display: flex;
   flex-wrap: wrap;
@@ -294,3 +131,34 @@
 
 /* Abstand zum Farbkopf, sonst kleben die Filterknöpfe an der Fläche. */
 .gesch-liste { padding-top: clamp(2rem, 4vw, 3rem); }
+
+/* Karten: Bild, Anlass, Überschrift, Anriss; kein Kasten, damit die Fotos sprechen. */
+.gesch-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6) var(--s3); padding-bottom: var(--abschnitt); }
+.gesch-raster--start { padding-bottom: 0; }
+.gesch-karte { display: grid; gap: 1rem; align-content: start; color: var(--fg); text-decoration: none; }
+/* Beitragsbilder aus ChurchDesk sind 16:9 und tragen teils Schrift: nichts abschneiden. */
+.gesch-karte-bild { aspect-ratio: 16 / 9; border-radius: var(--rund); overflow: hidden; background: var(--c-gesch, var(--border)); }
+.gesch-karte-bild picture { display: block; height: 100%; }
+.gesch-karte-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gesch-karte-label { font-size: .9375rem; color: var(--muted); }
+.gesch-karte-titel { margin: .35rem 0 0; font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; line-height: 1.18; letter-spacing: -.01em; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+.gesch-karte-anriss { margin: .6rem 0 0; line-height: 1.55; text-wrap: pretty; }
+@media (hover: hover) and (pointer: fine) {
+  .gesch-karte:hover .gesch-karte-titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+}
+@media (min-width: 640px) { .gesch-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .gesch-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gesch-raster:not(.gesch-raster--start) .gesch-karte:nth-child(1 of .gesch-karte:not([hidden])) .gesch-karte-titel { font-weight: 300; font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.08; }
+  .gesch-raster:not(.gesch-raster--start) .gesch-karte:nth-child(1 of .gesch-karte:not([hidden])) { grid-template-columns: 2fr 1fr; gap: var(--s4); align-items: center; }
+  .gesch-raster:not(.gesch-raster--start) .gesch-karte:nth-child(1 of .gesch-karte:not([hidden])) .gesch-karte-anriss { font-size: 1.1rem; }
+}
+@media (min-width: 640px) { .gesch-raster:not(.gesch-raster--start) .gesch-karte:nth-child(1 of .gesch-karte:not([hidden])) { grid-column: 1 / -1; } }
+
+/* Eine Geschichte: derselbe Farbkopf mit Foto wie Predigten und Termine. */
+.geschichte .m-title { font-size: clamp(2.2rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+.geschichte .m-hero-foto { aspect-ratio: 16 / 9; }
+.geschichte .m-hero-grid > * { min-width: 0; }
+.gesch-weiter { padding-block: var(--abschnitt); }
+.gesch-weiter .gesch-raster { padding-bottom: 0; margin-top: var(--s4); }
+.gesch-weiter .gesch-raster .gesch-karte { grid-column: auto !important; }

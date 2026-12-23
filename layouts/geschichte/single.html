@@ -1,28 +1,15 @@
 {{ define "main" }}
-{{- /* Eine Geschichte: Bild, Überschrift, Text; kein Datum im Kopf, weil es sie älter wirken lässt.
-   Namen nur mit Einwilligung: die Form steht in namensform, der Text muss dazu passen. */ -}}
+{{- /* Namen nur mit Einwilligung: die Form steht in namensform, der Text muss dazu passen. */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
-<article class="seite geschichte"{{ with $g }} style="--c-seite: {{ .farbe }}"{{ end }}>
-
-  <header class="gesch-kopf{{ if .Params.bild }} gesch-kopf--bild{{ end }}">
-    {{- with .Params.bild }}
-      <div class="gesch-kopf-bild">
-        {{ partial "bild.html" (dict "src" . "alt" ($.Params.bildAlt | default "")
-             "variante" "hero" "credit" ($.Params.bildCredit | default "")
-             "seite" $.File.Path) }}
-      </div>
-    {{- end }}
-    <div class="container-x gesch-kopf-text">
-      <div class="section-label">
-        {{ with .Params.anlass }}{{ . }}{{ else }}Eine Geschichte{{ end }}
-        {{- with $g }} · {{ .name }}{{ end }}
-      </div>
-      <h1 class="gesch-titel">{{ .Title | markdownify }}</h1>
-      {{- with .Params.vorspann }}
-        <p class="gesch-vorspann">{{ . | markdownify }}</p>
-      {{- end }}
-    </div>
-  </header>
+{{- $farbe := "var(--c-kirchspiel, var(--fg))" }}{{ with $g }}{{ $farbe = .farbe }}{{ end }}
+{{- $foto := dict }}
+{{- with .Params.bild }}
+  {{- $foto = dict "alt" ($.Params.bildAlt | default "") "credit" ($.Params.bildCredit | default "") "seite" $.File.Path }}
+  {{- $foto = merge $foto (cond (hasPrefix . "https://") (dict "extern" .) (dict "src" .)) }}
+{{- end }}
+<article class="seite geschichte" style="--c-seite: {{ $farbe | safeCSS }}">
+  {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "farbe" $farbe "titel" (.Title | markdownify)
+       "overline" (.Params.anlass | default "Eine Geschichte") "anriss" .Params.vorspann "foto" $foto) }}
 
   <div class="container-x gesch-text seite-body">
     {{ .Content }}
@@ -47,18 +34,18 @@
     </div>
   {{- end }}
 
-  {{- /* Ohne Angabe keine Zeile: lieber keine Nennung als eine erfundene. */ -}}
-  {{- with .Params.aufgeschriebenVon }}
-    <div class="container-x gesch-autor">Aufgeschrieben von {{ . }}</div>
-  {{- end }}
+  {{- /* Der Monat steht am Ende: „in diesem Jahr“ braucht ein Datum, im Kopf ließe es die Geschichte alt wirken. */ -}}
+  <div class="container-x gesch-autor">
+    {{- with .Params.aufgeschriebenVon }}Aufgeschrieben von {{ . }}, {{ end }}{{ time.Format "January 2006" .Date -}}
+  </div>
 
   {{- /* Wer eine Geschichte zu Ende liest, ist der wahrscheinlichste Leser der nächsten. */ -}}
   {{- $andere := partial "sichtbare.html" (where (where .Site.RegularPages "Type" "geschichte") "Permalink" "!=" .Permalink) -}}
-  {{- with first 2 $andere.ByDate.Reverse }}
+  {{- with first 3 $andere.ByDate.Reverse }}
     <section class="gesch-weiter">
       <div class="container-x">
-        <div class="section-label">Weiterlesen</div>
-        <div class="gesch-weiter-liste">
+        <h2 class="week-title">Weiterlesen</h2>
+        <div class="gesch-raster gesch-raster--start">
           {{- range . }}
             {{ partial "geschichte-karte.html" . }}
           {{- end }}

@@ -36,7 +36,7 @@ h1, h2, h3,
 .gem-title, .jk-title, .jk-name, .k-title, .k-month-title, .kasu-title, .kasu-name,
 .kasu-section-title, .kasu-hl-title, .kasu-resource-title, .kasu-xref-name, .kw-hero-title,
 .kw-card-title, .kw-cta-title, .kw-people-title, .kw-story-headline, .footer-headline,
-.b-contact-title, .gesch-titel, .special-name, .m-story-headline,
+.b-contact-title, .special-name, .m-story-headline,
 .projekt-hero__text h1, .seite-hero h1, .event-title {
   font-family: 'Spectral', serif;
   font-weight: 500;
@@ -48,7 +48,7 @@ h1 em, h2 em, h3 em,
 .jk-title em, .jk-name em, .k-title em, .k-month-title em, .kasu-title em, .kasu-name em,
 .kasu-section-title em, .kasu-hl-title em, .kasu-resource-title em, .kasu-xref-name em,
 .kasu-body h2 em, .kw-hero-title em, .kw-card-title em, .kw-cta-title em, .kw-people-title em,
-.kw-story-headline em, .footer-headline em, .b-contact-title em, .gesch-titel em,
+.kw-story-headline em, .footer-headline em, .b-contact-title em,
 .special-name em, .m-story-headline em, .gemeinde-story .m-story-headline em,
 .projekt-hero__text h1 em, .nav-logo span {
   font-style: normal;
@@ -121,7 +121,7 @@ h1 em, h2 em, h3 em,
 .pill:hover { transform: none; }
 
 /* Karten und Kacheln: Haarlinie statt Schatten und runder Ecken. */
-.event-card, .projekt-kachel, .gesch-karte, .person-karte, .team-card, .lebensfest-karte,
+.event-card, .projekt-kachel, .person-karte, .team-card, .lebensfest-karte,
 .kasu-card, .nav-dropdown-menu, .contact-modal {
   border-radius: var(--radius);
   box-shadow: none;
@@ -248,7 +248,7 @@ h1 em, h2 em, h3 em,
 }
 .week:not(.gesch-start):not(.seite-termine), .usps, .team, .gemeinde-usps, .gemeinde-team, .kasu-section { background: var(--surface); }
 .team { border-top: 0; border-bottom: 0; }
-.gesch-karte, .kasu-card, .person-karte, .lebensfest-karte {
+.kasu-card, .person-karte, .lebensfest-karte {
   background: var(--surface);
   border: 1px solid var(--border);
 }
@@ -432,7 +432,7 @@ h1 em, h2 em, h3 em,
 .kasu-section:nth-child(even of .kasu-section) { border-top: 0; border-bottom: 0; }
 
 /* Bilder und Karten mit runden Ecken. */
-.event-grid > .event-card.feature, .event-grid > .event-card > .event-img, .gesch-karte, .kasu-card,
+.event-grid > .event-card.feature, .event-grid > .event-card > .event-img, .kasu-card,
 .member-card, .gem-card, .sermon-img, .sermon-media, .k-event-image,
 .gem-einzeln__bild { border-radius: var(--rund); overflow: hidden; }
 .event-grid > .event-card > .event-img { border-radius: var(--rund-klein); }
@@ -448,9 +448,6 @@ h1 em, h2 em, h3 em,
 .kasu-card { border: 0; box-shadow: 0 1px 0 var(--linie); transition: transform .3s, box-shadow .3s; }
 .kasu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -18px rgba(20,33,31,.35); }
 
-/* Geschichten-Karten ohne Rahmen, Bild rund. */
-.gesch-karte { border: 0; background: var(--surface); }
-
 /* Menschen als Kacheln: Foto oben bündig, Karte hell auf dem Papier. */
 .member-card { background: var(--surface); border: 1px solid var(--linie); }
 
@@ -458,7 +455,7 @@ h1 em, h2 em, h3 em,
 body { background: var(--bg); }
 .week:not(.gesch-start):not(.seite-termine), .usps, .team, .gemeinde-usps, .gemeinde-team, .kasu-section { background: var(--bg); }
 .nav.scrolled { background: var(--bg); }
-.gesch-karte, .kasu-card, .person-karte, .lebensfest-karte { background: var(--surface); }
+.kasu-card, .person-karte, .lebensfest-karte { background: var(--surface); }
 /* Vier Gemeinden in einer Reihe, sonst bleibt eine Kachel allein. */
 @media (min-width: 900px) { .gem-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
 /* Vom Gemeindefilter ausgeblendete Karten: das hidden-Attribut muss gegen display: grid gewinnen. */
@@ -489,27 +486,23 @@ body { background: var(--bg); }
 .week-foot { margin-top: var(--s6); padding-top: 0; border-top: 0; }
 
 /* Kleinste Schrift 13 px: die Versalzeilen in 10–11 px waren kaum lesbar und wirkten fummelig. */
-.event-kal span, .k-event-cat, .k-event-gem, .kasu-num, .kasu-cta,
-.gesch-karte-label, .member-role, .person-card-tag, .tag, .event-person,
+.event-kal span, .k-event-cat, .k-event-gem, .kasu-num, .kasu-cta, .member-role, .person-card-tag, .tag, .event-person,
 .footer-col-title, .hero-overline, .hero-kirche, .k-day-date span, .gem-info-church {
   font-size: .8125rem;
   letter-spacing: .1em;
 }
-.event-meta, .member-focus, .member-tel, .member-mail, .kasu-text, .gesch-karte-anriss { font-size: .9375rem; line-height: 1.55; }
+.event-meta, .member-focus, .member-tel, .member-mail, .kasu-text { font-size: .9375rem; line-height: 1.55; }
 
 /* Eine Kartenform für alles: helle Fläche, feine Kante, 12 px Rundung, sanftes Anheben. */
-.gesch-karte, .kasu-card, .member-card, .event-grid > .event-card.feature, .gem-card {
+.kasu-card, .member-card, .event-grid > .event-card.feature, .gem-card {
   border-radius: var(--rund);
   overflow: hidden;
   transition: transform var(--dauer) ease-out, box-shadow var(--dauer) ease-out;
 }
-.gesch-karte, .kasu-card, .member-card { background: var(--surface); border: 1px solid var(--linie); box-shadow: none; }
-.gesch-karte:hover, .kasu-card:hover, .member-card:hover, .gem-card:hover,
+.kasu-card, .member-card { background: var(--surface); border: 1px solid var(--linie); box-shadow: none; }
+.kasu-card:hover, .member-card:hover, .gem-card:hover,
 .event-grid > .event-card.feature:hover { transform: translateY(-2px); box-shadow: var(--schatten-hover); }
-.member-img, .gesch-karte-bild { border-radius: 0; }
-.gesch-karte-bild { aspect-ratio: 16 / 10; overflow: hidden; }
-.gesch-karte-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gesch-karte-text { padding: var(--s3); }
+.member-img { border-radius: 0; }
 
 /* Rahmen am Container, das Foto füllt ihn ganz: sonst saß ein kleines Gesicht im großen Ring. */
 
@@ -525,8 +518,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, .btn:focus-visible 
 .switcher-section { background: var(--bg); box-shadow: none; border-bottom: 1px solid var(--linie); }
 
 @media (prefers-reduced-motion: reduce) {
-  .gesch-karte, .kasu-card, .member-card, .gem-card, .event-card { transition: none; }
-  .gesch-karte:hover, .kasu-card:hover, .member-card:hover, .gem-card:hover { transform: none; }
+  .kasu-card, .member-card, .gem-card, .event-card { transition: none; }
+  .kasu-card:hover, .member-card:hover, .gem-card:hover { transform: none; }
 }
 /* Lebensfeste nur einer Gemeinde zeigen sich erst, wenn diese Gemeinde gewählt ist. */
 html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-card--auswahl { display: none; }
@@ -805,13 +798,3 @@ button, input, select, textarea { font-family: inherit; }
   font-family: 'Barlow', system-ui, sans-serif; font-weight: 400; font-size: 1.08rem; line-height: 1.72;
 }
 
-/* Eine allein stehende letzte Geschichte quer über die Reihe, sonst bleibt neben ihr eine Lücke. */
-@media (min-width: 640px) and (max-width: 999px) {
-  .gesch-raster > .gesch-karte:nth-child(2n+1):last-child { grid-column: 1 / -1; flex-direction: row; }
-  .gesch-raster > .gesch-karte:nth-child(2n+1):last-child .gesch-karte-bild { flex: 0 0 50%; aspect-ratio: auto; min-height: 16rem; }
-}
-@media (min-width: 1000px) {
-  .gesch-raster > .gesch-karte:nth-child(3n+1):last-child { grid-column: 1 / -1; flex-direction: row; }
-  .gesch-raster > .gesch-karte:nth-child(3n+1):last-child .gesch-karte-bild { flex: 0 0 calc((100% - 2 * clamp(1.5rem, 3vw, 2.5rem)) * 2 / 3 + clamp(1.5rem, 3vw, 2.5rem)); aspect-ratio: auto; min-height: 20rem; }
-}
-.gesch-raster > .gesch-karte:last-child .gesch-karte-text { justify-content: center; }
