@@ -8,6 +8,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Jeder Termin hat eine eigene Seite mit Bild, Beschreibung, Uhrzeit, Ort und Weg, Mitwirkenden und Eintritt; er lässt sich in den eigenen Kalender übernehmen und teilen. Die Seiten füllen sich von selbst aus ChurchDesk.
+- Abgesagte Termine stehen im Kalender mit dem Hinweis „Fällt aus“ und nicht mehr auf der Startseite.
 - Drei neue Predigten von Simon Luthe aus dem Advent 2026: „Bereitet den Weg“, „Es begab sich aber zu der Zeit“ und „Wo würde Jesus heute geboren?“.
 - Die Redaktion hat einen Bereich „Übersichtsseiten“: Kopf und Text der Seiten für Markenzeichen, Geschichten, Gemeinden, Predigten, Termine und Sünndag lassen sich dort bearbeiten, mit Vorschau.
 - Sünndag hat eine eigene Rubrik im Menü: alle Ausgaben seit 2022 mit ihren Themen, jede zum Blättern und als PDF zum Herunterladen; neue Hefte trägt die Redaktion unter „Sünndag“ ein.

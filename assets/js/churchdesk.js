@@ -15,7 +15,7 @@
   /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
      Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
      noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v5';
+  var ABRUF_VERSION = 'v6';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -85,6 +85,14 @@
     });
   }
 
+  function adresseAus(o) {
+    if (!o || !o.address) return '';
+    return [o.address, [o.zipcode, o.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  }
+
+  /* In ChurchDesk tippt fast jeder gerade Anführungszeichen. */
+  function anfuehrung(s) { return (s || '').replace(/"([^"]+)"/g, '„$1“'); }
+
   function terminAufbereiten(roh) {
     var orte = roh.parishes || [];
     var gemeinde = null;
@@ -98,11 +106,16 @@
 
     return {
       id: roh.id,
-      titel: roh.title || '',
+      titel: anfuehrung(roh.title),
       beginn: roh.startDate ? new Date(roh.startDate) : null,
       ende: roh.endDate ? new Date(roh.endDate) : null,
       ganztags: !!roh.allDay,
-      ort: roh.locationName || (orte[0] && orte[0].title) || '',
+      zeigtEnde: roh.showEndtime === true || roh.hideEndTime === false,
+      abgesagt: !!roh.cancelledAt,
+      adresse: adresseAus(roh.locationObj),
+      preis: roh.price ? String(roh.price).trim() : '',
+      langtext: ohneMarkerAbsaetze(roh.description),
+      ort: roh.locationName || roh.location || (orte[0] && orte[0].title) || '',
       gemeinde: gemeinde,
       istGottesdienst: kategorien.indexOf(gemeinde && gemeinde.gottesdienstKategorie || KAT_GOTTESDIENST) !== -1,
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
@@ -162,7 +175,12 @@
       categories: (e.eventCategories || []).map(function (k) { return { id: k.id, name: k.title }; }),
       image: typeof e.image === 'string' && e.image ? { 'span4_16-9': e.image } : null,
       contributor: e.contributor,
-      summary: e.summary || e.description || ''
+      summary: e.summary || '',
+      description: e.description || '',
+      cancelledAt: e.cancelledAt,
+      showEndtime: e.showEndtime,
+      locationObj: e.locationObj,
+      price: e.price
     };
   }
 
@@ -252,6 +270,20 @@
   }
 
 
+  /* Ein einzelner Termin, auch ein vergangener; ohne Token (fremde Organisation) bleibt nur die Liste. */
+  function termin(nummer) {
+    if (!TOKEN) return Promise.resolve(null);
+    var u = BASIS + '/events/' + encodeURIComponent(nummer) + '?organizationId=' + ORG + '&partnerToken=' + encodeURIComponent(TOKEN);
+    return fetch(u, { headers: { Accept: 'application/json' } })
+      .then(function (a) { return a.ok ? a.json() : null; })
+      .then(function (roh) {
+        var t = roh && roh.id ? terminAufbereiten(roh) : null;
+        return t && t.beginn && t.gemeinde ? t : null;
+      })
+      .catch(function () { return null; });
+  }
+
+
   /* ---------- Beiträge ----------
      Öffentlich nur die 20 jüngsten Beiträge, ohne Paginierung; das Predigtarchiv liegt daher im Repo. */
 
@@ -268,6 +300,11 @@
       .replace(new RegExp('(^|\\s)(' + MARKER + '):[^\\n]*', 'gi'), '$1')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  /* Im Langtext bleiben die Absätze stehen, nur Zeilen mit Marker fallen weg. */
+  function ohneMarkerAbsaetze(roh) {
+    return (roh || '').replace(new RegExp('<p>\\s*(' + MARKER + '):[^<]*<\\/p>', 'gi'), '');
   }
 
   /* Rubrik als KAT:-Zeile, weil ChurchDesk nur eine Kategorie je Beitrag erlaubt und der Ort sie belegt. */
@@ -349,7 +386,7 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
+  window.ChurchDesk = { termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }

@@ -1,5 +1,18 @@
 {{ define "main" }}
-<article class="seite">
+{{- /* Vor dem Inhalt, sonst blitzt bei einem einzelnen Termin erst die Liste auf. */ -}}
+<script>if (/[?&]id=\d+/.test(location.search) || /^#\d+$/.test(location.hash)) document.documentElement.classList.add('ein-termin');</script>
+<article class="seite termin-einzeln" data-termin-detail>
+  <div data-termin-inhalt aria-live="polite"><p class="container-x cd-lade termin-lade">Der Termin wird geladen …</p></div>
+  <section class="week termin-weitere" data-termin-weitere hidden>
+    <div class="container-x">
+      <h2 class="week-title">Was sonst ansteht</h2>
+      <div class="event-grid" data-termin-weitere-liste></div>
+    </div>
+  </section>
+  <div class="container-x termin-zurueck"><a href="{{ "/termine/" | relURL }}" class="btn">Alle Termine</a></div>
+</article>
+
+<article class="seite termin-liste">
   {{- $erste := index (partialCached "aktive-gemeinden.html" "alle") 0 -}}
   <header class="k-hero" style="--c-this: {{ $erste.farbe }}">
     <div class="container-x">
