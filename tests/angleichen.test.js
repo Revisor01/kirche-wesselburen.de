@@ -148,7 +148,3 @@ test('Markenzeichen zeigen den nächsten Termin aus ChurchDesk und tragen keine 
   assert.ok(lies('assets/js/termine.js').includes("zeile.textContent = 'Nächster Termin: '"));
   for (const f of alleDateien('assets/css', '.css')) assert.ok(!/\.usp-/.test(lies(f)), f);
 });
-
-test('Der Gemeindefilter der Geschichten bietet nur Gemeinden mit Geschichten an', () => {
-  assert.ok(lies('layouts/geschichte/list.html').includes('{{- if where $alle "Params.gemeinde" .slug }}{{ $aktive = $aktive | append . }}{{ end }}'));
-});

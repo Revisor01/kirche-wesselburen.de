@@ -162,3 +162,12 @@
 .gesch-weiter { padding-block: var(--abschnitt); }
 .gesch-weiter .gesch-raster { padding-bottom: 0; margin-top: var(--s4); }
 .gesch-weiter .gesch-raster .gesch-karte { grid-column: auto !important; }
+
+/* Einzelner Blogbeitrag und Übersicht teilen sich /geschichten/, wie bei den Terminen. */
+.gesch-einzeln, .eine-geschichte .gesch-uebersicht { display: none; }
+.eine-geschichte .gesch-einzeln { display: block; }
+.gesch-einzeln:not(:has(.m-hero)) > [data-geschichte-inhalt]::before { content: ''; display: block; height: 5.5rem; background: var(--fg); }
+.gesch-einzeln:not(:has(.m-hero)) :is(.termin-lade, .termin-fehlt) { padding-top: 4rem; }
+.gesch-text img { display: block; width: 100%; height: auto; margin-block: 1.5rem; border-radius: var(--rund); }
+.gesch-text .btn { margin-top: 1rem; text-decoration: none; }
+.gesch-text li p { margin: 0; }

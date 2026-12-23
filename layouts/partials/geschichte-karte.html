@@ -1,7 +1,8 @@
 {{- /* Kachel einer Geschichte; ein Ort für alle Verwendungen, sonst driften sie auseinander.
    Aufruf: {{ partial "geschichte-karte.html" . }} mit der Seite. */ -}}
 {{- $g := partial "gemeinde.html" .Params.gemeinde -}}
-<a class="gesch-karte" href="{{ .RelPermalink }}"
+<a class="gesch-karte" href="{{ .RelPermalink }}" data-datum="{{ .Date.Format "2006-01-02" }}"
+   {{- with partial "blognummer.html" . }} data-blog="{{ . }}"{{ end }}
    {{ with $g }}data-gem="{{ .slug }}" style="--c-gesch: {{ .farbe }}"{{ end }}>
   <div class="gesch-karte-bild">
     {{- with .Params.bild }}

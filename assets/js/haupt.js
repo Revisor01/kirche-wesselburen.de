@@ -234,9 +234,14 @@
       });
     }
 
-    var gemerkt = null;
-    try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
-    if (gemerkt && gemerkt !== 'all') anwenden(gemerkt, false);
+    function gemerkteWahl() {
+      var gemerkt = null;
+      try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
+      if (gemerkt && gemerkt !== 'all') anwenden(gemerkt, false);
+    }
+    /* geschichten.js fügt Karten später ein; die Wahl muss auch für sie gelten. */
+    window.gemeindewahlAnwenden = gemerkteWahl;
+    gemerkteWahl();
   }
 
   /* --- Predigtarchiv nach Prediger:in filtern -------------------- */

@@ -1,29 +1,29 @@
 {{ define "main" }}
 {{- /* Raster statt Jahrgangsarchiv: Geschichten liest man, weil sie interessieren, nicht wegen des Jahrs. */ -}}
 {{- $farbwelt := .Params.kopffarbe | default "kirchspiel" -}}
-<article class="seite kasu" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
+{{- /* Vor dem Inhalt, sonst blitzt bei einem einzelnen Beitrag erst die Übersicht auf. */ -}}
+<script>if (/[?&]id=\d+/.test(location.search)) document.documentElement.classList.add('eine-geschichte');</script>
+<article class="seite geschichte gesch-einzeln">
+  <div data-geschichte-inhalt aria-live="polite"><p class="container-x cd-lade termin-lade">Die Geschichte wird geladen …</p></div>
+  <div class="container-x termin-zurueck"><a href="{{ "/geschichten/" | relURL }}" class="btn">Alle Geschichten</a></div>
+</article>
+
+<article class="seite kasu gesch-uebersicht" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
   {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt "overline" (.Params.overline | default "Aus dem Kirchspiel")) }}
 
   <div class="container-x gesch-liste">
     {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
-    {{- $aktive := slice }}
-    {{- range partialCached "aktive-gemeinden.html" "alle" }}
-      {{- if where $alle "Params.gemeinde" .slug }}{{ $aktive = $aktive | append . }}{{ end }}
-    {{- end }}
-
-    {{- /* Der Filter lohnt erst, wenn mehr als eine Gemeinde Geschichten hat; sonst führte ein Knopf ins Leere. */ -}}
-    {{- if gt (len $aktive) 1 }}
-      <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern">
-        <button class="pill active" data-gesch="" type="button">Alle</button>
-        {{- range $aktive }}
-          <button class="pill" data-gesch="{{ .slug }}" type="button"
-                  style="--gc: {{ .farbe }}">{{ .name }}</button>
-        {{- end }}
-      </div>
-    {{- end }}
+    {{- /* geschichten.js zeigt nur Gemeinden mit Geschichten; sonst führte ein Knopf ins Leere. */ -}}
+    <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern" data-gesch-filter hidden>
+      <button class="pill active" data-gesch="" type="button">Alle</button>
+      {{- range partialCached "aktive-gemeinden.html" "alle" }}
+        <button class="pill" data-gesch="{{ .slug }}" type="button"
+                style="--gc: {{ .farbe }}">{{ .name }}</button>
+      {{- end }}
+    </div>
 
     {{- if $alle }}
-      <div class="gesch-raster">
+      <div class="gesch-raster" data-geschichten="{{ partial "blognummern.html" . | jsonify }}">
         {{- range $alle }}
           {{ partial "geschichte-karte.html" . }}
         {{- end }}

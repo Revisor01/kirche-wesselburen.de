@@ -19,7 +19,7 @@
     });
   }
 
-  /* Fremdes HTML wird neu geschrieben statt gefiltert: nur Bekanntes kommt durch, ohne Attribute. */
+  /* Fremdes HTML wird neu geschrieben statt gefiltert: nur Bekanntes kommt durch, nur geprüfte Adressen. */
   function reinigen(knoten) {
     var aus = '';
     [].forEach.call(knoten.childNodes || [], function (k) {
@@ -27,6 +27,12 @@
       if (k.nodeType !== 1) return;
       var name = k.nodeName.toUpperCase();
       if (VERWORFEN[name]) return;
+      if (name === 'IMG') {
+        /* Bilder im Text nur aus ChurchDesk selbst, sonst lädt die Seite bei Fremden nach. */
+        var quelle = (k.getAttribute('src') || '').trim();
+        if (/^https:\/\/edge\.churchdesk\.com\//.test(quelle)) aus += '<img src="' + maskiert(quelle) + '" alt="' + maskiert(k.getAttribute('alt')) + '" loading="lazy">';
+        return;
+      }
       var innen = reinigen(k);
       if (name === 'A') {
         var ziel = (k.getAttribute('href') || '').trim();
@@ -155,6 +161,8 @@
     weitere.forEach(function (x) { liste.appendChild(window.Termine.kachel(x)); });
     huelle.querySelector('[data-termin-weitere]').hidden = false;
   }
+
+  if (typeof window !== 'undefined') window.Fremdtext = { reinigen: reinigen, maskiert: maskiert };
 
   function start() {
     var huelle = document.querySelector('[data-termin-detail]');

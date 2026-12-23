@@ -1,0 +1,4 @@
+{{- /* Alle schon übernommenen Beiträge, damit keiner doppelt erscheint; auch zurückgehaltene Geschichten zählen. */ -}}
+{{- $n := slice -}}
+{{- range where site.RegularPages "Type" "geschichte" }}{{ with partial "blognummer.html" . }}{{ $n = $n | append . }}{{ end }}{{ end -}}
+{{- return $n -}}
