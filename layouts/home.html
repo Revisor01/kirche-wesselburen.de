@@ -100,8 +100,8 @@
       <div class="usps-head">
         <h2 class="usps-title">Unsere Markenzeichen</h2>
       </div>
-      <div class="usps-grid">
-        {{- /* Reihum je Gemeinde, damit unter den ersten sechs jede Gemeinde vorkommt: Rang in der Gemeinde zuerst, dann ihre Reihenfolge. */}}
+      <div class="mz-raster">
+        {{- /* Reihum je Gemeinde, damit unter den ersten vier jede Gemeinde vorkommt: Rang in der Gemeinde zuerst, dann ihre Reihenfolge. */}}
         {{- $zaehler := dict }}
         {{- $liste := slice }}
         {{- range .ByWeight }}
@@ -116,7 +116,7 @@
           {{ partial "projekt-kachel.html" .seite }}
         {{- end }}
       </div>
-      {{- /* Auf der Startseite stehen nur sechs; die übrigen zeigt die Übersicht. */}}
+      {{- /* Auf der Startseite stehen nur vier; die übrigen zeigt die Übersicht. */}}
       <div class="week-foot">
         <a href="{{ "/besonderes/" | relURL }}" class="btn">Alle Markenzeichen
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>

@@ -34,11 +34,6 @@ test('Lebensfeste stehen höchstens zu dritt in einer Reihe, nie in sechs schmal
   assert.doesNotMatch(css, /grid-template-columns: repeat\(var\(--anzahl\), 1fr\)/);
 });
 
-test('eine allein übrige Markenzeichen-Karte liegt quer über die ganze Reihe', () => {
-  assert.match(css, /\.usps \.usp-card:nth-child\(3n\+1 of \.usp-card:not\(\[hidden\]\)\):nth-last-child\(1 of \.usp-card:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
-  assert.match(css, /\.usps \.usp-card:nth-child\(2n\+1 of \.usp-card:not\(\[hidden\]\)\):nth-last-child\(1 of \.usp-card:not\(\[hidden\]\)\) \{\s*grid-column: 1 \/ -1;/);
-});
-
 test('Gemeindekacheln ohne Laufnummer, und die Übersicht /gemeinden/ zeigt dieselben Kacheln', () => {
   assert.doesNotMatch(vorlagen, /gem-num/);
   assert.match(lies('layouts/home.html'), /partial "gemeinde-kacheln\.html"/);
@@ -140,4 +135,10 @@ test('Startseiten-Abschnitte wiederholen ihre Überschrift nicht in einer Überz
 
 test('Der Gottesdienstknopf ragt bei zwei Gemeindenamen nicht aus der Leiste', () => {
   assert.match(lies('assets/css/sektion-navigation.css'), /@media \(max-width: 1559px\) \{ \.nav-inner:has\(\.nav-logo--mehrere\) \.nav-live \{ display: none !important; \} \}/);
+});
+
+test('Markenzeichen zeigen den nächsten Termin aus ChurchDesk und tragen keine alten Kartenregeln mehr', () => {
+  assert.ok(lies('layouts/partials/projekt-kachel.html').includes('<p class="mz-termin" data-mz-termin hidden></p>'));
+  assert.ok(lies('assets/js/termine.js').includes("zeile.textContent = 'Nächster Termin: '"));
+  for (const f of alleDateien('assets/css', '.css')) assert.ok(!/\.usp-/.test(lies(f)), f);
 });

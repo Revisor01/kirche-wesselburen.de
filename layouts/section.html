@@ -16,7 +16,7 @@
   {{ with partial "sichtbare.html" .Pages.ByWeight }}
     <div class="container-x">
       {{- /* Raster der Startseite: im engen 17rem-Raster wurden Überschriften und Bilder abgeschnitten. */ -}}
-      <div class="usps-grid">
+      <div class="mz-raster">
         {{ range . }}
           {{- /* Ruhende Gemeinden: partial "gemeinde.html" liefert nichts. */ -}}
           {{ $sichtbar := partial "sichtbar.html" . }}
