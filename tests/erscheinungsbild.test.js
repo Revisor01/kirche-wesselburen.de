@@ -311,10 +311,10 @@ test('Swantje Luthe steht in der Personenliste, ohne Gemeinde des Kirchspiels, u
   assert.ok(j.includes('  personen:\n  - Simon Luthe\n  - Ulrike Verwold\n  - Swantje Luthe\n'));
 });
 
-test('Navigation: Segen ohne doppelte Taufe und Trauung, Hauptpunkte in 14 px', () => {
+test('Navigation: Segen ohne doppelte Taufe und Trauung, Hauptpunkte in der kleinen Schriftstufe', () => {
   const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/header.html'), 'utf8');
   assert.ok(kopf.includes('{{- if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
-  assert.match(css, /\.nav-links > a,\n\.nav-dropdown > a \{ font-size: \.875rem; letter-spacing: \.1em; \}/);
+  assert.match(css, /\n\.nav-links > a, \.nav-links > \.nav-dropdown > a, [^{]*\{ font-size: var\(--t-klein\); \}/);
 });
 
 test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Formular auf Knopfdruck', () => {
@@ -445,4 +445,15 @@ test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Must
 test('Ina Brinkmann steht unter „Wer wir sind“ bei Wesselburen', () => {
   const p = fs.readFileSync(path.join(__dirname, '../data/personen.yaml'), 'utf8');
   assert.match(p, /- name: Ina Brinkmann\n  rolle: Pastorin\n  gemeinden: \[wessel\]\n/);
+});
+
+test('Schrift: keine gesperrten Versalien und keine Schmalschrift, fünf benannte Stufen', () => {
+  const ordner = path.join(__dirname, '../assets/css');
+  for (const f of fs.readdirSync(ordner).filter((d) => d.endsWith('.css'))) {
+    const t = fs.readFileSync(path.join(ordner, f), 'utf8');
+    assert.ok(!/text-transform:\s*uppercase/.test(t), `${f}: Versalien`);
+    assert.ok(!/letter-spacing:\s*0?\.\d+em/.test(t), `${f}: gesperrt`);
+    assert.ok(!/font-family:[^;]*Barlow Condensed[^;]*;[^}]*font-size/.test(t), `${f}: Schmalschrift`);
+  }
+  for (const stufe of ['titel', 'gross', 'karte', 'text', 'klein']) assert.match(css, new RegExp(`--t-${stufe}: `), stufe);
 });

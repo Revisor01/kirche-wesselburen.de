@@ -834,9 +834,9 @@ button, input, select, textarea { font-family: inherit; }
   --t-klein: .9375rem;
 }
 .week-title, .usps-title, .hero .hero-title { font-size: var(--t-titel); line-height: 1; letter-spacing: -.025em; font-weight: 400; }
-.sermon .sermon-title, .event-grid > .event-card.feature.feature .event-title, .event-grid > .event-card .event-kal strong { font-size: var(--t-gross); line-height: 1.1; font-weight: 400; }
+.kasu-card .kasu-name, .ka-card .ka-name, .sermon .sermon-title, .event-grid > .event-card.feature.feature .event-title, .event-grid > .event-card .event-kal strong { font-size: var(--t-gross); line-height: 1.1; font-weight: 400; }
 .event-grid > .event-card .event-title, .gesch-karte .gesch-karte-titel, .mz .mz-name,
-.member-card .member-name, .gem-card .gem-info-name, .kasu-card .kasu-name { font-size: var(--t-karte); line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
+.member-card .member-name, .gem-card .gem-info-name { font-size: var(--t-karte); line-height: 1.15; font-weight: 400; letter-spacing: -.01em; }
 .event-anriss, .event-grid > .event-card .event-anriss, .gesch-karte-anriss, .mz-kurz, .kasu-card .kasu-text, .sermon .sermon-lead, .hero .hero-sub,
 .mz-personname, .hero-link, .nav-logo__ort, .nav-logo__kurz { font-size: var(--t-text); line-height: 1.5; }
 .nav-links > a, .nav-links > .nav-dropdown > a, .nav-logo__kirche, .nav-dropdown-menu-group, .nav-dropdown-menu-title, .dd-sub, .nav-live, .nav-live *,
@@ -861,3 +861,16 @@ button, input, select, textarea { font-family: inherit; }
 }
 .event-grid > .event-card .event-title { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 16 5 5; }
 .kasu-card .kasu-text { hyphens: manual; }
+.nav .dd-sub, .nav .nav-dropdown-menu-group, .nav .nav-dropdown-menu-title, .event-grid > .event-card.feature .event-kal span, .footer-spende .footer-iban, .footer-col .footer-spende * { font-size: var(--t-klein); }
+.nav .dd-main, .event-grid > .event-card.feature.feature .event-anriss { font-size: var(--t-text); }
+.event-grid > .event-card.feature.feature > .event-body .event-kal strong { font-size: var(--t-gross); }
+/* Seiten- und Abschnittstitel teilen eine Stufe; lange Titel von Terminen und Geschichten bleiben kleiner. */
+.kasu-hero .kasu-title, .ka-hero .ka-title, .k-hero .week-title, .kasu .kasu-section-title, .gemeinde-seite .m-title, .kw-people-title, .b-contact-title { font-size: var(--t-titel); line-height: 1.02; }
+.kasu[data-farbwelt] .kasu-section-title { font-size: var(--t-gross); line-height: 1.1; }
+.kasu-hero-meta, .m-info-item, .k-filter-label, .m-overline, .ka-overline, .ka-num, .ka-cta, .ka-call-row-label, .kasu-hl-num, .kasu-hl-link, .kasu-contact-role,
+.kasu-xref-num, .k-event-cat, .k-event-gem, .k-event-people, .k-day-date span, .pred-datum { font-size: var(--t-klein); }
+.nav-dropdown-menu .dd-sub.dd-sub, .mobile-nav .dd-sub.dd-sub, .nav-dropdown-menu a .dd-sub, .footer .footer-spende strong, .footer-spende b { font-size: var(--t-klein); }
+@media (min-width: 700px) { .k-event { grid-template-columns: 5.75rem 1fr auto; } }
+/* Der Knopf bricht nicht um, sein Aufklappfenster schon: lange Gottesdiensttitel liefen heraus. */
+.nav-live-pop { white-space: normal; text-align: left; }
+.nav-live-row .nav-live-time { flex: 0 0 4.75rem; white-space: nowrap; }
