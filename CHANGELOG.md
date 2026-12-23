@@ -162,6 +162,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Der Orgelsommer zeigt die Pfeifen der Klapmeyer-Orgel statt einer Kirchenbank.
 - Geschichten haben denselben farbigen Kopf mit Foto wie Predigten und Termine; in der Übersicht führt die neueste groß, am Ende jeder Geschichte stehen Monat und Jahr.
 - Die Karten der Markenzeichen sind aufgeräumt: Foto, Name, wann und wo, ein Satz, Ansprechperson und Verweis in klarer Reihenfolge.
 - Markenzeichen zeigen von selbst ihren nächsten Termin.

@@ -1,8 +1,8 @@
 ---
 title: Wesselburener Orgelsommer
 kachelTitel: "Orgelsommer"
-kachelBild: /images/uploads/orgel-josh-applegate.jpg
-kachelBildCredit: Unsplash
+kachelBild: /images/wesselburen/kirche-st-bartholomaeus-8280.jpg
+kachelBildCredit: Christine Raczka
 kachelCta: Zum Orgelsommer
 weight: 30
 overline: Konzertreihe
