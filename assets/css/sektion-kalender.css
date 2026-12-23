@@ -241,3 +241,25 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 }
 
 @media (min-width: 900px) { .k-event-image { display: block; } }
+
+/* Einzelner Termin und Liste teilen sich /termine/; die Klasse setzt ein Skript vor dem ersten Zeichnen. */
+.termin-einzeln, .ein-termin .termin-liste { display: none; }
+.ein-termin .termin-einzeln { display: block; }
+.termin-einzeln .m-hero-grid > * { min-width: 0; }
+.termin-einzeln .m-title { hyphens: auto; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; }
+.termin-wann { margin: 1.5rem 0 2rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
+/* Terminbilder sind oft Plakate mit Schrift: nichts abschneiden. */
+.m-hero-foto.termin-foto { aspect-ratio: 16 / 9; }
+.termin-hinweis { display: inline-block; margin: 0 0 1.5rem; padding: .5rem 1rem; border-radius: var(--rund-klein); background: var(--surface); color: var(--fg); font-weight: 600; }
+.termin-adresse, .termin-weg { display: block; margin-top: .25rem; font-family: 'Barlow', system-ui, sans-serif; font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.termin-weg { padding-block: .5rem; text-decoration: underline; text-underline-offset: .25em; }
+.seite-body .termin-anriss { font-size: 1.2rem; line-height: 1.55; }
+@media (max-width: 899px) { .m-hero-foto.termin-foto { margin-top: 2rem; } }
+.termin-lade, .termin-fehlt { padding-block: clamp(8rem, 16vw, 12rem) 3rem; }
+.termin-fehlt p { margin-top: 1.5rem; max-width: 36rem; }
+/* Hinter Lade- und Fehlmeldung liegt kein Farbkopf, die helle Kopfleiste wäre dort unsichtbar. */
+.termin-einzeln:not(:has(.m-hero)) > [data-termin-inhalt]::before { content: ''; display: block; height: 5.5rem; background: var(--fg); }
+.termin-einzeln:not(:has(.m-hero)) :is(.termin-lade, .termin-fehlt) { padding-top: 4rem; }
+.seite-body.termin-text .btn { text-decoration: none; }
+.termin-zurueck { padding-block: 2.5rem 5rem; }
+.k-event-cat--aus { color: var(--akzent); font-weight: 600; }

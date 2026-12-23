@@ -68,7 +68,7 @@
 
   /* Halbsätze wirken wie Fehler: unter 25 Zeichen nichts, sonst am Satzende vor 150 Zeichen kappen. */
   function anriss(t) {
-    var text = (t.beschreibung || '').replace(/\s+/g, ' ').trim();
+    var text = (t.beschreibung || (t.langtext || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')).replace(/\s+/g, ' ').trim();
     if (text.length < 25) return '';
     if (text.length <= 150) return text;
 
@@ -84,7 +84,7 @@
   function kachel(t) {
     var a = document.createElement('a');
     a.className = 'event-card';
-    a.href = '/termine/#' + t.id;
+    a.href = '/termine/?id=' + t.id;
     if (t.gemeinde) {
       a.style.setProperty('--c-event', t.gemeinde.farbe);
       a.dataset.gem = t.gemeinde.slug;
@@ -132,7 +132,7 @@
   function terminZeile(t) {
     var a = document.createElement('a');
     a.className = 'k-event';
-    a.href = '/termine/#' + t.id;
+    a.href = '/termine/?id=' + t.id;
     if (t.gemeinde) {
       a.style.setProperty('--gc', t.gemeinde.farbe);
       a.dataset.gem = t.gemeinde.slug;
@@ -144,6 +144,7 @@
       '<div class="k-event-time">' + (t.ganztags ? 'ganztags' : uhrzeit(t.beginn)) + '</div>' +
       '<div class="k-event-body">' +
         '<div class="k-event-tags">' +
+          (t.abgesagt ? '<span class="k-event-cat k-event-cat--aus">Fällt aus</span>' : '') +
           (art ? '<span class="k-event-cat">' + art + '</span>' : '') +
           (t.gemeinde ? '<span class="k-event-gem">' + t.gemeinde.name + '</span>' : '') +
         '</div>' +
@@ -310,6 +311,8 @@
     if (nurKategorie) {
       liste = liste.filter(function (t) { return t.kategorien.indexOf(nurKategorie) !== -1; });
     }
+    /* Abgesagtes steht nur noch im Kalender, dort mit Hinweis. */
+    if (behaelter.dataset.ansicht !== 'liste') liste = liste.filter(function (t) { return !t.abgesagt; });
     /* Auf der Startseite ohne die wöchentlichen Gruppen. */
     if (behaelter.dataset.ohneGruppen !== undefined) {
       liste = liste.filter(function (t) { return !REGELMAESSIG.test(t.titel); });
@@ -366,7 +369,7 @@
   function naechsterGottesdienst(alle) {
     var knopf = document.getElementById('navLive');
     if (!knopf) return;
-    var gd = alle.filter(function (t) { return t.istGottesdienst; });
+    var gd = alle.filter(function (t) { return t.istGottesdienst && !t.abgesagt; });
     if (!gd.length) return;
 
     var erster = gd[0];
@@ -396,6 +399,9 @@
     });
   }
 
+  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel,
+    istRegelmaessig: function (t) { return REGELMAESSIG.test(t.titel); } };
+
   function start() {
     var behaelter = document.querySelectorAll('[data-termine]');
     if (!behaelter.length || !window.ChurchDesk) return;
@@ -406,8 +412,8 @@
       /* Die ersten Termine wandern als weitere Folien in den Kopf. */
       if (typeof window.heroTermineAnhaengen === 'function') {
         /* Mit Highlight oder Slider markierte Termine kommen immer in den Kopf, Highlights zuerst. */
-        var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider; }));
-        var fuerHero = markiert.concat(alle.filter(function (t) { return t.bild && !t.slider; })
+        var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider && !t.abgesagt; }));
+        var fuerHero = markiert.concat(alle.filter(function (t) { return t.bild && !t.slider && !t.abgesagt; })
           .slice(0, Math.max(0, 3 - markiert.length)));
         if (!fuerHero.length) fuerHero = alle.slice(0, 2);
         window.heroTermineAnhaengen(fuerHero.map(function (t) {
@@ -419,7 +425,7 @@
             ort: t.ort,
             bild: t.bild,
             farbe: t.gemeinde ? t.gemeinde.farbe : '',
-            url: t.link || '/termine/#' + t.id
+            url: t.link || '/termine/?id=' + t.id
           };
         }));
       }
