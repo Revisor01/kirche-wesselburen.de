@@ -1,45 +1,38 @@
-/* Markenzeichen: das erste sichtbare führt groß im Farbkopf-Stil, die übrigen zeigen nur Foto, Name und Satz. */
-.mz-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s3); }
-.mz { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.25rem; align-items: start; color: var(--fg); text-decoration: none; }
-.mz[hidden] { display: none; }
-.mz-bild { position: relative; aspect-ratio: 1; border-radius: var(--rund-klein); overflow: hidden; background: var(--c-mz, var(--fg)); }
+/* Markenzeichen: gleichwertige farbige Karten mit Foto, Name, Text, Ansprechperson und Verweis. */
+.mz-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.mz { display: flex; flex-direction: column; border-radius: var(--rund); overflow: hidden; background: var(--c-mz, var(--fg)); color: var(--surface); text-decoration: none; }
+.mz-bild { flex: none; aspect-ratio: 16 / 10; overflow: hidden; background: rgba(0,0,0,.12); }
 .mz-bild picture { display: block; height: 100%; }
-.mz-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mz-name { margin: 0; font-family: 'Spectral', serif; font-weight: 400; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
-.mz-wann { margin: .35rem 0 0; font-size: .9375rem; color: var(--muted); }
-.mz-kurz { margin: .6rem 0 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
-.mz-termin { margin: .6rem 0 0; font-size: .9375rem; font-weight: 600; color: var(--c-mz, var(--fg)); }
-.mz-knopf { display: none; }
+.mz-bild img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.mz-text { flex: 1; display: flex; flex-direction: column; padding: var(--s3); }
+.mz-name { margin: 0; font-family: 'Spectral', serif; font-weight: 400; font-size: 1.75rem; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+.mz-wann { margin: .4rem 0 0; font-size: .9375rem; opacity: .8; }
+.mz-kurz { margin: 1rem 0 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.mz-termin { margin: 1rem 0 0; font-size: .9375rem; font-weight: 600; }
+.mz-fuss { margin-top: auto; padding-top: var(--s3); display: grid; gap: 1.25rem; justify-items: start; }
+.mz-person { display: flex; align-items: center; gap: .9rem; }
+.mz-gesichter { display: flex; flex: none; }
+.mz-gesichter picture { width: 3rem; height: 3rem; border-radius: 50%; overflow: hidden; border: 2px solid var(--c-mz, var(--fg)); }
+.mz-gesichter picture + picture { margin-left: -.8rem; }
+.mz-gesichter img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mz-personname { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.mz-rolle { display: block; font-size: .875rem; opacity: .8; }
+.mz-mehr { font-weight: 600; font-size: .9375rem; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: .3em; }
 @media (hover: hover) and (pointer: fine) {
-  .mz:hover .mz-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .mz:hover .mz-bild img { transform: scale(1.03); }
+  .mz:hover .mz-mehr { text-decoration-color: currentColor; }
 }
-@media (min-width: 700px) {
-  .mz-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s3); }
-  .mz { grid-template-columns: 1fr; align-content: start; gap: 1rem; }
-  .mz-bild { aspect-ratio: 3 / 2; border-radius: var(--rund); }
+@media (prefers-reduced-motion: reduce) { .mz-bild img { transition: none; } }
+/* Eine allein übrige Karte liegt quer über die ganze Reihe statt verloren links. */
+@media (min-width: 700px) and (max-width: 999px) {
+  .mz-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mz:nth-child(2n+1 of .mz:not([hidden])):nth-last-child(1 of .mz:not([hidden])) { grid-column: 1 / -1; flex-direction: row; }
+  .mz:nth-child(2n+1 of .mz:not([hidden])):nth-last-child(1 of .mz:not([hidden])) .mz-bild { flex: 0 0 50%; aspect-ratio: auto; min-height: 16rem; }
 }
-@media (min-width: 1000px) { .mz-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-.mz:nth-child(1 of .mz:not([hidden])) {
-  grid-column: 1 / -1; grid-template-columns: 1fr; gap: 2rem;
-  padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: var(--rund);
-  background: var(--c-mz, var(--fg)); color: var(--surface);
+@media (min-width: 1000px) {
+  .mz-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mz:nth-child(3n+1 of .mz:not([hidden])):nth-last-child(1 of .mz:not([hidden])) { grid-column: 1 / -1; flex-direction: row; }
+  .mz:nth-child(3n+1 of .mz:not([hidden])):nth-last-child(1 of .mz:not([hidden])) .mz-bild { flex: 0 0 calc((100% - 2 * var(--s3)) / 3 * 2 + var(--s3)); aspect-ratio: auto; min-height: 18rem; }
 }
-.mz:nth-child(1 of .mz:not([hidden])) .mz-bild {
-  order: 1; aspect-ratio: 3 / 2; border-radius: 14px; transform: rotate(1.6deg);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), 0 0 0 8px rgba(252,250,245,.08);
-}
-.mz:nth-child(1 of .mz:not([hidden])) .mz-name { font-weight: 300; font-size: clamp(2.6rem, 5.5vw, 4.6rem); line-height: 1; letter-spacing: -.025em; }
-.mz:nth-child(1 of .mz:not([hidden])) .mz-wann { margin-top: 1rem; font-size: 1.1rem; color: inherit; opacity: .85; }
-.mz:nth-child(1 of .mz:not([hidden])) .mz-kurz { margin-top: 1.25rem; max-width: 30rem; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
-.mz:nth-child(1 of .mz:not([hidden])) .mz-termin { margin-top: 1.25rem; font-size: 1.05rem; color: inherit; }
-.mz:nth-child(1 of .mz:not([hidden])) .mz-knopf {
-  display: inline-block; margin-top: 2rem; padding: .8rem 1.5rem; border-radius: 999px;
-  background: var(--surface); color: var(--fg); font-weight: 600; font-size: .95rem;
-}
-.mz:nth-child(1 of .mz:not([hidden])):hover .mz-name { text-decoration: none; }
-@media (min-width: 900px) {
-  .mz:nth-child(1 of .mz:not([hidden])) { grid-template-columns: 1fr 1.1fr; align-items: center; align-content: center; gap: 4rem; }
-}
-/* Auf der Startseite das führende und drei weitere; alle stehen in der Übersicht. */
-.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+5 of .mz:not([hidden])) { display: none; }
+/* Auf der Startseite sechs; alle stehen in der Übersicht. */
+.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+7 of .mz:not([hidden])) { display: none; }

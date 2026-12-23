@@ -162,7 +162,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Geändert
 - Geschichten haben denselben farbigen Kopf mit Foto wie Predigten und Termine; in der Übersicht führt die neueste groß, am Ende jeder Geschichte stehen Monat und Jahr.
-- Die Markenzeichen sind neu gestaltet: eines führt groß mit Foto im Farbfeld, die übrigen zeigen ruhig Foto, Name und einen Satz; auf dem Handy ist die Seite deutlich kürzer. Die Ansprechpersonen stehen auf der jeweiligen Seite.
+- Die Karten der Markenzeichen sind aufgeräumt: Foto, Name, wann und wo, ein Satz, Ansprechperson und Verweis in klarer Reihenfolge.
 - Markenzeichen zeigen von selbst ihren nächsten Termin.
 - Auf der Startseite steht der Gemeindename direkt auf dem Kirchenfoto statt in einem Kasten; die Zeile mit Koordinaten und Kirchenkreis entfällt, „Was diese Woche ansteht“ ist ein schlichter Link.
 - Karten und Seitenköpfe der Lebensfeste zählen nicht mehr mit 01, 02, 03 durch, sondern nennen nur das Lebensfest.
