@@ -84,6 +84,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
+- Kleine Schriften sind größer, blasse Texte kräftiger, Knöpfe und Links am Handy leichter zu treffen.
 - Der Knopf mit dem nächsten Gottesdienst ragte bei mittelbreiten Bildschirmen rechts aus der Kopfleiste; er erscheint jetzt erst, wenn er neben das Menü passt.
 - Der Knopf „Kirchenbüro anrufen“ auf der Abschiedsseite wählt wieder die Nummer statt ins Leere zu führen.
 - Personenkarten zeigen die Farbe ihrer Gemeinde auch für Büsum und die Urlauberseelsorge.

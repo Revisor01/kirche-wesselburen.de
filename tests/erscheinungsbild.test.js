@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const css = fs.readFileSync(path.join(__dirname, '../assets/css/erscheinungsbild.css'), 'utf8');
 const PALETTE = ['#123B38', '#B8432A', '#1F3A5C', '#A8761E', '#0B5C73', '#B08D5C', '#8B5E83', '#3E8E7E', '#14211F'];
-const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#F4F1EA', '#FCFAF5', '#EBE5DA', '#DDD6CB', '#E5DFD4', '#5C6B66', '#D6DBD5', '#E0E5E0'];
+const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#F4F1EA', '#FCFAF5', '#EBE5DA', '#DDD6CB', '#E5DFD4', '#53615D', '#D6DBD5', '#E0E5E0'];
 
 test('Themenfarben stammen nur aus der Palette der Gemeinden', () => {
   const themen = [...css.matchAll(/--c-[a-z]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase());

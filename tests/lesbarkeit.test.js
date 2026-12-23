@@ -112,3 +112,13 @@ test('Formularelemente und der Blätterer nutzen Hausschrift und Tinte', () => {
 test('Titel der Lebensfest-Karten werden nicht mitten im Wort getrennt', () => {
   assert.match(lies('assets/css/erscheinungsbild.css'), /\n\.kasu-name, \.ka-name \{ hyphens: manual; overflow-wrap: normal; \}/);
 });
+
+test('Untergrenzen: Fotonachweis im Farbkopf sichtbar, Tippflächen und Auswahlfeld groß genug, eine Hauptüberschrift', () => {
+  const lies = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+  const css = lies('assets/css/erscheinungsbild.css');
+  assert.match(css, /\.m-hero-foto \.bildnachweis \{ font-size: \.8125rem; position: absolute; right: \.6rem; bottom: \.6rem;/);
+  assert.match(css, /@media \(pointer: coarse\) \{\s*\.pill, [^{]*\.termin-weg,[^{]*\{ min-height: 2\.75rem; \}/);
+  assert.match(css, /@media \(max-width: 699px\) \{ \.switcher-auswahl select \{ font-size: 1rem;/);
+  assert.match(lies('layouts/home.html'), /\{\{ if eq \$i 0 \}\}<h1 class="hero-title">\{\{ else \}\}<h2 class="hero-title">\{\{ end \}\}/);
+  assert.ok(!lies('assets/js/haupt.js').includes('<h1'));
+});
