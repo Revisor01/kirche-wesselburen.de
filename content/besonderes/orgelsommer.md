@@ -4,6 +4,7 @@ kachelTitel: "Orgelsommer"
 kachelBild: /images/wesselburen/kirche-st-bartholomaeus-8280.jpg
 kachelBildCredit: Christine Raczka
 kachelCta: Zum Orgelsommer
+kopf: bild
 weight: 30
 overline: Konzertreihe
 gemeinde: wessel

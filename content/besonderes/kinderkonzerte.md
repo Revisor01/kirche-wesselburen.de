@@ -3,6 +3,7 @@ title: Kinderkonzerte
 kachelTitel: "Kinderkonzerte"
 kachelBild: /images/uploads/kinderkonzert-kirche.jpg
 kachelCta: Zu den Kinderkonzerten
+kopf: bild
 weight: 35
 overline: Musik für Kinder
 gemeinde: wessel

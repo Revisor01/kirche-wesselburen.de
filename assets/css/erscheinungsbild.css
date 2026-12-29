@@ -874,3 +874,17 @@ button, input, select, textarea { font-family: inherit; }
 /* Der Knopf bricht nicht um, sein Aufklappfenster schon: lange Gottesdiensttitel liefen heraus. */
 .nav-live-pop { white-space: normal; text-align: left; }
 .nav-live-row .nav-live-time { flex: 0 0 4.75rem; white-space: nowrap; }
+
+/* Bildkopf: das Foto bleibt oben frei, der Schleier liegt nur unter Menü und Text. */
+.projekt-hero:has(picture) { display: flex; align-items: flex-end; min-height: min(78svh, 52rem); }
+.projekt-hero:has(picture) .projekt-hero__text { width: 100%; padding-top: 12rem; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+.projekt-hero__bild::after {
+  background:
+    linear-gradient(180deg, rgba(20,33,31,.62) 0, rgba(20,33,31,0) 9rem),
+    linear-gradient(0deg, rgba(20,33,31,.9) 0, rgba(20,33,31,.72) 14rem, rgba(20,33,31,0) 30rem);
+}
+.projekt-hero:has(picture) .projekt-kicker { color: #fff; margin-bottom: .8rem; }
+.projekt-hero__text h1 { font-size: clamp(2rem, 10vw, 5rem); }
+.projekt-hero:has(picture) .projekt-motto { opacity: 1; margin-bottom: .5rem; }
+.projekt-hero:has(picture) .projekt-anriss { max-width: 60ch; margin-bottom: 0; }
+.projekt-hero > .bildnachweis { position: absolute; z-index: 1; right: 1rem; bottom: .75rem; margin: 0; color: #fff; }

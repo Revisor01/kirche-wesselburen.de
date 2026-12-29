@@ -5,6 +5,7 @@ kachelBild: /images/wesselburen/kirche-st-bartholomaeus-8235.jpg
 kachelBildCredit: Christine Raczka
 heroAlt: Die Klapmeyer-Orgel von 1741 in St. Bartholomäus
 kachelCta: Zum Festival
+kopf: bild
 weight: 45
 overline: Konzert von Rang
 gemeinde: wessel
