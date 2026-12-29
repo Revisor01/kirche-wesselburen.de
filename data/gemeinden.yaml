@@ -39,13 +39,13 @@
   # Der Turm steht links; schmal zugeschnitten bliebe sonst nur die Rückseite des Schiffs.
   heroFokus: 22% center
   claim: Die Kirche in Neuenkirchen — Gottesdienst, Lebensfeste und die Wohnzimmerkirche.
-  # Keine eigene Anschrift belegt, daher nur der Ort.
-  adresse: 25792 Neuenkirchen
+  adresse: Karkenweg 7, 25792 Neuenkirchen
   spendenIban: DE30 2145 0000 0192 0395 43
   spendenInhaber: Ev.-Luth. Kirchenkreis Dithmarschen
   oeffnung: Auf Anfrage
-  anreise: ""
-  karte: ""
+  anreise: |
+    Die Kirche steht am Karkenweg, gleich neben dem Pastorat.
+  karte: https://www.openstreetmap.org/?mlat=54.2365&mlon=8.9902#map=17/54.2365/8.9902
 
 - slug: buesum
   name: Büsum

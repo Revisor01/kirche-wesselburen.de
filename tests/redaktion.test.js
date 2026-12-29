@@ -1,0 +1,20 @@
+// Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const wurzel = path.join(__dirname, '..');
+const lies = (datei) => fs.readFileSync(path.join(wurzel, datei), 'utf8');
+const kopf = (datei) => lies(datei).split(/^---$/m)[1];
+const rubriken = ['besonderes', 'geschichten', 'gemeinden', 'predigten', 'termine', 'suenndag'];
+
+test('Übersichtsseiten tragen keine Technik, die beim Speichern in der Redaktion verloren gehen könnte', () => {
+  for (const r of rubriken) {
+    assert.doesNotMatch(kopf(`content/${r}/_index.md`), /^(cascade|type):/m, r);
+  }
+  const toml = lies('hugo.toml');
+  for (const [typ, pfad] of [['projekt', '{/besonderes,/besonderes/**}'], ['geschichte', '{/geschichten,/geschichten/**}'], ['predigt', '/predigten/**']]) {
+    assert.ok(toml.includes(`type = "${typ}"`) && toml.includes(`path = "${pfad}"`), typ);
+  }
+});

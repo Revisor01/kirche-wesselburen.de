@@ -1,13 +1,11 @@
 {{- /* Karte eines Lebensfests, ein Ort für alle Verwendungen.
-   Aufruf: {{ partial "lebensfest-karte.html" (dict "seite" $s "nummer" 1) }} */ -}}
+   Aufruf: {{ partial "lebensfest-karte.html" (dict "seite" $s) }} */ -}}
 {{- $s := .seite -}}
 {{- with $s }}
   <a class="ka-card" href="{{ .RelPermalink }}"
      data-kasu="{{ .Params.farbwelt | default .File.ContentBaseName }}">
 
-    {{- with $.nummer }}
-      <div class="ka-num">{{ printf "%02d" . }} — {{ $s.Title }}</div>
-    {{- end }}
+    <div class="ka-num">{{ .Title }}</div>
 
     <h3 class="ka-name">
       {{- with .Params.kachelTitel }}{{ . | markdownify }}

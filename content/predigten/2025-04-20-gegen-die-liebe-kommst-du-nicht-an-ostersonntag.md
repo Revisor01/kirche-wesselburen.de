@@ -1,5 +1,6 @@
 ---
-title: "Gegen die Liebe kommst du nicht an - Ostersonntag"
+title: "Gegen die Liebe kommst du nicht an"
+anlass: "Ostersonntag"
 date: 2025-04-20
 prediger: "Ina Brinkmann"
 bibeltext: "1. Korinther 15,1-10, 12-13"

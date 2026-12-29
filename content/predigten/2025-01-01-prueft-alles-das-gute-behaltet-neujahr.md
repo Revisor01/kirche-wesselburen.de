@@ -1,5 +1,6 @@
 ---
-title: "Prüft alles, das Gute behaltet - Neujahr"
+title: "Prüft alles, das Gute behaltet"
+anlass: "Neujahr"
 date: 2025-01-01
 prediger: "Ina Brinkmann"
 predigerWeitere: ["Simon Luthe"]

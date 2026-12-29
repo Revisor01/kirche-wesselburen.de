@@ -1,5 +1,6 @@
 ---
-title: "Purpurhandel und Glaubensgeschäft - Sexagesimä"
+title: "Purpurhandel und Glaubensgeschäft"
+anlass: "Sexagesimä"
 date: 2025-02-23
 prediger: "Simon Luthe"
 bibeltext: "Apostelgeschichte 16,9–15"

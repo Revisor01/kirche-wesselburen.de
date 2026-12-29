@@ -1,5 +1,6 @@
 ---
-title: "Füttern mit Segen - Laetare"
+title: "Füttern mit Segen"
+anlass: "Laetare"
 date: 2025-03-30
 prediger: "Ina Brinkmann"
 bibeltext: "Johannes 6, 47-51ff"

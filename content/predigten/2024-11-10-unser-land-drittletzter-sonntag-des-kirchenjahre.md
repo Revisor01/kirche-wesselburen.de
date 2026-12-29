@@ -1,5 +1,6 @@
 ---
-title: "Unser Land?“ - Drittletzter Sonntag des Kirchenjahres"
+title: "„Unser Land?“"
+anlass: "Drittletzter Sonntag des Kirchenjahres"
 date: 2024-11-10
 prediger: "Ina Brinkmann"
 bibeltext: "Micha 4, 1-5"

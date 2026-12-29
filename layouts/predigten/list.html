@@ -2,8 +2,8 @@
 {{- /* Predigtarchiv im Repo: die ChurchDesk-Schnittstelle liefert nur die 20 jüngsten Beiträge. */ -}}
 <article class="seite kasu" style="--c-this: var(--c-predigt, var(--c-seelsorge))">
   {{- /* Untertitel als kleine Zeile oben, damit er nicht zweimal im Kopf steht. */ -}}
-  {{ partial "farbkopf.html" (dict "seite" . "farbe" "predigt"
-       "meta" (.Params.subtitle | default "Zum Nachlesen") "ohneLead" true) }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt"
+       "overline" (.Params.subtitle | default "Zum Nachlesen") "anriss" "") }}
   {{ with .Content }}<div class="container-x seite-intro">{{ . }}</div>{{ end }}
 
   <div class="container-x">
@@ -35,10 +35,11 @@
             <a class="pred-eintrag" href="{{ .RelPermalink }}"
                data-pred="{{ if in $haeufig $ist }}{{ $ist | urlize }}{{ else }}gaeste{{ end }}">
               <time class="pred-datum" datetime="{{ .Date.Format "2006-01-02" }}">
-                {{ .Date.Format "2. Jan" }}
+                {{ time.Format "2. Jan" .Date }}
               </time>
               <span class="pred-titel">{{ .Title }}</span>
               <span class="pred-meta">
+                {{ with .Params.anlass }}<span class="pred-anlass">{{ . }}</span>{{ end }}
                 {{ with .Params.bibeltext }}<span class="pred-bibel">{{ . }}</span>{{ end }}
                 <span class="pred-person">{{ .Params.prediger }}</span>
               </span>

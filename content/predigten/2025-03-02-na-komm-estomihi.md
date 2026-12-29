@@ -1,5 +1,6 @@
 ---
-title: "Na, komm! - Estomihi"
+title: "Na, komm!"
+anlass: "Estomihi"
 date: 2025-03-02
 prediger: "Ina Brinkmann"
 bibeltext: "Lukas 10, 38-42"

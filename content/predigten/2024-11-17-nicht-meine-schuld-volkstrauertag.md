@@ -1,5 +1,6 @@
 ---
-title: "Nicht meine Schuld... - Volkstrauertag"
+title: "Nicht meine Schuld..."
+anlass: "Volkstrauertag"
 date: 2024-11-17
 prediger: "Simon Luthe"
 bibeltext: "Römer 14, 7-13"

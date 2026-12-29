@@ -4,14 +4,14 @@ title: Konfi-Zeit
 kachelTitel: "Konfizeit"
 kachelBild: /images/uploads/konfi-italien.jpg
 kachelCta: Zur Konfi-Zeit
-type: projekt
+kopf: bild
 weight: 50
-kicker: Konfirmation
+overline: Konfirmation
 gemeinde: ""
 motto: Unterricht, der sich nicht wie Unterricht anfühlt.
 rhythmus: Jedes Jahr
 kurzbeschreibung: Moderne Konzepte, ehrliche Themen, Wochenenden und Camps — und eine eigene App, die den Unterricht zum Spiel macht.
-intro: |
+lead: |
   Konfi-Zeit, die abholt: moderne pädagogische Konzepte, ehrliche Themen,
   gemeinsame Wochenenden und Camps.
 aufStartseite: true

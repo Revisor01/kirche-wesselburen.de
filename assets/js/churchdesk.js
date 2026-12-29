@@ -15,7 +15,7 @@
   /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
      Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
      noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v5';
+  var ABRUF_VERSION = 'v7';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -85,6 +85,14 @@
     });
   }
 
+  function adresseAus(o) {
+    if (!o || !o.address) return '';
+    return [o.address, [o.zipcode, o.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  }
+
+  /* In ChurchDesk tippt fast jeder gerade Anführungszeichen. */
+  function anfuehrung(s) { return (s || '').replace(/"([^"]+)"/g, '„$1“'); }
+
   function terminAufbereiten(roh) {
     var orte = roh.parishes || [];
     var gemeinde = null;
@@ -98,11 +106,16 @@
 
     return {
       id: roh.id,
-      titel: roh.title || '',
+      titel: anfuehrung(roh.title),
       beginn: roh.startDate ? new Date(roh.startDate) : null,
       ende: roh.endDate ? new Date(roh.endDate) : null,
       ganztags: !!roh.allDay,
-      ort: roh.locationName || (orte[0] && orte[0].title) || '',
+      zeigtEnde: roh.showEndtime === true || roh.hideEndTime === false,
+      abgesagt: !!roh.cancelledAt,
+      adresse: adresseAus(roh.locationObj),
+      preis: roh.price ? String(roh.price).trim() : '',
+      langtext: ohneMarkerAbsaetze(roh.description),
+      ort: roh.locationName || roh.location || (orte[0] && orte[0].title) || '',
       gemeinde: gemeinde,
       istGottesdienst: kategorien.indexOf(gemeinde && gemeinde.gottesdienstKategorie || KAT_GOTTESDIENST) !== -1,
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
@@ -138,6 +151,13 @@
       .concat(liste.filter(function (t) { return !t.highlight; }));
   }
 
+  /* Ausgewählte Termine nach ihrer Nummer aus ChurchDesk; die Zeitfolge der Liste bleibt. */
+  function nachNummern(liste, nummern) {
+    var gesucht = String(nummern || '').split(/[^0-9]+/).filter(Boolean);
+    if (!gesucht.length) return liste;
+    return liste.filter(function (t) { return gesucht.indexOf(String(t.id)) !== -1; });
+  }
+
   /* Gemeinden in einer anderen ChurchDesk-Organisation haben keinen
      Partner-Token; sie kommen über den öffentlichen Kalender der Widgets. */
   function orgVon(g) { return g.churchdeskOrg || ORG; }
@@ -155,7 +175,12 @@
       categories: (e.eventCategories || []).map(function (k) { return { id: k.id, name: k.title }; }),
       image: typeof e.image === 'string' && e.image ? { 'span4_16-9': e.image } : null,
       contributor: e.contributor,
-      summary: e.summary || e.description || ''
+      summary: e.summary || '',
+      description: e.description || '',
+      cancelledAt: e.cancelledAt,
+      showEndtime: e.showEndtime,
+      locationObj: e.locationObj,
+      price: e.price
     };
   }
 
@@ -245,8 +270,22 @@
   }
 
 
+  /* Ein einzelner Termin, auch ein vergangener; ohne Token (fremde Organisation) bleibt nur die Liste. */
+  function termin(nummer) {
+    if (!TOKEN) return Promise.resolve(null);
+    var u = BASIS + '/events/' + encodeURIComponent(nummer) + '?organizationId=' + ORG + '&partnerToken=' + encodeURIComponent(TOKEN);
+    return fetch(u, { headers: { Accept: 'application/json' } })
+      .then(function (a) { return a.ok ? a.json() : null; })
+      .then(function (roh) {
+        var t = roh && roh.id ? terminAufbereiten(roh) : null;
+        return t && t.beginn && t.gemeinde ? t : null;
+      })
+      .catch(function () { return null; });
+  }
+
+
   /* ---------- Beiträge ----------
-     Öffentlich nur die 20 jüngsten Beiträge, ohne Paginierung; das Predigtarchiv liegt daher im Repo. */
+     Je Abruf höchstens 50 Beiträge, egal was limit sagt; weiter geht es über offset. */
 
   var laufendBlogs = null;
 
@@ -257,10 +296,16 @@
     return (roh || '')
       .replace(new RegExp('<p>\\s*(' + MARKER + '):[^<]*<\\/p>', 'gi'), '')
       .replace(new RegExp('^\\s*(' + MARKER + '):[^\\n<]*', 'gim'), '')
+      .replace(/<\/?(strong|em|b|i|u|span|a)\b[^>]*>/gi, '')
       .replace(/<[^>]*>/g, ' ')
       .replace(new RegExp('(^|\\s)(' + MARKER + '):[^\\n]*', 'gi'), '$1')
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  /* Im Langtext bleiben die Absätze stehen, nur Zeilen mit Marker fallen weg. */
+  function ohneMarkerAbsaetze(roh) {
+    return (roh || '').replace(new RegExp('<p>\\s*(' + MARKER + '):[^<]*<\\/p>', 'gi'), '');
   }
 
   /* Rubrik als KAT:-Zeile, weil ChurchDesk nur eine Kategorie je Beitrag erlaubt und der Ort sie belegt. */
@@ -294,7 +339,11 @@
 
     return {
       id: roh.id,
-      titel: roh.title || '',
+      titel: anfuehrung(roh.title),
+      langtext: ohneMarkerAbsaetze(roh.body),
+      ablauf: roh.scheduleUnpublish ? new Date(roh.scheduleUnpublish) : null,
+      link: zielAusText(text),
+      formular: (/EMBED:\s*(https:\/\/forms\.churchdesk\.com\/[^<\s]+)/i.exec(text) || [])[1] || '',
       /* Das Feld heißt publishDate, nicht publishedAt. */
       datum: roh.publishDate ? new Date(roh.publishDate) : null,
       kategorien: kategorienAusText(text),
@@ -307,6 +356,21 @@
     };
   }
 
+  function beitragsseiten(offset, bisher) {
+    return fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
+                 '&partnerToken=' + encodeURIComponent(TOKEN) + '&limit=50&offset=' + offset,
+                 { headers: { Accept: 'application/json' } })
+      .then(function (a) {
+        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
+        return a.json();
+      })
+      .then(function (d) {
+        var seite = Array.isArray(d) ? d : (d.items || []);
+        var alle = bisher.concat(seite);
+        return seite.length === 50 && offset < 1000 ? beitragsseiten(offset + 50, alle) : alle;
+      });
+  }
+
   function beitraege() {
     if (laufendBlogs) return laufendBlogs;
 
@@ -314,20 +378,17 @@
     if (zwischen) {
       laufendBlogs = Promise.resolve(zwischen.map(function (b) {
         b.datum = b.datum ? new Date(b.datum) : null;
+        b.ablauf = b.ablauf ? new Date(b.ablauf) : null;
         return b;
       }));
       return laufendBlogs;
     }
 
-    laufendBlogs = fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
-                         '&partnerToken=' + TOKEN + '&limit=100&offset=0',
-                         { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
-      .then(function (d) {
-        var alle = (Array.isArray(d) ? d : (d.items || []))
+    if (!TOKEN) return (laufendBlogs = Promise.resolve([]));
+
+    laufendBlogs = beitragsseiten(0, [])
+      .then(function (roh) {
+        var alle = roh
           .map(beitragAufbereiten)
           .filter(function (b) { return b.datum; })
           .sort(function (a, b) { return b.datum - a.datum; });
@@ -342,8 +403,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { termine: termine, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang };
+  window.ChurchDesk = { termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, nachVorrang: nachVorrang };
+    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();

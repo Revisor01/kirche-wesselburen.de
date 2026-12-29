@@ -1,5 +1,6 @@
 ---
-title: "Rogate — Mütter, eine besondere Beziehung"
+title: "Mütter, eine besondere Beziehung"
+anlass: "Rogate"
 date: 2026-05-10
 prediger: "Ina Brinkmann"
 bibeltext: "Matthäus 12,46-50"

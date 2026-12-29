@@ -89,3 +89,35 @@ test('URL-Zeile mit fremdem Schema wird verworfen', () => {
   const ohne = cd.terminAufbereiten(cd.widgetZuRoh(widget));
   assert.equal(ohne.link, '');
 });
+
+test('Terminauswahl nach Nummern: nur die genannten, in Zeitfolge; ohne Nummern alle', () => {
+  const basis = { parishes: [{ id: 78941 }], categories: [], summary: '' };
+  const a = cd.terminAufbereiten({ ...basis, id: 51475106, title: 'A', startDate: '2027-01-13T18:00:00.000Z' });
+  const b = cd.terminAufbereiten({ ...basis, id: 55313004, title: 'B', startDate: '2027-01-20T18:00:00.000Z' });
+  const c = cd.terminAufbereiten({ ...basis, id: 99, title: 'C', startDate: '2027-01-21T18:00:00.000Z' });
+  assert.deepEqual(cd.nachNummern([a, b, c], '55313004, 51475106').map((t) => t.id), [51475106, 55313004]);
+  assert.deepEqual(cd.nachNummern([a, b, c], '').map((t) => t.id), [51475106, 55313004, 99]);
+  assert.deepEqual(cd.nachNummern([a, b, c], '12345').map((t) => t.id), []);
+});
+
+const WEST = {
+  id: 7, title: 'Gottesdienst "Gott sprengt Systeme"', startDate: '2026-12-20T10:00:00.000Z', endDate: '2026-12-20T11:00:00.000Z',
+  showEndtime: true, cancelledAt: null, price: ' 12 € ', parishes: [{ id: 78941 }], categories: [],
+  summary: 'KAT: Slider\nKurz gesagt.', description: '<p>KAT: Slider</p><p>Erster Absatz.</p><p>Zweiter.</p>',
+  locationObj: { address: 'Marktstr. 2', zipcode: '25764', city: 'Wesselburen' }
+};
+
+test('Termin trägt Langtext, Adresse, Preis und Endzeit für die Detailseite', () => {
+  const t = cd.terminAufbereiten(WEST);
+  assert.equal(t.langtext, '<p>Erster Absatz.</p><p>Zweiter.</p>');
+  assert.equal(t.beschreibung, 'Kurz gesagt.');
+  assert.equal(t.adresse, 'Marktstr. 2, 25764 Wesselburen');
+  assert.equal(t.preis, '12 €');
+  assert.equal(t.zeigtEnde, true);
+  assert.equal(t.titel, 'Gottesdienst „Gott sprengt Systeme“');
+});
+
+test('Abgesagter Termin ist als abgesagt erkennbar, ein normaler nicht', () => {
+  assert.equal(cd.terminAufbereiten(WEST).abgesagt, false);
+  assert.equal(cd.terminAufbereiten({ ...WEST, cancelledAt: '2026-12-19T10:00:00.000Z' }).abgesagt, true);
+});

@@ -24,10 +24,8 @@
   z-index: 1;
 }
 .ka-overline {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.7rem;
-  text-transform: uppercase;
-  letter-spacing: .16em;
   color: rgba(252,250,245,.85);
   display: inline-flex;
   align-items: center;
@@ -149,10 +147,8 @@
   --c-this: var(--c-rituale);
 }
 .ka-num {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.72rem;
-  text-transform: uppercase;
-  letter-spacing:.14em;
   color: var(--muted);
   margin-bottom: 1rem;
 }
@@ -179,10 +175,8 @@
 }
 .ka-cta {
   margin-top: auto;
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   font-size:.74rem;
-  text-transform: uppercase;
-  letter-spacing:.14em;
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -233,10 +227,8 @@
   border-bottom: 0;
 }
 .ka-call-row-label {
-  font-family:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family:'Barlow', system-ui, sans-serif;
   color: color-mix(in srgb, currentColor 78%, transparent);
-  text-transform: uppercase;
-  letter-spacing:.12em;
   font-size: .65rem;
 }
 .ka-call-row-name {

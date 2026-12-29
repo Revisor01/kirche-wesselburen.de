@@ -12,9 +12,6 @@ lead: |
   Zwei Chöre, eine rekonstruierte Barockorgel und eine Konzertreihe, die den
   Sommer über läuft. In St. Bartholomäus ist regelmäßig das Schleswig-Holstein
   Musikfestival zu Gast.
-menu:
-  main:
-    weight: 35
 bausteine:
 
 # Der Kern der Seite: die Konzerte, live aus ChurchDesk. Als Reihe zum

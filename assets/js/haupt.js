@@ -89,12 +89,12 @@
         text.className = 'hero-text';
         text.innerHTML =
           '<p class="hero-kicker">' + (t.kicker || 'Als Nächstes') + '</p>' +
-          '<h1 class="hero-title"><span class="reveal-line"><span>' + t.titel + '</span></span></h1>' +
+          '<h2 class="hero-title"><span class="reveal-line"><span>' + t.titel + '</span></span></h2>' +
           '<p class="hero-sub reveal-line"><span>' + (t.wann || '') +
             (t.ort ? ' · ' + t.ort : '') + '</span></p>' +
           (t.url ? '<div class="hero-actions"><a href="' + t.url +
             '" class="btn btn-solid">Zum Termin</a>' +
-            '<a href="#woche" class="btn">Alle Termine</a></div>' : '');
+            '<a href="#woche" class="hero-link">Alle Termine</a></div>' : '');
         mitte.appendChild(text);
       });
       punkteNeu();
@@ -234,9 +234,14 @@
       });
     }
 
-    var gemerkt = null;
-    try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
-    if (gemerkt && gemerkt !== 'all') anwenden(gemerkt, false);
+    function gemerkteWahl() {
+      var gemerkt = null;
+      try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
+      if (gemerkt && gemerkt !== 'all') anwenden(gemerkt, false);
+    }
+    /* geschichten.js fügt Karten später ein; die Wahl muss auch für sie gelten. */
+    window.gemeindewahlAnwenden = gemerkteWahl;
+    gemerkteWahl();
   }
 
   /* --- Predigtarchiv nach Prediger:in filtern -------------------- */

@@ -1,0 +1,64 @@
+// Blogbeiträge aus ChurchDesk bei den Geschichten. Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const WESSEL = { slug: 'wessel', name: 'Wesselburen', churchdeskId: 78941 };
+globalThis.window = { CD_ORG: 2729, CD_TOKEN: '', CD_GEMEINDEN: [WESSEL] };
+const cd = require('../assets/js/churchdesk.js');
+const { auswaehlen, kuerzen } = require('../assets/js/geschichten.js');
+const { reinigen } = require('../assets/js/termin.js');
+const lies = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+
+const JETZT = new Date('2026-12-23T12:00:00Z');
+const ROH = {
+  id: 5, title: 'Mohltied "2027"', publishDate: '2026-12-20T10:00:00.000Z', scheduleUnpublish: null, category: { name: 'Wesselburen' },
+  summary: '<p>KAT: Infoscreen, Blog</p><p>EMBED:https://forms.churchdesk.com/f/abc</p><p>URL: https://example.org/x</p><p>Kurz.</p>',
+  body: '<p>Lang.</p>', image: null
+};
+const nummern = (liste) => liste.map((b) => b.id);
+const mit = (aenderung) => cd.beitragAufbereiten({ ...ROH, ...aenderung });
+
+test('Beitrag trägt Anriss, Langtext, Verweis und Formular', () => {
+  const b = mit({});
+  assert.equal(b.titel, 'Mohltied „2027“');
+  assert.equal(b.anriss, 'Kurz.');
+  assert.equal(mit({ summary: '<p>Für <strong>Jugendliche</strong>, bald.</p><p>Neu.</p>' }).anriss, 'Für Jugendliche, bald. Neu.');
+  assert.equal(b.langtext, '<p>Lang.</p>');
+  assert.equal(b.link, 'https://example.org/x');
+  assert.equal(b.formular, 'https://forms.churchdesk.com/f/abc');
+  assert.equal(mit({ summary: '<p>EMBED:https://fremd.example/f</p>' }).formular, '');
+});
+
+test('Nur Beiträge mit KAT: Blog erscheinen, Predigten und Infoscreen nicht', () => {
+  const alle = [mit({}), mit({ id: 6, summary: '<p>KAT: Predigtarchiv</p>' }), mit({ id: 7, summary: '<p>KAT: Infoscreen</p>' }), mit({ id: 8, summary: '' })];
+  assert.deepEqual(nummern(auswaehlen(alle, [], JETZT)), [5]);
+});
+
+test('Geplante, abgelaufene, fremde und schon übernommene Beiträge erscheinen nicht', () => {
+  const alle = [
+    mit({ publishDate: '2026-12-24T10:00:00.000Z' }),
+    mit({ id: 6, scheduleUnpublish: '2026-12-22T10:00:00.000Z' }),
+    mit({ id: 7, category: { name: 'Anderswo' } }),
+    mit({ id: 8 }), mit({ id: 9, scheduleUnpublish: '2026-12-30T10:00:00.000Z' })
+  ];
+  assert.deepEqual(nummern(auswaehlen(alle, ['8'], JETZT)), [9]);
+});
+
+test('Anriss wird am Wort gekürzt', () => {
+  assert.equal(kuerzen('kurz', 150), 'kurz');
+  assert.equal(kuerzen('a'.repeat(70) + ' ' + 'b'.repeat(100), 150), 'a'.repeat(70) + ' …');
+});
+
+test('Bilder im Text nur aus ChurchDesk', () => {
+  const img = (src) => ({ childNodes: [{ nodeType: 1, nodeName: 'IMG', childNodes: [], getAttribute: (n) => (n === 'src' ? src : null) }] });
+  assert.equal(reinigen(img('https://edge.churchdesk.com/a.jpg')), '<img src="https://edge.churchdesk.com/a.jpg" alt="" loading="lazy">');
+  assert.equal(reinigen(img('https://fremd.example/a.jpg')), '');
+  assert.equal(reinigen(img('https://edge.churchdesk.com.fremd.example/a.jpg')), '');
+});
+
+test('Übersicht und Startseite nehmen Blogbeiträge auf und kennen die übernommenen', () => {
+  assert.ok(lies('layouts/geschichte/list.html').includes('data-geschichten="{{ partial "blognummern.html" . | jsonify }}"'));
+  assert.ok(lies('layouts/partials/geschichten-start.html').includes('data-hoechstens="3"'));
+});

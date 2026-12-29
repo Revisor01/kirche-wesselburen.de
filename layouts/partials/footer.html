@@ -14,14 +14,10 @@
 <footer class="site-footer" id="kontakt">
   <div class="container-x footer-grid">
 
-    {{- /* Ein fester Text in hugo.toml geht vor, muss dann aber bei jeder Änderung nachgezogen werden. */ -}}
-    {{- /* Schlüssel als Text: dict verlangt Zeichenketten. */ -}}
-    {{- $zahlwort := dict "1" "Ein" "2" "Zwei" "3" "Drei" "4" "Vier" "5" "Fünf" "6" "Sechs" -}}
-    {{- $wort := index $zahlwort (string (len $aktive)) | default "Unsere" -}}
-    {{- $ortWort := cond (eq (len $aktive) 1) "Ort" "Orte" -}}
-    <div class="footer-headline">
-      {{ (site.Params.fussTitel | default (printf "%s %s. <em>Ein Glaube.</em>" $wort $ortWort)) | safeHTML }}
-    </div>
+    {{- /* Kein erzeugter Leitspruch: eine Zeile steht nur da, wo eine Ausgabe sie selbst gesetzt hat. */ -}}
+    {{- with site.Params.fussTitel }}
+    <div class="footer-headline">{{ . | safeHTML }}</div>
+    {{- end }}
 
     <div class="footer-cols">
 

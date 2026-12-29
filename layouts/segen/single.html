@@ -3,24 +3,12 @@
 {{ partial "pruefe-gemeinden.html" . }}
 
 {{ $farbe := .Params.farbwelt | default .File.ContentBaseName }}
-{{ $nummer := printf "%02d" (int (div (.Params.weight | default 10) 10)) }}
 
 <article class="kasu" data-farbwelt="{{ $farbe }}" style="--c-this: var(--c-{{ $farbe }}, var(--fg))">
 
-  <section class="kasu-hero">
-    <div class="container-x">
-      <div class="kasu-hero-meta">
-        <a href="/segen/">Lebensfeste</a>
-        <span>{{ $nummer }} — {{ .Title }}</span>
-      </div>
-
-      <h1 class="kasu-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
-
-      {{- with (.Params.lead | default .Params.kurzbeschreibung) }}
-        <p class="kasu-lead">{{ . }}</p>
-      {{- end }}
-    </div>
-  </section>
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbe
+       "zurueck" (dict "ziel" "/segen/" "text" "Lebensfeste") "overline" .Title
+       "anriss" (.Params.lead | default .Params.kurzbeschreibung)) }}
 
   {{- /* Die Bausteine, in der Reihenfolge, in der sie gepflegt sind */ -}}
   {{ range .Params.bausteine }}
@@ -56,7 +44,7 @@
           {{- range $andere }}
             <a class="kasu-xref-card" href="{{ .RelPermalink }}"
                style="--xc: var(--c-{{ .Params.farbwelt | default .File.ContentBaseName }}, var(--fg))">
-              <div class="kasu-xref-num">{{ printf "%02d" (int (div (.Params.weight | default 10) 10)) }} — {{ .Title }}</div>
+              <div class="kasu-xref-num">{{ .Title }}</div>
               <div class="kasu-xref-name">{{ (.Params.kachelTitel | default .Title) | markdownify }}</div>
               {{- with .Params.kurzbeschreibung }}<p class="kasu-xref-text">{{ . }}</p>{{ end }}
               <svg class="kasu-xref-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>

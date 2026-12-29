@@ -1,0 +1,12 @@
+{{- /* Angaben auf einen Blick unter dem Kopf; eine Liste aus label und wert.
+   Aufruf: {{ partial "infozeile.html" (slice (dict "label" "Wo" "wert" "…")) }} */ -}}
+{{- with . }}
+<section class="m-info-strip">
+  <div class="container-x m-info-grid">
+    {{- range . }}{{ if .wert }}
+      {{- /* Der Wert steht in <b>: dort setzt das CSS die Serifenschrift. */ -}}
+      <div class="m-info-item">{{ .label }}<br><b>{{ .wert }}</b></div>
+    {{- end }}{{ end }}
+  </div>
+</section>
+{{- end }}

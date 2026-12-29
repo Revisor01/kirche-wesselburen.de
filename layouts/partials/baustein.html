@@ -14,10 +14,10 @@
       {{- with $b.karten }}
         <div class="kasu-highlights">
           {{- range $i, $k := . }}
-            {{- $num := $k.kicker | default (printf "%02d" (add $i 1)) -}}
+            {{- $num := $k.kicker -}}
             {{- if $k.ziel }}
               <a class="kasu-hl" href="{{ $k.ziel }}"{{ if hasPrefix $k.ziel "http" }} target="_blank" rel="noopener"{{ end }}>
-                <div class="kasu-hl-num">{{ $num }}</div>
+                {{- with $num }}<div class="kasu-hl-num">{{ . }}</div>{{ end }}
                 <h3 class="kasu-hl-title">{{ $k.titel | markdownify }}</h3>
                 {{- with $k.text }}<p class="kasu-hl-text">{{ . }}</p>{{ end }}
                 <span class="kasu-hl-link">{{ $k.zielText | default "Mehr dazu" }}
@@ -26,7 +26,7 @@
               </a>
             {{- else }}
               <div class="kasu-hl">
-                <div class="kasu-hl-num">{{ $num }}</div>
+                {{- with $num }}<div class="kasu-hl-num">{{ . }}</div>{{ end }}
                 <h3 class="kasu-hl-title">{{ $k.titel | markdownify }}</h3>
                 {{- with $k.text }}<p class="kasu-hl-text">{{ . }}</p>{{ end }}
               </div>
@@ -125,6 +125,7 @@
       {{- /* Wischreihe für die Konzerte; ohne Skript seitlich scrollbar, alle Termine erreichbar. */ -}}
       {{- if eq $b.anordnung "reihe" }}
         <div class="konzert-bahn" data-termine data-ansicht="reihe"
+             {{ with $b.nummern }}data-nummern="{{ . }}"{{ end }}
              {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
              {{ with $b.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
              {{ if eq $b.nurKonzerte true }}data-nur="konzerte"{{ end }}
@@ -137,7 +138,8 @@
           <span class="bilder__stand" aria-live="polite"></span>
         </div>
       {{- else }}
-        <div class="event-grid" data-termine
+        <div class="event-grid{{ if eq $b.anordnung "karten" }} event-grid--karten{{ end }}" data-termine
+             {{ with $b.nummern }}data-nummern="{{ . }}"{{ end }}
              {{ with $b.kategorie }}data-kategorie="{{ . }}"{{ end }}
              {{ with $b.gemeinde }}data-gemeinde="{{ . }}"{{ end }}
              {{ if eq $b.nurKonzerte true }}data-nur="konzerte"{{ end }}
@@ -221,18 +223,7 @@
 
 {{- else if eq $art "datenleiste" -}}
   {{- /* Datenleiste: die wichtigsten Daten auf einen Blick direkt unter dem Kopf. */ -}}
-  {{- with $b.angaben }}
-    <section class="m-info-strip">
-      <div class="container-x m-info-grid">
-        {{- range . }}
-          {{- /* Wert in <b>, weil das übernommene CSS nur dort die Serifenschrift setzt. */ -}}
-          <div class="m-info-item">
-            {{ .label }}<br><b>{{ .wert }}</b>
-          </div>
-        {{- end }}
-      </div>
-    </section>
-  {{- end }}
+  {{- partial "infozeile.html" $b.angaben }}
 
 {{- else if eq $art "erzaehlung" -}}
   <section class="m-story"{{ if $b.magazin }} id="magazin"{{ end }}>
@@ -301,6 +292,76 @@
           {{- end }}
         </div>
       </div>
+    </div>
+  </section>
+
+{{- else if eq $art "stimmen" -}}
+  {{- /* Kurze Videos mit Untertiteln; ohne Skript führt die Vorschau direkt zur Videodatei. */ -}}
+  {{- $sichtbar := slice }}{{ range $b.videos }}{{ if and .video (ne .sichtbar false) }}{{ $sichtbar = $sichtbar | append . }}{{ end }}{{ end }}
+  {{- with $sichtbar }}
+    <section class="m-stimmen" id="{{ $b.anker | default "stimmen" }}">
+      <div class="container-x m-stimmen-grid">
+        <div class="m-stimmen-kopf">
+          <div class="m-label">{{ $b.label | default "Stimmen" }}</div>
+          {{- with $b.titel }}<h2 class="m-stimmen-titel">{{ . | markdownify }}</h2>{{ end }}
+          {{- with $b.intro }}<p class="m-stimmen-intro">{{ . }}</p>{{ end }}
+          {{- with $b.hinweis }}{{ if .ziel }}
+            <a class="m-stimmen-hinweis" href="{{ .ziel }}" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <span>{{ .text | default "Mehr auf Instagram" }}</span>
+            </a>
+          {{- end }}{{ end }}
+        </div>
+        <div class="m-stimmen-reihe">
+          {{- range . }}
+            <figure class="m-stimme">
+              <a class="m-stimme-bild" href="{{ .video }}" data-video="{{ .video }}"
+                 {{ with .untertitel }}data-untertitel="{{ . }}"{{ end }}
+                 aria-label="Video abspielen: {{ .person }}{{ with .zitat }} – {{ . }}{{ end }}">
+                {{- with .vorschau }}<img src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+                <span class="m-stimme-play" aria-hidden="true"></span>
+              </a>
+              <figcaption class="m-stimme-text">
+                {{- with .zitat }}<span class="m-stimme-zitat">„{{ . }}“</span>{{ end }}
+                <span class="m-stimme-person">{{ .person }}</span>
+                {{- with .rolle }}<span class="m-stimme-rolle">{{ . }}</span>{{ end }}
+                {{- with .instagram }}{{ if hasPrefix . "https://" }}<a class="m-stimme-insta" href="{{ . }}" target="_blank" rel="noopener">Auf Instagram ansehen</a>{{ end }}{{ end }}
+              </figcaption>
+            </figure>
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  {{- end }}
+
+{{- else if eq $art "postkarte" -}}
+  {{- /* Wendekarte: ohne Skript stehen Vorder- und Rückseite untereinander. */ -}}
+  <section class="m-karte"{{ with $b.anker }} id="{{ . }}"{{ end }}>
+    <div class="container-x m-karte-grid">
+      <div class="m-karte-text">
+        <div class="m-label">{{ $b.label | default "Auf einen Blick" }}</div>
+        {{- with $b.titel }}<h2 class="m-karte-titel">{{ . | markdownify }}</h2>{{ end }}
+        {{- with $b.text }}<div class="m-karte-body">{{ $seite.RenderString (dict "display" "block") . }}</div>{{ end }}
+        {{- with $b.angebote }}
+          <dl class="m-karte-angebote">
+            {{- range . }}
+              <div class="m-karte-angebot"><dt>{{ .titel }}</dt><dd>{{ .wann }}</dd></div>
+            {{- end }}
+          </dl>
+        {{- end }}
+        {{- with $b.hinweis }}<p class="m-karte-hinweis">{{ . | markdownify }}</p>{{ end }}
+      </div>
+      {{- if $b.vorderseite }}
+        <div class="m-wende">
+          <button class="m-wende-karte" type="button" aria-pressed="false" aria-label="Karte umdrehen">
+            <span class="m-wende-seite m-wende-vorn"><img src="{{ $b.vorderseite }}" alt="{{ $b.vorderseiteAlt | default "Vorderseite der Karte" }}" loading="lazy" decoding="async"></span>
+            {{- with $b.rueckseite }}<span class="m-wende-seite m-wende-hinten"><img src="{{ . }}" alt="{{ $b.rueckseiteAlt | default "Rückseite der Karte" }}" loading="lazy" decoding="async"></span>{{ end }}
+          </button>
+          {{- if $b.rueckseite }}
+            <p class="m-wende-hilfe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg> Zum Umdrehen auf die Karte tippen</p>
+          {{- end }}
+        </div>
+      {{- end }}
     </div>
   </section>
 
@@ -389,7 +450,7 @@
               <div class="kasu-wissen__titel">{{ .titel | markdownify }}</div>
               {{- with .text }}<p>{{ . }}</p>{{ end }}
               {{- with .ziel }}
-                <a class="kasu-wissen__knopf" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $b.hinweis.zielText | default "Mehr erfahren" }}
+                <a class="kasu-wissen__knopf" href="{{ . | safeURL }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $b.hinweis.zielText | default "Mehr erfahren" }}
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
               {{- end }}
             </div>

@@ -13,96 +13,43 @@
          style="--projekt-farbe: {{ $farbe }}; --c-this: {{ $farbe }}; --a-this: {{ $akzent }}; --a-text: color-mix(in srgb, {{ $akzent }} 60%, #14211F)">
 
   {{- /* Kopf in Gemeindefarbe; nur ein wirklich gutes Motiv bekommt kopf: bild. */ -}}
+  {{ $claim := and $g $g.claim }}
   {{ if eq .Params.kopf "bild" }}
-    <header class="projekt-hero">
-      {{ with .Params.hero }}
-        <div class="projekt-hero__bild">
-          {{ partial "bild.html" (dict "src" . "alt" ($.Params.heroAlt | default "")
-               "variante" "hero" "credit" ($.Params.heroCredit | default "")
-               "ohneNachweis" true
-               "style" (cond (ne $.Params.heroFokus nil) (printf "object-position: %s" $.Params.heroFokus) "")) }}
-        </div>
-      {{ end }}
-      <div class="projekt-hero__text container-x">
-        <p class="projekt-kicker">
-          Unsere Gemeinden
-          {{ with $g }}<span class="projekt-ort">{{ .kirche }}</span>{{ end }}
-        </p>
-        <h1>{{ .Title }}</h1>
-        {{ with (.Params.motto | default (and $g $g.claim)) }}<p class="projekt-motto">{{ . }}</p>{{ end }}
-        {{ with .Params.intro }}<p class="projekt-anriss">{{ . | markdownify }}</p>{{ end }}
-      </div>
-    </header>
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "bild" "overline" "Unsere Gemeinden" "titel" .Title
+         "ort" (and $g $g.kirche) "claim" $claim
+         "bild" (cond (ne .Params.hero nil) (dict "src" .Params.hero "alt" (.Params.heroAlt | default "")
+           "credit" (.Params.heroCredit | default "")
+           "style" (cond (ne .Params.heroFokus nil) (printf "object-position: %s" .Params.heroFokus) "")) false)) }}
   {{ else }}
-    <section class="m-hero">
-      <div class="container-x m-hero-grid">
-        <div>
-          <div class="m-overline">{{ .Params.kicker | default "Unsere Gemeinden" }}</div>
-          <h1 class="m-title">{{ (.Params.kachelTitel | default .Title) | markdownify }}</h1>
-
-          {{- /* Claim aus dem Datensatz der Gemeinde, dieselbe Zeile wie auf der Startseiten-Kachel. */ -}}
-          {{ with (.Params.motto | default (and $g $g.claim)) }}
-            <p class="m-claim">{{ . }}</p>
-          {{ end }}
-
-          {{ with .Params.intro }}<p class="m-sub">{{ . | markdownify }}</p>{{ end }}
-
-          <div class="m-actions">
-            <a class="btn btn-solid" href="#termine">Nächste Termine
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-            <a class="btn" href="#kontakt-gemeinde">Kommen Sie vorbei</a>
-          </div>
-        </div>
-
-        {{ with $g }}
-          <div class="m-hero-side">
-            <div class="m-hero-preis">{{ .kirche }}</div>
-            {{ with .adresse }}<div class="m-hero-traeger">{{ . }}</div>{{ end }}
-          </div>
-        {{ end }}
-      </div>
-    </section>
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "overline" "Unsere Gemeinden" "titel" .Title
+         "claim" $claim
+         "knoepfe" (slice (dict "ziel" "#termine" "text" "Nächste Termine") (dict "ziel" "#kontakt-gemeinde" "text" "Kommen Sie vorbei" "schlicht" true))
+         "spalte" (dict "oben" (and $g $g.kirche) "unten" (and $g $g.adresse))) }}
   {{ end }}
 
   {{- /* Eine eigene Datenleiste im Baustein hat Vorrang vor der erzeugten Zeile. */ -}}
   {{ $hatLeiste := false }}
   {{ range .Params.bausteine }}{{ if eq .typ "datenleiste" }}{{ $hatLeiste = true }}{{ end }}{{ end }}
   {{ if and (not $hatLeiste) $g }}
-    <section class="m-info-strip">
-      <div class="container-x m-info-grid">
-        {{- /* Der Wert steht in <b>: so erwartet es das übernommene CSS. */ -}}
-        <div class="m-info-item">Kirche<br><b>{{ $g.kirche }}</b></div>
-        {{ with $g.adresse }}<div class="m-info-item">Wo<br><b>{{ . }}</b></div>{{ end }}
-        {{ with $g.oeffnung }}<div class="m-info-item">Geöffnet<br><b>{{ . }}</b></div>{{ end }}
-        {{- /* Aus data/personen.yaml, damit keine zweite Liste auseinanderläuft; kontaktName hat Vorrang. */ -}}
-        {{ if .Params.kontaktName }}
-          <div class="m-info-item">{{ .Params.kontaktRolle | default "Ansprechperson" }}<br><b>{{ .Params.kontaktName }}</b></div>
-        {{ else }}
-          {{- $pastorinnen := slice }}
-          {{- $musik := slice }}
-          {{- range hugo.Data.personen }}
-            {{- if in (.gemeinden | default slice) $g.slug }}
-              {{- if hasPrefix .rolle "Pastor" }}
-                {{- $pastorinnen = $pastorinnen | append .name }}
-              {{- else if hasPrefix .rolle "Kirchenmusik" }}
-                {{- $musik = $musik | append .name }}
-              {{- end }}
-            {{- end }}
-          {{- end }}
-          {{ with $pastorinnen }}
-            <div class="m-info-item">{{ cond (gt (len .) 1) "Pastor:innen" "Pastor:in" }}<br><b>{{ delimit . " · " }}</b></div>
-          {{ end }}
-          {{ with $musik }}
-            <div class="m-info-item">Kirchenmusik<br><b>{{ delimit . " · " }}</b></div>
-          {{ end }}
-          {{ if and (not $pastorinnen) (not $musik) }}
-            {{ with (partial "kontakt.html" .).telefonAnzeige }}
-              <div class="m-info-item">Kirchenbüro<br><b>{{ . }}</b></div>
-            {{ end }}
-          {{ end }}
-        {{ end }}
-      </div>
-    </section>
+    {{- /* Pastor:innen und Musik aus data/personen.yaml, damit keine zweite Liste auseinanderläuft. */ -}}
+    {{- $pastorinnen := slice }}
+    {{- $musik := slice }}
+    {{- range hugo.Data.personen }}
+      {{- if in (.gemeinden | default slice) $g.slug }}
+        {{- if hasPrefix .rolle "Pastor" }}
+          {{- $pastorinnen = $pastorinnen | append .name }}
+        {{- else if hasPrefix .rolle "Kirchenmusik" }}
+          {{- $musik = $musik | append .name }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- $angaben := slice (dict "label" "Kirche" "wert" $g.kirche) (dict "label" "Wo" "wert" $g.adresse) (dict "label" "Geöffnet" "wert" $g.oeffnung) }}
+    {{- with $pastorinnen }}{{ $angaben = $angaben | append (dict "label" (cond (gt (len .) 1) "Pastor:innen" "Pastor:in") "wert" (delimit . " · ")) }}{{ end }}
+    {{- with $musik }}{{ $angaben = $angaben | append (dict "label" "Kirchenmusik" "wert" (delimit . " · ")) }}{{ end }}
+    {{- if and (not $pastorinnen) (not $musik) }}
+      {{- $angaben = $angaben | append (dict "label" "Kirchenbüro" "wert" (partial "kontakt.html" .).telefonAnzeige) }}
+    {{- end }}
+    {{ partial "infozeile.html" $angaben }}
   {{ end }}
 
   {{- /* Die Kirche: Geschichte links, Motiv rechts, wie im bisherigen Auftritt. */ -}}
@@ -151,7 +98,7 @@
           <div class="section-label">Markenzeichen{{ with $g }} in {{ .name }}{{ end }}</div>
           <h2 class="usps-title">Was es bei uns gibt</h2>
         </div>
-        <div class="usps-grid">
+        <div class="mz-raster">
           {{ range . }}{{ partial "projekt-kachel.html" . }}{{ end }}
         </div>
       </div>
@@ -164,7 +111,7 @@
       <div class="container-x">
         <div class="section-label">Was ansteht</div>
         <h2 class="week-title">Diese Tage{{ with $g }} bei {{ $g.kirche }}{{ end }}</h2>
-        <div class="event-grid" data-termine
+        <div class="event-grid" data-termine data-ohne-gruppen data-highlights-zuerst
              data-gemeinde="{{ . }}"
              data-anzahl="{{ $.Params.termineAnzahl | default 6 }}">
           <p class="cd-lade">Termine werden geladen …</p>

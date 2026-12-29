@@ -29,22 +29,12 @@ collections:
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Die kleinen Zeilen und der Satz ganz oben auf der Startseite.'
+      hint: 'Der Satz ganz oben auf der Startseite.'
     - name: heroSub
       label: Satz darunter
       widget: text
       required: false
       hint: 'Satz unter der großen Überschrift im Kopf der Startseite. Gilt nur, solange die Gemeinde keinen eigenen Leitsatz hat (Verwaltung → Gemeinden).'
-    - name: heroOverline
-      label: Kleine Zeile ganz oben
-      widget: string
-      required: false
-      hint: 'Ganz klein oben links im Kopfbild der Startseite.'
-    - name: heroTopRight
-      label: Kleine Zeile oben rechts
-      widget: string
-      required: false
-      hint: 'Ganz klein oben rechts im Kopfbild der Startseite (nicht auf dem Telefon).'
     - name: hero
       label: Kopfbild
       widget: image
@@ -102,20 +92,20 @@ collections:
     label: Name
     widget: string
     hint: Kurz und einprägsam — z. B. „Mohltied“.
-  - name: kicker
+  - name: overline
     label: Worum geht es?
     widget: string
-    hint: Zwei bis drei Wörter über dem Namen. Z. B. „Essen und Gemeinschaft“.
+    hint: 'Zwei bis drei Wörter, klein über dem Namen im Kopf. Z. B. „Essen und Gemeinschaft“.'
   - name: motto
     label: Leitsatz
     widget: string
     required: false
     hint: Ein Satz, der es auf den Punkt bringt. Erscheint groß.
-  - name: intro
+  - name: lead
     label: Einleitung
     widget: text
     required: false
-    hint: Steht hervorgehoben über dem Haupttext.
+    hint: 'Ein, zwei Sätze im Kopf unter Name und Leitsatz. Leer = die Kurzbeschreibung der Kachel.'
   - name: rhythmus
     label: Wie oft?
     widget: string
@@ -140,11 +130,11 @@ collections:
     - {label: Neuenkirchen (grün), value: neuen}
     - {label: Helgoland (violett), value: helgoland}
     - {label: Taufe (blau), value: taufe}
-    - {label: Konfi (gelb), value: konfi}
+    - {label: Konfi (ocker), value: konfi}
     - {label: Trauung (rot), value: trauung}
     - {label: Abschied (grün), value: abschied}
-    - {label: Seelsorge (violett), value: seelsorge}
-    - {label: Rituale (sand), value: rituale}
+    - {label: Seelsorge (blau), value: seelsorge}
+    - {label: Rituale (malve), value: rituale}
   - name: hero
     label: Kopfbild
     widget: image
@@ -241,7 +231,7 @@ collections:
           label: Kleine Zeile
           widget: string
           required: false
-          hint: 'Ganz klein oben auf dem Kärtchen, etwa ein Ort oder Stichwort. Leer = fortlaufende Nummer 01, 02, 03.'
+          hint: 'Ganz klein oben auf dem Kärtchen, etwa ein Ort oder Stichwort. Leer = keine Zeile.'
         - name: titel
           label: Überschrift
           widget: string
@@ -417,7 +407,14 @@ collections:
           value: raster
         - label: Reihe — zum Wischen, mit Knöpfen
           value: reihe
-        hint: 'Raster: Kacheln in Reihen untereinander. Reihe: eine Zeile zum Wischen mit Pfeilknöpfen, gut für viele Konzerte.'
+        - label: Karten — große Bilder, drei nebeneinander
+          value: karten
+        hint: 'Raster: Kacheln in Reihen untereinander. Reihe: eine Zeile zum Wischen mit Pfeilknöpfen, gut für viele Konzerte. Karten: wenige ausgewählte Termine mit großem Bild.'
+      - name: nummern
+        label: Nur diese Termine (Nummern aus ChurchDesk)
+        widget: string
+        required: false
+        hint: 'Termin-Nummern aus ChurchDesk, mit Komma getrennt, etwa „55313200, 55313004“. Die Nummer steht in der Adresse des Termins. Leer = nach Kategorie und Gemeinde.'
       - name: ortsfilter
         label: Knöpfe zum Filtern nach Ort
         widget: boolean
@@ -561,6 +558,62 @@ collections:
           max: 1200
           hint: 'Wie hoch das Blätter-Fenster ist. Größer = Seiten besser lesbar.'
         - {name: ladenText, label: Beschriftung des Verweises, widget: string, required: false, hint: 'Beschriftung des Verweises unter dem Heft zum Herunterladen.'}
+
+    - name: stimmen
+      label: Stimmen — kurze Videos von Menschen mit einem Satz im Bild
+      summary: 'Stimmen: {{fields.titel}}'
+      fields:
+      - {name: anker, label: Sprungmarke, widget: string, required: false, hint: 'Kurzes Wort ohne Leerzeichen für Knöpfe wie #stimmen. Leer = „stimmen“.'}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift links. Leer = „Stimmen“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift links neben den Videos.'}
+      - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis zwei Sätze unter der Überschrift.'}
+      - name: hinweis
+        label: Knopf unter der Einleitung
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Heller runder Knopf links unter dem Text, etwa zum Instagram-Konto.'
+        fields:
+        - {name: text, label: Beschriftung, widget: string, required: false, hint: 'Beschriftung des Knopfes.'}
+        - {name: ziel, label: Adresse, widget: string, required: false, hint: 'Volle Adresse, beginnt mit https://.'}
+      - name: videos
+        label: Die Videos
+        label_singular: Video
+        widget: list
+        summary: '{{fields.person}}: {{fields.zitat}}'
+        hint: 'Rechts nebeneinander, zum Wischen. Erscheinen nur mit Haken bei „Zeigen“.'
+        fields:
+        - {name: person, label: Name, widget: string, hint: 'Fett unter dem Video.'}
+        - {name: rolle, label: Aufgabe, widget: string, required: false, hint: 'Klein unter dem Namen.'}
+        - {name: zitat, label: Satz im Bild, widget: string, required: false, hint: 'Steht groß unten im Vorschaubild, in Anführungszeichen.'}
+        - {name: video, label: Videodatei, widget: file, media_folder: /static/videos, public_folder: /videos, hint: 'Das Video als MP4, am besten hochkant 4:5.'}
+        - {name: vorschau, label: Vorschaubild, widget: file, required: false, media_folder: /static/videos, public_folder: /videos, hint: 'Standbild vor dem Abspielen, hochkant 4:5.'}
+        - {name: untertitel, label: Untertitel, widget: file, required: false, media_folder: /static/videos, public_folder: /videos, hint: 'Untertitel als VTT-Datei. Erscheinen beim Abspielen eingeschaltet.'}
+        - {name: instagram, label: Beitrag auf Instagram, widget: string, required: false, hint: 'Adresse des Beitrags; dann steht unter dem Video „Auf Instagram ansehen“.'}
+        - {name: sichtbar, label: Zeigen, widget: boolean, required: false, default: true, hint: 'Ohne Haken bleibt das Video vorbereitet, aber unsichtbar, etwa bis es auf Instagram erschienen ist.'}
+
+    - name: postkarte
+      label: Postkarte — Karte zum Umdrehen, daneben Text und Wochenplan
+      summary: 'Postkarte: {{fields.titel}}'
+      fields:
+      - {name: anker, label: Sprungmarke, widget: string, required: false, hint: 'Kurzes Wort ohne Leerzeichen für Knöpfe wie #auf-einen-blick.'}
+      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift links. Leer = „Auf einen Blick“.'}
+      - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift links neben der Karte.'}
+      - {name: text, label: Text, widget: markdown, required: false, hint: 'Links unter der Überschrift.'}
+      - name: angebote
+        label: Wochenplan
+        label_singular: Angebot
+        widget: list
+        required: false
+        hint: 'Links unter dem Text als Liste: links das Angebot, rechts wann.'
+        fields:
+        - {name: titel, label: Angebot, widget: string, hint: 'Fett links in der Zeile.'}
+        - {name: wann, label: Wann, widget: string, hint: 'Rechts in der Zeile, etwa „Di · 14.30 Uhr“.'}
+      - {name: hinweis, label: Hinweis im Kasten, widget: string, required: false, hint: 'Farbig hinterlegter Kasten unter dem Wochenplan, etwa Fahrdienst. Fettdruck mit zwei Sternchen.'}
+      - {name: vorderseite, label: Vorderseite der Karte, widget: image, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Rechts groß. Querformat.'}
+      - {name: vorderseiteAlt, label: Beschreibung der Vorderseite, widget: string, required: false, hint: 'Was auf der Vorderseite steht, für Menschen, die nicht sehen können.'}
+      - {name: rueckseite, label: Rückseite der Karte, widget: image, required: false, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Erscheint beim Antippen der Karte. Ohne Rückseite lässt sich die Karte nicht umdrehen.'}
+      - {name: rueckseiteAlt, label: Beschreibung der Rückseite, widget: string, required: false, hint: 'Was auf der Rückseite steht, für Menschen, die nicht sehen können.'}
 
     - name: helfen
       label: Helfen — farbiger Kasten mit Wegen und Menschen
@@ -759,24 +812,22 @@ collections:
     widget: string
     required: false
     hint: 'Wer hat das Kachelbild gemacht? Steht klein am Foto auf der Kachel.'
-  - name: farbwelt
-    label: Farbe der Kachel
+  - name: gemeinde
+    label: Gemeinde
     widget: select
     required: false
+    hint: 'Gibt Kachel und Kopf die Farbe der Gemeinde und stellt das Angebot auf deren Gemeindeseite unter „Was es bei uns gibt“. Leer = ganzes Kirchspiel.'
     options:
-    - label: Taufe (blau)
-      value: taufe
-    - label: Konfi (gelb)
-      value: konfi
-    - label: Trauung (rot)
-      value: trauung
-    - label: Abschied (grün)
-      value: abschied
-    - label: Seelsorge (violett)
-      value: seelsorge
-    - label: Rituale (sand)
-      value: rituale
-    hint: 'Farbe der Kachel in Übersichten und des Kopfes der Seite.'
+    - label: Wesselburen
+      value: wessel
+    - label: Neuenkirchen
+      value: neuen
+    - label: Büsum
+      value: buesum
+    - label: Urlauberseelsorge
+      value: urlauber
+    - label: Helgoland
+      value: helgoland
   - name: aufStartseite
     label: Kachel auf der Startseite zeigen
     widget: boolean
@@ -858,7 +909,7 @@ collections:
     widget: datetime
     date_format: DD.MM.YYYY
     time_format: false
-    hint: Bestimmt die Reihenfolge. Das Datum steht nicht auf der Seite — eine gute Geschichte veraltet nicht.
+    hint: Bestimmt die Reihenfolge. Am Ende der Geschichte stehen Monat und Jahr, im Kopf steht kein Datum.
   - name: anlass
     label: Worum geht es?
     widget: string
@@ -993,14 +1044,28 @@ collections:
     required: false
     hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
     options:
-    - label: Wesselburen (rot)
+    - label: Wesselburen (dunkelgrün mit Rot)
       value: wessel
-    - label: Neuenkirchen (grün)
+    - label: Neuenkirchen (blau mit Gold)
       value: neuen
-    - label: Helgoland (violett)
+    - label: Helgoland (malve mit Meergrün)
       value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
+  - name: kopf
+    label: Art des Kopfes
+    widget: select
+    required: false
+    default: farbe
+    hint: 'Farbig = Fläche in der Gemeindefarbe mit Anschrift rechts. Mit Bild = das Kopfbild über die volle Breite; nur bei einem wirklich guten Motiv.'
+    options:
+    - {label: Farbig, value: farbe}
+    - {label: Mit Bild, value: bild}
+  - name: lead
+    label: Anriss im Kopf
+    widget: text
+    required: false
+    hint: 'Ein, zwei Sätze im Kopf unter dem Leitsatz. Der Leitsatz selbst steht unter Verwaltung → Gemeinden.'
   - name: hero
     label: Kopfbild
     widget: image
@@ -1069,20 +1134,15 @@ collections:
     preview: false
     hint: 'Die Abschnitte von oben nach unten. In der Vorschau rechts auf eine Stelle klicken, dann springt das Formular dorthin.'
   - *bausteine
-  - name: termineKategorie
-    label: Termine anzeigen aus Kategorie
-    widget: string
-    required: false
-    hint: Name der Kategorie aus ChurchDesk. Leer = keine Terminliste.
   - name: termineAnzahl
     label: Wie viele Termine
     widget: number
     required: false
-    default: 4
+    default: 6
     value_type: int
     min: 1
     max: 20
-    hint: 'Wie viele Termine in der Terminliste stehen.'
+    hint: 'Wie viele Termine unter „Diese Tage bei …“ stehen. Leer = sechs.'
   - name: abschnitt_kachel
     label: 4 · Menü
     widget: abschnitt
@@ -1200,6 +1260,422 @@ collections:
       preview: false
       hint: 'Steht im Browser-Tab, im Menü und bei Google.'
     - {name: title, label: Titel, widget: string, hint: 'Name der Übersicht im Browser-Tab und im Menü.'}
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+- name: uebersichten
+  label: 📑 Übersichtsseiten
+  description: Kopf und Text der Seiten, auf denen Markenzeichen, Geschichten, Gemeinden, Predigten, Termine und Sünndag-Hefte gesammelt stehen.
+  files:
+  - name: uebersicht-besonderes
+    label: Markenzeichen (Was uns besonders macht)
+    file: content/besonderes/_index.md
+    description: Die Übersicht aller Markenzeichen; die Karten entstehen aus den einzelnen Angeboten.
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Was ganz oben auf der Seite /besonderes/ steht.'
+    - name: overline
+      label: Kleine Zeile über der Überschrift
+      widget: string
+      required: false
+      hint: 'Ganz klein über der großen Überschrift.'
+    - name: kachelTitel
+      label: Große Überschrift
+      widget: string
+      required: false
+      hint: 'Die große Überschrift im Kopf. Leer = der Titel aus Abschnitt 3.'
+    - name: lead
+      label: Anriss darunter
+      widget: text
+      required: false
+      hint: 'Ein, zwei Sätze unter der Überschrift. Leer = der Untertitel.'
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Kurzer Satz unter der Überschrift, wenn kein Anriss eingetragen ist; steht auch im Menü.'
+    - name: kopffarbe
+      label: Farbe des Kopfes
+      widget: select
+      required: false
+      options:
+      - {label: Kirchspiel (dunkel), value: kirchspiel}
+      - {label: Musik (grün), value: musik}
+      - {label: Predigten (blau), value: predigt}
+      - {label: Markenzeichen (Akzentfarbe der Website), value: besonderes}
+      - {label: Taufe (petrol), value: taufe}
+      - {label: Konfi (ocker), value: konfi}
+      - {label: Seelsorge (blau), value: seelsorge}
+      - {label: Rituale (malve), value: rituale}
+      hint: 'Die Farbe der Fläche oben.'
+    - name: abschnitt_inhalt
+      label: 2 · Text
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Die Kacheln oder Listen darunter entstehen von selbst.'
+    - name: body
+      label: Text unter dem Kopf
+      widget: markdown
+      required: false
+      hint: 'Text zwischen Kopf und Karten.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /besonderes/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+  - name: uebersicht-geschichten
+    label: Geschichten
+    file: content/geschichten/_index.md
+    description: Die Übersicht aller Geschichten.
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Was ganz oben auf der Seite /geschichten/ steht.'
+    - name: overline
+      label: Kleine Zeile über der Überschrift
+      widget: string
+      required: false
+      hint: 'Ganz klein über der großen Überschrift.'
+    - name: kachelTitel
+      label: Große Überschrift
+      widget: string
+      required: false
+      hint: 'Die große Überschrift im Kopf. Leer = der Titel aus Abschnitt 3.'
+    - name: lead
+      label: Anriss darunter
+      widget: text
+      required: false
+      hint: 'Ein, zwei Sätze unter der Überschrift. Leer = der Untertitel.'
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Kurzer Satz unter der Überschrift, wenn kein Anriss eingetragen ist; steht auch im Menü.'
+    - name: kopffarbe
+      label: Farbe des Kopfes
+      widget: select
+      required: false
+      options:
+      - {label: Kirchspiel (dunkel), value: kirchspiel}
+      - {label: Musik (grün), value: musik}
+      - {label: Predigten (blau), value: predigt}
+      - {label: Markenzeichen (Akzentfarbe der Website), value: besonderes}
+      - {label: Taufe (petrol), value: taufe}
+      - {label: Konfi (ocker), value: konfi}
+      - {label: Seelsorge (blau), value: seelsorge}
+      - {label: Rituale (malve), value: rituale}
+      hint: 'Die Farbe der Fläche oben.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /geschichten/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+    - name: gemeinden
+      label: Nur zeigen für
+      widget: select
+      required: false
+      multiple: true
+      options:
+      - {label: Wesselburen, value: wessel}
+      - {label: Neuenkirchen, value: neuen}
+      - {label: Büsum, value: buesum}
+      - {label: Urlauberseelsorge, value: urlauber}
+      - {label: Helgoland, value: helgoland}
+      hint: 'Leer = die Seite steht immer da. Sonst nur, solange eine der angekreuzten Gemeinden eingeschaltet ist.'
+  - name: uebersicht-gemeinden
+    label: Unsere Gemeinden
+    file: content/gemeinden/_index.md
+    description: Die Übersicht mit den Bildkacheln der Gemeinden.
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Was ganz oben auf der Seite /gemeinden/ steht.'
+    - name: overline
+      label: Kleine Zeile über der Überschrift
+      widget: string
+      required: false
+      hint: 'Ganz klein über der großen Überschrift.'
+    - name: kachelTitel
+      label: Große Überschrift
+      widget: string
+      required: false
+      hint: 'Die große Überschrift im Kopf. Leer = der Titel aus Abschnitt 3.'
+    - name: lead
+      label: Anriss darunter
+      widget: text
+      required: false
+      hint: 'Ein, zwei Sätze unter der Überschrift. Leer = der Untertitel.'
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Kurzer Satz unter der Überschrift, wenn kein Anriss eingetragen ist; steht auch im Menü.'
+    - name: kopffarbe
+      label: Farbe des Kopfes
+      widget: select
+      required: false
+      options:
+      - {label: Kirchspiel (dunkel), value: kirchspiel}
+      - {label: Musik (grün), value: musik}
+      - {label: Predigten (blau), value: predigt}
+      - {label: Markenzeichen (Akzentfarbe der Website), value: besonderes}
+      - {label: Taufe (petrol), value: taufe}
+      - {label: Konfi (ocker), value: konfi}
+      - {label: Seelsorge (blau), value: seelsorge}
+      - {label: Rituale (malve), value: rituale}
+      hint: 'Die Farbe der Fläche oben.'
+    - name: abschnitt_inhalt
+      label: 2 · Text
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Die Kacheln oder Listen darunter entstehen von selbst.'
+    - name: body
+      label: Text unter dem Kopf
+      widget: markdown
+      required: false
+      hint: 'Text zwischen Kopf und Kacheln.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /gemeinden/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+  - name: uebersicht-predigten
+    label: Predigten
+    file: content/predigten/_index.md
+    description: Die Liste aller Predigten nach Jahrgang.
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Was ganz oben auf der Seite /predigten/ steht.'
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Kleine Zeile über der Überschrift „Predigten“. Leer = „Zum Nachlesen“.'
+    - name: abschnitt_inhalt
+      label: 2 · Text
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Die Kacheln oder Listen darunter entstehen von selbst.'
+    - name: body
+      label: Text unter dem Kopf
+      widget: markdown
+      required: false
+      hint: 'Satz über der Predigtliste.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /predigten/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+    - name: gemeinden
+      label: Nur zeigen für
+      widget: select
+      required: false
+      multiple: true
+      options:
+      - {label: Wesselburen, value: wessel}
+      - {label: Neuenkirchen, value: neuen}
+      - {label: Büsum, value: buesum}
+      - {label: Urlauberseelsorge, value: urlauber}
+      - {label: Helgoland, value: helgoland}
+      hint: 'Leer = die Seite steht immer da. Sonst nur, solange eine der angekreuzten Gemeinden eingeschaltet ist.'
+  - name: uebersicht-termine
+    label: Termine
+    file: content/termine/_index.md
+    description: Der Kalender; die Termine selbst kommen aus ChurchDesk.
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Was ganz oben auf der Seite /termine/ steht.'
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Satz unter der Überschrift „Termine“.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /termine/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+  - name: uebersicht-suenndag
+    label: Sünndag
+    file: content/suenndag/_index.md
+    description: Die Seite mit allen Heften; die Hefte selbst stehen unter „Sünndag“.
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Was ganz oben auf der Seite /suenndag/ steht.'
+    - name: overline
+      label: Kleine Zeile über der Überschrift
+      widget: string
+      required: false
+      hint: 'Ganz klein über der großen Überschrift.'
+    - name: kachelTitel
+      label: Große Überschrift
+      widget: string
+      required: false
+      hint: 'Die große Überschrift im Kopf. Leer = der Titel aus Abschnitt 3.'
+    - name: lead
+      label: Anriss darunter
+      widget: text
+      required: false
+      hint: 'Ein, zwei Sätze unter der Überschrift. Leer = der Untertitel.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /suenndag/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+    - name: gemeinden
+      label: Nur zeigen für
+      widget: select
+      required: false
+      multiple: true
+      options:
+      - {label: Wesselburen, value: wessel}
+      - {label: Neuenkirchen, value: neuen}
+      - {label: Büsum, value: buesum}
+      - {label: Urlauberseelsorge, value: urlauber}
+      - {label: Helgoland, value: helgoland}
+      hint: 'Leer = die Seite steht immer da. Sonst nur, solange eine der angekreuzten Gemeinden eingeschaltet ist.'
 - name: segen
   label: 🕊️ Segen
   label_singular: Seite
@@ -1230,15 +1706,15 @@ collections:
     options:
     - label: Taufe (blau)
       value: taufe
-    - label: Konfi (gelb)
+    - label: Konfi (ocker)
       value: konfi
     - label: Trauung (rot)
       value: trauung
     - label: Abschied (grün)
       value: abschied
-    - label: Seelsorge (violett)
+    - label: Seelsorge (blau)
       value: seelsorge
-    - label: Rituale (sand)
+    - label: Rituale (malve)
       value: rituale
     hint: 'Farbe des Kopfes dieser Seite und ihrer Kachel in der Übersicht.'
   - name: gemeinde
@@ -1379,7 +1855,12 @@ collections:
   - name: title
     label: Titel
     widget: string
-    hint: 'Überschrift der Predigt, groß im Kopf.'
+    hint: 'Überschrift der Predigt, groß im Kopf. Ohne Sonntag oder Anlass, die stehen im Feld darunter.'
+  - name: anlass
+    label: Anlass
+    widget: string
+    required: false
+    hint: 'Sonntag oder Anlass, z. B. „Laetare“ oder „Predigtreihe zur Aktion Mohltied“. Steht klein neben dem Datum, nicht im Titel.'
   - name: date
     label: Datum
     widget: datetime
@@ -1448,6 +1929,7 @@ collections:
     required: false
     default: false
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
+  - {name: cdId, label: Kennung in ChurchDesk, widget: hidden, required: false}
 - name: seiten
   label: 📄 Weitere Seiten
   label_singular: Seite
@@ -1501,19 +1983,19 @@ collections:
     required: false
     hint: Nur wirksam, wenn der Kopf farbig ist.
     options:
-    - label: Musik (lila)
+    - label: Musik (grün)
       value: musik
     - label: Predigten (blau)
       value: predigt
-    - label: Markenzeichen (gold)
+    - label: Markenzeichen (Akzentfarbe der Website)
       value: besonderes
     - label: Taufe (petrol)
       value: taufe
-    - label: Konfi (gelb)
+    - label: Konfi (ocker)
       value: konfi
-    - label: Seelsorge (violett)
+    - label: Seelsorge (blau)
       value: seelsorge
-    - label: Rituale (sand)
+    - label: Rituale (malve)
       value: rituale
   - name: gemeinde
     label: Gemeinde
@@ -1553,8 +2035,9 @@ collections:
   - name: body
     label: Text
     widget: markdown
-    hint: 'Der Text der Seite unter dem Kopf.'
+    hint: 'Freier Text direkt unter dem Kopf, vor den Abschnitten.'
     required: false
+  - *bausteine
   - name: termineKategorie
     label: Termine anzeigen aus Kategorie
     widget: string
@@ -1610,6 +2093,70 @@ collections:
     required: false
     default: false
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
+- name: suenndag
+  label: 📰 Sünndag
+  files:
+  - name: ausgaben
+    label: Ausgaben des Magazins
+    file: data/suenndag.yaml
+    description: 'Jede Ausgabe bekommt eine eigene Seite zum Blättern unter /suenndag/. Neue Ausgabe: oben hinzufügen, Titelbild und PDF hochladen.'
+    fields:
+    - name: suenndag
+      label: Ausgaben
+      label_singular: Ausgabe
+      widget: list
+      root: true
+      hint: 'Alle Hefte, das neueste oben.'
+      add_to_top: true
+      summary: '#{{fields.nummer}} · {{fields.jahr}} · {{fields.titel}}'
+      fields:
+      - name: nummer
+        label: Nummer
+        widget: number
+        value_type: int
+        hint: 'Laufende Nummer des Hefts, steht im Titel der Seite und in der Adresse.'
+      - name: jahr
+        label: Jahr
+        widget: string
+        hint: 'Erscheinungsjahr, bei Heften über den Jahreswechsel etwa „2024/25“.'
+      - name: titel
+        label: Titelthema
+        widget: string
+        hint: 'Die große Überschrift auf dem Titelbild, etwa „Wie heißt du?“; sie wird der Titel der Seite.'
+      - name: untertitel
+        label: Unterzeile
+        widget: string
+        required: false
+        hint: 'Die Zeile unter der Überschrift, etwa „Warum uns Namen fürs Leben prägen“.'
+      - name: titelbild
+        label: Titelbild
+        widget: image
+        media_folder: /assets/images/suenndag
+        public_folder: /images/suenndag
+        hint: 'Titelseite des Hefts, erscheint in der Übersicht und unter „Weitere Ausgaben“.'
+      - name: pdf
+        label: Heft als PDF
+        widget: file
+        media_folder: /static/suenndag/hefte
+        public_folder: /suenndag/hefte
+        hint: 'Das ganze Heft; daraus entsteht das Blätterbuch, und es lässt sich herunterladen.'
+      - name: themen
+        label: Themen
+        label_singular: Thema
+        widget: list
+        required: false
+        summary: '{{fields.stichwort}}'
+        hint: 'Die Themen vom Titel, erscheinen unter dem Blätterbuch und bei der neuen Ausgabe.'
+        fields:
+        - name: stichwort
+          label: Stichwort
+          widget: string
+          hint: 'Das große Wort auf dem Titel, etwa „Festessen“.'
+        - name: text
+          label: Zeile darunter
+          widget: string
+          required: false
+          hint: 'Die kleine Zeile, etwa „»Mohltied« bittet wieder zu Tisch“.'
 - name: verwaltung
   label: ⚙️ Verwaltung
   files:

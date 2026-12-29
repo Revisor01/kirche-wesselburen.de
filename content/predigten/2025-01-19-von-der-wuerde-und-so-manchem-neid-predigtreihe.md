@@ -1,5 +1,6 @@
 ---
-title: "Von der Würde und so manchem Neid - Predigtreihe zur Aktion Mohltied 2025"
+title: "Von der Würde und so manchem Neid"
+anlass: "Predigtreihe zur Aktion Mohltied 2025"
 date: 2025-01-19
 prediger: "Veronika Kolb"
 predigerZusatz: "Stellvertretende Kreispräsidentin, Kreis Dithmarschen"

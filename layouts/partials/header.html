@@ -50,6 +50,7 @@
           <span class="nav-logo__kirche">{{ $g.kirche }}</span>
         </span>
       {{- end }}
+      {{- if gt (len $aktive) 1 }}<span class="nav-logo__kurz">{{ delimit (apply $aktive "index" "." "name") " · " }}</span>{{ end }}
     </a>
     {{- end }}
 
@@ -131,6 +132,10 @@
       {{- with partial "sichtbare.html" (where site.RegularPages "Type" "predigt") }}
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
       {{- end }}
+
+      {{- with site.GetPage "/suenndag" }}{{ if partial "sichtbar.html" . }}
+      <a href="{{ .RelPermalink }}">Sünndag</a>
+      {{- end }}{{ end }}
 
       {{- if $projekteNav }}
         {{- /* Zwei Spalten nach Gemeinde, sonst wird die Liste der Markenzeichen zur Wand. */ -}}

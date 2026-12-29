@@ -3,17 +3,10 @@
 /resources/_gen/
 .hugo_build.lock
 
-# Scrape-Quellen bleiben als Beleg der Seitenangaben im Repo; draußen nur die Bildbestände.
-/scrape/aufbereitet/bilder-neu/
-/scrape/screens/
-/scrape/assets/
-
-# Diese Dateien enthalten den API-Schlüssel des Losungs-Dienstes.
-/scrape/meta/api-calls.json
-/scrape/html/index.html
-/scrape/html/index.rendered.html
+# Material aus dem alten Auftritt liegt außerhalb des Repos.
+/scrape/
 wesselburen-api.txt
-/node_modules/
+node_modules
 package.json
 package-lock.json
 /.playwright-mcp/

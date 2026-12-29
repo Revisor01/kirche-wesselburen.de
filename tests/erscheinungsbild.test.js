@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const css = fs.readFileSync(path.join(__dirname, '../assets/css/erscheinungsbild.css'), 'utf8');
 const PALETTE = ['#123B38', '#B8432A', '#1F3A5C', '#A8761E', '#0B5C73', '#B08D5C', '#8B5E83', '#3E8E7E', '#14211F'];
-const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#F4F1EA', '#FCFAF5', '#EBE5DA', '#DDD6CB', '#E5DFD4', '#5C6B66', '#D6DBD5', '#E0E5E0'];
+const NEUTRAL = ['#FFFFFF', '#ECF0EC', '#F4F1EA', '#FCFAF5', '#EBE5DA', '#DDD6CB', '#E5DFD4', '#53615D', '#D6DBD5', '#E0E5E0'];
 
 test('Themenfarben stammen nur aus der Palette der Gemeinden', () => {
   const themen = [...css.matchAll(/--c-[a-z]+:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1].toUpperCase());
@@ -66,7 +66,7 @@ test('Terminbilder sind rechteckig und ohne Schatten, Termine stehen nicht in K�
   assert.ok(bild);
   assert.match(bild[1], /border-radius:\s*0/);
   assert.match(bild[1], /box-shadow:\s*none/);
-  const kasten = css.match(/\n\.gesch-karte, [^{]*\{/);
+  const kasten = css.match(/\n\.kasu-card, [^{]*\{/);
   assert.ok(kasten);
   assert.ok(!kasten[0].includes('.event-card') && !kasten[0].includes('.k-event'), kasten[0]);
 });
@@ -77,9 +77,11 @@ test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Z
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
 });
 
-test('Startseite: Markenzeichen als gleichmäßiges Raster mit höchstens sechs Karten, Knöpfe rund', () => {
-  assert.match(css, /\.usps \.usps-grid \{\s*display: grid; columns: auto;/);
-  assert.match(css, /\.usps:not\(\.usps--uebersicht\) \.usp-card:nth-child\(n\+7 of \.usp-card:not\(\[hidden\]\)\) \{ display: none; \}/);
+test('Startseite: sechs gleichwertige Markenzeichen-Karten, Knöpfe rund', () => {
+  const mz = fs.readFileSync(path.join(__dirname, '../assets/css/sektion-usps.css'), 'utf8');
+  assert.ok(mz.includes('.usps:not(.usps--uebersicht):not(.gemeinde-usps) .mz:nth-child(n+7 of .mz:not([hidden])) { display: none; }'));
+  assert.ok(!mz.includes('.mz:nth-child(1 of'), 'kein Markenzeichen wird herausgehoben');
+  assert.match(mz, /\.mz \{[^}]*background: var\(--c-mz, var\(--fg\)\);/);
   assert.match(css, /\.btn, \.pill, \.switcher-auswahl select, \.nav-live \{ border-radius: 999px; \}/);
 });
 
@@ -89,13 +91,13 @@ test('kleinste Schrift auf der Startseite ist 13 px', () => {
   assert.match(regel[1], /font-size: \.8125rem;/);
 });
 
-test('Fußzeile setzt ein Leerzeichen zwischen die beiden Sätze', () => {
+test('Fußzeile erzeugt keinen Leitspruch, nur ein gesetzter Titel erscheint', () => {
   const fuss = fs.readFileSync(path.join(__dirname, '../layouts/partials/footer.html'), 'utf8');
-  assert.ok(fuss.includes('"%s %s. <em>Ein Glaube.</em>"'));
+  assert.ok(!fuss.includes('Ein Glaube'));
+  assert.ok(fuss.includes('{{- with site.Params.fussTitel }}'));
 });
 
-test('Markenzeichen-Bilder bleiben flach, Personen bleiben Kacheln ohne Kreis', () => {
-  assert.match(css, /\.usps \.usp-image \{[^}]*aspect-ratio: 16 \/ 10;/);
+test('Personen bleiben Kacheln ohne Kreis', () => {
   assert.ok(!/\.member-img \{[^}]*border-radius: 50%/.test(css), 'Porträts sind wieder Kreise');
 });
 
@@ -121,9 +123,15 @@ test('jede Geschichte hat ein Bild mit Beschreibung und Nachweis', () => {
     const text = fs.readFileSync(path.join(ordner, datei), 'utf8');
     const bild = text.match(/^bild: (.+)$/m);
     assert.ok(bild, `${datei} ohne Bild`);
-    assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
     assert.match(text, /^bildAlt: .{10,}$/m, datei);
-    assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
+    /* Fotos mit erkennbaren Menschen bleiben in ChurchDesk; das Repository ist öffentlich und vergisst nichts. */
+    if (bild[1].startsWith('https://')) {
+      assert.match(bild[1], /^https:\/\/edge\.churchdesk\.com\/blog-\d+\/span12_16-9\//, datei);
+      assert.match(text, /^bildCredit: "[^"]+"$/m, datei);
+    } else {
+      assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
+      assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
+    }
   }
 });
 
@@ -149,22 +157,16 @@ test('Büro Wesselburen hat dieselben Zeiten wie im Briefbogen', () => {
   assert.match(bueros, /email: wesselburen@kirche-dithmarschen\.de\n  oeffnung: Di–Do · 10–12 Uhr/);
 });
 
-test('Gesichter bei den Markenzeichen füllen ihren Ring', () => {
-  assert.match(css, /\.usps \.usp-person picture \{ width: 3rem; height: 3rem;[^}]*overflow: hidden;/);
-  assert.match(css, /\.usps \.usp-person picture img \{ width: 100%; height: 100%; border: 0;/);
-  assert.ok(!css.includes('.usps .usp-person img { width: 40px'));
-});
-
-test('Folienstriche stehen unter der Tafel und sind weiß', () => {
+test('Folienstriche stehen unter dem Text und sind weiß', () => {
   assert.match(css, /\.hero-punkte \{\s*position: static; transform: none;/);
   assert.match(css, /\.hero-punkt\.ist-aktiv \{ width: 44px; background-color: #fff; \}/);
 });
 
-test('auf dem Handy bleibt die Tafel klein: ohne Vorspann und zweiten Knopf', () => {
+test('auf dem Handy bleibt der Hero knapp: ohne Vorspann und Textlink', () => {
   const block = css.match(/@media \(max-width: 699px\) \{\s*\.hero-text \{[\s\S]*?\n\}/);
   assert.ok(block);
   assert.match(block[0], /\.hero-sub \{ display: none; \}/);
-  assert.match(block[0], /\.hero-actions \.btn:not\(\.btn-solid\) \{ display: none; \}/);
+  assert.match(block[0], /\.hero-actions \.hero-link \{ display: none; \}/);
 });
 
 test('Gemeindeauswähler dockt ohne Lücke an die gemessene Leistenhöhe an', () => {
@@ -198,7 +200,7 @@ test('Fußzeile auf dem Handy kompakt: Anschrift und Zeiten ausgeblendet', () =>
 
 test('Mohltied ohne Urheberzeile im Kicker', () => {
   const text = fs.readFileSync(path.join(__dirname, '../content/besonderes/mohltied.md'), 'utf8');
-  assert.match(text, /^kicker: Vesperkirche$/m);
+  assert.match(text, /^overline: Vesperkirche$/m);
   assert.ok(!text.includes('Eine Idee von'));
 });
 
@@ -225,8 +227,8 @@ test('Neuenkirchen verankert das Bild links, Helgoland zeigt die Kirche mit Nach
 test('Wesselburen zeigt bei „Unsere Gemeinden“ die Kirche von außen', () => {
   const g = fs.readFileSync(path.join(__dirname, '../data/gemeinden.yaml'), 'utf8');
   assert.match(g, /kachelBild: \/images\/wesselburen\/kirche-st-bartholomaeus-8451\.jpg/);
-  const start = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
-  assert.ok(start.includes('{{ with ($g.kachelBild | default $g.hero) }}'));
+  const kacheln = fs.readFileSync(path.join(__dirname, '../layouts/partials/gemeinde-kacheln.html'), 'utf8');
+  assert.ok(kacheln.includes('{{ with ($g.kachelBild | default $g.hero) }}'));
 });
 
 test('Kirchenkiste nennt Ulrike Verwold und Malte Jericke', () => {
@@ -273,14 +275,13 @@ test('Fußzeile: Spendenkonto in der Spalte seines Büros, kein Sünndag, keine 
   assert.match(konfig, /\[params\.magazin\]\n    text = ""\n/);
 });
 
-test('Übersicht der Markenzeichen: alle Karten in einem Raster, alphabetisch, ohne Sechser-Grenze', () => {
+test('Übersicht der Markenzeichen: alle Karten in einem Raster, alphabetisch und vollzählig', () => {
   const v = fs.readFileSync(path.join(__dirname, '../layouts/projekt/section.html'), 'utf8');
   assert.ok(v.includes('{{ partial "gemeinde-switcher.html" . }}'));
   assert.ok(v.includes('<section class="usps usps--uebersicht">'));
   assert.ok(v.includes('{{- $schluessel := lower (replace $titel "*" "") | replaceRE "ä" "a" | replaceRE "ö" "o" | replaceRE "ü" "u" | replaceRE "ß" "ss" }}'));
-  assert.ok(v.includes('{{- range sort $liste "schluessel" }}'));
+  assert.ok(v.includes('{{- range sort $liste "schluessel" }}{{ partial "projekt-kachel.html" .seite }}'));
   assert.ok(!v.includes('ka-gruppe'));
-  assert.ok(css.includes('.usps:not(.usps--uebersicht) .usp-card:nth-child(n+7 of .usp-card:not([hidden])) { display: none; }'));
 });
 
 test('Ansprechpersonen der Markenzeichen nach Absprache, auch ohne Eintrag in der Personenliste', () => {
@@ -300,9 +301,6 @@ test('Ansprechpersonen der Markenzeichen nach Absprache, auch ohne Eintrag in de
   }
   const kontakte = fs.readFileSync(path.join(__dirname, '../layouts/partials/projekt-kontakte.html'), 'utf8');
   assert.ok(kontakte.includes('{{- if and (not $rolle) $daten }}{{ $rolle = index $daten "rolle" | default "" }}{{ end -}}'));
-  const kachel = fs.readFileSync(path.join(__dirname, '../layouts/partials/projekt-kachel.html'), 'utf8');
-  assert.ok(kachel.includes('{{ delimit (apply $kontakte "index" "." "name") ", " " & " }}'));
-  assert.ok(kachel.includes('{{ with .rolle }}{{ if not (in $rollen .) }}'));
 });
 
 test('Swantje Luthe steht in der Personenliste, ohne Gemeinde des Kirchspiels, und fährt bei der Jugendreise mit', () => {
@@ -313,10 +311,10 @@ test('Swantje Luthe steht in der Personenliste, ohne Gemeinde des Kirchspiels, u
   assert.ok(j.includes('  personen:\n  - Simon Luthe\n  - Ulrike Verwold\n  - Swantje Luthe\n'));
 });
 
-test('Navigation: Segen ohne doppelte Taufe und Trauung, Hauptpunkte in 14 px', () => {
+test('Navigation: Segen ohne doppelte Taufe und Trauung, Hauptpunkte in der kleinen Schriftstufe', () => {
   const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/header.html'), 'utf8');
   assert.ok(kopf.includes('{{- if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
-  assert.match(css, /\.nav-links > a,\n\.nav-dropdown > a \{ font-size: \.875rem; letter-spacing: \.1em; \}/);
+  assert.match(css, /\n\.nav-links > a, \.nav-links > \.nav-dropdown > a, [^{]*\{ font-size: var\(--t-klein\); \}/);
 });
 
 test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Formular auf Knopfdruck', () => {
@@ -416,7 +414,7 @@ test('Startseite: Highlights vorn in „Was ansteht“, markierte Termine immer 
   const home = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
   assert.ok(home.includes('data-termine data-ohne-gruppen data-highlights-zuerst data-anzahl="7"'));
   const t = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
-  assert.ok(t.includes('var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider; }));'));
+  assert.ok(t.includes('var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider && !t.abgesagt; }));'));
 });
 
 test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Muster der Taufseite', () => {
@@ -442,4 +440,20 @@ test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Must
   assert.ok(b.includes('(and (not $b.ohneMusik) (findRE `(?i)musik|kantor` .rolle))'));
   const cms = fs.readFileSync(path.join(__dirname, '../static/admin/config.yml'), 'utf8');
   assert.match(cms, /- name: ohneMusik\n +label: Nur Pastor:innen\n +widget: boolean\n/);
+});
+
+test('Ina Brinkmann steht unter „Wer wir sind“ bei Wesselburen', () => {
+  const p = fs.readFileSync(path.join(__dirname, '../data/personen.yaml'), 'utf8');
+  assert.match(p, /- name: Ina Brinkmann\n  rolle: Pastorin\n  gemeinden: \[wessel\]\n/);
+});
+
+test('Schrift: keine gesperrten Versalien und keine Schmalschrift, fünf benannte Stufen', () => {
+  const ordner = path.join(__dirname, '../assets/css');
+  for (const f of fs.readdirSync(ordner).filter((d) => d.endsWith('.css'))) {
+    const t = fs.readFileSync(path.join(ordner, f), 'utf8');
+    assert.ok(!/text-transform:\s*uppercase/.test(t), `${f}: Versalien`);
+    assert.ok(!/letter-spacing:\s*0?\.\d+em/.test(t), `${f}: gesperrt`);
+    assert.ok(!/font-family:[^;]*Barlow Condensed[^;]*;[^}]*font-size/.test(t), `${f}: Schmalschrift`);
+  }
+  for (const stufe of ['titel', 'gross', 'karte', 'text', 'klein']) assert.match(css, new RegExp(`--t-${stufe}: `), stufe);
 });

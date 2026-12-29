@@ -1,5 +1,6 @@
 ---
-title: "Hoffnung für Fortgeschrittene - Reminiscere"
+title: "Hoffnung für Fortgeschrittene"
+anlass: "Reminiscere"
 date: 2025-03-16
 prediger: "Simon Luthe"
 bibeltext: "Johannes 3, 14-21"

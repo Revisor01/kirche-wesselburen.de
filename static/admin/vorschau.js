@@ -147,6 +147,30 @@
         ...(b.wege || []).map((w, i) => h('div', { className: 'm-help-item', key: 'w' + i, ...kp(p, 'wege.' + i + '.titel') }, h('span', { className: 'm-help-item-titel', ...kp(p, 'wege.' + i + '.titel') }, w.titel), w.text ? h('span', { className: 'm-help-item-text', ...kp(p, 'wege.' + i + '.text') }, w.text) : null)),
         ...[...(b.personen || []).map(person).filter(Boolean), ...(b.weiterePersonen || [])].map((p, i) => h('div', { className: 'm-help-item', key: 'p' + i },
           h('span', { className: 'm-help-item-titel' }, p.name), h('span', { className: 'm-help-item-text' }, [p.rolle, p.telefon].filter(Boolean).join(' · ')))))))),
+    stimmen: (b, g, seite, p) => {
+      const videos = (b.videos || []).filter((v) => v.video && v.sichtbar !== false);
+      return videos.length ? h('section', { className: 'm-stimmen' }, h('div', { className: 'container-x m-stimmen-grid' },
+        h('div', { className: 'm-stimmen-kopf' },
+          h('div', { className: 'm-label', ...kp(p, 'label') }, b.label || 'Stimmen'),
+          b.titel ? h('h2', { className: 'm-stimmen-titel', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null,
+          b.intro ? h('p', { className: 'm-stimmen-intro', ...kp(p, 'intro') }, b.intro) : null,
+          b.hinweis && b.hinweis.ziel ? h('span', { className: 'm-stimmen-hinweis', ...kp(p, 'hinweis') }, b.hinweis.text || 'Mehr auf Instagram') : null),
+        h('div', { className: 'm-stimmen-reihe' }, videos.map((v, i) => h('figure', { className: 'm-stimme', key: i, ...kp(p, 'videos.' + i + '.person') },
+          h('span', { className: 'm-stimme-bild' }, v.vorschau ? h(Bild, { src: v.vorschau, alt: '', getAsset: g }) : null, h('span', { className: 'm-stimme-play' })),
+          h('figcaption', { className: 'm-stimme-text' },
+            v.zitat ? h('span', { className: 'm-stimme-zitat' }, '„' + v.zitat + '“') : null,
+            h('span', { className: 'm-stimme-person' }, v.person),
+            v.rolle ? h('span', { className: 'm-stimme-rolle' }, v.rolle) : null)))))) : null;
+    },
+    postkarte: (b, g, seite, p) => h('section', { className: 'm-karte' }, h('div', { className: 'container-x m-karte-grid' },
+      h('div', { className: 'm-karte-text' },
+        h('div', { className: 'm-label', ...kp(p, 'label') }, b.label || 'Auf einen Blick'),
+        b.titel ? h('h2', { className: 'm-karte-titel', ...kp(p, 'titel'), dangerouslySetInnerHTML: zeile(b.titel) }) : null,
+        b.text ? h(Text, { className: 'm-karte-body', ...kp(p, 'text'), text: b.text }) : null,
+        (b.angebote || []).length ? h('dl', { className: 'm-karte-angebote', ...kp(p, 'angebote') }, b.angebote.map((a, i) => h('div', { className: 'm-karte-angebot', key: i }, h('dt', null, a.titel), h('dd', null, a.wann)))) : null,
+        b.hinweis ? h('p', { className: 'm-karte-hinweis', ...kp(p, 'hinweis'), dangerouslySetInnerHTML: zeile(b.hinweis) }) : null),
+      b.vorderseite ? h('div', { className: 'm-wende', ...kp(p, 'vorderseite') }, h('span', { className: 'm-wende-karte' },
+        h('span', { className: 'm-wende-seite m-wende-vorn' }, h(Bild, { src: b.vorderseite, alt: b.vorderseiteAlt, getAsset: g })))) : null)),
     anruf: (b, g, seite, p) => h('section', { className: 'ka-call' }, h('div', { className: 'container-x' }, h('div', { className: 'ka-call-card' },
       h('div', null,
         h('h2', { className: 'ka-call-headline', ...kp(p, 'titel'), dangerouslySetInnerHTML: { __html: b.titel || 'Lieber direkt anrufen?' } }),
@@ -213,15 +237,24 @@
   });
 
   const lebensfest = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
-    h('div', { className: 'kasu-hero-meta' }, h('a', null, 'Lebensfeste'), h('span', kp('', 'title'), String(Math.floor((s.weight || 10) / 10)).padStart(2, '0') + ' — ' + (s.title || ''))),
+    h('div', { className: 'kasu-hero-meta' }, h('a', null, 'Lebensfeste'), h('span', kp('', 'title'), s.title || '')),
     h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
     (s.lead || s.kurzbeschreibung) ? h('p', { className: 'kasu-lead', ...kp('', s.lead ? 'lead' : 'kurzbeschreibung') }, s.lead || s.kurzbeschreibung) : null));
   const einfach = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
-    s.kicker ? h('div', { className: 'kasu-hero-meta' }, h('span', null, s.kicker)) : null,
+    s.overline ? h('div', { className: 'kasu-hero-meta', ...kp('', 'overline') }, h('span', null, s.overline)) : null,
     h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
-    (s.motto || s.lead || s.subtitle) ? h('p', { className: 'kasu-lead' }, s.motto || s.lead || s.subtitle) : null));
+    (s.motto || s.lead || s.subtitle) ? h('p', { className: 'kasu-lead', ...kp('', s.motto ? 'motto' : s.lead ? 'lead' : 'subtitle') }, s.motto || s.lead || s.subtitle) : null));
+
+  const uebersicht = (s) => h('section', { key: 'k', className: 'kasu-hero' }, h('div', { className: 'container-x' },
+    s.overline ? h('div', { className: 'kasu-hero-meta', ...kp('', 'overline') }, h('span', null, s.overline)) : null,
+    h('h1', { className: 'kasu-title', ...kp('', s.kachelTitel ? 'kachelTitel' : 'title'), dangerouslySetInnerHTML: zeile(s.kachelTitel || s.title) }),
+    (s.lead || s.subtitle) ? h('p', { className: 'kasu-lead', ...kp('', s.lead ? 'lead' : 'subtitle') }, s.lead || s.subtitle) : null));
+  const mantelKopf = (s, kinder) => h('article', { className: 'kasu', style: { '--c-this': `var(--c-${s.kopffarbe || 'besonderes'}, var(--fg))` } }, ...kinder);
 
   CMS.registerPreviewTemplate('segen', Vorlage(lebensfest, mantelFarbe));
+  for (const name of ['besonderes', 'geschichten', 'gemeinden', 'predigten', 'termine', 'suenndag']) {
+    CMS.registerPreviewTemplate('uebersicht-' + name, Vorlage(uebersicht, mantelKopf));
+  }
   CMS.registerPreviewTemplate('gemeinden', Vorlage(einfach, mantelSchlicht));
   CMS.registerPreviewTemplate('besonderes', Vorlage(einfach, mantelSchlicht));
   CMS.registerPreviewTemplate('seiten', Vorlage(einfach, mantelSchlicht));

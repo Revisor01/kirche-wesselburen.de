@@ -1,5 +1,6 @@
 ---
-title: "Wind of Change - 4. Sonntag vor der Passionszeit"
+title: "Wind of Change"
+anlass: "4. Sonntag vor der Passionszeit"
 date: 2025-02-09
 prediger: "Simon Luthe"
 bibeltext: "Markus 4"

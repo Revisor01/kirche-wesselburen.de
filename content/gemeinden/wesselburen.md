@@ -19,35 +19,44 @@ bausteine:
 - typ: bilder
   label: Die Kirche
   titel: St. Bartholomäus in Bildern.
-  intro: Barockkirche mit dem Zwiebelturm, mitten im Ort — und die Klapmeyer-Orgel von 1741.
+  intro: Innen, außen und an der Orgel.
   anordnung: collage
   spalten: 3
   bilder:
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
+    alt: Der Innenraum von St. Bartholomäus mit Blick zum Altar
     credit: Christine Raczka
     gross: true
-  - bild: /images/wesselburen/kirche-st-bartholomaeus-8234.jpg
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8411.jpg
+    alt: Der Zwiebelturm mit Uhr über dem roten Ziegeldach
     credit: Christine Raczka
     gross: false
-  - bild: /images/wesselburen/kirche-st-bartholomaeus-8235.jpg
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8452.jpg
+    alt: Die Südseite der Kirche mit Rundbogenfenstern und Portal
     credit: Christine Raczka
     gross: false
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8278.jpg
+    alt: Pfeifen der Klapmeyer-Orgel zwischen vergoldetem Schnitzwerk
     credit: Christine Raczka
     gross: false
-  - bild: /images/wesselburen/kirche-st-bartholomaeus-8280.jpg
-    credit: Christine Raczka
-    gross: false
-  - bild: /images/wesselburen/kirche-st-bartholomaeus-8282.jpg
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8235.jpg
+    alt: Die Orgelempore mit dem Barockprospekt und dem Kronleuchter
     credit: Christine Raczka
     gross: false
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8284.jpg
+    alt: Der Spieltisch der Orgel mit zwei Manualen und Registerzügen
+    credit: Christine Raczka
+    gross: false
+  - bild: /images/wesselburen/kirche-st-bartholomaeus-8465.jpg
+    alt: Eine weiße Bank und blühende Heide an der Backsteinmauer der Kirche
     credit: Christine Raczka
     gross: false
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8289.jpg
+    alt: Registerzüge und aufgeschlagene Noten am Spieltisch
     credit: Christine Raczka
     gross: false
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8294.jpg
+    alt: Die Orgelempore von der Seite
     credit: Christine Raczka
     gross: false
 ---

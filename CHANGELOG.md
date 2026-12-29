@@ -8,6 +8,17 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Blogbeiträge aus ChurchDesk erscheinen von selbst bei den Geschichten und auf der Startseite, jeder mit eigener Seite.
+- Sechs Geschichten aus dem Gemeindeleben: Frauenhilfe, Spende für Mohltied, Orange Day der Kita, Zwiebelturm und Glocken, Stimmen zu Mohltied und die App Moin Kark.
+- Jeder Termin hat eine eigene Seite mit Bild, Beschreibung, Uhrzeit, Ort und Weg, Mitwirkenden und Eintritt; er lässt sich in den eigenen Kalender übernehmen und teilen. Die Seiten füllen sich von selbst aus ChurchDesk.
+- Abgesagte Termine stehen im Kalender mit dem Hinweis „Fällt aus“ und nicht mehr auf der Startseite.
+- Drei neue Predigten von Simon Luthe aus dem Advent 2026: „Bereitet den Weg“, „Es begab sich aber zu der Zeit“ und „Wo würde Jesus heute geboren?“.
+- Die Redaktion hat einen Bereich „Übersichtsseiten“: Kopf und Text der Seiten für Markenzeichen, Geschichten, Gemeinden, Predigten, Termine und Sünndag lassen sich dort bearbeiten, mit Vorschau.
+- Sünndag hat eine eigene Rubrik im Menü: alle Ausgaben seit 2022 mit ihren Themen, jede zum Blättern und als PDF zum Herunterladen; neue Hefte trägt die Redaktion unter „Sünndag“ ein.
+- Jede Sünndag-Ausgabe heißt wie das Thema auf ihrem Titelbild, etwa „Wie heißt du?“, mit der Unterzeile darunter; Nummer und Jahr stehen klein dabei.
+- Eigene Seiten für das Haus der Jugend und die Kita Tausendfüßler; die alten Adressen führen dorthin.
+- Die Mohltied-Seite zeigt Stimmen zu Mohltied als kurze Videos mit Untertiteln, die gedruckte Postkarte zum Umdrehen mit dem Wochenplan daneben und die drei Lesungen als große Karten.
+- Seiten können Stimmen als Videos, eine Postkarte zum Umdrehen und ausgewählte Termine nach ihrer Nummer aus ChurchDesk zeigen; alles lässt sich in der Redaktion pflegen.
 - Neue Seite zum Haltungspapier der Nordkirche zur Landtagswahl 2027 „Unsere Stimme für Nächstenliebe, Demokratie und Vielfalt“, mit beiden Fassungen zum Herunterladen.
 - Eine Folie im Kopf der Startseite kann auf eine eigene Seite führen statt in die Terminliste; dafür steht im ChurchDesk-Termin eine URL-Zeile.
 - Geschichten lassen sich in der Redaktion als „Noch Entwurf“ markieren; sie erscheinen dann nur in der Vorschau, nicht auf den Websites der Gemeinden. Die fünf Geschichten mit Platzhaltern sind so markiert.
@@ -73,6 +84,16 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
+- Kleine Schriften sind größer, blasse Texte kräftiger, Knöpfe und Links am Handy leichter zu treffen.
+- Der Knopf mit dem nächsten Gottesdienst ragte bei mittelbreiten Bildschirmen rechts aus der Kopfleiste; er erscheint jetzt erst, wenn er neben das Menü passt.
+- Der Knopf „Kirchenbüro anrufen“ auf der Abschiedsseite wählt wieder die Nummer statt ins Leere zu führen.
+- Personenkarten zeigen die Farbe ihrer Gemeinde auch für Büsum und die Urlauberseelsorge.
+- Haus der Jugend, Kita und Musik zeigen in der Redaktion ihre Abschnitte und lassen sich bearbeiten, ohne dass beim Speichern etwas verloren geht.
+- Bei einem Markenzeichen lässt sich in der Redaktion die Gemeinde wählen, die Farbe und Platz auf der Gemeindeseite bestimmt; das wirkungslose Feld „Farbe der Kachel“ ist entfallen.
+- Im Gemeinde-Formular lassen sich Art des Kopfes und ein Anriss eintragen; das wirkungslose Feld „Termine aus Kategorie“ ist entfallen, und die Farbnamen in den Auswahllisten stimmen mit den Farben der Website überein.
+- Predigten tragen ihr Datum wieder mit deutschen Monatsnamen, etwa „31. Mai 2026“ statt „31. May 2026“.
+- Bei den Sünndag-Heften stimmen Jahr und Themen jetzt mit dem Titelbild überein: Hefte über den Jahreswechsel tragen beide Jahre, und jedes zeigt seine vier Themen vollständig.
 - Auf der Helgoländer Website standen die Markenzeichen im Menü „Besonderes“ doppelt.
 - Knöpfe und die Seitenzahl im Magazin-Blätterer nutzen die Hausschrift und sind gut lesbar.
 - „Was bleibt“ bei den Lebensfesten und die Telefon-Kästen bei Abschied, Seelsorge und Ritualen tragen keine kursiven Wörter mehr im Titel, wie alle anderen Überschriften.
@@ -143,6 +164,34 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.
+- Schrift auf der ganzen Website ruhiger und besser lesbar: normale Schreibweise statt gesperrter Großbuchstaben, wenige einheitliche Größen, kleine Zeilen größer.
+- Der Orgelsommer zeigt die Pfeifen der Klapmeyer-Orgel statt einer Kirchenbank.
+- Geschichten haben denselben farbigen Kopf mit Foto wie Predigten und Termine; in der Übersicht führt die neueste groß, am Ende jeder Geschichte stehen Monat und Jahr.
+- Die Karten der Markenzeichen sind aufgeräumt: Foto, Name, wann und wo, ein Satz, Ansprechperson und Verweis in klarer Reihenfolge.
+- Markenzeichen zeigen von selbst ihren nächsten Termin.
+- Auf der Startseite steht der Gemeindename direkt auf dem Kirchenfoto statt in einem Kasten; die Zeile mit Koordinaten und Kirchenkreis entfällt, „Was diese Woche ansteht“ ist ein schlichter Link.
+- Karten und Seitenköpfe der Lebensfeste zählen nicht mehr mit 01, 02, 03 durch, sondern nennen nur das Lebensfest.
+- Die Abschnitte der Startseite tragen keine kleine Zeile mehr, die ihre Überschrift wiederholt; Füllsätze unter „Aus dem Kirchspiel“ und „Was bleibt“ und der Leitspruch in der Fußzeile sind gestrichen.
+- Die Übersicht der Geschichten und jede einzelne Predigt haben einen farbigen Kopf wie die übrigen Übersichten; das Bild einer Predigt steht im Kopf neben dem Titel.
+- Haus der Jugend, Kita und das Haltungspapier haben einen farbigen Kopf wie die Musikseite.
+- Der Lesetext steht auf allen Seiten in derselben Schrift; die Serifenschrift bleibt Überschriften, Zitaten und dem Anriss.
+- Predigten tragen einen eigenen Titel; Sonntag oder Anlass stehen klein neben Datum und Bibeltext.
+- Auf den Gemeindeseiten stehen besondere Termine vorn, wöchentliche Gruppen wie Flötenunterricht oder Pfadfinder nur noch im vollen Kalender.
+- Eine einzelne Geschichte steht quer über die ganze Breite statt allein in einer Ecke.
+- Ansprechpersonen erscheinen überall in derselben Personenkarte.
+- Auf dem Telefon steht oben „Wesselburen · Neuenkirchen“ statt „Kirchspiel West“, wie die Gemeinden auch auf dem großen Bildschirm genannt werden.
+- Die Lebensfeste stehen auf Startseite und Segen-Übersicht zu dritt in zwei Reihen; Überschriften wie „Ein Gespräch“ werden nicht mehr getrennt.
+- Bleibt bei den Markenzeichen eine Karte allein in der letzten Reihe, liegt sie quer über die ganze Breite, etwa die Wohnzimmerkirche auf der Neuenkirchen-Seite.
+- „Unsere Gemeinden“ zeigt beide Kirchen als große Bildkacheln mit ihrem Leitsatz statt einer schlichten Liste; auf der Startseite sind die Laufnummern auf den Kacheln entfallen.
+- Die Bildergalerie von St. Bartholomäus zeigt neun verschiedene Motive, darunter Turm und Außenansicht, statt doppelter Orgelfotos und des Bildes, das schon neben dem Text steht.
+- Die Neuenkirchen-Seite erzählt die Wohnzimmerkirche nur noch kurz und verweist auf ihre eigene Seite; dort stehen jetzt beide Formen, in St. Jacobi und bei Ihnen zu Hause. „Kommen Sie vorbei“ steht nur noch einmal auf der Seite.
+- Auf der Neuenkirchen-Seite tragen alle Rubriken das Gold der Gemeinde, nicht mehr teils das Rot von Wesselburen.
+- Die Zeile unter dem Kopf einer Gemeinde- oder Angebotsseite zeigt alle Angaben nebeneinander; in Wesselburen rutscht die Kirchenmusik nicht mehr allein in eine zweite Zeile.
+- Pastorin Ina Brinkmann ist wieder Ansprechperson für Mohltied.
+- Die Gemeindeseite Neuenkirchen nennt die Anschrift von St. Jacobi mit Anfahrt und Karte.
+- Die Mohltied-Seite nennt die Daten für 2027 und zeigt im Kopf ein Foto vom Mittagstisch statt eines Archivbilds.
+- Pastorin Ina Brinkmann steht wieder unter „Wer wir sind“; als Ansprechperson bei Lebensfesten und Mohltied bleibt sie ausgetragen.
 - Die Arbeitsvorschau zeigt nur noch Wesselburen und Neuenkirchen, so wie die künftige Website.
 - Die Titel der Lebensfest-Karten werden nicht mehr mitten im Wort getrennt.
 - Anschrift und kleine Kopfzeile der Websites einzelner Gemeinden lassen sich jetzt in der Redaktion ändern (Büros und Gemeinden unter Verwaltung); Felder, die auf der Website nichts bewirkten, sind aus der Redaktion entfernt.

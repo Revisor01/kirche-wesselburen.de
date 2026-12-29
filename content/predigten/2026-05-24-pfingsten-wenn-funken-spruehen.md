@@ -1,5 +1,6 @@
 ---
-title: "Pfingsten — wenn Funken sprühen"
+title: "Wenn Funken sprühen"
+anlass: "Pfingsten"
 date: 2026-05-24
 prediger: "Ina Brinkmann"
 bibeltext: "Apostelgeschichte 2,1-21"

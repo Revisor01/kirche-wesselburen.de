@@ -71,7 +71,7 @@ test('Kontakt und Startzeile einer Ausgabe kommen aus den Redaktionsdaten, nicht
   const kontakt = lies('layouts/partials/kontakt.html');
   assert.ok(kontakt.includes('{{- with site.Params.hausGemeinde -}}'));
   assert.ok(kontakt.includes('{{- range hugo.Data.bueros -}}'));
-  assert.ok(lies('layouts/home.html').includes('(and $haus $haus.kopfzeile) | default .Params.heroOverline'));
+  assert.ok(lies('layouts/home.html').includes('{{ with and $haus $haus.kopfzeile }}'));
   assert.match(lies('data/gemeinden.yaml'), /kopfzeile: 54\.1823°N — 7\.8853°E · Nordsee/);
 });
 
@@ -79,7 +79,7 @@ test('Geschichten mit Platzhaltern sind Entwurf und erscheinen auf den Gemeinde-
   const ordner = path.join(wurzel, 'content/geschichten');
   for (const datei of fs.readdirSync(ordner).filter((f) => f.endsWith('.md') && f !== '_index.md')) {
     const text = fs.readFileSync(path.join(ordner, datei), 'utf8');
-    if (/\[[^\]\n]{3,}\]/.test(text)) assert.match(text, /^entwurf: true$/m, datei);
+    if (/\[[^\]\n]{3,}\](?!\()/.test(text)) assert.match(text, /^entwurf: true$/m, datei);
   }
   assert.ok(lies('layouts/partials/sichtbar.html').includes('{{- if and .Params.entwurf site.Params.entwuerfeAusblenden }}{{ $ok = false }}{{ end -}}'));
   for (const name of ['wesselburen', 'helgoland']) assert.match(lies(`config/${name}/hugo.toml`), /entwuerfeAusblenden = true/, name);
@@ -99,7 +99,9 @@ test('jede alte Adresse von kirche-wesselburen.de und kirche-helgoland.de hat ei
     '/musik/klapmeyer-orgel', '/lebensfeste', '/lebensfeste/taufe', '/lebensfeste/konfizeit-2627', '/lebensfeste/hochzeit',
     '/lebensfeste/trauerfeier', '/mohltied', '/suenndag', '/kontakt', '/schutzkonzept', '/sicherung', '/blog_details',
     '/predigt_details', '/details', '/termin_details', '/blog/zwiebel']) {
-    assert.ok(block('wesselburen').includes(`von: ${alt},`), alt);
+    const eigeneSeite = fs.existsSync(path.join(wurzel, 'content', `${alt.slice(1)}.md`))
+      || fs.existsSync(path.join(wurzel, 'content', alt.slice(1), '_index.md'));
+    assert.ok(eigeneSeite || block('wesselburen').includes(`von: ${alt},`), alt);
   }
   for (const alt of ['/unsere-kirche', '/wir-ueber-uns', '/kirchenmusik', '/traditionen-auf-helgoland', '/gottesdienstetermine',
     '/unser-friedhof', '/datenschutzerklaerung', '/kontakt', '/formulare', '/glockengelaeut']) {

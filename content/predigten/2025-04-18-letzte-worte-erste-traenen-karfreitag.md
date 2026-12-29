@@ -1,5 +1,6 @@
 ---
-title: "Letzte Worte - erste Tränen - Karfreitag"
+title: "Letzte Worte – erste Tränen"
+anlass: "Karfreitag"
 date: 2025-04-18
 prediger: "Ina Brinkmann"
 bibeltext: "Johannes 19, 5-16"
