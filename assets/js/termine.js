@@ -21,6 +21,8 @@
     });
   }
 
+  var m = window.ChurchDesk.maskiert;
+
   var WOCHENTAG = ['So','Mo','Di','Mi','Do','Fr','Sa'];
   var MONAT = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sept','Okt','Nov','Dez'];
 
@@ -68,7 +70,7 @@
 
   /* Halbsätze wirken wie Fehler: unter 25 Zeichen nichts, sonst am Satzende vor 150 Zeichen kappen. */
   function anriss(t) {
-    var text = (t.beschreibung || (t.langtext || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')).replace(/\s+/g, ' ').trim();
+    var text = (t.beschreibung || window.ChurchDesk.klartext(t.langtext)).replace(/\s+/g, ' ').trim();
     if (text.length < 25) return '';
     if (text.length <= 150) return text;
 
@@ -81,25 +83,17 @@
     return (wort > 60 ? stueck.slice(0, wort) : stueck) + ' …';
   }
 
-  function kachel(t) {
-    var a = document.createElement('a');
-    a.className = 'event-card';
-    a.href = '/termine/?id=' + t.id;
-    if (t.gemeinde) {
-      a.style.setProperty('--c-event', t.gemeinde.farbe);
-      a.dataset.gem = t.gemeinde.slug;
-    }
-
+  /* Alles aus ChurchDesk ist fremder Text und wird maskiert, bevor es ins Dokument kommt. */
+  function kachelHtml(t) {
     var q = bildFuer(t);
     var bild = q
-      ? '<div class="event-img" data-bildart="' + q.art + '">' +
-          '<img src="' + q.bild + '" alt="" loading="lazy" decoding="async">' +
-          (q.credit ? '<span class="event-credit">Foto: ' + q.credit + '</span>' : '') +
+      ? '<div class="event-img" data-bildart="' + m(q.art) + '">' +
+          '<img src="' + m(q.bild) + '" alt="" loading="lazy" decoding="async">' +
+          (q.credit ? '<span class="event-credit">Foto: ' + m(q.credit) + '</span>' : '') +
         '</div>'
       : '<div class="event-img event-img--leer"></div>';
 
-    a.innerHTML =
-      bild +
+    return bild +
       '<div class="event-body">' +
         '<div class="event-kal"><strong>' + t.beginn.getDate() + '</strong>' +
           '<span>' + WOCHENTAG[t.beginn.getDay()] + ' · ' + MONAT[t.beginn.getMonth()] + '</span>' +
@@ -110,14 +104,25 @@
             t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] + '</span>' +
           (t.ganztags ? '' : '<span class="event-time">' + uhrzeit(t.beginn) + '</span>') +
         '</div>' +
-        '<h3 class="event-title">' + t.titel + '</h3>' +
+        '<h3 class="event-title">' + m(t.titel) + '</h3>' +
         '<div class="event-meta">' +
-          (t.gemeinde ? '<span class="event-ort">' + t.gemeinde.name + '</span>' : '') +
-          (raum(t) ? '<span class="event-raum"> · ' + raum(t) + '</span>' : '') +
+          (t.gemeinde ? '<span class="event-ort">' + m(t.gemeinde.name) + '</span>' : '') +
+          (raum(t) ? '<span class="event-raum"> · ' + m(raum(t)) + '</span>' : '') +
         '</div>' +
-        (anriss(t) ? '<p class="event-anriss">' + anriss(t) + '</p>' : '') +
-        (t.personen ? '<span class="event-person">' + t.personen + '</span>' : '') +
+        (anriss(t) ? '<p class="event-anriss">' + m(anriss(t)) + '</p>' : '') +
+        (t.personen ? '<span class="event-person">' + m(t.personen) + '</span>' : '') +
       '</div>';
+  }
+
+  function kachel(t) {
+    var a = document.createElement('a');
+    a.className = 'event-card';
+    a.href = '/termine/?id=' + t.id;
+    if (t.gemeinde) {
+      a.style.setProperty('--c-event', t.gemeinde.farbe);
+      a.dataset.gem = t.gemeinde.slug;
+    }
+    a.innerHTML = kachelHtml(t);
     return a;
   }
 
@@ -129,6 +134,23 @@
     return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
   }
 
+  function zeileHtml(t) {
+    var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || '');
+
+    return '<div class="k-event-time">' + (t.ganztags ? 'ganztags' : uhrzeit(t.beginn)) + '</div>' +
+      '<div class="k-event-body">' +
+        '<div class="k-event-tags">' +
+          (t.abgesagt ? '<span class="k-event-cat k-event-cat--aus">Fällt aus</span>' : '') +
+          (art ? '<span class="k-event-cat">' + m(art) + '</span>' : '') +
+          (t.gemeinde ? '<span class="k-event-gem">' + m(t.gemeinde.name) + '</span>' : '') +
+        '</div>' +
+        '<h3 class="k-event-title">' + m(t.titel) + '</h3>' +
+        (raum(t) ? '<div class="k-event-people">' + m(raum(t)) + '</div>' : '') +
+      '</div>' +
+      (t.bild ? '<div class="k-event-image"><img src="' + m(t.bild) +
+                '" alt="" loading="lazy" decoding="async"></div>' : '');
+  }
+
   function terminZeile(t) {
     var a = document.createElement('a');
     a.className = 'k-event';
@@ -137,22 +159,7 @@
       a.style.setProperty('--gc', t.gemeinde.farbe);
       a.dataset.gem = t.gemeinde.slug;
     }
-
-    var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || '');
-
-    a.innerHTML =
-      '<div class="k-event-time">' + (t.ganztags ? 'ganztags' : uhrzeit(t.beginn)) + '</div>' +
-      '<div class="k-event-body">' +
-        '<div class="k-event-tags">' +
-          (t.abgesagt ? '<span class="k-event-cat k-event-cat--aus">Fällt aus</span>' : '') +
-          (art ? '<span class="k-event-cat">' + art + '</span>' : '') +
-          (t.gemeinde ? '<span class="k-event-gem">' + t.gemeinde.name + '</span>' : '') +
-        '</div>' +
-        '<h3 class="k-event-title">' + t.titel + '</h3>' +
-        (raum(t) ? '<div class="k-event-people">' + raum(t) + '</div>' : '') +
-      '</div>' +
-      (t.bild ? '<div class="k-event-image"><img src="' + t.bild +
-                '" alt="" loading="lazy" decoding="async"></div>' : '');
+    a.innerHTML = zeileHtml(t);
     return a;
   }
 
@@ -366,6 +373,42 @@
     }
   }
 
+  function gottesdienstZeilenHtml(amTag) {
+    return amTag.map(function (t) {
+      return '<div class="nav-live-row">' +
+        '<span class="nav-live-time">' + uhrzeit(t.beginn) + '</span>' +
+        '<span class="nav-live-body">' +
+          (t.gemeinde ? '<span class="nav-live-parish" data-gem="' + m(t.gemeinde.slug) + '">' +
+                        m(t.gemeinde.name) + '</span>' : '') +
+          '<span class="nav-live-title">' + m(t.titel) + '</span>' +
+        '</span></div>';
+    }).join('');
+  }
+
+  /* Eine Kopf-Folie: Angaben eines Termins und ihr Text, beides für den Bildwechsel der Startseite. */
+  function alsFolie(t) {
+    return {
+      titel: t.titel,
+      kicker: t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Als Nächstes'),
+      wann: WOCHENTAG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' +
+            MONAT[t.beginn.getMonth()] + (t.ganztags ? '' : ' · ' + uhrzeit(t.beginn)),
+      ort: t.ort,
+      bild: t.bild,
+      farbe: t.gemeinde ? t.gemeinde.farbe : '',
+      url: t.link || '/termine/?id=' + t.id
+    };
+  }
+
+  function folieHtml(f) {
+    return '<p class="hero-kicker">' + m(f.kicker || 'Als Nächstes') + '</p>' +
+      '<h2 class="hero-title"><span class="reveal-line"><span>' + m(f.titel) + '</span></span></h2>' +
+      '<p class="hero-sub reveal-line"><span>' + m(f.wann || '') +
+        (f.ort ? ' · ' + m(f.ort) : '') + '</span></p>' +
+      (f.url ? '<div class="hero-actions"><a href="' + m(f.url) +
+        '" class="btn btn-solid">Zum Termin</a>' +
+        '<a href="#woche" class="hero-link">Alle Termine</a></div>' : '');
+  }
+
   function naechsterGottesdienst(alle) {
     var knopf = document.getElementById('navLive');
     if (!knopf) return;
@@ -382,15 +425,7 @@
       WOCHENTAG_LANG[erster.beginn.getDay()] + ', ' + erster.beginn.getDate() + '. ' +
       MONAT[erster.beginn.getMonth()];
 
-    document.getElementById('navLivePopRows').innerHTML = amTag.map(function (t) {
-      return '<div class="nav-live-row">' +
-        '<span class="nav-live-time">' + uhrzeit(t.beginn) + '</span>' +
-        '<span class="nav-live-body">' +
-          (t.gemeinde ? '<span class="nav-live-parish" data-gem="' + t.gemeinde.slug + '">' +
-                        t.gemeinde.name + '</span>' : '') +
-          '<span class="nav-live-title">' + t.titel + '</span>' +
-        '</span></div>';
-    }).join('');
+    document.getElementById('navLivePopRows').innerHTML = gottesdienstZeilenHtml(amTag);
 
     knopf.hidden = false;
     knopf.addEventListener('click', function () { knopf.classList.toggle('open'); });
@@ -399,7 +434,7 @@
     });
   }
 
-  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel,
+  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel, folieHtml: folieHtml,
     istRegelmaessig: function (t) { return REGELMAESSIG.test(t.titel); } };
 
   /* Der nächste passende Termin auf jedem Markenzeichen; ohne Treffer bleibt die Zeile weg. */
@@ -433,18 +468,7 @@
         var fuerHero = markiert.concat(alle.filter(function (t) { return t.bild && !t.slider && !t.abgesagt; })
           .slice(0, Math.max(0, 3 - markiert.length)));
         if (!fuerHero.length) fuerHero = alle.slice(0, 2);
-        window.heroTermineAnhaengen(fuerHero.map(function (t) {
-          return {
-            titel: t.titel,
-            kicker: t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Als Nächstes'),
-            wann: WOCHENTAG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' +
-                  MONAT[t.beginn.getMonth()] + (t.ganztags ? '' : ' · ' + uhrzeit(t.beginn)),
-            ort: t.ort,
-            bild: t.bild,
-            farbe: t.gemeinde ? t.gemeinde.farbe : '',
-            url: t.link || '/termine/?id=' + t.id
-          };
-        }));
+        window.heroTermineAnhaengen(fuerHero.map(alsFolie));
       }
 
       /* Damit der Umschalter die Listen neu füllen kann. */
@@ -491,6 +515,11 @@
     });
   }
 
-  if (document.readyState !== 'loading') start();
-  else document.addEventListener('DOMContentLoaded', start);
+  if (typeof document !== 'undefined') {
+    if (document.readyState !== 'loading') start();
+    else document.addEventListener('DOMContentLoaded', start);
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+  }
 })();

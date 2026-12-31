@@ -85,6 +85,35 @@
     });
   }
 
+  function maskiert(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (z) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z];
+    });
+  }
+
+  var ZEICHEN = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '' };
+
+  /* Langtext kommt als HTML: ohne Tags und mit aufgelösten Zeichenkürzeln, sonst stünde nach dem Maskieren „&amp;“ da. */
+  function klartext(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, function (ganz, name) {
+      if (name.charAt(0) !== '#') return ZEICHEN.hasOwnProperty(name.toLowerCase()) ? ZEICHEN[name.toLowerCase()] : ganz;
+      var nummer = /^#x/i.test(name) ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+      return nummer > 0 && nummer <= 0x10FFFF ? String.fromCodePoint(nummer) : '';
+    });
+  }
+
+  /* Bilder nur verschlüsselt und ohne Zeichen, die ein Attribut beenden könnten. */
+  function sichereBildadresse(adresse) {
+    var a = String(adresse || '').trim();
+    return /^https:\/\/[^\s"'<>\\]+$/.test(a) ? a : '';
+  }
+
+  /* Nur eigene Pfade und http(s); Anführungszeichen und spitze Klammern beenden sonst das Attribut. */
+  function sicheresZiel(ziel) {
+    var z = String(ziel || '').trim();
+    return /^(\/(?!\/)|https?:\/\/)[^\s"'<>\\]*$/.test(z) ? z : '';
+  }
+
   function adresseAus(o) {
     if (!o || !o.address) return '';
     return [o.address, [o.zipcode, o.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -100,7 +129,7 @@
       gemeinde = gemeindeZuId(orte[i].id);
     }
     var kategorien = (roh.categories || []).map(function (k) { return k.id; });
-    var bild = roh.image && roh.image['span4_16-9'] ? roh.image['span4_16-9'] : '';
+    var bild = sichereBildadresse(roh.image && roh.image['span4_16-9']);
     var nachweis = roh.image && roh.image.copyright;
     if (nachweis === 'null') nachweis = '';
 
@@ -134,11 +163,10 @@
     };
   }
 
-  /* Eine URL:-Zeile führt die Folie im Kopf auf eine eigene Seite statt in die Terminliste; nur eigene Pfade und https. */
+  /* Eine URL:-Zeile führt die Folie im Kopf auf eine eigene Seite statt in die Terminliste. */
   function zielAusText(text) {
     var m = (text || '').match(/URL:\s*([^<\s]+)/i);
-    if (!m) return '';
-    return /^(\/(?!\/)|https:\/\/)/.test(m[1]) ? m[1] : '';
+    return m ? sicheresZiel(m[1]) : '';
   }
 
   function hatMarke(text, marke) {
@@ -327,7 +355,7 @@
 
   function beitragAufbereiten(roh) {
     var text = roh.summary || '';
-    var bild = roh.image && roh.image['span4_16-9'] ? roh.image['span4_16-9'] : '';
+    var bild = sichereBildadresse(roh.image && roh.image['span4_16-9']);
     var nachweis = roh.image && roh.image.copyright;
     if (nachweis === 'null') nachweis = '';
 
@@ -403,8 +431,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
+  window.ChurchDesk = { maskiert: maskiert, klartext: klartext, termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
+    module.exports = { maskiert: maskiert, klartext: klartext, sichereBildadresse: sichereBildadresse, sicheresZiel: sicheresZiel, widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();

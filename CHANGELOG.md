@@ -88,6 +88,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Titel, Orte, Mitwirkende und Bildnachweise aus ChurchDesk erscheinen auf Terminkarten, im Kalender, im Bildwechsel oben und beim nächsten Gottesdienst immer als reiner Text; Sonderzeichen in einem Termin können die Seite nicht mehr verändern.
 - Die Redaktion kann wieder speichern: „Entwurf speichern“ legt eine Änderung beiseite, „Veröffentlichen“ stellt sie online.
 - Jede Website gibt für die Vorschau der Redaktion nur noch Menschen und Bilder weiter, die sie selbst zeigt; Angaben ruhender Gemeinden liegen nicht mehr daneben.
 - Die Website einer Gemeinde zeigt bei den Geschichten nur noch die eigenen und die des ganzen Kirchspiels, nicht mehr die der Nachbargemeinden.

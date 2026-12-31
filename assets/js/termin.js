@@ -13,11 +13,7 @@
     return m ? m[1] : '';
   }
 
-  function maskiert(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (z) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z];
-    });
-  }
+  var maskiert = window.ChurchDesk.maskiert;
 
   /* Fremdes HTML wird neu geschrieben statt gefiltert: nur Bekanntes kommt durch, nur geprüfte Adressen. */
   function reinigen(knoten) {
@@ -162,7 +158,7 @@
     huelle.querySelector('[data-termin-weitere]').hidden = false;
   }
 
-  if (typeof window !== 'undefined') window.Fremdtext = { reinigen: reinigen, maskiert: maskiert };
+  window.Fremdtext = { reinigen: reinigen, maskiert: maskiert };
 
   function start() {
     var huelle = document.querySelector('[data-termin-detail]');

@@ -4,6 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+globalThis.window = { CD_ORG: 2729, CD_TOKEN: '', CD_GEMEINDEN: [] };
+require('../assets/js/churchdesk.js');
 const termin = require('../assets/js/termin.js');
 const lies = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 
@@ -55,6 +57,7 @@ test('Kalenderdatei maskiert Kommas; ganztägige Termine enden am Folgetag', () 
 test('Karten, Listenzeilen und Kopf-Folien führen auf die Detailseite', () => {
   const js = lies('assets/js/termine.js');
   assert.equal(js.split("'/termine/?id=' + t.id").length - 1, 3);
+  assert.match(lies('assets/js/haupt.js'), /text\.innerHTML = window\.Termine\.folieHtml\(t\);/);
   assert.ok(!js.includes('/termine/#'));
   assert.match(lies('layouts/termine/list.html'), /data-termin-detail/);
 });
