@@ -176,3 +176,12 @@ test('Die Terminseite kennt keine feste Obergrenze mehr und trägt den Gruppen-S
   assert.match(html, /data-kalender/);
   assert.match(html, /data-gruppen[^>]*aria-pressed="false"[^>]*>Wöchentliche Gruppen zeigen</);
 });
+
+test('Der Knopf „Nächster Gottesdienst“ allein genügt, damit eine Seite die Termine holt', () => {
+  assert.equal(termine.brauchtTermine({ behaelter: 0, markenzeichen: false, gottesdienstKnopf: true }), true);
+  assert.equal(termine.brauchtTermine({ behaelter: 0, markenzeichen: false, gottesdienstKnopf: false }), false);
+  assert.equal(termine.brauchtTermine({ behaelter: 2, markenzeichen: false, gottesdienstKnopf: false }), true);
+  assert.equal(termine.brauchtTermine({ behaelter: 0, markenzeichen: true, gottesdienstKnopf: false }), true);
+  const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets/js/termine.js'), 'utf8');
+  assert.ok(js.includes("gottesdienstKnopf: !!document.getElementById('navLive')"));
+});

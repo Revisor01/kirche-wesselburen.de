@@ -89,6 +89,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Der Knopf „Nächster Gottesdienst“ in der Kopfleiste erscheint jetzt auf jeder Seite, auch dort, wo keine Terminliste steht, etwa bei den Geschichten und Predigten.
 - Verweise der früheren Website auf einen einzelnen Termin oder Beitrag führen wieder dorthin: zum Termin im Kalender und zum Beitrag bei den Geschichten, statt nur auf die allgemeine Terminliste.
 - Hängt die Verbindung zu ChurchDesk, endet das Warten nach acht Sekunden; ein gescheiterter Abruf bleibt nicht mehr zehn Minuten lang als leerer Kalender stehen.
 - Lassen sich die Termine nicht laden, steht das jetzt da, mit einem Knopf „Erneut versuchen“ und der Telefonnummer des Kirchenbüros, statt der falschen Auskunft, es sei nichts eingetragen. Fehlt nur ein Teil, erscheinen die übrigen Termine mit einem Hinweis.

@@ -620,9 +620,18 @@
     });
   }
 
+  /* Auch Seiten ohne Terminliste tragen den Gottesdienst-Knopf in der Kopfleiste. */
+  function brauchtTermine(seite) {
+    return seite.behaelter > 0 || seite.markenzeichen || seite.gottesdienstKnopf;
+  }
+
   function start() {
     var behaelter = document.querySelectorAll('[data-termine]');
-    if ((!behaelter.length && !document.querySelector('[data-markenzeichen]')) || !window.ChurchDesk) return;
+    if (!window.ChurchDesk || !brauchtTermine({
+      behaelter: behaelter.length,
+      markenzeichen: !!document.querySelector('[data-markenzeichen]'),
+      gottesdienstKnopf: !!document.getElementById('navLive')
+    })) return;
 
     /* Die Auswahl aus der Adresse gilt schon vor dem Abruf, sonst sprängen die Knöpfe nach dem Laden um. */
     var kalender = document.querySelector('[data-termine][data-kalender]');
@@ -706,6 +715,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+    module.exports = { brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
   }
 })();
