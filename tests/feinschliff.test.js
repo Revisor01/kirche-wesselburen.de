@@ -1,0 +1,31 @@
+// Feinschliff der Gestaltung: Lesespalte, Köpfe, Personen, Menü. Aufruf: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const lies = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+const css = lies('assets/css/erscheinungsbild.css');
+
+test('Lesetexte: eine Spalte in Textgröße mit höchstens 34rem, auf Predigt, Geschichte und Inhaltsseite mit Randspalte', () => {
+  assert.match(css, /\.seite-body > \*, \.kasu-body:not\(\.kasu-wissen__fragen\) > \* \{ max-width: 34rem; \}/);
+  assert.match(css, /\.seite-body, \.seite-body p,[^{]*\{ font-size: var\(--t-text\); line-height: 1\.7; \}/);
+  assert.match(css, /@media \(min-width: 1100px\) \{\n  \.lese:has\(> \.lese-rand\) \{ grid-template-columns: minmax\(0, 34rem\) minmax\(0, 22rem\); justify-content: space-between; \}\n  \.lese-rand \{ position: sticky;/);
+  for (const datei of ['layouts/predigt/single.html', 'layouts/geschichte/single.html', 'layouts/page.html']) {
+    const l = lies(datei);
+    assert.match(l, /<div class="container-x lese">\n\s+<div class="[^"]*seite-body[^"]*lese-text">/, datei);
+    assert.match(l, /<aside class="lese-rand[^"]*" aria-label="[^"]+">/, datei);
+  }
+});
+
+test('Predigt nennt am Rand Datum, Bibeltext und Prediger:in; die Inhaltsseite ihr Verzeichnis erst ab drei Abschnitten', () => {
+  const p = lies('layouts/predigt/single.html');
+  for (const feld of ['Gehalten am', 'Anlass', 'Bibeltext', 'Predigt']) assert.ok(p.includes(`<dt>${feld}</dt>`), feld);
+  assert.equal(p.match(/Alle Predigten/g).length, 1);
+  assert.match(lies('layouts/page.html'), /if ge \(len \(findRE `<h2` \.\)\) 3 \}\}\n\s+<aside class="lese-rand lese-inhalt"/);
+});
+
+test('Abschnitte mit Überschrift und Text ohne Bild stehen ab 1100 px zweispaltig', () => {
+  assert.ok(lies('layouts/partials/baustein.html').includes('{{ else if and $b.titel $b.text }} kasu-section--text{{ end }}'));
+  assert.match(css, /\.kasu-section--text > \.container-x, \.projekt-body:has\(> h2:first-child\) \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
+});

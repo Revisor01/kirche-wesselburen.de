@@ -18,7 +18,18 @@
          "bild" (cond (ne .Params.hero nil) (dict "src" .Params.hero "alt" (.Params.heroAlt | default "")
            "credit" (.Params.heroCredit | default "") "seite" .File.Path) false)) }}
   {{- end }}
-  {{ with .Content }}<div class="container-x seite-body">{{ . }}</div>{{ end }}
+  {{ with .Content }}
+    <div class="container-x lese">
+      <div class="seite-body lese-text">{{ . }}</div>
+      {{- /* Ab drei Abschnitten führt die Randspalte durch die Seite; kürzere Seiten überblickt man ohne. */ -}}
+      {{- if ge (len (findRE `<h2` .)) 3 }}
+        <aside class="lese-rand lese-inhalt" aria-label="Auf dieser Seite">
+          <div class="lese-rand__titel">Auf dieser Seite</div>
+          {{ $.TableOfContents }}
+        </aside>
+      {{- end }}
+    </div>
+  {{ end }}
 
   {{- /* Bausteine, damit auch Gemeindeseiten Karten, Bilderstrecken und Termine zeigen können. */ -}}
   {{ range .Params.bausteine }}

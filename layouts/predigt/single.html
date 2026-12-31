@@ -15,10 +15,19 @@
     {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt" "titel" .Title "overline" ($zeile | safeHTML) "anriss" $person) }}
   {{ end }}
 
-  <div class="container-x seite-body predigt-text">{{ .Content }}</div>
+  <div class="container-x lese">
+    <div class="seite-body predigt-text lese-text">{{ .Content }}</div>
 
-  <div class="container-x predigt-fuss">
-    <a href="{{ "/predigten" | relURL }}" class="btn">Alle Predigten</a>
+    {{- /* Die Angaben des Kopfs bleiben beim Lesen einer langen Predigt neben dem Text stehen. */ -}}
+    <aside class="lese-rand" aria-label="Zu dieser Predigt">
+      <dl class="lese-angaben lese-angaben__breit">
+        <div><dt>Gehalten am</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format "2. January 2006" .Date }}</time></dd></div>
+        {{- with .Params.anlass }}<div><dt>Anlass</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{- with .Params.bibeltext }}<div><dt>Bibeltext</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{- with $person }}<div><dt>Predigt</dt><dd>{{ . }}</dd></div>{{ end }}
+      </dl>
+      <a href="{{ "/predigten" | relURL }}" class="btn">Alle Predigten</a>
+    </aside>
   </div>
 </article>
 {{ end }}

@@ -39,7 +39,7 @@
 
 {{- else if eq $art "text" -}}
   {{- /* Fließtext — Absätze, Zwischenüberschriften, häufige Fragen */ -}}
-  <section class="kasu-section{{ if $b.hellerGrund }} alt{{ end }}{{ if or $b.bild $b.bilder }} kasu-section--bild{{ end }}">
+  <section class="kasu-section{{ if $b.hellerGrund }} alt{{ end }}{{ if or $b.bild $b.bilder }} kasu-section--bild{{ else if and $b.titel $b.text }} kasu-section--text{{ end }}">
     <div class="container-x">
       {{- partial "baustein-kopf.html" (dict "b" $b "seite" $seite) }}
       {{- /* RenderString statt markdownify: nur so werden Shortcodes im Text (etwa häufige Fragen) gerendert. */ -}}
