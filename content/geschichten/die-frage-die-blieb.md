@@ -1,40 +1,53 @@
 ---
-entwurf: true
+# Platzhalter-Text, allgemein gehalten: durch eine erlebte Geschichte ersetzen.
 title: "Die Frage, die hängen blieb"
 date: 2026-08-24
 draft: false
 anlass: Aus der Konfizeit
-bild: /images/geschichten/die-frage-die-blieb.jpg
-bildAlt: Jugendliche sitzen im Kreis auf einer Wiese
-bildCredit: Beth Macdonald / Unsplash
+bild: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
+bildAlt: Blick durch den Mittelgang von St. Bartholomäus zum Altar
+bildCredit: Christine Raczka
 gemeinde: ""
 vorspann: |
-  Es war die letzte Viertelstunde, alle wollten los. Dann hob einer die
-  Hand und fragte etwas, worauf es keine schnelle Antwort gab.
-aufgeschriebenVon: ""
-namensform: vorname
+  In der Konfi-Zeit wird viel gefragt. Die meisten Fragen sind schnell
+  beantwortet. Eine nicht.
+namensform: anonym
 socialText: |
-  [Ein Satz, der neugierig macht.]
+  Manche Fragen passen nicht in die letzten fünf Minuten einer Konfi-Stunde.
+  Gut so.
 
   Die ganze Geschichte auf kirche-wesselburen.de/geschichten
-socialBild: ""
 ---
 
-<!-- ENTWURF — Gerüst, kein fertiger Text.
+Die meisten Fragen in der Konfi-Zeit sind praktisch. Wann fahren wir los?
+Wie viele Punkte brauche ich noch?
 
-     Bei Jugendlichen gilt: Einwilligung der Eltern UND der Jugendlichen.
-     Im Zweifel nur Vorname oder anonym.
+Und dann gibt es die andere. Sie kommt immer wieder, oft gegen Ende, wenn
+die Jacken schon halb angezogen sind:
 
-     Vor dem Veröffentlichen "draft: true" entfernen. -->
+> Und wenn es Gott gar nicht gibt?
 
-[Die Situation. Wo, wann, welche Stimmung?]
+Darauf gibt es keine Antwort, die in die letzten fünf Minuten passt. Es
+gibt auch keine, die in ein ganzes Konfi-Jahr passt. Das ist erst einmal
+unbequem, für die Jugendlichen und für uns.
 
-> [Die Frage. Wörtlich, so wie sie gestellt wurde.]
+Wir könnten dann etwas Kluges sagen. Meistens lassen wir es. Wer so fragt,
+will keinen Vortrag. Der will wissen, ob man das hier fragen darf. Man
+darf. In der Konfi-Zeit geht es nicht um fertige Antworten. Es geht um die
+Fragen und Zweifel, die jemand mitbringt.
 
-[Was daraufhin passierte. Wurde es still? Hat jemand gelacht? Was haben
-die anderen gesagt?]
+Es kommt vor, dass dann ein anderer aus der Gruppe sagt, das habe er sich
+auch schon gefragt. Mehr nicht. Aber die Frage steht nicht mehr allein im
+Raum, und das ist schon viel.
 
-[Wie es ausging — oder auch nicht ausging. Eine Geschichte darf offen
-enden, wenn die Frage offen blieb.]
+Die Bibel steht dabei auf der Seite derer, die fragen. Thomas will erst
+sehen, bevor er glaubt. In den Psalmen wird Gott gefragt, wo er denn
+bleibt. Vor die Tür geschickt wird dafür niemand.
 
-[Was bleibt.]
+Die Frage bleibt also stehen. Sie fährt mit auf die Konfi-Fahrt und sitzt
+bei der Konfirmation mit in der Bank. Bei manchen bleibt sie ein Leben
+lang. Das ist kein Mangel. Wer konfirmiert wird, sagt nicht: Ich weiß
+jetzt Bescheid. Eher: Ich bleibe dran.
+
+Wie die Konfi-Zeit bei uns abläuft und wie die Anmeldung geht, steht auf
+der Seite zur [Konfirmation](/segen/konfirmation/).

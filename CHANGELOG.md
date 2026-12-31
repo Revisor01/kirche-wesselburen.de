@@ -10,6 +10,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ### Hinzugefügt
 - Blogbeiträge aus ChurchDesk erscheinen von selbst bei den Geschichten und auf der Startseite, jeder mit eigener Seite.
 - Sechs Geschichten aus dem Gemeindeleben: Frauenhilfe, Spende für Mohltied, Orange Day der Kita, Zwiebelturm und Glocken, Stimmen zu Mohltied und die App Moin Kark.
+- Fünf weitere Geschichten zum Lesen: Heiligabend in St. Jacobi, der Mittagstisch beim Mohltied, eine Frage aus der Konfi-Zeit, das Tauffest am Meer und die Worte am Grab. Jede führt am Ende auf die passende Seite.
 - Jeder Termin hat eine eigene Seite mit Bild, Beschreibung, Uhrzeit, Ort und Weg, Mitwirkenden und Eintritt; er lässt sich in den eigenen Kalender übernehmen und teilen. Die Seiten füllen sich von selbst aus ChurchDesk.
 - Abgesagte Termine stehen im Kalender mit dem Hinweis „Fällt aus“ und nicht mehr auf der Startseite.
 - Drei neue Predigten von Simon Luthe aus dem Advent 2026: „Bereitet den Weg“, „Es begab sich aber zu der Zeit“ und „Wo würde Jesus heute geboren?“.
@@ -21,7 +22,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Seiten können Stimmen als Videos, eine Postkarte zum Umdrehen und ausgewählte Termine nach ihrer Nummer aus ChurchDesk zeigen; alles lässt sich in der Redaktion pflegen.
 - Neue Seite zum Haltungspapier der Nordkirche zur Landtagswahl 2027 „Unsere Stimme für Nächstenliebe, Demokratie und Vielfalt“, mit beiden Fassungen zum Herunterladen.
 - Eine Folie im Kopf der Startseite kann auf eine eigene Seite führen statt in die Terminliste; dafür steht im ChurchDesk-Termin eine URL-Zeile.
-- Geschichten lassen sich in der Redaktion als „Noch Entwurf“ markieren; sie erscheinen dann nur in der Vorschau, nicht auf den Websites der Gemeinden. Die fünf Geschichten mit Platzhaltern sind so markiert.
+- Geschichten lassen sich in der Redaktion als „Noch Entwurf“ markieren; sie erscheinen dann nur in der Vorschau, nicht auf den Websites der Gemeinden.
 - Eine Website für eine einzelne Gemeinde trägt deren Farbpaar und oben links den Absender wie im Briefbogen: Zeichen, Kirche, Ort und Kirchspiel West. Helgoland zeigt das schon, Büsum und Wesselburen mit Neuenkirchen liegen als Vorschau bereit.
 - Auf den Websites einzelner Gemeinden steht das Zeichen der Gemeinde neben ihrem Namen.
 - Das Bearbeitungsformular der Redaktion ist in Abschnitte gegliedert: Kopf, Inhalt, Kachel, Google, Sichtbarkeit. Die Bausteine einer Seite stehen eingeklappt als Übersicht da.
