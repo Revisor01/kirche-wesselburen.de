@@ -1,5 +1,5 @@
 ---
-entwurf: true
+# Platzhalter-Text, allgemein gehalten: durch eine erlebte Geschichte ersetzen, nur mit Einwilligung der Angehörigen.
 title: "Was am Grab gesagt wurde"
 date: 2026-09-04
 draft: false
@@ -9,41 +9,43 @@ bildAlt: Weiße Blumen auf einer Grabplatte
 bildCredit: Michael Pointner / Unsplash
 gemeinde: wessel
 vorspann: |
-  Sie hatten sich zwanzig Jahre nicht gesehen. Am Grab ihres Vaters standen
-  die beiden Brüder nebeneinander — und einer fing an zu reden.
-aufgeschriebenVon: ""
+  Am offenen Grab sind die Worte seit Jahrhunderten fast dieselben. Sie sind
+  kurz. Das ist Absicht.
 namensform: anonym
 socialText: |
-  [Ein Satz, der neugierig macht. Bei Trauergeschichten: zurückhaltend
-  bleiben, nichts zuspitzen.]
+  Am Grab muss niemand etwas Kluges sagen. Dafür gibt es die alten Worte.
 
   Die ganze Geschichte auf kirche-wesselburen.de/geschichten
-socialBild: ""
 ---
 
-<!-- ENTWURF — Gerüst, kein fertiger Text.
+Der Weg von der Kapelle zum Grab ist nicht lang. Gesprochen wird auf ihm
+kaum. Man hört Schritte und den Wind. Dann stehen alle da, und es wird
+still.
 
-     Trauergeschichten brauchen mehr Zurückhaltung als alle anderen.
-     Drei Regeln, die sich bewährt haben:
-     - Die Angehörigen lesen mit. Immer.
-     - Nichts, was in einem Trauergespräch gesagt wurde, gehört ohne
-       ausdrückliche Erlaubnis in einen Text.
-     - Im Zweifel anonym (namensform steht oben deshalb auf "anonym").
+Der Sarg oder die Urne wird hinabgelassen. Das ist der Moment, vor dem
+sich viele fürchten. Er dauert nicht lang.
 
-     Vor dem Veröffentlichen: Einwilligung einholen, "draft: true"
-     entfernen. -->
+In der Trauerfeier war Zeit für das Leben, das zu Ende gegangen ist. Für
+das, was dieser Mensch gern getan hat, und für das, was schwer war. Am
+Grab wird es knapp. Erde zu Erde, Asche zu Asche, Staub zu Staub. Dann das
+Vaterunser. Viele sprechen es mit, auch wenn sie es lange nicht gesprochen
+haben. Am Ende der Segen.
 
-[Der Moment. Was war zu sehen, zu hören? Nicht die Umstände erklären —
-den Augenblick zeigen.]
+> Am Grab muss niemand etwas Kluges sagen.
 
-[Wer die Menschen sind, so viel wie nötig und so wenig wie möglich. Bei
-"namensform: anonym" ohne Namen: "die ältere Tochter", "der Nachbar".]
+Die alten Worte nehmen einem das ab. Sie sind an so vielen Gräbern
+gesprochen worden, dass sie tragen, wenn die eigenen fehlen. Sie
+beschönigen nichts. Sie sagen, dass hier ein Leben zu Ende ist. Und sie
+sagen im selben Atemzug, dass Gott diesen Menschen nicht loslässt.
 
-> [Der Satz, der hängen blieb.]
+Was die Angehörigen selbst am Grab sagen, ist meist ganz wenig. Ein
+Tschüss. Ein Danke. Manche sagen nichts und werfen eine Blume hinab. Auch
+das ist gesagt.
 
-[Was geschah. Bei Abschieden ist die Wendung selten spektakulär — oft ist
-es eine kleine Geste, ein Satz, ein Mensch, der etwas tut, was niemand
-erwartet hat.]
+Danach stehen die Leute oft noch zusammen, länger, als sie vorhatten.
+Jemand erzählt von früher. Es kommt vor, dass dann zum ersten Mal an
+diesem Tag gelacht wird. Das gehört dazu.
 
-[Was bleibt. Kein Trost von außen, keine Deutung. Was die Beteiligten
-mitgenommen haben, reicht.]
+Wir begleiten Abschiede in Wesselburen und Neuenkirchen, vom ersten Anruf
+bis in die Zeit danach. Wie das geht und wen Sie erreichen, steht auf der
+Seite [Abschied](/segen/abschied/).

@@ -1,41 +1,56 @@
 ---
-entwurf: true
+# Platzhalter-Text, allgemein gehalten: durch eine erlebte Geschichte ersetzen.
 title: "Drei Wochen lang ein gedeckter Tisch"
 date: 2026-08-20
 draft: false
 anlass: Beim Mohltied
-bild: /images/geschichten/der-tisch-fuer-alle.jpg
-bildAlt: Menschen an einer langen gedeckten Tafel im Freien
-bildCredit: Patty Zavala / Unsplash
+bild: /images/uploads/mohltied-mittagstisch.jpg
+bildAlt: Ehrenamtliche mit Mohltied-Schürze tragen Teller durch die Kirche, an gedeckten Tischen sitzen Gäste
+bildCredit: ABE Film
 gemeinde: wessel
 vorspann: |
-  Wer zum ersten Mal kommt, setzt sich meistens an den Rand. Wer zum
-  dritten Mal kommt, bringt jemanden mit.
-aufgeschriebenVon: ""
+  Im Januar stehen in St. Bartholomäus Tische zwischen den Kirchenbänken.
+  Mittags wird aufgetragen, und niemand fragt, wer wie viel im Portemonnaie
+  hat.
 namensform: anonym
 socialText: |
-  [Ein Satz, der neugierig macht.]
+  Im Januar riecht St. Bartholomäus mittags nach Essen. Am Tisch haben alle
+  denselben Teller vor sich.
 
   Die ganze Geschichte auf kirche-wesselburen.de/geschichten
-socialBild: ""
 ---
 
-<!-- ENTWURF — Gerüst, kein fertiger Text.
+Kurz vor elf riecht die Kirche nach Mittagessen. Zwischen den Bänken stehen
+Tische mit weißen Decken. Die Teller kommen aus der Küche. Wer sie bringt,
+trägt eine Schürze, auf der „Mohltied“ steht. Das ist Plattdeutsch und
+heißt Mahlzeit.
 
-     Beim Mohltied besonders heikel: Wer dort isst, tut das nicht, um
-     porträtiert zu werden. Keine Namen, keine erkennbaren Gesichter ohne
-     ausdrückliche Zustimmung — deshalb steht namensform auf "anonym".
+Drei Wochen lang geht das so, montags bis freitags. Anmelden muss sich
+niemand. Wer kann, gibt etwas für das Essen. Wer nicht kann, isst
+kostenlos. Geöffnet ist bis in den Nachmittag. Wer nicht gut zu Fuß ist,
+wird auf Wunsch abgeholt.
 
-     Vor dem Veröffentlichen "draft: true" entfernen. -->
+An diesen Tischen sitzen Menschen nebeneinander, die sonst wenig
+miteinander zu tun haben. Manche kommen, weil das Geld knapp ist. Andere
+wollen einfach mal raus aus der eigenen Küche, weil allein essen auf Dauer
+keinen Spaß macht. Am Tisch sieht man den Unterschied nicht. Alle haben
+denselben Teller vor sich.
 
-[Ein Mensch, eine Szene. Nicht "das Mohltied ist ein Angebot für …",
-sondern: Wer sitzt da, und was tut er?]
+> Erst der Tisch, dann das Gespräch.
 
-[Was das Mohltied ist — in zwei Sätzen, nicht mehr. Wer die Geschichte
-liest, will keine Beschreibung des Formats.]
+So heißt das bei uns, und so läuft es auch. Über das Essen redet es sich
+leicht. Was danach kommt, ergibt sich. Nach dem Mittag gibt es Kaffee und
+Kuchen, an manchen Tagen wird gestrickt oder gesungen. Wer Rat braucht,
+findet in der Kirche eine Sozialberatung und einmal in der Woche eine
+medizinische Sprechstunde.
 
-> [Ein Satz, den jemand gesagt hat.]
+Dass das geht, liegt an vielen. Gastronomen aus der Region spenden das
+Mittagessen. Ehrenamtliche decken ein und tragen auf. Die Kirchengemeinde
+hat Mohltied 2024 zusammen mit dem Diakonischen Werk und vielen Partnern
+ins Leben gerufen.
 
-[Die Wendung: der Moment, in dem aus dem Essen etwas anderes wurde.]
+Eine Kirche ist für vieles gebaut. Im Januar zeigt sich, dass sie auch ein
+Esszimmer sein kann. Und dass ihr das gut steht.
 
-[Was bleibt.]
+Wann geöffnet ist und wie Sie mithelfen können, steht auf der
+[Mohltied-Seite](/besonderes/mohltied/).

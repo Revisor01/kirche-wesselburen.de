@@ -130,7 +130,7 @@ test('jede Geschichte hat ein Bild mit Beschreibung und Nachweis', () => {
       assert.match(text, /^bildCredit: "[^"]+"$/m, datei);
     } else {
       assert.ok(fs.existsSync(path.join(__dirname, '../assets', bild[1])), `${bild[1]} fehlt`);
-      assert.match(text, /^bildCredit: .+ \/ Unsplash$/m, datei);
+      assert.match(text, /^bildCredit: (.+ \/ Unsplash|Christine Raczka|ABE Film)$/m, datei);
     }
   }
 });

@@ -85,6 +85,21 @@ test('Geschichten mit Platzhaltern sind Entwurf und erscheinen auf den Gemeinde-
   for (const name of ['wesselburen', 'helgoland']) assert.match(lies(`config/${name}/hugo.toml`), /entwuerfeAusblenden = true/, name);
 });
 
+test('die fünf allgemein gehaltenen Geschichten sind fertig und führen auf eine vorhandene Seite', () => {
+  for (const name of ['als-die-kirche-voll-war', 'der-tisch-fuer-alle', 'die-frage-die-blieb', 'taufe-am-deich', 'was-am-grab-gesagt-wurde']) {
+    const text = lies(`content/geschichten/${name}.md`);
+    assert.doesNotMatch(text, /^entwurf: true$/m, name);
+    assert.doesNotMatch(text, /\[[^\]\n]{3,}\](?!\()/, name);
+    assert.doesNotMatch(text, /<!--/, name);
+    const ziele = [...text.matchAll(/\]\((\/[a-z-]+\/(?:[a-z-]+\/)?)\)/g)].map((m) => m[1]);
+    assert.ok(ziele.length >= 1, `${name} ohne Verweis`);
+    for (const ziel of ziele) {
+      const pfad = path.join(wurzel, 'content', ziel);
+      assert.ok(fs.existsSync(pfad.replace(/\/$/, '.md')) || fs.existsSync(path.join(pfad, '_index.md')), `${name}: ${ziel}`);
+    }
+  }
+});
+
 test('das Besonderes-Menü wiederholt bei nur einer Gruppe nichts', () => {
   const kopf = lies('layouts/partials/header.html');
   assert.ok(kopf.includes('{{- if gt (len $gruppen) $umbruch }}{{ $spalten = $spalten | append (dict "gruppen" (seq $umbruch (sub (len $gruppen) 1))) }}{{ end }}'));
