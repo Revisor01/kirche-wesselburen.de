@@ -54,8 +54,8 @@ bausteine:
   titel: Warum wir mitmachen
   intro: Menschen, die Mohltied tragen, erzählen in einer Minute, was dieser Tisch für sie bedeutet. Jede Woche kommt eine neue Stimme dazu.
   hinweis:
-    text: "Mehr auf Instagram: @kirchewesselburen"
-    ziel: https://www.instagram.com/kirchewesselburen/
+    text: "Mehr auf Instagram: @kirche.wesselburen"
+    ziel: https://www.instagram.com/kirche.wesselburen/
   videos:
   - person: Ina Brinkmann
     rolle: Pastorin

@@ -16,14 +16,11 @@
       alt: St. Bartholomäus Wesselburen
   socials:
     - art: facebook
-      ziel: https://facebook.com/kirchewesselburen
+      ziel: https://www.facebook.com/profile.php?id=100090256391729
       name: Facebook Wesselburen
     - art: instagram
-      ziel: https://instagram.com/kirchewesselburen
+      ziel: https://www.instagram.com/kirche.wesselburen/
       name: Instagram Wesselburen
-    - art: whatsapp
-      ziel: https://whatsapp.com/channel/kirchewesselburen
-      name: WhatsApp-Kanal Wesselburen
 
 - slug: neuenkirchen
   titel: Kirchenbüro Neuenkirchen
@@ -39,10 +36,6 @@
   logos:
     - bild: /images/logos/neuenkirchen.png
       alt: St. Jacobi Neuenkirchen
-  socials:
-    - art: instagram
-      ziel: https://instagram.com/kircheneuenkirchen
-      name: Instagram Neuenkirchen
 
 - slug: buesum
   titel: Gemeindebüro Büsum
@@ -59,7 +52,7 @@
       alt: St. Clemens Büsum
   socials:
     - art: facebook
-      ziel: https://facebook.com/kirchebuesum
+      ziel: https://www.facebook.com/SanktClemensBuesum
       name: Facebook Büsum
 
 - slug: urlauberseelsorge

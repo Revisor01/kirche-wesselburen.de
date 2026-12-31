@@ -52,3 +52,17 @@ test('Menschen ohne Telefonnummer bekommen keine leere Anrufzeile', () => {
   assert.doesNotMatch(liste, /where hugo\.Data\.personen "telefon" "!=" ""/);
   assert.ok(liste.includes('{{- if and $sichtbar .telefon }}'));
 });
+
+test('die Kanäle in der Fußzeile sind die der bisherigen Websites, erfundene Adressen gibt es nicht', () => {
+  const bueros = lies('data/bueros.yaml');
+  const ziele = [...bueros.matchAll(/^\s+ziel: (\S+)$/gm)].map((m) => m[1]);
+  assert.deepEqual(ziele.sort(), [
+    'https://www.facebook.com/SanktClemensBuesum',
+    'https://www.facebook.com/profile.php?id=100090256391729',
+    'https://www.instagram.com/kirche.wesselburen/',
+  ]);
+  for (const datei of dateien('content', '.md')) {
+    assert.doesNotMatch(lies(datei), /(instagram|facebook)\.com\/(kirchewesselburen|kircheneuenkirchen|kirchebuesum)|@kirchewesselburen/, datei);
+  }
+  assert.ok(lies('layouts/partials/footer.html').includes('{{- with $b.socials }}'));
+});
