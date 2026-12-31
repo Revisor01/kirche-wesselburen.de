@@ -8,8 +8,8 @@ const cd = require('../assets/js/churchdesk.js');
 const termine = require('../assets/js/termine.js');
 
 const ERLAUBT = {
-  div: ['class', 'data-bildart'], span: ['class', 'data-gem'], strong: [], h2: ['class'], h3: ['class'], p: ['class'],
-  img: ['src', 'alt', 'loading', 'decoding'], a: ['href', 'class']
+  div: ['class', 'data-bildart', 'role'], span: ['class', 'data-gem'], strong: [], h2: ['class'], h3: ['class'], p: ['class'],
+  img: ['src', 'alt', 'loading', 'decoding'], a: ['href', 'class'], button: ['type', 'class', 'data-erneut']
 };
 
 /* Zerlegt die Ausgabe streng: nur bekannte Tags mit bekannten Attributen in Anführungszeichen, dazwischen Text ohne Sonderzeichen. */
@@ -79,4 +79,27 @@ test('Anriss aus dem Langtext: Zeichenkürzel aufgelöst und danach maskiert', (
   const karte = termine.kachelHtml(t);
   knoten(karte);
   assert.ok(karte.includes('Kaffee &amp; Kuchen für alle, dazu Musik &lt;img src=x onerror=alert(1)&gt; im Saal.'), karte);
+});
+
+test('Fehlerzustand nennt Knopf und Telefon des Kirchenbüros; ohne Nummer bleibt nur der Knopf', () => {
+  const mit = termine.fehlerHtml({ name: 'Kirchenbüro Wesselburen & Neuenkirchen', telefon: '04833 42860', telefonAnzeige: '04833 · 42 860' });
+  assert.deepEqual(knoten(mit), ['div', 'p', 'div', 'button', 'p', 'a']);
+  assert.ok(mit.includes('Die Termine lassen sich gerade nicht laden.'));
+  assert.ok(mit.includes('>Erneut versuchen</button>'));
+  assert.ok(mit.includes('Kirchenbüro Wesselburen &amp; Neuenkirchen: <a href="tel:0483342860">04833 · 42 860</a>'));
+  assert.ok(!mit.includes('Zurzeit sind keine Termine eingetragen'));
+
+  for (const ohne of [termine.fehlerHtml(undefined), termine.fehlerHtml({ name: 'Büro', telefon: '' })]) {
+    assert.deepEqual(knoten(ohne), ['div', 'p', 'div', 'button']);
+    assert.ok(!ohne.includes('tel:'));
+  }
+  assert.ok(termine.fehlerHtml({ name: 'x', telefon: '+49 4833 428600' }).includes('<a href="tel:+494833428600">+49 4833 428600</a>'));
+});
+
+test('Die Telefonnummer kommt aus den Seitendaten, nicht aus dem Skript', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const lies = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+  assert.match(lies('layouts/partials/scripts.html'), /window\.CD_BUERO = /);
+  for (const datei of ['churchdesk.js', 'termine.js', 'termin.js']) assert.doesNotMatch(lies('assets/js/' + datei), /04833|42860|428600/);
 });

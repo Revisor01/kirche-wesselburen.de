@@ -12,10 +12,9 @@
 
 
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
-  /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
-     Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
-     noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v7';
+  var ZEITLIMIT = 8000;
+  /* Teil des Speicherschlüssels: bei geänderter Abruflogik hochzählen, sonst liefert der Sitzungsspeicher den alten Stand. */
+  var ABRUF_VERSION = 'v8';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -44,6 +43,20 @@
     } catch (e) { /* voller oder gesperrter Speicher ist kein Fehler */ }
   }
 
+  /* Ohne Zeitlimit bliebe bei einer hängenden Verbindung die Lademeldung für immer stehen. */
+  function abruf(adresse) {
+    var steuerung = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var uhr = setTimeout(function () { if (steuerung) steuerung.abort(); }, ZEITLIMIT);
+    var fertig = function () { clearTimeout(uhr); };
+    var antwort = fetch(adresse, { headers: { Accept: 'application/json' }, signal: steuerung ? steuerung.signal : undefined })
+      .then(function (a) {
+        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
+        return a.json();
+      });
+    antwort.then(fertig, fertig);
+    return antwort;
+  }
+
   function holen(pfad, parameter) {
     var u = new URL(BASIS + pfad);
     u.searchParams.set('organizationId', ORG);
@@ -51,12 +64,7 @@
     Object.keys(parameter || {}).forEach(function (k) {
       u.searchParams.set(k, parameter[k]);
     });
-    return fetch(u.toString(), { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
-      .then(function (d) { return Array.isArray(d) ? d : (d.items || []); });
+    return abruf(u.toString()).then(function (d) { return Array.isArray(d) ? d : (d.items || []); });
   }
 
   /* ---------- Termine ---------------------------------------------- */
@@ -218,11 +226,7 @@
     u.searchParams.set('offset', String(offset));
     u.searchParams.set('imageFormat', 'span4 16-9');
     u.searchParams.set('filters[0][organizationId]', String(org));
-    return fetch(u.toString(), { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
+    return abruf(u.toString())
       .then(function (d) {
         var items = (d.items || []).map(widgetZuRoh);
         var alle = bisher.concat(items);
@@ -243,8 +247,21 @@
       b.setMonth(b.getMonth() + m + 1);
       fenster.push([a, b]);
     }
-    return Promise.all(fenster.map(function (f) { return zeitraumHolen(f[0], f[1], 0); }))
-      .then(function (teile) { return [].concat.apply([], teile); });
+    return Promise.all(fenster.map(function (f) { return einzeln(zeitraumHolen(f[0], f[1], 0)); }))
+      .then(function (teile) {
+        return {
+          termine: [].concat.apply([], teile.map(function (t) { return t.termine; })),
+          fehler: teile.reduce(function (n, t) { return n + t.fehler; }, 0)
+        };
+      });
+  }
+
+  /* Jeder Abruf für sich: scheitert einer, bleiben die Termine der anderen. */
+  function einzeln(anfrage) {
+    return anfrage.then(function (liste) { return { termine: liste, fehler: 0 }; }, function (fehler) {
+      console.warn('[ChurchDesk] Ein Teil der Termine fehlt:', fehler);
+      return { termine: [], fehler: 1 };
+    });
   }
 
   /* Alle Termine der nächsten Monate — einmal geholt, überall verwendet. */
@@ -253,11 +270,13 @@
 
     var zwischen = ausSpeicher('cd-termine-' + ABRUF_VERSION);
     if (zwischen) {
-      laufend = Promise.resolve(zwischen.map(function (t) {
+      var gemerkt = zwischen.map(function (t) {
         t.beginn = t.beginn ? new Date(t.beginn) : null;
         t.ende = t.ende ? new Date(t.ende) : null;
         return t;
-      }));
+      });
+      gemerkt.teilweise = false;
+      laufend = Promise.resolve(gemerkt);
       return laufend;
     }
 
@@ -267,48 +286,45 @@
     var orgs = {};
     GEMEINDEN.forEach(function (g) { orgs[orgVon(g)] = true; });
     Object.keys(orgs).forEach(function (org) {
-      var anfrage = Number(org) === ORG && TOKEN ? partnerTermine() : widgetHolen(org, 0, []);
-      quellen.push(anfrage.catch(function (fehler) {
-        console.warn('[ChurchDesk] Termine von ' + org + ' fehlen:', fehler);
-        return [];
-      }));
+      quellen.push(Number(org) === ORG && TOKEN ? partnerTermine() : einzeln(widgetHolen(org, 0, [])));
     });
 
     laufend = Promise.all(quellen)
       .then(function (teile) {
-        var gesehen = {}, rohdaten = [];
-        teile.forEach(function (seite) {
-          seite.forEach(function (e) {
+        var gesehen = {}, rohdaten = [], fehler = 0;
+        teile.forEach(function (teil) {
+          fehler += teil.fehler;
+          teil.termine.forEach(function (e) {
             if (!gesehen[e.id]) { gesehen[e.id] = true; rohdaten.push(e); }
           });
         });
+        /* Ein Fehler ist kein leerer Kalender: ohne jede Antwort gibt es keine Liste. */
+        if (fehler && !rohdaten.length) throw new Error('Die Termine konnten nicht geladen werden');
         var alle = rohdaten
           .map(terminAufbereiten)
           .filter(function (t) { return t.beginn && t.gemeinde; })   /* ruhende Gemeinden fallen hier heraus */
           .sort(function (a, b) { return a.beginn - b.beginn; });
-        inSpeicher('cd-termine-' + ABRUF_VERSION, alle);
+        alle.teilweise = fehler > 0;
+        /* Nur Vollständiges merken, sonst hielte sich eine Lücke zehn Minuten. */
+        if (!fehler && alle.length) inSpeicher('cd-termine-' + ABRUF_VERSION, alle);
         return alle;
-      })
-      .catch(function (fehler) {
-        console.warn('[ChurchDesk] Termine konnten nicht geladen werden:', fehler);
-        return [];
       });
+    /* Nach einem Fehler darf der nächste Aufruf neu holen. */
+    laufend.catch(function () { laufend = null; });
 
     return laufend;
   }
 
 
-  /* Ein einzelner Termin, auch ein vergangener; ohne Token (fremde Organisation) bleibt nur die Liste. */
+  /* Ein einzelner Termin, auch ein vergangener; ohne Token (fremde Organisation) bleibt nur die Liste.
+     Eine unbekannte Nummer beantwortet ChurchDesk mit einem leeren Objekt, nicht mit einem Fehler. */
   function termin(nummer) {
     if (!TOKEN) return Promise.resolve(null);
     var u = BASIS + '/events/' + encodeURIComponent(nummer) + '?organizationId=' + ORG + '&partnerToken=' + encodeURIComponent(TOKEN);
-    return fetch(u, { headers: { Accept: 'application/json' } })
-      .then(function (a) { return a.ok ? a.json() : null; })
-      .then(function (roh) {
-        var t = roh && roh.id ? terminAufbereiten(roh) : null;
-        return t && t.beginn && t.gemeinde ? t : null;
-      })
-      .catch(function () { return null; });
+    return abruf(u).then(function (roh) {
+      var t = roh && roh.id ? terminAufbereiten(roh) : null;
+      return t && t.beginn && t.gemeinde ? t : null;
+    });
   }
 
 
@@ -385,13 +401,8 @@
   }
 
   function beitragsseiten(offset, bisher) {
-    return fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
-                 '&partnerToken=' + encodeURIComponent(TOKEN) + '&limit=50&offset=' + offset,
-                 { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
+    return abruf('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
+                 '&partnerToken=' + encodeURIComponent(TOKEN) + '&limit=50&offset=' + offset)
       .then(function (d) {
         var seite = Array.isArray(d) ? d : (d.items || []);
         var alle = bisher.concat(seite);
@@ -420,7 +431,7 @@
           .map(beitragAufbereiten)
           .filter(function (b) { return b.datum; })
           .sort(function (a, b) { return b.datum - a.datum; });
-        inSpeicher('cd-beitraege-' + ABRUF_VERSION, alle);
+        if (alle.length) inSpeicher('cd-beitraege-' + ABRUF_VERSION, alle);
         return alle;
       })
       .catch(function (fehler) {

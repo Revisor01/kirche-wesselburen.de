@@ -163,10 +163,13 @@
     return a;
   }
 
-  function alsListe(behaelter, liste) {
-    behaelter.innerHTML = '';
+  var LUECKE = '<p class="cd-luecke" role="status">Ein Teil der Termine lässt sich gerade nicht laden. ' +
+    '<button type="button" class="cd-luecke-knopf" data-erneut="1">Erneut versuchen</button></p>';
+
+  function alsListe(behaelter, liste, teilweise) {
+    behaelter.innerHTML = teilweise ? LUECKE : '';
     if (!liste.length) {
-      behaelter.innerHTML = '<p class="k-empty">Zurzeit sind keine Termine eingetragen.</p>';
+      behaelter.insertAdjacentHTML('beforeend', '<p class="k-empty">Zurzeit sind keine Termine eingetragen.</p>');
       return;
     }
 
@@ -340,7 +343,7 @@
     }
     liste = liste.slice(0, anzahl);
 
-    if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste); return; }
+    if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste, alle.teilweise); return; }
     /* Ohne Terminbilder wirken Karten gleichförmig; die Seite kann dann überall die Liste zeigen. */
     if (window.CD_LISTE) {
       var huelle0 = behaelter.closest('[data-verbergen-wenn-leer]');
@@ -409,6 +412,23 @@
         '<a href="#woche" class="hero-link">Alle Termine</a></div>' : '');
   }
 
+  /* Dritter Zustand neben Liste und „nichts eingetragen“: der Abruf ist gescheitert. */
+  function fehlerHtml(buero) {
+    var nummer = buero && buero.telefon ? String(buero.telefon).replace(/[^+0-9]/g, '') : '';
+    return '<div class="cd-fehler" role="alert">' +
+      '<p class="cd-fehler-text">Die Termine lassen sich gerade nicht laden.</p>' +
+      '<div class="cd-fehler-wege"><button type="button" class="btn" data-erneut="1">Erneut versuchen</button>' +
+        (nummer ? '<p class="cd-fehler-tel">' + m(buero.name || 'Kirchenbüro') + ': <a href="tel:' + m(nummer) + '">' +
+          m(buero.telefonAnzeige || buero.telefon) + '</a></p>' : '') +
+      '</div></div>';
+  }
+
+  function fehlerZeigen(behaelter) {
+    var huelle = behaelter.closest('[data-verbergen-wenn-leer]');
+    if (huelle) { huelle.hidden = true; return; }
+    behaelter.innerHTML = fehlerHtml(window.CD_BUERO);
+  }
+
   function naechsterGottesdienst(alle) {
     var knopf = document.getElementById('navLive');
     if (!knopf) return;
@@ -434,7 +454,7 @@
     });
   }
 
-  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel, folieHtml: folieHtml,
+  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel, folieHtml: folieHtml, fehlerHtml: fehlerHtml,
     istRegelmaessig: function (t) { return REGELMAESSIG.test(t.titel); } };
 
   /* Der nächste passende Termin auf jedem Markenzeichen; ohne Treffer bleibt die Zeile weg. */
@@ -512,14 +532,20 @@
       var vorwahl = gemerkt && gemerkt !== 'all' &&
         document.querySelector('.k-filters .pill[data-gem="' + gemerkt + '"]');
       if (vorwahl) vorwahl.click();
+    }, function () {
+      behaelter.forEach(fehlerZeigen);
     });
   }
 
   if (typeof document !== 'undefined') {
+    /* Neu laden statt neu füllen: Fehler werden nicht gespeichert, und Kopf, Knopf und Listen entstehen sauber neu. */
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-erneut]')) location.reload();
+    });
     if (document.readyState !== 'loading') start();
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+    module.exports = { fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
   }
 })();

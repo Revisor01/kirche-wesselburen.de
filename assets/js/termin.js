@@ -169,11 +169,17 @@
     if (!nummer) return;
     if (!location.search) history.replaceState(null, '', location.pathname + '?id=' + nummer);
 
-    window.ChurchDesk.termine().then(function (alle) {
-      var gefunden = alle.filter(function (t) { return String(t.id) === nummer; })[0];
+    /* Fällt die Liste aus, kann der einzelne Abruf den Termin noch liefern. */
+    window.ChurchDesk.termine().catch(function () { return null; }).then(function (alle) {
+      var gefunden = (alle || []).filter(function (t) { return String(t.id) === nummer; })[0];
       /* Vergangene Termine stehen nicht mehr in der Liste, ihre Links leben aber weiter. */
       var quelle = gefunden ? Promise.resolve(gefunden) : window.ChurchDesk.termin(nummer);
-      return quelle.then(function (t) { zeigen(huelle, t, alle); });
+      return quelle.then(function (t) {
+        if (!t && !alle) throw new Error('Termin nicht ladbar');
+        zeigen(huelle, t, alle || []);
+      });
+    }).catch(function () {
+      huelle.querySelector('[data-termin-inhalt]').innerHTML = '<div class="container-x termin-fehlt">' + window.Termine.fehlerHtml(window.CD_BUERO) + '</div>';
     });
   }
 
