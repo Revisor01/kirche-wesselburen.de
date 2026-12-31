@@ -30,7 +30,8 @@
          "ort" (and $g $g.name) "titel" .Title "claim" .Params.motto
          "bild" (cond (ne (.Params.hero | default .Params.kachelBild) nil) (dict "src" (.Params.hero | default .Params.kachelBild)
            "alt" (.Params.heroAlt | default "")
-           "credit" (.Params.heroCredit | default .Params.kachelBildCredit | default "")) false)) }}
+           "credit" (.Params.heroCredit | default .Params.kachelBildCredit | default "")
+           "style" (cond (ne .Params.heroFokus nil) (printf "object-position: %s" .Params.heroFokus) "")) false)) }}
   {{ end }}
 
   {{- /* Ohne eigene Datenleiste entsteht eine aus Rhythmus, Ort und Ansprechperson. */ -}}
