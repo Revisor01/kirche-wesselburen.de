@@ -145,6 +145,11 @@ collections:
     widget: string
     required: false
     hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroFokus
+    label: Bildausschnitt
+    widget: string
+    required: false
+    hint: Wo das Kopfbild beim Zuschneiden verankert ist, z. B. "75% center" für ein Motiv rechts. Leer = Mitte.
   - name: heroAlt
     label: Bildbeschreibung (für Screenreader)
     widget: string

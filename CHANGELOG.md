@@ -165,6 +165,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Jugendreise, Kinder-Kirchen-Übernachtung und „Segen für dich“ zeigen eigene Fotos statt gekaufter Bilder.
 - Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.
 - Schrift auf der ganzen Website ruhiger und besser lesbar: normale Schreibweise statt gesperrter Großbuchstaben, wenige einheitliche Größen, kleine Zeilen größer.
 - Der Orgelsommer zeigt die Pfeifen der Klapmeyer-Orgel statt einer Kirchenbank.

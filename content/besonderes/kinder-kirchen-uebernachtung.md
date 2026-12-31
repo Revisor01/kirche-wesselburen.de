@@ -1,7 +1,9 @@
 ---
 title: Kinder-Kirchen-Übernachtung
 kachelTitel: "Übernachtung"
-kachelBild: /images/uploads/klapmeyer-orgel.jpg
+kachelBild: /images/uploads/huepfburg-in-der-kirche.jpg
+heroAlt: Eine Hüpfburg steht vor dem Altar von St. Bartholomäus
+heroFokus: 80% top
 kachelCta: Zur Übernachtung
 kopf: bild
 weight: 40
