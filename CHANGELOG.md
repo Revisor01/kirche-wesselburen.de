@@ -85,6 +85,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Die Telefonnummer des Kirchenbüros Wesselburen und Neuenkirchen stimmt wieder: in der Fußzeile hatte sie eine Ziffer zu viel, beim Abschied eine zu wenig; ein Tipp darauf wählt jetzt 04833 42860.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
 - Kleine Schriften sind größer, blasse Texte kräftiger, Knöpfe und Links am Handy leichter zu treffen.
 - Der Knopf mit dem nächsten Gottesdienst ragte bei mittelbreiten Bildschirmen rechts aus der Kopfleiste; er erscheint jetzt erst, wenn er neben das Menü passt.

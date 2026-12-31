@@ -79,10 +79,10 @@
                 </span>
               </div>
             {{- end }}
-            {{- range where hugo.Data.personen "telefon" "!=" "" }}
+            {{- range hugo.Data.personen }}
               {{- $sichtbar := false }}
               {{- range .gemeinden }}{{ if partial "gemeinde.html" . }}{{ $sichtbar = true }}{{ end }}{{ end }}
-              {{- if $sichtbar }}
+              {{- if and $sichtbar .telefon }}
                 <div class="ka-call-row">
                   <span class="ka-call-row-label">{{ .rolle }} · {{ .name }}</span>
                   <span class="ka-call-row-tel">

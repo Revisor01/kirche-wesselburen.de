@@ -121,7 +121,7 @@ bausteine:
     titel: Fragen zu Grab und Pflege?
     text: Zu Grabarten, Nutzungsrechten, Gebühren und Pflege gibt die Friedhofsverwaltung im Kirchenbüro
       Auskunft — in Ruhe und ohne Eile.
-    ziel: tel:+4948334286
+    ziel: tel:+49483342860
     zielText: Kirchenbüro anrufen
 - typ: anruf
   titel: Wir sind für Sie da
