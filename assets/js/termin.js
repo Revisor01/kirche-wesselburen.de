@@ -7,10 +7,16 @@
   var ERLAUBT = { P: 'p', BR: 'br', STRONG: 'strong', B: 'strong', EM: 'em', I: 'em', UL: 'ul', OL: 'ol', LI: 'li', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', BLOCKQUOTE: 'blockquote' };
   var VERWORFEN = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, TEMPLATE: 1, NOSCRIPT: 1, SVG: 1, FORM: 1 };
 
-  /* Alte Verweise trugen die Nummer hinter dem Rautezeichen und stehen in geteilten Nachrichten. */
+  /* Alte Verweise leben in geteilten Nachrichten weiter: die Nummer hinter dem Rautezeichen und eventId vom früheren Auftritt. */
   function nummerAus(suche, raute) {
-    var m = /[?&]id=(\d+)(?:&|$)/.exec(suche || '') || /^#(\d+)$/.exec(raute || '');
+    var m = /[?&](?:id|eventId)=(\d+)(?:&|$)/.exec(suche || '') || /^#(\d+)$/.exec(raute || '');
     return m ? m[1] : '';
+  }
+
+  /* Der frühere Auftritt führte Beiträge unter derselben Adresse wie Termine; sie gehören zu den Geschichten. */
+  function umwegAus(suche) {
+    var m = /[?&]postId=(\d+)(?:&|$)/.exec(suche || '');
+    return m ? '/geschichten/?id=' + m[1] : '';
   }
 
   var maskiert = window.ChurchDesk.maskiert;
@@ -165,9 +171,11 @@
     if (!huelle) return;
     /* Ein Rautenverweis innerhalb der Seite lädt sie nicht neu. */
     window.addEventListener('hashchange', function () { if (nummerAus('', location.hash)) location.reload(); });
+    var umweg = umwegAus(location.search);
+    if (umweg) { location.replace(umweg); return; }
     var nummer = nummerAus(location.search, location.hash);
     if (!nummer) return;
-    if (!location.search) history.replaceState(null, '', location.pathname + '?id=' + nummer);
+    if (!/[?&]id=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + '?id=' + nummer);
 
     /* Fällt die Liste aus, kann der einzelne Abruf den Termin noch liefern. */
     window.ChurchDesk.termine().catch(function () { return null; }).then(function (alle) {
@@ -188,6 +196,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { nummerAus: nummerAus, reinigen: reinigen, datumText: datumText, zeitText: zeitText, kalenderdatei: kalenderdatei };
+    module.exports = { nummerAus: nummerAus, umwegAus: umwegAus, reinigen: reinigen, datumText: datumText, zeitText: zeitText, kalenderdatei: kalenderdatei };
   }
 })();
