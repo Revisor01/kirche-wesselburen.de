@@ -103,3 +103,76 @@ test('Die Telefonnummer kommt aus den Seitendaten, nicht aus dem Skript', () => 
   assert.match(lies('layouts/partials/scripts.html'), /window\.CD_BUERO = /);
   for (const datei of ['churchdesk.js', 'termine.js', 'termin.js']) assert.doesNotMatch(lies('assets/js/' + datei), /04833|42860|428600/);
 });
+
+/* 220 Termine über sieben Monate, rund drei Viertel davon wöchentliche Gruppen: die Lage, in der die Liste früher bei 120 abbrach. */
+function vieleTermine() {
+  const liste = [];
+  for (let i = 0; i < 220; i++) {
+    const tag = new Date(Date.UTC(2027, 0, 4 + Math.floor(i * 205 / 220), 9 + (i % 8), 0));
+    const art = i % 50 === 0 ? 'neuen' : 'wessel';
+    const roh = { id: 1000 + i, startDate: tag.toISOString(), parishes: [{ id: art === 'neuen' ? 85154 : 78941 }], summary: '' };
+    if (i % 4 === 0) Object.assign(roh, { title: 'Gottesdienst', categories: [{ id: 71542, title: 'Gottesdienst' }] });
+    else if (i % 4 === 1) Object.assign(roh, { title: 'Kantorei', categories: [{ id: 71547, title: 'Musikalische Probe' }] });
+    else if (i % 4 === 2) Object.assign(roh, { title: 'Singkreis am Abend', categories: [{ id: 71547, title: 'Musikalische Probe' }] });
+    else Object.assign(roh, { title: 'Pfadfindertreffen', categories: [{ id: 71544, title: 'Kinder- und Jugendarbeit' }] });
+    liste.push(roh);
+  }
+  return liste;
+}
+
+test('Kalender: alle 220 Termine sind über „Weitere Monate zeigen“ erreichbar, nichts wird still abgeschnitten', () => {
+  const NEUEN = { slug: 'neuen', name: 'Neuenkirchen', churchdeskId: 85154, farbe: '#1F3A5F' };
+  globalThis.window.CD_GEMEINDEN.push(NEUEN);
+  const alle = vieleTermine().map(cd.terminAufbereiten);
+  const mitGruppen = termine.kalenderAuswahl(alle, { gruppen: true });
+  assert.equal(mitGruppen.length, 220);
+
+  let monate = 2, plan = termine.kalenderPlan(mitGruppen, monate), klicks = 0;
+  assert.equal(plan.monate.length, 2);
+  assert.deepEqual(plan.monate.map((x) => x.titel + ' ' + x.jahr), ['Januar 2027', 'Februar 2027']);
+  assert.ok(plan.rest > 0);
+  while (plan.rest > 0) {
+    monate += 2; klicks++;
+    plan = termine.kalenderPlan(mitGruppen, monate);
+  }
+  const gezeigt = [].concat(...plan.monate.map((x) => x.termine)).map((t) => t.id);
+  assert.equal(gezeigt.length, 220);
+  assert.equal(new Set(gezeigt).size, 220);
+  assert.equal(plan.monate.length, 7);
+  assert.equal(klicks, 3);
+  assert.equal(plan.weitere, 0);
+});
+
+test('Kalender: wöchentliche Gruppen sind zunächst ausgeblendet und kommen mit dem Schalter', () => {
+  const alle = vieleTermine().map(cd.terminAufbereiten);
+  const ohne = termine.kalenderAuswahl(alle, {});
+  assert.equal(ohne.length, 55);
+  assert.ok(ohne.every((t) => t.istGottesdienst));
+  assert.equal(termine.kalenderAuswahl(alle, { gruppen: true }).length, 220);
+  assert.equal(termine.istGruppe(alle[2]), true, 'Probe an der Kategorie erkannt, nicht am Titel');
+  assert.equal(termine.istGruppe(alle[3]), true, 'Gruppe am Titel erkannt');
+  assert.equal(termine.istGruppe(alle[0]), false);
+});
+
+test('Kalender: Gemeinde und Art filtern zusammen', () => {
+  const alle = vieleTermine().map(cd.terminAufbereiten);
+  assert.equal(termine.kalenderAuswahl(alle, { gemeinde: 'neuen', gruppen: true }).length, 5);
+  assert.equal(termine.kalenderAuswahl(alle, { gemeinde: 'wessel', art: 'gottesdienst' }).length, 52);
+  assert.equal(termine.kalenderAuswahl(alle, { gemeinde: 'neuen', art: 'gottesdienst', gruppen: true }).length, 3);
+});
+
+test('Kalender: der Filterstand steht in der Adresse und kommt von dort zurück', () => {
+  assert.deepEqual(termine.wahlAusAdresse('?gemeinde=wessel&art=gottesdienst&gruppen=1&monate=6'), { gemeinde: 'wessel', art: 'gottesdienst', gruppen: true, monate: 6 });
+  assert.deepEqual(termine.wahlAusAdresse(''), { gemeinde: '', art: '', gruppen: false, monate: 2 });
+  assert.deepEqual(termine.wahlAusAdresse('?gemeinde=<script>&art=alles&gruppen=ja&monate=999'), { gemeinde: '', art: '', gruppen: false, monate: 2 });
+  assert.equal(termine.adresseAusWahl({ gemeinde: 'wessel', art: 'gottesdienst', gruppen: true, monate: 6 }), '?gemeinde=wessel&art=gottesdienst&gruppen=1&monate=6');
+  assert.equal(termine.adresseAusWahl({ gemeinde: '', art: '', gruppen: false, monate: 2 }), '');
+  assert.equal(termine.adresseAusWahl({ gemeinde: 'neuen', art: '', gruppen: false, monate: 2 }), '?gemeinde=neuen');
+});
+
+test('Die Terminseite kennt keine feste Obergrenze mehr und trägt den Gruppen-Schalter', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'layouts/termine/list.html'), 'utf8');
+  assert.doesNotMatch(html, /data-anzahl/);
+  assert.match(html, /data-kalender/);
+  assert.match(html, /data-gruppen[^>]*aria-pressed="false"[^>]*>Wöchentliche Gruppen zeigen</);
+});

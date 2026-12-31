@@ -240,7 +240,8 @@ test('Terminfilter übernimmt „Was zeigen wir?“ und gibt seine Wahl zurück'
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(js.includes("k.closest('.gem-filter, .switcher-pills, .k-filters')"));
   assert.ok(js.includes("sessionStorage.setItem('gemeindewahl', k.dataset.gem || 'all')"));
-  assert.ok(js.includes(`document.querySelector('.k-filters .pill[data-gem="' + gemerkt + '"]')`));
+  assert.ok(js.includes("gemerkt = sessionStorage.getItem('gemeindewahl')"));
+  assert.ok(js.includes("wahl.gemeinde = wahlAusAdresse('?gemeinde=' + encodeURIComponent(gemerkt || '')).gemeinde;"));
 });
 
 test('„Was ansteht“ zeigt den Aushang der Gemeindeseiten mit dem nächsten Termin als breiter Zeile', () => {

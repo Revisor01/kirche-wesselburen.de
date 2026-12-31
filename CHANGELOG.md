@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Auswahl im Kalender (Gemeinde, Gottesdienste, Gruppen) steht in der Adresse: Ein Link auf eine gefilterte Liste lässt sich teilen, und der Weg zurück von einem Termin führt in dieselbe Auswahl.
 - Jedes Bildfeld der Redaktion erinnert an Einwilligung der Abgebildeten und Bildnachweis.
 - Anschrift, Öffnungszeit, Anreise und Kartenverweis einer Gemeinde sowie Gemeinden und Schwerpunkte der Menschen lassen sich in der Redaktion pflegen.
 - Die Redaktion hat eine Hilfeseite: Sie erklärt Speichern und Veröffentlichen, was in der Redaktion gepflegt wird und was in ChurchDesk (Termine, Meldungen, neue Predigten).
@@ -174,6 +175,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Chorproben und andere wöchentliche Gruppen stehen im Kalender erst nach einem Klick auf „Wöchentliche Gruppen zeigen“, damit Gottesdienste und besondere Termine nicht zwischen ihnen untergehen.
+- Der Kalender zeigt alle Termine, nach Monaten gegliedert: zuerst zwei Monate, mit „Weitere Monate zeigen“ nach und nach alles Eingetragene. Bisher brach die Liste nach 120 Zeilen ohne Hinweis ab.
 - Die Auswahl „Gemeinde“ in der Redaktion nennt alle fünf Gemeinden und keine Farbnamen mehr; jeder Bereich erklärt in einer Zeile, wofür er da ist.
 - Jugendreise, Kinder-Kirchen-Übernachtung und „Segen für dich“ zeigen eigene Fotos statt gekaufter Bilder.
 - Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.

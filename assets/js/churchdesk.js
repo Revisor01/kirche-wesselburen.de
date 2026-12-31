@@ -156,6 +156,7 @@
       gemeinde: gemeinde,
       istGottesdienst: kategorien.indexOf(gemeinde && gemeinde.gottesdienstKategorie || KAT_GOTTESDIENST) !== -1,
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
+      kategorieNummern: kategorien,
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
       /* Eine PERSONEN:-Zeile der Redaktion geht vor, weil sie ausdrücklich für die Website gedacht ist. */
