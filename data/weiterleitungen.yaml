@@ -15,11 +15,14 @@ wesselburen:
   - {von: /lebensfeste, nach: /segen/}
   - {von: /lebensfeste/taufe, nach: /segen/taufe/}
   - {von: /lebensfeste/konfizeit-2627, nach: /segen/konfirmation/}
+  - {von: /lebensfeste/konfizeit-2526, nach: /segen/konfirmation/}
   - {von: /lebensfeste/hochzeit, nach: /segen/trauung/}
   - {von: /lebensfeste/trauerfeier, nach: /segen/abschied/}
   - {von: /predigt_details, nach: /predigten/}
   - {von: /mohltied, nach: /besonderes/mohltied/}
   - {von: /kontakt, nach: /gemeinden/wesselburen/}
+  - {von: /glauben, nach: /gemeinden/wesselburen/}
+  - {von: /glauben/st-bartholomaeus-wesselburen, nach: /gemeinden/wesselburen/}
   - {von: "/uploads/(uRAtGZyZ|VqBLN3o2)/SchutzkonzeptfurJugendmanahmen\\.pdf", nach: /dokumente/schutzkonzept-jugendmassnahmen.pdf}
   - {von: /sicherung, nach: /}
 

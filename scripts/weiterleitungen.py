@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schreibt die Weiterleitungen alter Adressen als public/.htaccess (Apache, mod_alias).
+"""Schreibt public/.htaccess (Apache, mod_alias): Weiterleitungen alter Adressen, eigene Fehlerseite, 404 für gesperrte Seiten.
 
 Aufruf: python3 scripts/weiterleitungen.py [public]  (HUGO_ENVIRONMENT wählt die Ausgabe, ohne: wesselburen)
 """
@@ -32,7 +32,19 @@ if fehler:
     print('\n'.join(f'  {f}' for f in fehler))
     sys.exit(1)
 
+if not (ziel / '404.html').is_file():
+    print('404.html fehlt in der Ausgabe')
+    sys.exit(1)
+
+# Gesperrte Seiten (Gemeinde ruht in dieser Ausgabe) sollen für Besucher und Suchmaschinen nicht vorhanden sein.
+gesperrt = sorted(
+    '/' + seite.parent.relative_to(ziel).as_posix()
+    for seite in ziel.rglob('index.html')
+    if seite.parent != ziel and 'data-ruhend' in seite.read_text(encoding='utf-8', errors='ignore'))
+sperren = [f'  RedirectMatch 404 "^{re.escape(pfad)}/?$"' for pfad in gesperrt]
+
 (ziel / '.htaccess').write_text(
-    '# Alte Adressen der bisherigen Website, erzeugt aus data/weiterleitungen.yaml.\n'
-    '<IfModule mod_alias.c>\n' + '\n'.join(zeilen) + '\n</IfModule>\n', encoding='utf-8')
-print(f'{len(zeilen)} Weiterleitungen für {ausgabe} → {ziel}/.htaccess')
+    '# Erzeugt aus data/weiterleitungen.yaml und den gesperrten Seiten der Ausgabe.\n'
+    'ErrorDocument 404 /404.html\n'
+    '<IfModule mod_alias.c>\n' + '\n'.join(zeilen + sperren) + '\n</IfModule>\n', encoding='utf-8')
+print(f'{len(zeilen)} Weiterleitungen und {len(sperren)} gesperrte Seiten für {ausgabe} → {ziel}/.htaccess')

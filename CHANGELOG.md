@@ -88,6 +88,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Drei weitere alte Adressen der bisherigen Website führen auf die passenden neuen Seiten.
+- Wer eine Adresse aufruft, die es nicht gibt, sieht die eigene Hinweisseite mit Weg zur Startseite statt einer kahlen Fehlermeldung; Seiten von Gemeinden, die auf einer Website nicht dabei sind, gelten dort als nicht vorhanden.
 - Die Symbole für Facebook und Instagram in der Fußzeile führen zu den Kanälen der Gemeinden Wesselburen und Büsum; Verweise auf Kanäle, die es nicht gibt, sind entfernt.
 - Die Telefonnummer des Kirchenbüros Wesselburen und Neuenkirchen stimmt wieder: in der Fußzeile hatte sie eine Ziffer zu viel, beim Abschied eine zu wenig; ein Tipp darauf wählt jetzt 04833 42860.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.

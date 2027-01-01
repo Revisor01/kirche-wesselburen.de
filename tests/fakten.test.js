@@ -142,3 +142,17 @@ test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und vo
   assert.doesNotMatch(regeln, /von: \/schutzkonzept,/, 'die Seite gibt es selbst');
   assert.ok(regeln.includes('von: "/uploads/(uRAtGZyZ|VqBLN3o2)/SchutzkonzeptfurJugendmanahmen\\\\.pdf", nach: /dokumente/schutzkonzept-jugendmassnahmen.pdf'));
 });
+
+test('alte Adressen ohne Nachfolger führen weiter, die eigene Fehlerseite wird ausgeliefert, gesperrte Seiten antworten mit 404', () => {
+  const regeln = lies('data/weiterleitungen.yaml');
+  assert.ok(regeln.includes('{von: /glauben, nach: /gemeinden/wesselburen/}'));
+  assert.ok(regeln.includes('{von: /glauben/st-bartholomaeus-wesselburen, nach: /gemeinden/wesselburen/}'));
+  assert.ok(regeln.includes('{von: /lebensfeste/konfizeit-2526, nach: /segen/konfirmation/}'));
+  const skript = lies('scripts/weiterleitungen.py');
+  assert.ok(skript.includes("'ErrorDocument 404 /404.html\\n'"));
+  assert.ok(skript.includes("if not (ziel / '404.html').is_file():"));
+  assert.ok(skript.includes("if seite.parent != ziel and 'data-ruhend' in seite.read_text("));
+  assert.ok(skript.includes("RedirectMatch 404 \"^{re.escape(pfad)}/?$\""));
+  assert.ok(lies('layouts/partials/ruhend.html').includes('data-ruhend'), 'daran erkennt das Skript gesperrte Seiten');
+  assert.ok(fs.existsSync(path.join(wurzel, 'layouts/404.html')));
+});
