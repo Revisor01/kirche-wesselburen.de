@@ -1,7 +1,9 @@
 ---
 title: Kinderkonzerte
 kachelTitel: "Kinderkonzerte"
-kachelBild: /images/uploads/kinderkonzert-kirche.jpg
+kachelBild: /images/uploads/kinderkonzert-in-der-ersten-reihe.jpg
+heroAlt: Kinder sitzen in einer Reihe vor dem Altar von St. Bartholomäus, vor ihnen stehen Instrumente
+heroFokus: 50% 90%
 kachelCta: Zu den Kinderkonzerten
 kopf: bild
 weight: 35

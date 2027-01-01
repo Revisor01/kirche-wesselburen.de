@@ -68,9 +68,10 @@ bausteine:
       Kinderkonzerten und in Familiengottesdiensten.
     ziel: /besonderes/kinderkonzerte/
     zielText: Zu den Kinderkonzerten
-  - kicker: Wesselburen · Pop
+  - kicker: Wesselburen · 1. und 3. Donnerstag, 19.30 Uhr
     titel: "Gospelchor"
-    text: Moderne, rhythmische Musik, bei Gottesdiensten und bei Hochzeiten.
+    text: Moderne, rhythmische Musik, bei Gottesdiensten und bei Hochzeiten. Geprobt
+      wird im Gemeindehaus.
   - kicker: Wesselburen · Sommer
     titel: "Orgelsommer"
     text: Die Konzertreihe an der Klapmeyer-Orgel. Mit Gunnar Sundebo und

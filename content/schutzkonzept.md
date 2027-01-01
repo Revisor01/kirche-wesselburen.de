@@ -9,7 +9,7 @@ description: Das Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengeme
 bausteine:
 - typ: hinweis
   titel: Das Schutzkonzept zum Nachlesen
-  text: Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen, Neuenkirchen und Büsum, Stand 10. September 2024, 15 Seiten.
+  text: Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen, Neuenkirchen und Büsum, Stand 10. September 2024, im Januar 2027 neu gesetzt und um die Vertrauenspersonen ergänzt, 18 Seiten.
   ziel: /dokumente/schutzkonzept-jugendmassnahmen.pdf
   zielText: PDF öffnen
 ---
@@ -32,6 +32,10 @@ So beginnt das Schutzkonzept für die Kinder- und Jugendmaßnahmen unserer Kirch
 - einen Elternbrief vor jeder Maßnahme, der Schutzkonzept, Programm und Ansprechpersonen nennt.
 
 ## An wen Sie sich wenden können
+
+**Vertrauenspersonen für die Kinder- und Jugendmaßnahmen**<br>
+Ingrid Awanessi und Marie Luise Maack<br>
+erreichbar über das Kirchenbüro, Telefon [04833 42860](tel:+49483342860)
 
 **Meldebeauftragter des Kirchenkreises Dithmarschen**<br>
 Lars Wulff<br>

@@ -193,7 +193,7 @@ bausteine:
   - titel: Sachen spenden
     text: Über das „Kaufhaus mit Herz“ der AWO Wesselburen — warme Kleidung und mehr.
   - titel: Geld spenden
-    text: "IBAN DE22 5206 0410 3306 4031 07 · Stichwort: Mohltied-Kirche · ab 100 € mit Spendenbescheinigung"
+    text: "IBAN DE22 5206 0410 3306 4031 07 · Stichwort: Mohltied-Kirche · ab 300 € mit Spendenbescheinigung"
   personen:
   - Ina Brinkmann
   weiterePersonen:

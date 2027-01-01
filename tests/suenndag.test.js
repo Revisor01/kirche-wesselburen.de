@@ -15,11 +15,11 @@ const ausgaben = lies('data/suenndag.yaml').split(/^- /m).slice(1).map((block) =
   themen: (block.match(/^  - stichwort: /gm) || []).length,
 }));
 
-test('es gibt alle 17 Ausgaben, jede Nummer einmal, die neueste zuerst', () => {
-  const nummern = ausgaben.map((a) => a.nummer);
-  assert.equal(nummern.length, 17);
-  assert.deepEqual(nummern, [...nummern].sort((a, b) => b - a));
-  assert.equal(new Set(nummern).size, nummern.length);
+test('online stehen die Hefte 15 bis 17, das neueste zuerst, und keine Dateien älterer Hefte', () => {
+  assert.deepEqual(ausgaben.map((a) => a.nummer), [17, 16, 15]);
+  const gebraucht = (feld) => ausgaben.map((a) => path.basename(a[feld])).sort();
+  assert.deepEqual(fs.readdirSync(path.join(wurzel, 'static/suenndag/hefte')).sort(), gebraucht('pdf'));
+  assert.deepEqual(fs.readdirSync(path.join(wurzel, 'assets/images/suenndag')).sort(), gebraucht('titelbild'));
 });
 
 test('jede Ausgabe hat Jahr, Titelbild und PDF, und die Dateien liegen im Repo', () => {
@@ -46,7 +46,7 @@ test('die Redaktion legt Titelbilder und PDFs dort ab, wo die Website sie sucht'
 test('jede Ausgabe heißt wie das Thema auf ihrem Titelbild', () => {
   for (const a of ausgaben) assert.ok(a.titel, `#${a.nummer}: Titelthema fehlt`);
   assert.equal(ausgaben.find((a) => a.nummer === 17).titel, 'Wie heißt du?');
-  assert.equal(ausgaben.find((a) => a.nummer === 1).titel, 'Der heilige Tag');
+  assert.equal(ausgaben.find((a) => a.nummer === 15).titel, 'Fofftein!');
   assert.match(lies('content/suenndag/_content.gotmpl'), /"title" \(\.titel \| default/);
   assert.match(lies('layouts/suenndag/single.html'), /partial "seitenkopf\.html" \(dict "seite" \. "farbe" "besonderes" "titel" \.Title /);
   assert.doesNotMatch(lies('layouts/suenndag/single.html'), /Ausgabe \{\{ \.Params\.nummer/);
@@ -60,7 +60,7 @@ test('jede Ausgabe hat die vier Themen von ihrem Titelbild', () => {
 
 test('Hefte über den Jahreswechsel tragen beide Jahre wie auf dem Titelbild', () => {
   const jahre = Object.fromEntries(ausgaben.map((a) => [a.nummer, a.jahr]));
-  assert.deepEqual([jahre[4], jahre[8], jahre[11], jahre[14], jahre[17]], ['2022/23', '2023/24', '2024/25', '2025/26', '2026/27']);
+  assert.deepEqual([jahre[15], jahre[16], jahre[17]], ['2026', '2026', '2026/27']);
 });
 
 test('jede Ausgabe wird eine eigene Seite mit dem Blätterbuch', () => {

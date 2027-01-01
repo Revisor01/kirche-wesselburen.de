@@ -2,6 +2,7 @@
 title: Kinder-Kirchen-Übernachtung
 kachelTitel: "Übernachtung"
 kachelBild: /images/uploads/huepfburg-in-der-kirche.jpg
+heroCredit: Simon Luthe
 heroAlt: Eine Hüpfburg steht vor dem Altar von St. Bartholomäus
 heroFokus: 80% top
 kachelCta: Zur Übernachtung
