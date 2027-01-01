@@ -1470,6 +1470,12 @@ collections:
       required: false
       preview: false
       hint: 'Die Übersicht der Meldungen; die Meldungen selbst kommen aus ChurchDesk. Was ganz oben auf der Seite /meldungen/ steht.'
+    - name: imFuss
+      label: Ganz unten auf jeder Seite verlinken
+      widget: boolean
+      required: false
+      default: false
+      hint: 'Mit Haken steht ein Link auf die Meldungen in der untersten Zeile jeder Seite, neben Impressum und Datenschutz.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string

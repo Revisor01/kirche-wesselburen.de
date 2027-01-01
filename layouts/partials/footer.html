@@ -109,7 +109,7 @@
         {{- end }}&copy; {{ now.Year }} {{ site.Params.rechteinhaber | default (cond (gt (len $aktiveListe) 1) "Kirchspiel West" site.Title) }}</span>
       <span>
         {{- /* Was jede Ausgabe unten verlinkt, etwa ihre Rechtstexte; gesperrte Seiten bleiben weg. */ -}}
-        {{- range where site.RegularPages.ByWeight "Params.imFuss" true }}{{ if partial "sichtbar.html" . }}
+        {{- range where site.Pages.ByWeight "Params.imFuss" true }}{{ if partial "sichtbar.html" . }}
           <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
         {{- end }}{{ end }}
       </span>
