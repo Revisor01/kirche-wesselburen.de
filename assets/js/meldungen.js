@@ -166,6 +166,7 @@
         var b = finden(alle, m[1], jetzt);
         if (b) document.title = b.titel;
         einzel.innerHTML = einzelHtml(b, jetzt, b && window.Geschichten.baumAus(b.langtext));
+        document.dispatchEvent(new CustomEvent('seite:bereit'));
         return;
       }
       if (uebersicht) uebersicht.innerHTML = listeHtml(aufteilen(alle, jetzt));
@@ -176,6 +177,7 @@
           .observe(document.documentElement, { attributes: true, attributeFilter: ['data-gemeinde'] });
       }
     }).catch(function () {
+      if (einzel) document.dispatchEvent(new CustomEvent('seite:fehler'));
       if (einzel) einzel.innerHTML = window.Geschichten.fehlerSeite('Die Meldung lässt sich gerade nicht laden.');
       else if (uebersicht) uebersicht.innerHTML = fehler('Die Meldungen lassen sich gerade nicht laden.');
     });

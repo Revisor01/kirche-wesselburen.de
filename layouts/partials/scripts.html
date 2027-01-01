@@ -57,12 +57,14 @@
   window.CD_KIRCHEN = {{ $kirchen | jsonify | safeJS }};
 </script>
 
-{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/termine.js") (resources.Get "js/termin.js") (resources.Get "js/geschichten.js") (resources.Get "js/meldungen.js") (resources.Get "js/haupt.js") (resources.Get "js/bilder.js") (resources.Get "js/navi.js") (resources.Get "js/medien.js") }}
+{{- $js := slice (resources.Get "js/churchdesk.js") (resources.Get "js/messung.js") (resources.Get "js/termine.js") (resources.Get "js/termin.js") (resources.Get "js/geschichten.js") (resources.Get "js/meldungen.js") (resources.Get "js/haupt.js") (resources.Get "js/bilder.js") (resources.Get "js/navi.js") (resources.Get "js/medien.js") }}
 {{- with $js | resources.Concat "js/seite.js" | resources.Minify | resources.Fingerprint }}
 <script src="{{ .RelPermalink }}" defer></script>
 {{- end }}
 
-{{- /* Reichweitenmessung — leere Kennung schaltet sie ab (Testumgebung) */}}
+{{- /* Zählung: ohne Kennung aus; gezählt wird nur unter der Adresse der Website, den Aufruf meldet messung.js. */}}
 {{- if and site.Params.umamiWebsiteId site.Params.umamiSkript }}
-<script defer src="{{ site.Params.umamiSkript }}" data-website-id="{{ site.Params.umamiWebsiteId }}"></script>
+<script defer src="{{ site.Params.umamiSkript }}" data-website-id="{{ site.Params.umamiWebsiteId }}"
+        data-domains="{{ with urls.Parse site.BaseURL }}{{ .Hostname }},www.{{ .Hostname }}{{ end }}"
+        data-auto-pageview="false" data-before-send="messungVorSenden" data-do-not-track="true" data-performance="true"></script>
 {{- end }}

@@ -85,7 +85,7 @@
       : t.ausgebucht ? 'Dieser Termin ist ausgebucht.' : t.geaendert ? 'Bei diesem Termin hat sich etwas geändert.' : '';
     /* Netzadressen öffnen daneben, Mail und Telefon übernimmt das Gerät. */
     var anmelden = offen && !t.ausgebucht && t.anmeldung
-      ? '<a class="btn btn-solid" href="' + maskiert(t.anmeldung) + '"' + (/^https:/.test(t.anmeldung) ? ' target="_blank" rel="noopener"' : '') + '>Anmelden</a>' : '';
+      ? '<a class="btn btn-solid" href="' + maskiert(t.anmeldung) + '"' + (/^https:/.test(t.anmeldung) ? ' target="_blank" rel="noopener"' : '') + ' data-messung="Anmeldung geöffnet">Anmelden</a>' : '';
     var motiv = window.Termine.motivFuer(t);
     var ziel = t.link || (motiv && motiv.url) || '';
     var zielText = t.link ? 'Mehr dazu' : (motiv ? 'Mehr zu: ' + maskiert(motiv.name) : '');
@@ -96,15 +96,15 @@
         '<p class="termin-wann">' + datumText(t) + '<br>' + zeitText(t) + '</p>' +
         (hinweis ? '<p class="termin-hinweis">' + hinweis + '</p>' : '') +
         '<div class="m-actions">' + anmelden +
-          (offen ? '<button class="btn' + (anmelden ? '' : ' btn-solid') + '" type="button" data-termin-kalender>In meinen Kalender</button>' : '') +
-          '<button class="btn" type="button" data-termin-teilen>Teilen</button>' +
+          (offen ? '<button class="btn' + (anmelden ? '' : ' btn-solid') + '" type="button" data-termin-kalender data-messung="Termin in Kalender">In meinen Kalender</button>' : '') +
+          '<button class="btn" type="button" data-termin-teilen data-messung="Termin geteilt">Teilen</button>' +
         '</div></div>' +
         (bild ? '<figure class="m-hero-foto termin-foto"><img src="' + maskiert(bild.bild) + '" alt="" fetchpriority="high" decoding="async">' +
           (bild.credit ? '<figcaption class="bildnachweis">Foto: ' + maskiert(bild.credit) + '</figcaption>' : '') + '</figure>' : '') +
       '</div></section>' +
       '<section class="m-info-strip"><div class="container-x m-info-grid">' +
         angabe('Wo', ort + (t.adresse ? '<span class="termin-adresse">' + maskiert(t.adresse) + '</span>' : '') +
-          (karte ? '<a class="termin-weg" href="' + karte + '" target="_blank" rel="noopener">Weg anzeigen</a>' : '')) +
+          (karte ? '<a class="termin-weg" data-messung="Weg angezeigt" href="' + karte + '" target="_blank" rel="noopener">Weg anzeigen</a>' : '')) +
         angabe('Mit', maskiert(t.personen)) +
         angabe('Eintritt', maskiert(t.preis)) +
       '</div></section>' +
@@ -134,6 +134,7 @@
     /* Der Rückweg erscheint erst mit dem Inhalt, sonst stünde er unter dem Ladetext und spränge. */
     huelle.querySelector('[data-termin-zurueck]').hidden = false;
     if (!t) {
+      document.dispatchEvent(new CustomEvent('seite:bereit'));
       ziel.innerHTML = '<div class="container-x termin-fehlt"><h1 class="week-title">Diesen Termin finden wir nicht</h1>' +
         '<p>Vielleicht wurde er verschoben oder gelöscht. Alle aktuellen Termine stehen in der Übersicht.</p></div>';
       return;
@@ -141,6 +142,7 @@
     var dokument = new DOMParser().parseFromString(t.langtext || '', 'text/html');
     ziel.innerHTML = aufbauen(t, window.Termine.bildFuer(t), reinigen(dokument.body));
     document.title = t.titel + ', ' + datumText(t);
+    document.dispatchEvent(new CustomEvent('seite:bereit', { detail: { termin: t } }));
 
     var kalender = ziel.querySelector('[data-termin-kalender]');
     if (kalender) kalender.addEventListener('click', function () { speichern(t); });
@@ -180,6 +182,7 @@
         zeigen(huelle, t, alle || []);
       });
     }).catch(function () {
+      document.dispatchEvent(new CustomEvent('seite:fehler'));
       huelle.querySelector('[data-termin-zurueck]').hidden = false;
       huelle.querySelector('[data-termin-inhalt]').innerHTML = '<div class="container-x termin-fehlt">' + window.Termine.fehlerHtml(window.CD_BUERO) + '</div>';
     });

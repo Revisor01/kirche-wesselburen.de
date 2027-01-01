@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="seite container-x">
+<article class="seite container-x" data-nicht-gefunden>
   <h1>Diese Seite gibt es nicht (mehr)</h1>
   <p>Vielleicht hilft die <a href="{{ "/" | relURL }}">Startseite</a> weiter,
      oder Sie schreiben uns: {{ with (partial "kontakt.html" .).email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}.</p>

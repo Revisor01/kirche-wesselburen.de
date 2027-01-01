@@ -88,9 +88,9 @@ test('Detailseite: Absage ohne Kalenderknopf, Anmeldung mit Knopf, Geändert und
   assert.ok(aus.includes('<h1 class="m-title">Werwolf-Nacht in der Kirche</h1>'));
 
   const offen = seite({ summary: 'ANMELDUNG: https://example.org/a?b=1&c=2' });
-  assert.ok(offen.includes('<a class="btn btn-solid" href="https://example.org/a?b=1&amp;c=2" target="_blank" rel="noopener">Anmelden</a>'));
+  assert.ok(offen.includes('<a class="btn btn-solid" href="https://example.org/a?b=1&amp;c=2" target="_blank" rel="noopener" data-messung="Anmeldung geöffnet">Anmelden</a>'));
   assert.ok(offen.includes('data-termin-kalender'));
-  assert.ok(seite({ summary: 'ANMELDUNG: mailto:buero@example.org' }).includes('<a class="btn btn-solid" href="mailto:buero@example.org">Anmelden</a>'));
+  assert.ok(seite({ summary: 'ANMELDUNG: mailto:buero@example.org' }).includes('<a class="btn btn-solid" href="mailto:buero@example.org" data-messung="Anmeldung geöffnet">Anmelden</a>'));
   assert.ok(!seite({}).includes('>Anmelden<'));
 
   const voll = seite({ summary: 'KAT: Ausgebucht\nANMELDUNG: https://example.org/a' });

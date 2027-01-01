@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Website zählt jetzt ohne Cookies, welche Seiten und Termine gebraucht werden. Wer das nicht möchte, schaltet es auf der Datenschutzseite aus.
 - Eine Zeile „BIS:“ mit Datum in einer Meldung legt fest, wie lange sie aktuell ist; danach steht sie unter „Vergangene Meldungen“.
 - Die Fußzeile verweist auf die Meldungen.
 - Die Hilfe der Redaktion erklärt, wie aus einem ChurchDesk-Beitrag eine Meldung wird, wie lange sie gilt und was das Stichwort „Wichtig“ bewirkt.

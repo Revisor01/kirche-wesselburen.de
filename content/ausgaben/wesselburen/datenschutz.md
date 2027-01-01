@@ -32,20 +32,37 @@ Telefon [04832 972 375](tel:+494832972375)<br>
 
 ## Was beim Besuch dieser Seite passiert
 
-Diese Website setzt keine Cookies, bindet keine Werbung ein und enthält keine Zählprogramme, die Sie im Browser verfolgen. Die Schriften liegen auf unserem eigenen Server, ebenso die Videos, das Magazin und die Sünndag-Hefte zum Blättern.
+Diese Website setzt keine Cookies, bindet keine Werbung ein und verfolgt Sie nicht über andere Websites hinweg. Wir zählen, wie sie genutzt wird; wie das geht und wie Sie es ausschalten, steht unter „Statistik“. Die Schriften liegen auf unserem eigenen Server, ebenso die Videos, das Magazin und die Sünndag-Hefte zum Blättern.
 
 Beim Aufruf verarbeitet unser Webserver technisch notwendige Angaben, die Ihr Browser übermittelt: IP-Adresse, Zeitpunkt, aufgerufene Seite, verweisende Seite, Browser und Betriebssystem. Wir brauchen sie, um die Seite auszuliefern und vor Missbrauch zu schützen, und führen sie nicht mit anderen Daten zusammen.
 
 Die Verbindung zu dieser Website ist verschlüsselt (https).
 
-## Server, Protokolle und Statistik
+## Server und Protokolle
 
 Die Website liegt auf einem Server bei der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe. Pastor Simon Luthe betreut ihn.
 
 - **Zugriffsprotokolle** enthalten die vollständige IP-Adresse höchstens eine Woche. Danach wird sie automatisch gekürzt, nach rund fünf Wochen wird das Protokoll gelöscht.
 - **Fehlerprotokolle** entstehen nur, wenn beim Abruf etwas schiefgeht. Sie enthalten die IP-Adresse und werden ebenfalls nach rund fünf Wochen gelöscht.
-- **Statistik:** Aus den Zugriffsprotokollen erstellt der Server mit dem Programm AWStats eine Übersicht je Monat, etwa wie oft eine Seite aufgerufen wurde. Ihre Datei enthält auch die IP-Adressen der Besuche und wird nicht automatisch gelöscht.
+- **Auswertung der Protokolle:** Der Server erstellt daraus mit dem Programm AWStats eine Übersicht je Monat, etwa wie oft eine Seite aufgerufen wurde. Ihre Datei enthält auch die IP-Adressen der Besuche und wird nicht automatisch gelöscht.
 - **Sicherungskopien** des Servers sind verschlüsselt und liegen bei der Hetzner Online GmbH sowie auf einem eigenen Gerät. Dort können Protokolle bis zu sieben Wochen länger enthalten sein.
+
+## Statistik
+
+Wir möchten wissen, welche Termine und Seiten gebraucht werden. Dafür nutzen wir Umami, ein Programm, das auf unserem eigenen Server läuft. Die Daten gehen an niemanden sonst.
+
+Gezählt werden:
+
+- aufgerufene Seiten und Termine, der Zeitpunkt und die Seite, von der Sie kommen,
+- Browser, Betriebssystem, Art und Bildschirmgröße des Geräts, Sprache und die ungefähre Gegend (Land, Region, Ort),
+- wie schnell die Seite lädt,
+- was Sie antippen: Anmelden, in den Kalender übernehmen, teilen, Weg anzeigen, Filter, Formulare öffnen, Dokumente, Videos, Telefonnummern, Mailadressen und Links nach außen, dazu, ob eine Predigt oder Geschichte bis zum Ende gelesen wurde.
+
+Umami setzt keine Cookies und speichert Ihre IP-Adresse nicht. Aus ihr und den Angaben Ihres Browsers berechnet es eine Kennung, um mehrere Aufrufe einem Besuch zuzuordnen. Diese Kennung wechselt jeden Monat, sie nennt uns nicht Ihren Namen. Was Sie in Formulare eintragen, wird nicht erfasst. Auf den Seiten zur Seelsorge und zum Schutzkonzept zählen wir nur den Aufruf, nicht, was Sie dort antippen. Die gezählten Daten haben kein Ablaufdatum.
+
+Hat Ihr Browser „Nicht verfolgen“ (Do Not Track) oder „Global Privacy Control“ eingeschaltet, zählen wir nichts. Sie können die Zählung auch hier ausschalten. Ihr Browser merkt sich das auf diesem Gerät; einen solchen Vermerk liest die Seite bei jedem Aufruf.
+
+<button class="btn" type="button" data-messung-schalter hidden>Zählung auf diesem Gerät ausschalten</button>
 
 ## Zwischenspeicher im Browser
 

@@ -748,6 +748,7 @@
         });
       });
     }, function () {
+      if (!einzeln) document.dispatchEvent(new CustomEvent('seite:fehler'));
       behaelter.forEach(fehlerZeigen);
     });
   }
