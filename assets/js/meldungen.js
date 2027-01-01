@@ -1,4 +1,4 @@
-/* Meldungen aus ChurchDesk (KAT: Meldung): Übersicht und einzelne Meldung unter /meldungen/, Abschnitt der Startseite. */
+/* Meldungen aus ChurchDesk (KAT: Meldung): Übersicht und einzelne Meldung unter /meldungen/, Abschnitt der Startseite, Band für Wichtiges auf jeder Seite. */
 (function () {
   'use strict';
 
@@ -76,6 +76,63 @@
     abschnitt.hidden = !liste.length;
   }
 
+  /* Höchstens ein Band: die neueste aktuelle Meldung mit dem Stichwort Wichtig. */
+  function wichtige(alle, jetzt) {
+    return aufteilen(alle, jetzt).aktuell.filter(function (b) { return hat(b, 'wichtig'); })[0] || null;
+  }
+
+  function bandHtml(b) {
+    var m = window.ChurchDesk.maskiert;
+    return '<div class="container-x meldeband-innen">' +
+      '<a class="meldeband-text" href="/meldungen/?id=' + m(b.id) + '"><strong>Wichtig</strong><span>' + m(b.titel) + '</span></a>' +
+      '<button type="button" class="meldeband-zu" aria-label="Meldung ausblenden">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button></div>';
+  }
+
+  function bandSchluessel(b) { return 'meldeband-zu-' + b.id; }
+
+  /* Weggeklickt bleibt es für diese Sitzung und diese Meldung; eine neue Meldung erscheint wieder. */
+  function bandOffen(b, speicher, offeneNummer) {
+    if (!b || String(b.id) === String(offeneNummer)) return false;
+    try { return speicher.getItem(bandSchluessel(b)) !== '1'; } catch (e) { return true; }
+  }
+
+  /* Nur die ersten Textstellen der Seite: weiter unten kann das Band nichts mehr verdecken. */
+  function verdecktText(band, inhalt) {
+    var r = band.getBoundingClientRect();
+    var lauf = document.createTreeWalker(inhalt, NodeFilter.SHOW_TEXT);
+    var bereich = document.createRange();
+    for (var k, n = 0; n < 60 && (k = lauf.nextNode());) {
+      if (!k.textContent.trim()) continue;
+      n++;
+      bereich.selectNodeContents(k);
+      var flaechen = bereich.getClientRects();
+      for (var i = 0; i < flaechen.length; i++) {
+        if (flaechen[i].width > 0 && flaechen[i].bottom > r.top + 1 && flaechen[i].top < r.bottom - 1) return true;
+      }
+    }
+    return false;
+  }
+
+  function bandZeigen(b) {
+    var inhalt = document.getElementById('inhalt');
+    var leiste = document.querySelector('.nav');
+    if (!inhalt || !leiste) return;
+    var band = document.createElement('aside');
+    band.className = 'meldeband';
+    band.setAttribute('aria-label', 'Wichtige Meldung');
+    band.innerHTML = bandHtml(b);
+    band.style.setProperty('--band-oben', Math.round(leiste.getBoundingClientRect().height) + 'px');
+    band.querySelector('.meldeband-zu').addEventListener('click', function () {
+      try { sessionStorage.setItem(bandSchluessel(b), '1'); } catch (e) {}
+      band.remove();
+    });
+    inhalt.parentNode.insertBefore(band, inhalt);
+    /* Liegt als Überlagerung, damit beim Eintreffen nichts rutscht; träfe es oben auf Text, bleibt es am unteren Rand. */
+    if (getComputedStyle(band).position === 'absolute' && (window.scrollY > 0 || verdecktText(band, inhalt))) band.classList.add('meldeband--unten');
+  }
+
   function finden(alle, nummer, jetzt) {
     return alle.filter(function (b) { return String(b.id) === String(nummer) && stand(b, jetzt); })[0] || null;
   }
@@ -100,10 +157,11 @@
     var einzel = m && document.querySelector('[data-meldung-inhalt]');
     var uebersicht = document.querySelector('[data-meldungen]');
     var abschnitt = document.querySelector('[data-meldungen-start]');
-    if (!einzel && !uebersicht && !abschnitt) return;
 
     window.ChurchDesk.beitraege().then(function (alle) {
       var jetzt = new Date();
+      var oben = wichtige(alle, jetzt);
+      if (bandOffen(oben, sessionStorage, einzel ? m[1] : '')) bandZeigen(oben);
       if (einzel) {
         var b = finden(alle, m[1], jetzt);
         if (b) document.title = b.titel;
@@ -129,6 +187,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { istMeldung: istMeldung, stand: stand, aufteilen: aufteilen, ersterSatz: ersterSatz, zeileHtml: zeileHtml, listeHtml: listeHtml, finden: finden, einzelHtml: einzelHtml, fuerStart: fuerStart };
+    module.exports = { istMeldung: istMeldung, stand: stand, aufteilen: aufteilen, ersterSatz: ersterSatz, zeileHtml: zeileHtml, listeHtml: listeHtml, finden: finden, einzelHtml: einzelHtml, fuerStart: fuerStart, wichtige: wichtige, bandHtml: bandHtml, bandOffen: bandOffen };
   }
 })();

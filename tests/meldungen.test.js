@@ -143,3 +143,28 @@ test('Der Abschnitt der Startseite ist zunächst verborgen und steht zwischen Te
   assert.ok(start.indexOf('data-meldungen-start') < start.indexOf('partial "geschichten-start.html"'));
   assert.ok(start.indexOf('data-meldungen-start') < start.indexOf('id="besonderes"'));
 });
+
+test('Das Band zeigt höchstens eine Meldung: die neueste aktuelle mit dem Stichwort Wichtig', () => {
+  const wichtig = '<p>KAT: Meldung, Wichtig</p><p>Kurz.</p>';
+  const alle = [mit({ id: 1, summary: wichtig, publishDate: '2026-12-29T09:00:00.000Z' }), mit({ id: 2, summary: wichtig, publishDate: '2026-12-30T09:00:00.000Z' }),
+    mit({ id: 3, publishDate: '2026-12-31T09:00:00.000Z' }), mit({ id: 4, summary: wichtig, publishDate: '2026-10-01T09:00:00.000Z' }),
+    mit({ id: 5, summary: '<p>KAT: Blog, Wichtig</p>', publishDate: '2026-12-31T10:00:00.000Z' }), mit({ id: 6, summary: wichtig, category: { name: 'Helgoland' }, publishDate: '2026-12-31T11:00:00.000Z' })];
+  assert.equal(meldungen.wichtige(alle, JETZT).id, 2);
+  assert.equal(meldungen.wichtige([alle[2], alle[3], alle[4], alle[5]], JETZT), null);
+});
+
+test('Das Band verweist auf die Meldung, lässt sich schließen und hält fremden Text als Text', () => {
+  const html = meldungen.bandHtml(mit({ title: 'Gottesdienst <b>fällt</b> aus' }));
+  assert.ok(html.includes('<a class="meldeband-text" href="/meldungen/?id=50"><strong>Wichtig</strong><span>Gottesdienst &lt;b&gt;fällt&lt;/b&gt; aus</span></a>'));
+  assert.ok(html.includes('<button type="button" class="meldeband-zu" aria-label="Meldung ausblenden">'));
+});
+
+test('Weggeklickt bleibt das Band für diese Meldung weg, für eine neue erscheint es wieder', () => {
+  const werte = new Map([['meldeband-zu-50', '1']]);
+  const speicher = { getItem: (k) => (werte.has(k) ? werte.get(k) : null) };
+  assert.equal(meldungen.bandOffen(mit({}), speicher, ''), false);
+  assert.equal(meldungen.bandOffen(mit({ id: 51 }), speicher, ''), true);
+  assert.equal(meldungen.bandOffen(mit({ id: 51 }), speicher, '51'), false);
+  assert.equal(meldungen.bandOffen(null, speicher, ''), false);
+  assert.equal(meldungen.bandOffen(mit({ id: 52 }), { getItem: () => { throw new Error('gesperrt'); } }, ''), true);
+});

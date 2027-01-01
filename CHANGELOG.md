@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Eine Meldung mit dem zusätzlichen Stichwort „Wichtig“ erscheint als schmales Band auf jeder Seite, am Handy am unteren Rand; es lässt sich wegklicken und bleibt dann für diesen Besuch weg.
 - Die Startseite zeigt unter den Terminen bis zu drei aktuelle Meldungen mit Datum, Titel und einem Satz; gibt es keine, steht dort nichts.
 - Meldungen haben eine eigene Seite: oben, was gerade gilt, darunter „Vergangene Meldungen“ aus den letzten zwölf Monaten; jede Meldung hat eine eigene Ansicht mit Datum. Eine Meldung ist ein ChurchDesk-Beitrag mit dem Stichwort „Meldung“ und gilt bis zu ihrem Ablaufdatum, ohne Ablaufdatum 14 Tage.
 - Die Hilfe der Redaktion erklärt die Stichworte, die in ChurchDesk-Terminen etwas bewirken: Highlight, Slider, Ausgebucht, Geändert, die Zeilen für Anmeldung und eigene Adresse und die Absage im Titel.
