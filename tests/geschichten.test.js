@@ -7,8 +7,9 @@ const path = require('node:path');
 const WESSEL = { slug: 'wessel', name: 'Wesselburen', churchdeskId: 78941 };
 globalThis.window = { CD_ORG: 2729, CD_TOKEN: '', CD_GEMEINDEN: [WESSEL] };
 const cd = require('../assets/js/churchdesk.js');
-const { auswaehlen, kuerzen } = require('../assets/js/geschichten.js');
+const termine = require('../assets/js/termine.js');
 const { reinigen } = require('../assets/js/termin.js');
+const { auswaehlen, kuerzen, seite, fehlerSeite } = require('../assets/js/geschichten.js');
 const lies = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 
 const JETZT = new Date('2026-12-23T12:00:00Z');
@@ -61,4 +62,19 @@ test('Bilder im Text nur aus ChurchDesk', () => {
 test('Übersicht und Startseite nehmen Blogbeiträge auf und kennen die übernommenen', () => {
   assert.ok(lies('layouts/geschichte/list.html').includes('data-geschichten="{{ partial "blognummern.html" . | jsonify }}"'));
   assert.ok(lies('layouts/partials/geschichten-start.html').includes('data-hoechstens="3"'));
+});
+
+test('Die einzelne Geschichte nennt Monat und Jahr nach Ortszeit Berlin, gleich auf welchem Gerät', () => {
+  const leer = { childNodes: [] };
+  assert.ok(seite(mit({ publishDate: '2026-12-31T23:30:00.000Z' }), leer).endsWith('<div class="container-x gesch-autor">Januar 2027</div>'));
+  assert.ok(seite(mit({}), leer).endsWith('<div class="container-x gesch-autor">Dezember 2026</div>'));
+});
+
+test('Scheitert der Abruf, steht auf der einzelnen Seite ein Fehler mit Ausweg statt „nicht gefunden“', () => {
+  globalThis.window.CD_BUERO = { name: 'Kirchenbüro', telefon: '04833 42860', telefonAnzeige: '04833 42860' };
+  const html = fehlerSeite('Die Geschichte lässt sich gerade nicht laden.');
+  assert.ok(html.includes('<p class="cd-fehler-text">Die Geschichte lässt sich gerade nicht laden.</p>'));
+  assert.ok(html.includes('data-erneut="1"'));
+  assert.ok(html.includes('<a href="tel:0483342860">04833 42860</a>'));
+  assert.ok(!html.includes('finden wir nicht'));
 });

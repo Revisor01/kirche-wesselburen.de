@@ -94,6 +94,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Lässt sich eine einzelne Geschichte gerade nicht laden, steht dort ein Hinweis mit „Erneut versuchen“ und der Nummer des Büros statt „Diese Geschichte finden wir nicht“.
 - Zwischentitel in Predigten überspringen keine Überschriftenebene mehr; Vorlesehilfen finden sie in der richtigen Reihenfolge.
 - Das Menü am Handy lässt sich mit der Tastatur bedienen: Beim Öffnen steht der Fokus auf dem ersten Eintrag, Tab bleibt im Menü, Esc und das Kreuz führen zurück zum Menüknopf. Oben im Menü steht derselbe Name wie in der Leiste.
 - „Nächster Gottesdienst“ steht am Handy als erste Zeile im Menü und ist auf breiten Bildschirmen früher zu sehen; der Knopf ist größer, meldet Vorlesehilfen seinen Zustand und schließt mit Esc.

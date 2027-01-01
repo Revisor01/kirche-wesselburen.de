@@ -571,10 +571,10 @@
   }
 
   /* Dritter Zustand neben Liste und „nichts eingetragen“: der Abruf ist gescheitert. */
-  function fehlerHtml(buero) {
+  function fehlerHtml(buero, text) {
     var nummer = buero && buero.telefon ? String(buero.telefon).replace(/[^+0-9]/g, '') : '';
     return '<div class="cd-fehler" role="alert">' +
-      '<p class="cd-fehler-text">Die Termine lassen sich gerade nicht laden.</p>' +
+      '<p class="cd-fehler-text">' + m(text || 'Die Termine lassen sich gerade nicht laden.') + '</p>' +
       '<div class="cd-fehler-wege"><button type="button" class="btn" data-erneut="1">Erneut versuchen</button>' +
         (nummer ? '<p class="cd-fehler-tel">' + m(buero.name || 'Kirchenbüro') + ': <a href="tel:' + m(nummer) + '">' +
           m(buero.telefonAnzeige || buero.telefon) + '</a></p>' : '') +
