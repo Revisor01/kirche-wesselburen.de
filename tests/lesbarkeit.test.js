@@ -101,7 +101,7 @@ test('die Kontaktleiste steht unter ihrem Titel in drei Spalten mit Fließtextgr
 test('auf dem Handy stehen Menschen überall quer über die volle Breite, mit dem Gesicht im Bild', () => {
   const datei = lies('assets/css/erscheinungsbild.css');
   const breit = datei.indexOf('minmax(min(100%, 15rem), 17rem)) !important');
-  const schmal = datei.indexOf('.personen-raster.personen-raster, .gemeinde-team .team-grid { grid-template-columns: 1fr !important; gap: .75rem; }');
+  const schmal = datei.indexOf('.personen-raster.personen-raster, .team .team-grid { grid-template-columns: 1fr !important; gap: .75rem; }');
   assert.ok(breit > 0 && schmal > breit, 'die Handyregel muss die feste Spaltenbreite für beide Raster überstimmen');
   assert.ok(datei.includes('.member-card .member-img img { object-position: var(--member-fokus, center); }'));
   assert.doesNotMatch(lies('assets/css/sektion-gemeindeseite.css'), /\.gemeinde-team \.member-card/);
@@ -128,4 +128,23 @@ test('Untergrenzen: Fotonachweis im Farbkopf sichtbar, Tippflächen und Auswahlf
   assert.match(css, /@media \(max-width: 699px\) \{ \.switcher-auswahl select \{ font-size: 1rem;/);
   assert.match(lies('layouts/home.html'), /\{\{ if eq \$i 0 \}\}<h1 class="hero-title">\{\{ else \}\}<h2 class="hero-title">\{\{ end \}\}/);
   assert.ok(!lies('assets/js/haupt.js').includes('<h1'));
+});
+
+test('Telefon und Mail im Angabenstreifen sind antippbar, Uhrzeiten und Namen brechen nicht auseinander', () => {
+  const zeile = lies('layouts/partials/infozeile.html');
+  assert.ok(zeile.includes('<a href="mailto:%s">%s</a>'));
+  assert.ok(zeile.includes('<a href="tel:%s">%s</a>'));
+  assert.ok(zeile.includes('"${1}\\u00a0Uhr"'));
+});
+
+test('Das Terminbild im Startkopf erscheint auch auf dem iPhone mit Safari-Leisten', () => {
+  const datei = lies('assets/css/nachtrag-termine.css');
+  const grenze = datei.match(/@media \(max-width: 899px\) and \(max-height: (\d+)px\), \(max-height: 519px\) \{\n  \.hero-folie\.hero-folie--termin img\.hero-flyer \{ display: none; \}/);
+  assert.ok(Number(grenze[1]) < 640, 'iPhones zeigen rund 660 px');
+  assert.ok(!lies('assets/js/termine.js').includes('hero-kicker'), 'keine kleine Zeile über dem Termin');
+});
+
+test('Das Blätterheft passt auf schmale Bildschirme: Einzelseiten, kurze Leiste', () => {
+  const heft = lies('layouts/partials/magazin.html');
+  assert.match(heft, /if \(window\.innerWidth < 700\) \{\n\s+DFLIP\.defaults\.pageMode = 1;\n\s+DFLIP\.defaults\.hideControls = /);
 });

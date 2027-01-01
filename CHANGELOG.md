@@ -101,6 +101,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf dem Handy: Bilder der Termine erscheinen im Startkopf auch auf dem iPhone, das Mohltied-Heft füllt die Breite, Telefonnummern und Mailadressen bei Kita und Haus der Jugend lassen sich antippen, und Uhrzeiten brechen nicht mehr um.
 - Auf dem Handy füllen die Karten der Mitarbeitenden auf den Gemeindeseiten die Breite, zeigen das Gesicht ganz, und Mailadressen brechen nicht mehr mitten im Wort um.
 - Die Vorschau in der Redaktion zeigt Menschen als dieselben Karten wie die Website.
 - Im Kalender liegt das Datum beim Scrollen auf dem Handy nicht mehr über den Terminen und am Rechner nicht mehr hinter den Filtern.
@@ -208,6 +209,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Startseite auf dem Handy kürzer: Lebensfeste und Menschen stehen in kompakten Karten.
+- Die Kinderkonzerte sind neu beschrieben: eine Woche im Juni mit dem Duo Pertar für Kitas und Grundschulen. Die Musikseite zeigt das Musikjahr mit Kinderkonzerten, Festival und Orgelsommer.
 - Die beiden Haltungspapiere zur Landtagswahl liegen jetzt direkt auf der Website.
 - Die Datenschutzhinweise nennen den Anbieter des Servers, die Speicherdauer der Protokolle und die Statistik.
 - Über den Geschichten steht keine kleine Zeile mehr wie „Danke“ oder „Ein Abschied“.

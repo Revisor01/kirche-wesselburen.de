@@ -126,7 +126,7 @@ bausteine:
     ein Makel, Kunst und Kultur sind weit weg.
   zitat: >-
     „Wir machen einen Tisch auf. Jeden Mittag. Drei Wochen lang. Und es kommen
-    Menschen, die einfach mal raus wollen aus der eigenen Küche."
+    Menschen, die einfach mal raus wollen aus der eigenen Küche.“
   textDanach: |
     Deshalb hat die Kirchengemeinde mit dem Diakonischen Werk und vielen
     sozialen Partnerinnen und Partnern 2024 Mohltied ins Leben gerufen. Gutes
@@ -145,7 +145,7 @@ bausteine:
 
 - typ: postkarte
   anker: auf-einen-blick
-  titel: "Mohltied '27: Gemeinsam statt allein"
+  titel: "Mohltied ’27: Gemeinsam statt allein"
   text: |
     Gemeinsam essen, reden und Zeit miteinander verbringen: Drei Wochen lang
     ist St. Bartholomäus montags bis freitags von 11 bis 16 Uhr geöffnet. Das

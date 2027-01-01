@@ -829,7 +829,7 @@ button, input, select, textarea { font-family: inherit; }
 .event-anriss, .event-grid > .event-card .event-anriss, .gesch-karte-anriss, .mz-kurz, .kasu-card .kasu-text, .sermon .sermon-lead, .hero .hero-sub,
 .mz-personname, .hero-link, .nav-logo__ort, .nav-logo__kurz { font-size: var(--t-text); line-height: 1.5; }
 .nav-links > a, .nav-links > .nav-dropdown > a, .nav-logo__kirche, .nav-dropdown-menu-group, .nav-dropdown-menu-title, .dd-sub, .nav-live, .nav-live *,
-.hero-kicker, .hero .hero-kirche, .switcher-label, .switcher-auswahl select, .pill, .btn,
+.hero .hero-kirche, .switcher-label, .switcher-auswahl select, .pill, .btn,
 .event-grid .event-kal span, .event-grid > .event-card .event-meta, .event-grid > .event-card .event-person, .event-meta span,
 .mz-wann, .mz-termin, .mz-rolle, .mz-mehr, .sermon-meta, .kasu-card .kasu-num, .kasu-card .kasu-cta,
 .member-role, .member-tag, .member-focus, .member-tel, .member-mail, .gem-info-church, .gem-info-arrow,
@@ -960,12 +960,13 @@ button, input, select, textarea { font-family: inherit; }
 .member-card .member-img img { object-position: var(--member-fokus, center); }
 /* Auf dem Handy Bild links, Text rechts, über die volle Breite. */
 @media (max-width: 599px) {
-  .personen-raster.personen-raster, .gemeinde-team .team-grid { grid-template-columns: 1fr !important; gap: .75rem; }
-  :is(.personen-raster, .gemeinde-team) .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }
-  :is(.personen-raster, .gemeinde-team) .member-img { aspect-ratio: auto; height: 100%; min-height: 9rem; margin: 0; border-bottom: 0; }
-  :is(.personen-raster, .gemeinde-team) .member-img picture { display: block; height: 100%; }
-  :is(.personen-raster, .gemeinde-team) .member-body { padding: 1rem; }
-  :is(.personen-raster, .gemeinde-team) .member-mail { overflow-wrap: anywhere; }
+  .personen-raster.personen-raster, .team .team-grid { grid-template-columns: 1fr !important; gap: .75rem; }
+  :is(.personen-raster, .team) .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }
+  :is(.personen-raster, .team) .member-img { aspect-ratio: auto; height: 100%; min-height: 9rem; margin: 0; border-bottom: 0; }
+  :is(.personen-raster, .team) .member-img picture { display: block; height: 100%; }
+  :is(.personen-raster, .team) .member-body { padding: 1rem; }
+  :is(.personen-raster, .team) .member-mail { overflow-wrap: anywhere; }
+  :is(.personen-raster, .team) .member-focus { margin-bottom: 0; }
 }
 /* Ein oder zwei Menschen: Überschrift links, Karten rechts ab der Mitte; ab drei füllen die Karten die Breite selbst. */
 @media (min-width: 900px) {
@@ -1030,5 +1031,18 @@ button, input, select, textarea { font-family: inherit; }
   .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > * { grid-column: 1; }
   .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > .team-grid { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
-/* Verweise der untersten Zeile brauchen Abstand, seit dort mehr als zwei stehen. */
-.footer-bottom a + a { margin-left: 1.25rem; }
+/* Abstand über gap: bei margin rückte der umgebrochene letzte Verweis ein. */
+.footer-bottom span:has(> a + a) { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+/* Angaben im Streifen: antippbar, aber ohne die Ruhe der Serifenzeile zu stören. */
+.m-info-item b a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.m-karte-hinweis a { text-decoration: underline; text-underline-offset: .2em; }
+.event-grid .event-kal { gap: .15rem; }
+@media (max-width: 599px) {
+  /* Sechs hohe Karten untereinander ergaben drei Bildschirme mit viel Leere. */
+  .kasu-card.kasu-card { min-height: 0; padding: 1.5rem; gap: .5rem; }
+  .kasu-card .kasu-num, .kasu-card .kasu-name, .kasu-card .kasu-text { margin: 0; }
+  .kasu-card .kasu-cta { margin-top: .5rem; }
+  /* Bildstrecken zu zweit: elf Fotos in voller Breite waren eine halbe Seite Scrollen. */
+  .bilder--collage { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .bilder--collage .bilder__feld:first-child, .bilder--collage .bilder__feld:last-child:nth-child(even) { grid-column: 1 / -1; }
+}

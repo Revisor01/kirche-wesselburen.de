@@ -27,6 +27,27 @@ bausteine:
   intro: Was in den nächsten Monaten in unseren Kirchen erklingt. Die wöchentlichen
     Proben stehen im vollen Kalender.
 
+- typ: karten
+  titel: "Das Musikjahr in St. Bartholomäus"
+  karten:
+  - kicker: Eine Woche im Juni
+    titel: "Kinderkonzerte"
+    text: Das Duo Pertar spielt für Kitas und Grundschulen, mehrmals am Tag. Zum
+      Abschluss gibt es ein Konzert für alle.
+    ziel: /besonderes/kinderkonzerte/
+    zielText: Zu den Kinderkonzerten
+  - kicker: Im Sommer
+    titel: "Schleswig-Holstein Musik Festival"
+    text: Das Festival ist regelmäßig zu Gast. Karten gibt es beim Festival selbst.
+    ziel: /besonderes/musikfestival/
+    zielText: Zum Festival
+  - kicker: Freitagabends, Ende Juli bis Ende August
+    titel: "Orgelsommer"
+    text: Die Konzertreihe an der Klapmeyer-Orgel, mit Gunnar Sundebo und
+      Gastorganist:innen.
+    ziel: /besonderes/orgelsommer/
+    zielText: Zum Orgelsommer
+
 - typ: erzaehlung
   titel: "Die Klapmeyer-Orgel"
   text: |
@@ -61,20 +82,12 @@ bausteine:
       im Jahr, Chorreisen alle zwei Jahre. Gesucht werden Tenöre und Bässe.
   - kicker: Wesselburen
     titel: "Kinderchor"
-    text: Für Kinder ab sieben Jahren. Sie singen und spielen Theater, in eigenen
-      Kinderkonzerten und in Familiengottesdiensten.
-    ziel: /besonderes/kinderkonzerte/
-    zielText: Zu den Kinderkonzerten
+    text: Für Kinder ab sieben Jahren. Sie singen und spielen Theater, auch in
+      Familiengottesdiensten.
   - kicker: Wesselburen · 1. und 3. Donnerstag, 19.30 Uhr
     titel: "Gospelchor"
     text: Moderne, rhythmische Musik, bei Gottesdiensten und bei Hochzeiten. Geprobt
       wird im Gemeindehaus.
-  - kicker: Wesselburen · Sommer
-    titel: "Orgelsommer"
-    text: Die Konzertreihe an der Klapmeyer-Orgel. Mit Gunnar Sundebo und
-      Gastorganist:innen — Barockes auf einem Instrument seiner Zeit.
-    ziel: /besonderes/orgelsommer/
-    zielText: Zum Orgelsommer
 
 - typ: personen
   titel: "Wer die Musik macht"

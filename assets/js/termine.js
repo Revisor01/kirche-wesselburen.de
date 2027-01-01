@@ -551,7 +551,6 @@
   function alsFolie(t) {
     return {
       titel: t.titel,
-      kicker: t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Als Nächstes'),
       wann: wannKurz(t),
       ort: (t.ort || '').replace(/\s*\|\s*/g, ' · '),
       bild: t.bild,
@@ -561,8 +560,7 @@
   }
 
   function folieHtml(f) {
-    return '<p class="hero-kicker">' + m(f.kicker || 'Als Nächstes') + '</p>' +
-      '<h2 class="hero-title"><span class="reveal-line"><span>' + m(f.titel) + '</span></span></h2>' +
+    return '<h2 class="hero-title"><span class="reveal-line"><span>' + m(f.titel) + '</span></span></h2>' +
       '<p class="hero-sub reveal-line"><span>' + m(f.wann || '') +
         (f.ort ? ' · ' + m(f.ort) : '') + '</span></p>' +
       (f.url ? '<div class="hero-actions"><a href="' + m(f.url) +
