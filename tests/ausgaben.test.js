@@ -56,7 +56,8 @@ test('der Fußzeilentitel einer Ausgabe hat ein Leerzeichen vor dem zweiten Satz
 test('Wesselburen hat eine eigene Vorschau, Büsum bleibt Artefakt, alle Jobs schreiben die Weiterleitungen', () => {
   const ablauf = lies('.github/workflows/deploy.yml');
   assert.match(ablauf, /\n  wesselburen-ausgabe:\n/);
-  assert.match(ablauf, /build-env: \$\{\{ secrets\.BUILD_ENV_AUSGABE_WESSELBUREN \}\}/);
+  assert.match(ablauf, /build-env: \|\n        \$\{\{ secrets\.BUILD_ENV_AUSGABE_WESSELBUREN \}\}\n        \$\{\{ secrets\.UMAMI_ENV_AUSGABE_WESSELBUREN \}\}/);
+  assert.match(ablauf, /build-env: \$\{\{ secrets\.BUILD_ENV_HELGOLAND \}\}/, 'Helgoland zählt nicht');
   assert.match(ablauf, /ausgabe: \[buesum\]/);
   assert.equal((ablauf.match(/python3 scripts\/weiterleitungen\.py public/g) || []).length, 3);
   assert.match(ablauf, /HUGO_ENVIRONMENT="\$AUSGABE" python3 scripts\/pruefe-ruhende-gemeinden\.py/);
