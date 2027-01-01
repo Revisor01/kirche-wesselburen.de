@@ -29,3 +29,12 @@ test('Abschnitte mit Überschrift und Text ohne Bild stehen ab 1100 px zweispalt
   assert.ok(lies('layouts/partials/baustein.html').includes('{{ else if and $b.titel $b.text }} kasu-section--text{{ end }}'));
   assert.match(css, /\.kasu-section--text > \.container-x, \.projekt-body:has\(> h2:first-child\) \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
 });
+
+test('Gemeindeseite: Kirchenfoto im Farbkopf, keine Anschrift im Kopf, das Kopfbild nicht noch einmal in der Geschichte', () => {
+  const l = lies('layouts/gemeinden/single.html');
+  assert.match(l, /"knoepfe" \(slice[^\n]+\n\s+"foto" \(cond \(ne \.Params\.hero nil\) \(dict "src" \.Params\.hero/);
+  assert.ok(!l.includes('"spalte"'));
+  assert.ok(l.includes('{{ with .Params.storyBild }}'));
+  assert.ok(!l.includes('.Params.storyBild | default .Params.hero'));
+  assert.match(css, /\.gemeinde-story \.m-story-text > \.bild-figur \+ \.bild-figur \{ grid-column: 2; \}/);
+});

@@ -930,3 +930,17 @@ button, input, select, textarea { font-family: inherit; }
   .projekt-body:has(> h2:first-child) > h2 { grid-column: 1; margin: 0; }
   .projekt-body:has(> h2:first-child) > h2 ~ h2, .projekt-body:has(> h2:first-child) > h2 ~ h2 + * { margin-top: var(--s6); }
 }
+
+/* ---- Gemeindeseite: zwei Bilder im Text nebeneinander; ohne eigenes Motiv steht die Überschrift links und der Text rechts. ---- */
+@media (min-width: 700px) {
+  .gemeinde-story .m-story-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s3); align-items: start; }
+  .gemeinde-story .m-story-text > * { grid-column: 1 / -1; }
+  .gemeinde-story .m-story-text > .bild-figur:has(+ .bild-figur) { grid-column: 1; }
+  .gemeinde-story .m-story-text > .bild-figur + .bild-figur { grid-column: 2; }
+}
+@media (min-width: 1000px) {
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) { row-gap: 0; grid-template-rows: auto auto 1fr; }
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div { display: contents; }
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div > * { grid-column: 1; }
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div > .m-story-text { grid-column: 2; grid-row: 1 / span 3; }
+}

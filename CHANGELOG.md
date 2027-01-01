@@ -165,6 +165,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Seiten der Gemeinden zeigen im farbigen Kopf jetzt das Foto ihrer Kirche; die Anschrift steht nur noch einmal, in der Zeile darunter. Zwei Bilder im Text zur Kirche stehen nebeneinander statt untereinander.
 - Lesetexte stehen auf breiten Bildschirmen nicht mehr allein am linken Rand: Predigten und Geschichten zeigen rechts daneben ihre Angaben, lange Seiten ein Inhaltsverzeichnis, und bei kurzen Abschnitten steht die Überschrift links und der Text rechts daneben. Die Zeilen bleiben überall gut lesbar kurz.
 - Jugendreise, Kinder-Kirchen-Übernachtung und „Segen für dich“ zeigen eigene Fotos statt gekaufter Bilder.
 - Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.
