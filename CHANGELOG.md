@@ -259,6 +259,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
 
 ### Sonstiges
+- Die Redaktion lädt ihr Werkzeug in einer festen Hauptversion statt ungeprüft in jeder künftigen.
 - Alte Adressen der bisherigen Websites von Wesselburen und Helgoland leiten auf die passenden neuen Seiten weiter.
 - Die Website für Wesselburen und Neuenkirchen hat eine eigene Vorschau, wie sie später unter kirche-wesselburen.de erscheint.
 - Für alle, die an der Website mitarbeiten, steht jetzt an einer Stelle, wie das Projekt gestartet wird, wie die Seiten aus Bausteinen entstehen und welche Regeln für Änderungen gelten.

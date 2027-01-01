@@ -24,3 +24,11 @@ test('Die eigene Gemeinde einer Seite geht den geerbten Gemeinden vor', () => {
   assert.ok(vorlage.includes('{{- with .Params.gemeinde }}{{ $liste = slice . }}{{ else }}{{ with .Params.gemeinden }}{{ $liste = $liste | append . }}{{ end }}{{ end -}}'));
   assert.doesNotMatch(vorlage, /with \.Params\.gemeinde \}\}\{\{ \$liste = \$liste \| append/);
 });
+
+test('Die Redaktion lädt die Hauptversion 5 ihres Werkzeugs, nicht ungeprüft jede künftige', () => {
+  const seite = lies('static/admin/index.html');
+  const quellen = [...seite.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(quellen, ['https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js', 'vorschau.js', 'redaktion.js']);
+  assert.doesNotMatch(seite, /@latest|@sveltia\/cms\/dist/);
+  assert.doesNotMatch(seite, /integrity=/);
+});
