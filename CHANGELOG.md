@@ -204,6 +204,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Das Impressum nennt Pastor Simon Luthe als Vorsitzenden des Kirchengemeinderats und als inhaltlich verantwortlich.
 - Das Schutzkonzept ist im Design der Gemeinden neu gesetzt und nennt die beiden Vertrauenspersonen; eine Lücke und mehrere Schreibfehler sind behoben.
 - Der Sünndag zeigt die Hefte 15 bis 17; ältere Ausgaben stehen nicht mehr online.
 - Die Jugendreise nennt Ziel, Termin, Alter und Plätze für 2027: Südtirol, 11. bis 24. Juli, 40 Jugendliche von 13 bis 16 Jahren.

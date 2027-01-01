@@ -34,7 +34,7 @@ So beginnt das Schutzkonzept für die Kinder- und Jugendmaßnahmen unserer Kirch
 ## An wen Sie sich wenden können
 
 **Vertrauenspersonen für die Kinder- und Jugendmaßnahmen**<br>
-Ingrid Awanessi und Marie Luise Maack<br>
+Ingrid Awanessi und Marie-Luise Maack<br>
 erreichbar über das Kirchenbüro, Telefon [04833 42860](tel:+49483342860)
 
 **Meldebeauftragter des Kirchenkreises Dithmarschen**<br>
