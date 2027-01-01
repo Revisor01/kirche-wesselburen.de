@@ -31,6 +31,8 @@ test('über Abschnittsüberschriften steht keine kleine Zeile: nicht in Vorlagen
   const felder = lies('static/admin/config.yml').split('\n').filter((z) => z.includes('Kleine Zeile über der Überschrift'));
   assert.deepEqual(felder, ['    label: Kleine Zeile über der Überschrift'], 'nur im Kopf der einzelnen Seiten');
   assert.doesNotMatch(lies('static/admin/vorschau.js'), /section-label|m-label/);
+  for (const datei of alleDateien('content/geschichten', '.md')) assert.doesNotMatch(lies(datei), /^anlass:/m, datei);
+  for (const datei of ['layouts/partials/geschichte-karte.html', 'layouts/geschichte/single.html', 'assets/js/geschichten.js']) assert.doesNotMatch(lies(datei), /anlass|karte-label|overline/i, datei);
 });
 
 test('die Infozeile bricht nicht bei fünf Angaben um: Spalten richten sich nach der Zahl der Angaben', () => {

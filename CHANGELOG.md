@@ -205,6 +205,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Über den Geschichten steht keine kleine Zeile mehr wie „Danke“ oder „Ein Abschied“.
 - Über den Abschnittsüberschriften stehen keine kleinen Zeilen mehr wie „Begleitung durchs Leben“ oder „Gut zu wissen“; einige Überschriften sagen dafür selbst deutlicher, worum es geht.
 - Das Impressum nennt Pastor Simon Luthe als Vorsitzenden des Kirchengemeinderats und als inhaltlich verantwortlich.
 - Das Schutzkonzept steht in der Fassung vom 16. März 2026 auf der Seite, mit den beiden Vertrauenspersonen. Neu sind Abschnitte zu Fahrten, Geschlechtervielfalt und Datenschutz sowie die Erneuerung der Führungszeugnisse nach fünf Jahren. Es gilt für Wesselburen und Neuenkirchen, bei Konfi-Zeit und Jugendreise auch für Büsum.

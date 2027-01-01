@@ -27,8 +27,7 @@
     a.dataset.datum = b.datum.toISOString();
     a.style.setProperty('--c-gesch', b.gemeinde.farbe);
     a.innerHTML = '<div class="gesch-karte-bild">' + (b.bild ? '<img src="' + m(b.bild) + '" alt="" loading="lazy" decoding="async">' : '') + '</div>' +
-      '<div class="gesch-karte-text"><div class="gesch-karte-label">Aus ' + m(b.gemeinde.name) + '</div>' +
-      '<h3 class="gesch-karte-titel">' + m(b.titel) + '</h3>' +
+      '<div class="gesch-karte-text"><h3 class="gesch-karte-titel">' + m(b.titel) + '</h3>' +
       (b.anriss ? '<p class="gesch-karte-anriss">' + m(kuerzen(b.anriss, 150)) + '</p>' : '') + '</div>';
     return a;
   }

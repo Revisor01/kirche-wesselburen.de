@@ -3,7 +3,6 @@
 title: "Als die Kirche plötzlich voll war"
 date: 2026-09-01
 draft: false
-anlass: Heiligabend
 bild: /images/neuenkirchen/st-jacobi.webp
 bildAlt: St. Jacobi in Neuenkirchen von außen
 bildCredit: Christine Raczka

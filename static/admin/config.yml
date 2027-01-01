@@ -895,7 +895,7 @@ collections:
   folder: content/geschichten
   create: true
   slug: '{{slug}}'
-  summary: '{{title}} — {{anlass}}'
+  summary: '{{title}}'
   sortable_fields: [date, title]
   description: 'Erzähltes aus dem Gemeindeleben. Wer vorkommt, muss einverstanden sein. Meldungen und Blog: in ChurchDesk.'
   fields:
@@ -904,7 +904,7 @@ collections:
     widget: abschnitt
     required: false
     preview: false
-    hint: 'Überschrift, Anlass, Anriss und Bild. Wer in einer Geschichte vorkommt, muss einverstanden sein; bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen. Kurze Meldungen gehören nicht hierher, sondern nach ChurchDesk.'
+    hint: 'Überschrift, Anriss und Bild. Wer in einer Geschichte vorkommt, muss einverstanden sein; bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen. Kurze Meldungen gehören nicht hierher, sondern nach ChurchDesk.'
   - name: title
     label: Überschrift
     widget: string
@@ -915,11 +915,6 @@ collections:
     date_format: DD.MM.YYYY
     time_format: false
     hint: Bestimmt die Reihenfolge. Am Ende der Geschichte stehen Monat und Jahr, im Kopf steht kein Datum.
-  - name: anlass
-    label: Worum geht es?
-    widget: string
-    required: false
-    hint: 'Steht klein über der Überschrift. Etwa: Eine Trauung · Ein Abschied · Aus der Konfi-Zeit'
   - name: gemeinde
     label: Gemeinde
     widget: select
