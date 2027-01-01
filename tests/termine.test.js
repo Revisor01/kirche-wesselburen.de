@@ -262,3 +262,9 @@ test('Die Textschrift wird vorab geladen, damit Filterknöpfe nicht nach dem ers
     assert.ok(kopf.indexOf(datei) < kopf.indexOf('/fonts/schriften.css'));
   }
 });
+
+test('das Datum klebt nur neben den Terminen, nie darüber, und bleibt unter der Filterleiste sichtbar', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../assets/css/sektion-kalender.css'), 'utf8');
+  assert.doesNotMatch(css.match(/^\.k-day-date \{[^}]*\}/m)[0], /sticky/);
+  assert.match(css, /@media \(min-width: 900px\) \{\n  \.k-day-block \{ grid-template-columns: 220px 1fr; gap: 3rem; \}\n(?:  \/\*.*\*\/\n)?  \.k-day-date \{ position: sticky; top: 12rem; \}\n\}/);
+});
