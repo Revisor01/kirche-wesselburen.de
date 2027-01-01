@@ -1935,7 +1935,8 @@ collections:
   label_singular: Seite
   folder: content
   create: true
-  fields:
+  description: 'Einzelne Seiten wie Musik, Kita oder Schutzkonzept. Impressum und Datenschutz stehen unter „Rechtliches“.'
+  fields: &seitenfelder
   - name: abschnitt_kopf
     label: 1 · Kopf der Seite
     widget: abschnitt
@@ -2081,6 +2082,12 @@ collections:
     - {label: Büsum, value: buesum}
     - {label: Urlauberseelsorge, value: urlauber}
     - {label: Helgoland, value: helgoland}
+  - name: imFuss
+    label: Ganz unten auf jeder Seite verlinken
+    widget: boolean
+    required: false
+    default: false
+    hint: 'Mit Haken steht ein Link auf diese Seite in der untersten Zeile jeder Seite, neben Impressum und Datenschutz. Die Reihenfolge dort folgt der Zahl bei „Reihenfolge“.'
   - name: weight
     label: Reihenfolge
     widget: number
@@ -2093,6 +2100,20 @@ collections:
     required: false
     default: false
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
+- name: recht-wesselburen
+  label: ⚖️ Rechtliches Wesselburen und Neuenkirchen
+  label_singular: Seite
+  folder: content/ausgaben/wesselburen
+  create: true
+  description: 'Impressum, Datenschutz und andere Seiten, die nur auf der Website von Wesselburen und Neuenkirchen stehen. Der Dateiname bestimmt die Adresse: impressum wird /impressum/.'
+  fields: *seitenfelder
+- name: recht-helgoland
+  label: ⚖️ Rechtliches Helgoland
+  label_singular: Seite
+  folder: content/ausgaben/helgoland
+  create: true
+  description: 'Impressum, Datenschutz und andere Seiten, die nur auf der Website von Helgoland stehen. Der Dateiname bestimmt die Adresse: impressum wird /impressum/.'
+  fields: *seitenfelder
 - name: suenndag
   label: 📰 Sünndag
   files:

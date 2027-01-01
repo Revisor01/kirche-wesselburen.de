@@ -14,3 +14,10 @@ title = "Kirchengemeinde Büsum"
   [params.spenden]
     iban = ""
 
+
+# Büsum hat noch keine eigenen Rechtstexte; die der anderen Ausgaben gelten hier nicht.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+    excludeFiles = "ausgaben/**"

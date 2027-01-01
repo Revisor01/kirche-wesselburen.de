@@ -65,8 +65,8 @@ test('Der Bearbeitungsbereich ist gegliedert und speichert die Gliederung nicht 
   assert.match(konfig, /^output:\n  omit_empty_optional_fields: true$/m);
   for (const s of ['segen', 'besonderes', 'gemeinden', 'seiten', 'predigten', 'geschichten']) {
     const ab = konfig.indexOf(`\n- name: ${s}\n`);
-    const felder = konfig.slice(konfig.indexOf('  fields:\n', ab), konfig.indexOf('\n- name:', ab + 5));
-    assert.match(felder, /^  fields:\n  - name: abschnitt_kopf\n/, s);
+    const felder = konfig.slice(konfig.indexOf('\n  fields:', ab) + 1, konfig.indexOf('\n- name:', ab + 5));
+    assert.match(felder, /^  fields:(?: &[a-z]+)?\n  - name: abschnitt_kopf\n/, s);
   }
   const abschnitte = [...konfig.matchAll(/- name: (abschnitt_[a-z]+)\n\s+label: [^\n]+\n\s+widget: abschnitt\n\s+required: false\n/g)];
   assert.ok(abschnitte.length >= 25, `nur ${abschnitte.length} Abschnitte`);

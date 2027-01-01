@@ -82,3 +82,14 @@ disableKinds = ["taxonomy", "term", "rss"]
     name = "Predigten"
     pageRef = "/predigten"
     weight = 30
+
+# Seiten unter content/ausgaben/<name>/ gehören zu einer Ausgabe und liegen dort unter derselben Adresse, etwa /impressum/.
+# Ohne Ausgabe gilt Wesselburen; eine Ausgabe hängt in ihrer Konfiguration den eigenen Ordner ein.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+    excludeFiles = "ausgaben/**"
+  [[module.mounts]]
+    source = "content/ausgaben/wesselburen"
+    target = "content"

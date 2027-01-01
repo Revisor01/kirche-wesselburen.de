@@ -17,12 +17,11 @@ title = "Kirchengemeinde Helgoland"
   [params.spenden]
     iban = ""
 
-[menus]
-  [[menus.recht]]
-    name = "Impressum"
-    pageRef = "/impressum"
-    weight = 10
-  [[menus.recht]]
-    name = "Datenschutz"
-    pageRef = "/datenschutz"
-    weight = 20
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+    excludeFiles = "ausgaben/**"
+  [[module.mounts]]
+    source = "content/ausgaben/helgoland"
+    target = "content"

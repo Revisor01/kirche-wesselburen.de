@@ -66,3 +66,59 @@ test('die Kanäle in der Fußzeile sind die der bisherigen Websites, erfundene A
   }
   assert.ok(lies('layouts/partials/footer.html').includes('{{- with $b.socials }}'));
 });
+
+// Ausgaben ohne eigene Rechtstexte; Büsum wird noch nicht veröffentlicht, nur als Vorschau gebaut.
+const OHNE_RECHTSTEXTE = ['buesum'];
+const ausgaben = fs.readdirSync(path.join(wurzel, 'config'));
+const eingehaengt = (toml) => [...toml.matchAll(/source = "content\/ausgaben\/([a-z]+)"/g)].map((m) => m[1]);
+
+test('jede Ausgabe hat Impressum und Datenschutz unter /impressum/ und /datenschutz/, für ihre Gemeinden und unten verlinkt', () => {
+  assert.deepEqual(eingehaengt(lies('hugo.toml')), ['wesselburen'], 'ohne Ausgabe gilt Wesselburen');
+  for (const name of ausgaben) {
+    const toml = lies(`config/${name}/hugo.toml`);
+    assert.ok(toml.includes('source = "content"\n    target = "content"\n    excludeFiles = "ausgaben/**"'), `${name}: fremde Ausgaben-Ordner ausschließen`);
+    assert.doesNotMatch(toml, /menus\.recht/, name);
+    if (OHNE_RECHTSTEXTE.includes(name)) {
+      assert.deepEqual(eingehaengt(toml), [], name);
+      continue;
+    }
+    assert.deepEqual(eingehaengt(toml), [name], name);
+    const nur = [...toml.match(/nurGemeinden = \[([^\]]*)\]/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    for (const seite of ['impressum', 'datenschutz']) {
+      const text = lies(`content/ausgaben/${name}/${seite}.md`);
+      assert.match(text, /^imFuss: true$/m, `${name}/${seite}`);
+      assert.doesNotMatch(text, /^(url|slug|draft|entwurf):/m, `${name}/${seite}`);
+      const gemeinden = [...text.match(/^gemeinden: \[([^\]]*)\]$/m)[1].matchAll(/[a-z]+/g)].map((m) => m[0]);
+      assert.deepEqual(gemeinden.sort(), [...nur].sort(), `${name}/${seite}: Gemeinden der Ausgabe`);
+      assert.doesNotMatch(text.split(/^---$/m)[2], /Entwurf|TODO|\[[^\]\n]{3,}\](?!\()/, `${name}/${seite}`);
+    }
+  }
+  for (const seite of ['impressum', 'datenschutz']) assert.ok(!fs.existsSync(path.join(wurzel, `content/${seite}.md`)), `${seite} gehört in den Ordner einer Ausgabe`);
+  const fuss = lies('layouts/partials/footer.html');
+  assert.ok(fuss.includes('{{- range where site.RegularPages.ByWeight "Params.imFuss" true }}{{ if partial "sichtbar.html" . }}'));
+  assert.doesNotMatch(fuss, /site\.Menus\.recht/);
+});
+
+test('die Redaktion erreicht die Rechtstexte jeder Ausgabe', () => {
+  const konfig = lies('static/admin/config.yml');
+  for (const name of ausgaben.filter((a) => !OHNE_RECHTSTEXTE.includes(a))) {
+    assert.match(konfig, new RegExp(`\\n- name: recht-${name}\\n(?:  .*\\n)*?  folder: content/ausgaben/${name}\\n(?:  .*\\n)*?  fields: \\*seitenfelder\\n`), name);
+    assert.ok(lies('static/admin/vorschau.js').includes(`'recht-${name}'`), name);
+  }
+  assert.match(konfig, /\n  - name: imFuss\n/);
+});
+
+test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Browser erreicht, und keine Zählung', () => {
+  const text = lies('content/ausgaben/wesselburen/datenschutz.md');
+  // Gemessen am 01.01.2027: beim Laden api2, api, edge; nach dem Aufklappen eines Formulars die übrigen.
+  for (const host of ['api2.churchdesk.com', 'api.churchdesk.com', 'edge.churchdesk.com', 'forms.churchdesk.com',
+    'app-cdn.churchdesk.com', 'translations.churchdesk.com', 'app-health.churchdesk.com', 'sdk.noticeable.io']) {
+    assert.ok(text.includes(host), host);
+  }
+  assert.match(text, /DSG-EKD/);
+  assert.match(text, /Sitzungsspeicher/);
+  assert.match(text, /öffnet eine Seite dieser Website, nicht ChurchDesk/);
+  assert.match(text, /zählt keine Besuche/);
+  assert.match(lies('hugo.toml'), /^\s*umamiWebsiteId = ""$/m, 'mit Zählung müsste der Text sie nennen');
+  assert.match(lies('layouts/partials/baustein.html'), /<iframe class="kasu-form-iframe"[^>]*loading="lazy"/s, 'Formulare laden erst beim Aufklappen');
+});
