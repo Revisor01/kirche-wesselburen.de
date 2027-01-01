@@ -99,6 +99,13 @@ test('jede Ausgabe hat Impressum und Datenschutz unter /impressum/ und /datensch
   assert.doesNotMatch(fuss, /site\.Menus\.recht/);
 });
 
+test('das Impressum von Wesselburen nennt Simon Luthe als Vorsitz und Verantwortlichen', () => {
+  const text = lies('content/ausgaben/wesselburen/impressum.md');
+  assert.ok(text.includes('1\\. Vorsitzender: Pastor Simon Luthe<br>\nTelefon [04833 42862](tel:+49483342862)<br>\n[simon.luthe@kirche-dithmarschen.de](mailto:simon.luthe@kirche-dithmarschen.de)'));
+  assert.ok(text.includes('## Verantwortlich für den Inhalt\n\nPastor Simon Luthe<br>'));
+  assert.doesNotMatch(text, /Brinkmann/);
+});
+
 test('die Redaktion erreicht die Rechtstexte jeder Ausgabe', () => {
   const konfig = lies('static/admin/config.yml');
   for (const name of ausgaben.filter((a) => !OHNE_RECHTSTEXTE.includes(a))) {
@@ -130,9 +137,9 @@ test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und vo
   assert.match(seite, /ziel: \/dokumente\/schutzkonzept-jugendmassnahmen\.pdf/);
   const pdf = fs.readFileSync(path.join(wurzel, 'static/dokumente/schutzkonzept-jugendmassnahmen.pdf'));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.equal(pdf.length, 334576);
+  assert.equal(pdf.length, 334641);
   // Belegt am 01.01.2027 auf den Seiten des Kirchenkreises und der Ansprechstelle.
-  for (const angabe of ['Ingrid Awanessi und Marie Luise Maack', 'Lars Wulff', 'tel:+494832972456', 'meldebeauftragung@kirche-dithmarschen.de', 'Jenny Nehrdich', 'tel:+498000220099', 'una@wendepunkt-ev.de']) {
+  for (const angabe of ['Ingrid Awanessi und Marie-Luise Maack', 'Lars Wulff', 'tel:+494832972456', 'meldebeauftragung@kirche-dithmarschen.de', 'Jenny Nehrdich', 'tel:+498000220099', 'una@wendepunkt-ev.de']) {
     assert.ok(seite.includes(angabe), angabe);
   }
   for (const datei of ['content/segen/konfirmation.md', 'content/besonderes/jugendreise.md', 'content/besonderes/kinder-kirchen-uebernachtung.md']) {
