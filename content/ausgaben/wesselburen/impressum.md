@@ -1,6 +1,8 @@
 ---
 gemeinden: [wessel, neuen]
 title: Impressum
+kopf: farbe
+kopffarbe: kirchspiel
 imFuss: true
 weight: 90
 description: Impressum der Ev.-Luth. Kirchengemeinden Wesselburen und Neuenkirchen.

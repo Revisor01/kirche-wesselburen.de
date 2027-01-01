@@ -11,6 +11,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Das Schutzkonzept für Kinder- und Jugendmaßnahmen hat eine eigene Seite: mit dem Dokument zum Herunterladen, einer Kurzfassung und den Stellen, an die man sich wenden kann. Sie ist unten auf jeder Seite verlinkt und von Konfirmation, Jugendreise und Kinder-Kirchen-Übernachtung aus erreichbar; die alten Adressen des Dokuments führen weiter dorthin.
 - Die Redaktion pflegt Impressum und Datenschutz je Website unter „Rechtliches“ und kann jede Seite mit einem Haken in der untersten Zeile verlinken.
 - Die Website von Wesselburen und Neuenkirchen hat ein eigenes Impressum und eigene Datenschutzhinweise; beide sind ganz unten auf jeder Seite verlinkt. Die Datenschutzhinweise nennen genau die Dienste, die beim Besuch erreicht werden.
+- Jedes Bildfeld der Redaktion erinnert an Einwilligung der Abgebildeten und Bildnachweis.
+- Anschrift, Öffnungszeit, Anreise und Kartenverweis einer Gemeinde sowie Gemeinden und Schwerpunkte der Menschen lassen sich in der Redaktion pflegen.
+- Die Redaktion hat eine Hilfeseite: Sie erklärt Speichern und Veröffentlichen, was in der Redaktion gepflegt wird und was in ChurchDesk (Termine, Meldungen, neue Predigten).
 - Blogbeiträge aus ChurchDesk erscheinen von selbst bei den Geschichten und auf der Startseite, jeder mit eigener Seite.
 - Sechs Geschichten aus dem Gemeindeleben: Frauenhilfe, Spende für Mohltied, Orange Day der Kita, Zwiebelturm und Glocken, Stimmen zu Mohltied und die App Moin Kark.
 - Fünf weitere Geschichten zum Lesen: Heiligabend in St. Jacobi, der Mittagstisch beim Mohltied, eine Frage aus der Konfi-Zeit, das Tauffest am Meer und die Worte am Grab. Jede führt am Ende auf die passende Seite.
@@ -94,6 +97,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Wer eine Adresse aufruft, die es nicht gibt, sieht die eigene Hinweisseite mit Weg zur Startseite statt einer kahlen Fehlermeldung; Seiten von Gemeinden, die auf einer Website nicht dabei sind, gelten dort als nicht vorhanden.
 - Die Symbole für Facebook und Instagram in der Fußzeile führen zu den Kanälen der Gemeinden Wesselburen und Büsum; Verweise auf Kanäle, die es nicht gibt, sind entfernt.
 - Die Telefonnummer des Kirchenbüros Wesselburen und Neuenkirchen stimmt wieder: in der Fußzeile hatte sie eine Ziffer zu viel, beim Abschied eine zu wenig; ein Tipp darauf wählt jetzt 04833 42860.
+- Die Redaktion kann wieder speichern: „Entwurf speichern“ legt eine Änderung beiseite, „Veröffentlichen“ stellt sie online.
+- Jede Website gibt für die Vorschau der Redaktion nur noch Menschen und Bilder weiter, die sie selbst zeigt; Angaben ruhender Gemeinden liegen nicht mehr daneben.
+- Die Website einer Gemeinde zeigt bei den Geschichten nur noch die eigenen und die des ganzen Kirchspiels, nicht mehr die der Nachbargemeinden.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
 - Kleine Schriften sind größer, blasse Texte kräftiger, Knöpfe und Links am Handy leichter zu treffen.
 - Der Knopf mit dem nächsten Gottesdienst ragte bei mittelbreiten Bildschirmen rechts aus der Kopfleiste; er erscheint jetzt erst, wenn er neben das Menü passt.
@@ -176,6 +182,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ### Geändert
 - Texte zu Konfirmation, Jugendreise, Musik, Abschied, Ritualen, Seelsorge, Mohltied und zur Orgel sind gestrafft: Sätze ohne Aussage sind gestrichen, die Wohnzimmerkirche spricht durchgehend mit Du an.
 - Als Entwurf markierte Geschichten erscheinen auf keiner Website mehr, auch nicht auf der von Büsum und in der Gesamtansicht.
+- Die Auswahl „Gemeinde“ in der Redaktion nennt alle fünf Gemeinden und keine Farbnamen mehr; jeder Bereich erklärt in einer Zeile, wofür er da ist.
+- Jugendreise, Kinder-Kirchen-Übernachtung und „Segen für dich“ zeigen eigene Fotos statt gekaufter Bilder.
 - Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.
 - Schrift auf der ganzen Website ruhiger und besser lesbar: normale Schreibweise statt gesperrter Großbuchstaben, wenige einheitliche Größen, kleine Zeilen größer.
 - Der Orgelsommer zeigt die Pfeifen der Klapmeyer-Orgel statt einer Kirchenbank.
@@ -268,6 +276,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Wöchentliche Proben und Gruppenstunden erscheinen nicht mehr im Kalender: Kinderflöten, Pfadfinder, Kinderchor, Kantorei und Gospelchor. Sie hatten zuletzt fast ein Drittel aller Termine ausgemacht und die besonderen Anlässe überdeckt. Gottesdienste, an denen diese Gruppen mitwirken, bleiben sichtbar.
 
 ### Sonstiges
+- Die Redaktion lädt ihr Werkzeug in einer festen Hauptversion statt ungeprüft in jeder künftigen.
 - Alte Adressen der bisherigen Websites von Wesselburen und Helgoland leiten auf die passenden neuen Seiten weiter.
 - Die Website für Wesselburen und Neuenkirchen hat eine eigene Vorschau, wie sie später unter kirche-wesselburen.de erscheint.
 - Für alle, die an der Website mitarbeiten, steht jetzt an einer Stelle, wie das Projekt gestartet wird, wie die Seiten aus Bausteinen entstehen und welche Regeln für Änderungen gelten.

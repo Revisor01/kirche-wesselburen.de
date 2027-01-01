@@ -1,6 +1,8 @@
 ---
 gemeinden: [wessel, neuen, buesum]
 title: Schutzkonzept
+kopf: farbe
+kopffarbe: kirchspiel
 imFuss: true
 weight: 92
 description: Das Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen, Neuenkirchen und Büsum, mit den Stellen, an die man sich wenden kann.

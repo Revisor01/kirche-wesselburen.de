@@ -6,6 +6,17 @@ backend:
   repo: Revisor01/kirche-wesselburen.de
   branch: main
   base_url: __CMS_AUTH_URL__
+  # Der Hauptzweig nimmt nur zusammengefasste Pull Requests an; ein Merge-Commit würde abgelehnt.
+  squash_merges: true
+  commit_messages:
+    create: 'content: {{collection}} „{{slug}}“ angelegt'
+    update: 'content: {{collection}} „{{slug}}“ geändert'
+    delete: 'content: {{collection}} „{{slug}}“ gelöscht'
+    uploadMedia: 'content: Datei „{{path}}“ hochgeladen'
+    updateMedia: 'content: Angaben zu „{{path}}“ geändert'
+    deleteMedia: 'content: Datei „{{path}}“ gelöscht'
+# Der Hauptzweig ist geschützt: Speichern legt einen Pull Request an, Veröffentlichen führt ihn zusammen.
+publish_mode: preview
 locale: de
 media_folder: assets/images/uploads
 public_folder: /images/uploads
@@ -19,6 +30,8 @@ slug:
 collections:
 - name: startseite
   label: 🏠 Startseite
+  label_singular: Startseite
+  description: 'Satz und Bild ganz oben. Termine kommen aus ChurchDesk, alles Weitere aus den Bereichen hier.'
   files:
   - name: home
     label: Startseite
@@ -39,7 +52,7 @@ collections:
       label: Kopfbild
       widget: image
       required: false
-      hint: 'Ersatzbild für den Kopf der Startseite. Sonst zeigt der Kopf die Bilder der Gemeinden.'
+      hint: 'Ersatzbild für den Kopf der Startseite. Sonst zeigt der Kopf die Bilder der Gemeinden. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
     - name: heroCredit
       label: Bildnachweis Kopfbild
       widget: string
@@ -78,16 +91,14 @@ collections:
   create: true
   slug: '{{slug}}'
   summary: '{{title}} — {{rhythmus}}'
-  description: 'Formate, die das Kirchspiel prägen. Aus einem Eintrag entstehen automatisch drei Dinge: die eigene Seite, die Kachel auf der Startseite und der Eintrag in der Navigation.
-
-    '
+  description: 'Markenzeichen wie Mohltied. Ein Eintrag ergibt Seite, Kachel auf der Startseite und Menüpunkt.'
   fields:
   - name: abschnitt_kopf
     label: 1 · Kopf der Seite
     widget: abschnitt
     required: false
     preview: false
-    hint: 'Was ganz oben steht: Überschrift, Anriss, Farbe oder Kopfbild.'
+    hint: 'Was ganz oben steht: Überschrift, Anriss, Farbe oder Kopfbild. Aus einem Eintrag entstehen von selbst drei Dinge: die eigene Seite, die Kachel auf der Startseite und der Eintrag im Menü.'
   - name: title
     label: Name
     widget: string
@@ -126,9 +137,11 @@ collections:
     hint: Ohne Angabe die Farbe der Gemeinde.
     options:
     - {label: Farbe der Gemeinde, value: ''}
-    - {label: Wesselburen (rot), value: wessel}
-    - {label: Neuenkirchen (grün), value: neuen}
-    - {label: Helgoland (violett), value: helgoland}
+    - {label: Farbe von Wesselburen, value: wessel}
+    - {label: Farbe von Neuenkirchen, value: neuen}
+    - {label: Farbe von Büsum, value: buesum}
+    - {label: Farbe der Urlauberseelsorge, value: urlauber}
+    - {label: Farbe von Helgoland, value: helgoland}
     - {label: Taufe (blau), value: taufe}
     - {label: Konfi (ocker), value: konfi}
     - {label: Trauung (rot), value: trauung}
@@ -139,12 +152,17 @@ collections:
     label: Kopfbild
     widget: image
     required: false
-    hint: 'Großes Foto im Kopf der Angebotsseite. Auch Vorschaubild, wenn jemand den Link teilt.'
+    hint: 'Großes Foto im Kopf der Angebotsseite. Auch Vorschaubild, wenn jemand den Link teilt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
     required: false
     hint: Wer hat das Foto gemacht? Erscheint klein am Bild. Pflicht, sobald ein Kopfbild gewählt ist.
+  - name: heroFokus
+    label: Bildausschnitt
+    widget: string
+    required: false
+    hint: Wo das Kopfbild beim Zuschneiden verankert ist, z. B. "75% center" für ein Motiv rechts. Leer = Mitte.
   - name: heroAlt
     label: Bildbeschreibung (für Screenreader)
     widget: string
@@ -209,7 +227,7 @@ collections:
         label: Bild
         widget: image
         required: false
-        hint: 'Ein Foto rechts neben Überschrift und Einleitung (auf dem Telefon darunter). Nicht zusammen mit dem Fotoraster benutzen.'
+        hint: 'Ein Foto rechts neben Überschrift und Einleitung (auf dem Telefon darunter). Nicht zusammen mit dem Fotoraster benutzen. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
       - {name: bildCredit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto, etwa „Christine Raczka“.'}
       - name: bilder
@@ -219,7 +237,7 @@ collections:
         required: false
         hint: 'Mehrere Fotos als Raster rechts neben Überschrift und Einleitung, statt eines einzelnen Bildes. Vier Fotos wirken am besten.'
         fields:
-        - {name: bild, label: Foto, widget: image, hint: 'Ein Foto im Raster neben der Überschrift. Querformat passt am besten.'}
+        - {name: bild, label: Foto, widget: image, hint: 'Ein Foto im Raster neben der Überschrift. Querformat passt am besten. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
         - {name: alt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar.'}
         - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'}
       - name: karten
@@ -260,7 +278,7 @@ collections:
         label: Bild
         widget: image
         required: false
-        hint: 'Ein Foto rechts neben Überschrift und Einleitung, der Text steht darunter. Nicht zusammen mit dem Fotoraster benutzen.'
+        hint: 'Ein Foto rechts neben Überschrift und Einleitung, der Text steht darunter. Nicht zusammen mit dem Fotoraster benutzen. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
       - {name: bildCredit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto, etwa „Christine Raczka“.'}
       - name: bilder
@@ -270,7 +288,7 @@ collections:
         required: false
         hint: 'Mehrere Fotos als Raster rechts neben Überschrift und Einleitung, statt eines einzelnen Bildes. Vier Fotos wirken am besten.'
         fields:
-        - {name: bild, label: Foto, widget: image, hint: 'Ein Foto im Raster neben der Überschrift. Querformat passt am besten.'}
+        - {name: bild, label: Foto, widget: image, hint: 'Ein Foto im Raster neben der Überschrift. Querformat passt am besten. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
         - {name: alt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar.'}
         - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'}
       - name: text
@@ -388,6 +406,8 @@ collections:
         - {label: Alle Gemeinden, value: ''}
         - {label: Wesselburen, value: wessel}
         - {label: Neuenkirchen, value: neuen}
+        - {label: Büsum, value: buesum}
+        - {label: Urlauberseelsorge, value: urlauber}
         - {label: Helgoland, value: helgoland}
         hint: 'Zeigt nur Termine aus dieser Gemeinde. „Alle Gemeinden“ = alle eingeschalteten.'
       - {name: anzahl, label: Wie viele, widget: number, required: false, default: 4, value_type: int, min: 1, max: 20, hint: 'Wie viele Termine höchstens nebeneinander stehen.'}
@@ -530,7 +550,7 @@ collections:
         label: Bild daneben
         widget: image
         required: false
-        hint: 'Rechte Spalte: ein Foto neben dem Text. Entfällt, wenn rechts ein Magazin steht.'
+        hint: 'Rechte Spalte: ein Foto neben dem Text. Entfällt, wenn rechts ein Magazin steht. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - {name: bildCredit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unten am Foto.'}
       - {name: bildAlt, label: Bildbeschreibung, widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
       - name: magazin
@@ -610,9 +630,9 @@ collections:
         - {name: titel, label: Angebot, widget: string, hint: 'Fett links in der Zeile.'}
         - {name: wann, label: Wann, widget: string, hint: 'Rechts in der Zeile, etwa „Di · 14.30 Uhr“.'}
       - {name: hinweis, label: Hinweis im Kasten, widget: string, required: false, hint: 'Farbig hinterlegter Kasten unter dem Wochenplan, etwa Fahrdienst. Fettdruck mit zwei Sternchen.'}
-      - {name: vorderseite, label: Vorderseite der Karte, widget: image, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Rechts groß. Querformat.'}
+      - {name: vorderseite, label: Vorderseite der Karte, widget: image, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Rechts groß. Querformat. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
       - {name: vorderseiteAlt, label: Beschreibung der Vorderseite, widget: string, required: false, hint: 'Was auf der Vorderseite steht, für Menschen, die nicht sehen können.'}
-      - {name: rueckseite, label: Rückseite der Karte, widget: image, required: false, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Erscheint beim Antippen der Karte. Ohne Rückseite lässt sich die Karte nicht umdrehen.'}
+      - {name: rueckseite, label: Rückseite der Karte, widget: image, required: false, media_folder: /static/images/mohltied, public_folder: /images/mohltied, hint: 'Erscheint beim Antippen der Karte. Ohne Rückseite lässt sich die Karte nicht umdrehen. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
       - {name: rueckseiteAlt, label: Beschreibung der Rückseite, widget: string, required: false, hint: 'Was auf der Rückseite steht, für Menschen, die nicht sehen können.'}
 
     - name: helfen
@@ -684,7 +704,7 @@ collections:
         label_singular: Bild
         widget: list
         fields:
-        - {name: bild, label: Bild, widget: image, hint: 'Das Foto.'}
+        - {name: bild, label: Bild, widget: image, hint: 'Das Foto. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
         - {name: text, label: Bildunterschrift, widget: string, required: false, hint: 'Bildunterschrift, steht klein unter dem Foto.'}
         - {name: credit, label: Bildnachweis, widget: string, required: false, hint: 'Wer hat das Foto gemacht? Steht klein unter dem Foto, hinter „Foto:“.'}
         - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false, hint: 'Beschreibt das Foto für Menschen, die nicht sehen können. Erscheint nicht sichtbar auf der Seite. Ein kurzer Satz.'}
@@ -702,7 +722,7 @@ collections:
       fields:
       - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
-      - {name: bild, label: Bild, widget: image, hint: 'Ein Foto über die volle Breite des Textbereichs.'}
+      - {name: bild, label: Bild, widget: image, hint: 'Ein Foto über die volle Breite des Textbereichs. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
       - name: credit
         label: Bildnachweis
         widget: string
@@ -806,7 +826,7 @@ collections:
     label: Anderes Bild für die Kachel
     widget: image
     required: false
-    hint: Leer = das Kopfbild wird verwendet.
+    hint: 'Leer = das Kopfbild wird verwendet. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: kachelBildCredit
     label: Bildnachweis Kachelbild
     widget: string
@@ -892,14 +912,14 @@ collections:
   slug: '{{slug}}'
   summary: '{{title}} — {{anlass}}'
   sortable_fields: [date, title]
-  description: 'Was Kirche bewirkt, zeigt sich an einzelnen Menschen und einzelnen Tagen. Zwei Geschichten pro Woche sind das Ziel. Wichtig: Wer vorkommt, muss einverstanden sein — bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen.'
+  description: 'Erzähltes aus dem Gemeindeleben. Wer vorkommt, muss einverstanden sein. Meldungen und Blog: in ChurchDesk.'
   fields:
   - name: abschnitt_kopf
     label: 1 · Kopf der Geschichte
     widget: abschnitt
     required: false
     preview: false
-    hint: 'Überschrift, Anlass, Anriss und Bild.'
+    hint: 'Überschrift, Anlass, Anriss und Bild. Wer in einer Geschichte vorkommt, muss einverstanden sein; bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen. Kurze Meldungen gehören nicht hierher, sondern nach ChurchDesk.'
   - name: title
     label: Überschrift
     widget: string
@@ -919,13 +939,17 @@ collections:
     label: Gemeinde
     widget: select
     required: false
-    hint: Bestimmt die Farbe. Leer = ganzes Kirchspiel.
+    hint: 'Die Geschichte bekommt die Farbe dieser Gemeinde und erscheint nur auf Websites, die diese Gemeinde zeigen. Leer = ganzes Kirchspiel.'
     options:
-    - label: Wesselburen (rot)
+    - label: Wesselburen
       value: wessel
-    - label: Neuenkirchen (grün)
+    - label: Neuenkirchen
       value: neuen
-    - label: Helgoland (violett)
+    - label: Büsum
+      value: buesum
+    - label: Urlauberseelsorge
+      value: urlauber
+    - label: Helgoland
       value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
@@ -938,7 +962,7 @@ collections:
     label: Bild
     widget: image
     required: false
-    hint: 'Achtung: Erkennbare Menschen nur mit deren Einverständnis. Bei Trauerfeiern und beim Mohltied besser ein Bild ohne Gesichter.'
+    hint: 'Das Bild zur Geschichte. Bei Trauerfeiern und beim Mohltied besser ein Bild ohne Gesichter. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: bildCredit
     label: Bildnachweis
     widget: string
@@ -1007,7 +1031,7 @@ collections:
     label: Bild für Instagram (quadratisch)
     widget: image
     required: false
-    hint: Leer = das Bild oben wird genommen.
+    hint: 'Leer = das Bild oben wird genommen. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: abschnitt_einstellungen
     label: 4 · Sichtbarkeit
     widget: abschnitt
@@ -1027,6 +1051,7 @@ collections:
   label_singular: Gemeinde
   folder: content/gemeinden
   create: true
+  description: 'Die Seite jeder Gemeinde. Anschrift und Schalter: unter Verwaltung. Termine: in ChurchDesk.'
   fields:
   - name: abschnitt_kopf
     label: 1 · Kopf der Seite
@@ -1044,11 +1069,15 @@ collections:
     required: false
     hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
     options:
-    - label: Wesselburen (dunkelgrün mit Rot)
+    - label: Wesselburen
       value: wessel
-    - label: Neuenkirchen (blau mit Gold)
+    - label: Neuenkirchen
       value: neuen
-    - label: Helgoland (malve mit Meergrün)
+    - label: Büsum
+      value: buesum
+    - label: Urlauberseelsorge
+      value: urlauber
+    - label: Helgoland
       value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
@@ -1070,7 +1099,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
-    hint: 'Großes Foto im Kopf der Gemeindeseite. Auch Vorschaubild, wenn jemand den Link teilt.'
+    hint: 'Großes Foto im Kopf der Gemeindeseite. Auch Vorschaubild, wenn jemand den Link teilt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -1115,7 +1144,7 @@ collections:
     label: 'Die Kirche: Bild'
     widget: image
     required: false
-    hint: Steht rechts neben dem Text. Leer = das Kopfbild wird genommen.
+    hint: 'Steht rechts neben dem Text. Leer = das Kopfbild wird genommen. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: storyBildCredit
     label: 'Die Kirche: Bildnachweis'
     widget: string
@@ -1197,18 +1226,19 @@ collections:
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
 - name: segen-uebersicht
   label: 🕊️ Segen — Übersichtsseite
+  label_singular: Segen-Übersicht
+  description: 'Kopf und Anruf-Kasten der Seite /segen/. Die einzelnen Lebensfeste stehen unter „Segen“.'
   files:
   - name: uebersicht
     label: Übersicht der Lebensfeste
     file: content/segen/_index.md
-    description: Der Kopf und der Anruf-Kasten der Seite, auf der alle sechs Lebensfeste stehen.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /segen/ steht.'
+      hint: 'Der Kopf und der Anruf-Kasten der Seite, auf der alle sechs Lebensfeste stehen. Was ganz oben auf der Seite /segen/ steht.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
@@ -1268,19 +1298,19 @@ collections:
       hint: 'Kleinere Zahl = weiter vorne im Menü.'
 - name: uebersichten
   label: 📑 Übersichtsseiten
-  description: Kopf und Text der Seiten, auf denen Markenzeichen, Geschichten, Gemeinden, Predigten, Termine und Sünndag-Hefte gesammelt stehen.
+  label_singular: Übersichtsseite
+  description: 'Kopf und Text der Sammelseiten für Markenzeichen, Geschichten, Gemeinden, Predigten, Termine, Sünndag.'
   files:
   - name: uebersicht-besonderes
     label: Markenzeichen (Was uns besonders macht)
     file: content/besonderes/_index.md
-    description: Die Übersicht aller Markenzeichen; die Karten entstehen aus den einzelnen Angeboten.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /besonderes/ steht.'
+      hint: 'Die Übersicht aller Markenzeichen; die Karten entstehen aus den einzelnen Angeboten. Was ganz oben auf der Seite /besonderes/ steht.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
@@ -1353,14 +1383,13 @@ collections:
   - name: uebersicht-geschichten
     label: Geschichten
     file: content/geschichten/_index.md
-    description: Die Übersicht aller Geschichten.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /geschichten/ steht.'
+      hint: 'Die Übersicht aller Geschichten. Was ganz oben auf der Seite /geschichten/ steht.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
@@ -1434,14 +1463,13 @@ collections:
   - name: uebersicht-gemeinden
     label: Unsere Gemeinden
     file: content/gemeinden/_index.md
-    description: Die Übersicht mit den Bildkacheln der Gemeinden.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /gemeinden/ steht.'
+      hint: 'Die Übersicht mit den Bildkacheln der Gemeinden. Was ganz oben auf der Seite /gemeinden/ steht.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
@@ -1514,14 +1542,13 @@ collections:
   - name: uebersicht-predigten
     label: Predigten
     file: content/predigten/_index.md
-    description: Die Liste aller Predigten nach Jahrgang.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /predigten/ steht.'
+      hint: 'Die Liste aller Predigten nach Jahrgang. Was ganz oben auf der Seite /predigten/ steht.'
     - name: subtitle
       label: Untertitel
       widget: string
@@ -1577,14 +1604,13 @@ collections:
   - name: uebersicht-termine
     label: Termine
     file: content/termine/_index.md
-    description: Der Kalender; die Termine selbst kommen aus ChurchDesk.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /termine/ steht.'
+      hint: 'Der Kalender; die Termine selbst kommen aus ChurchDesk. Was ganz oben auf der Seite /termine/ steht.'
     - name: subtitle
       label: Untertitel
       widget: string
@@ -1617,14 +1643,13 @@ collections:
   - name: uebersicht-suenndag
     label: Sünndag
     file: content/suenndag/_index.md
-    description: Die Seite mit allen Heften; die Hefte selbst stehen unter „Sünndag“.
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Was ganz oben auf der Seite /suenndag/ steht.'
+      hint: 'Die Seite mit allen Heften; die Hefte selbst stehen unter „Sünndag“. Was ganz oben auf der Seite /suenndag/ steht.'
     - name: overline
       label: Kleine Zeile über der Überschrift
       widget: string
@@ -1681,7 +1706,7 @@ collections:
   label_singular: Seite
   folder: content/segen
   create: true
-  description: Taufe, Trauung, Abschied, Konfirmation — Begleitung an den Wendepunkten.
+  description: 'Die Lebensfeste: Taufe, Konfirmation, Trauung, Abschied und weitere, jedes mit eigener Seite.'
   fields:
   - name: abschnitt_kopf
     label: 1 · Kopf der Seite
@@ -1723,11 +1748,15 @@ collections:
     required: false
     hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
     options:
-    - label: Wesselburen (rot)
+    - label: Wesselburen
       value: wessel
-    - label: Neuenkirchen (grün)
+    - label: Neuenkirchen
       value: neuen
-    - label: Helgoland (violett)
+    - label: Büsum
+      value: buesum
+    - label: Urlauberseelsorge
+      value: urlauber
+    - label: Helgoland
       value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
@@ -1798,7 +1827,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
-    hint: 'Erscheint nicht auf der Seite (Lebensfeste haben einen Farbkopf), nur als Vorschaubild, wenn jemand den Link teilt.'
+    hint: 'Erscheint nicht auf der Seite (Lebensfeste haben einen Farbkopf), nur als Vorschaubild, wenn jemand den Link teilt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -1844,7 +1873,7 @@ collections:
   label_singular: Predigt
   folder: content/predigten
   create: true
-  description: Kommen aus ChurchDesk und werden dort gepflegt. Hier lassen sie sich nachbearbeiten oder ergänzen.
+  description: 'Neue Predigten in ChurchDesk anlegen; sie kommen von dort hierher. Hier nur nachbearbeiten.'
   fields:
   - name: abschnitt_kopf
     label: 1 · Kopf der Predigt
@@ -1929,7 +1958,7 @@ collections:
     required: false
     default: false
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
-  - {name: cdId, label: Kennung in ChurchDesk, widget: hidden, required: false}
+  - {name: cdId, label: Kennung in ChurchDesk, widget: hidden}
 - name: seiten
   label: 📄 Weitere Seiten
   label_singular: Seite
@@ -1984,6 +2013,8 @@ collections:
     required: false
     hint: Nur wirksam, wenn der Kopf farbig ist.
     options:
+    - label: Kirchspiel (dunkel)
+      value: kirchspiel
     - label: Musik (grün)
       value: musik
     - label: Predigten (blau)
@@ -2004,11 +2035,15 @@ collections:
     required: false
     hint: Bestimmt die Farbe der Seite. Leer = ganzes Kirchspiel.
     options:
-    - label: Wesselburen (rot)
+    - label: Wesselburen
       value: wessel
-    - label: Neuenkirchen (grün)
+    - label: Neuenkirchen
       value: neuen
-    - label: Helgoland (violett)
+    - label: Büsum
+      value: buesum
+    - label: Urlauberseelsorge
+      value: urlauber
+    - label: Helgoland
       value: helgoland
     - label: Ganzes Kirchspiel
       value: ''
@@ -2016,7 +2051,7 @@ collections:
     label: Kopfbild
     widget: image
     required: false
-    hint: 'Großes Foto im Kopf der Seite (bei „Mit Bild“). Auch Vorschaubild, wenn jemand den Link teilt.'
+    hint: 'Großes Foto im Kopf der Seite (bei „Mit Bild“). Auch Vorschaubild, wenn jemand den Link teilt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
   - name: heroCredit
     label: Bildnachweis Kopfbild
     widget: string
@@ -2105,29 +2140,30 @@ collections:
   label_singular: Seite
   folder: content/ausgaben/wesselburen
   create: true
-  description: 'Impressum, Datenschutz und andere Seiten, die nur auf der Website von Wesselburen und Neuenkirchen stehen. Der Dateiname bestimmt die Adresse: impressum wird /impressum/.'
+  description: 'Impressum und Datenschutz für Wesselburen und Neuenkirchen. Der Dateiname ist die Adresse.'
   fields: *seitenfelder
 - name: recht-helgoland
   label: ⚖️ Rechtliches Helgoland
   label_singular: Seite
   folder: content/ausgaben/helgoland
   create: true
-  description: 'Impressum, Datenschutz und andere Seiten, die nur auf der Website von Helgoland stehen. Der Dateiname bestimmt die Adresse: impressum wird /impressum/.'
+  description: 'Impressum und Datenschutz für Helgoland. Der Dateiname ist die Adresse.'
   fields: *seitenfelder
 - name: suenndag
   label: 📰 Sünndag
+  label_singular: Sünndag
+  description: 'Die Hefte des Magazins: Titelbild, PDF und Themen je Ausgabe.'
   files:
   - name: ausgaben
     label: Ausgaben des Magazins
     file: data/suenndag.yaml
-    description: 'Jede Ausgabe bekommt eine eigene Seite zum Blättern unter /suenndag/. Neue Ausgabe: oben hinzufügen, Titelbild und PDF hochladen.'
     fields:
     - name: suenndag
       label: Ausgaben
       label_singular: Ausgabe
       widget: list
       root: true
-      hint: 'Alle Hefte, das neueste oben.'
+      hint: 'Alle Hefte, das neueste oben. Jede Ausgabe bekommt eine eigene Seite zum Blättern unter /suenndag/. Neue Ausgabe: oben hinzufügen, Titelbild und PDF hochladen.'
       add_to_top: true
       summary: '#{{fields.nummer}} · {{fields.jahr}} · {{fields.titel}}'
       fields:
@@ -2154,7 +2190,7 @@ collections:
         widget: image
         media_folder: /assets/images/suenndag
         public_folder: /images/suenndag
-        hint: 'Titelseite des Hefts, erscheint in der Übersicht und unter „Weitere Ausgaben“.'
+        hint: 'Titelseite des Hefts, erscheint in der Übersicht und unter „Weitere Ausgaben“. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - name: pdf
         label: Heft als PDF
         widget: file
@@ -2180,6 +2216,8 @@ collections:
           hint: 'Die kleine Zeile, etwa „»Mohltied« bittet wieder zu Tisch“.'
 - name: verwaltung
   label: ⚙️ Verwaltung
+  label_singular: Verwaltung
+  description: 'Wirkt auf allen Seiten: Gemeinden an- und abschalten, Menschen, Büros, Fußzeile. Mit Bedacht ändern.'
   files:
   - name: einstellungen
     label: Kopf der Website
@@ -2196,7 +2234,6 @@ collections:
   - name: gemeinden
     label: Gemeinden an- und abschalten (auch Spendenkonto in der Fußzeile)
     file: data/gemeinden.yaml
-    description: 'Eine abgeschaltete Gemeinde verschwindet vollständig von der Website — aus Navigation, Bildwechsel, Gemeindeauswahl, Terminen und Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim Wiedereinschalten zurück. Neue Gemeinde: unten hinzufügen, Kurznamen und Farbe vergeben, "Auf der Website zeigen" anhaken.'
     fields:
     - name: gemeinden
       label: Gemeinden
@@ -2225,7 +2262,7 @@ collections:
         label: Zeichen der Gemeinde
         widget: image
         required: false
-        hint: Erscheint im Kopf, wenn dort die Wortmarke Kirchspiel West steht.
+        hint: 'Erscheint im Kopf, wenn dort die Wortmarke Kirchspiel West steht. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - name: spendenIban
         label: Spendenkonto (IBAN)
         widget: string
@@ -2266,11 +2303,31 @@ collections:
         label: Adresse der Gemeindeseite
         widget: string
         hint: 'Adresse der Gemeindeseite, etwa /gemeinden/wesselburen/. Dahin führen Menü und Startseite.'
+      - name: adresse
+        label: Anschrift der Kirche
+        widget: string
+        required: false
+        hint: 'Straße, PLZ und Ort in einer Zeile. Steht auf der Gemeindeseite oben bei „Wo“ und unten bei „Kommen Sie vorbei“, außerdem auf der Startseite, wenn nur diese Gemeinde eingeschaltet ist.'
+      - name: oeffnung
+        label: Wann die Kirche geöffnet ist
+        widget: string
+        required: false
+        hint: 'Etwa „Täglich · 10–16 Uhr“ oder „Auf Anfrage“. Steht auf der Gemeindeseite oben bei „Geöffnet“ und unten unter der Anschrift. Leer = keine Angabe.'
+      - name: anreise
+        label: Anreise
+        widget: text
+        required: false
+        hint: 'Ein, zwei Sätze zum Weg und zum Parken. Stehen unten auf der Gemeindeseite in der Spalte „Anreise“.'
+      - name: karte
+        label: Verweis auf eine Karte
+        widget: string
+        required: false
+        hint: 'Volle Adresse mit https://, etwa von openstreetmap.org. Wird unten auf der Gemeindeseite zum Verweis „Auf der Karte“.'
       - name: hero
         label: Bild für Startseite und Karte
         widget: image
         required: false
-        hint: 'Foto der Gemeinde im wechselnden Kopf der Startseite und auf ihrer Karte.'
+        hint: 'Foto der Gemeinde im wechselnden Kopf der Startseite und auf ihrer Karte. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - name: heroCredit
         label: Bildnachweis
         widget: string
@@ -2285,12 +2342,12 @@ collections:
         label: Bild für die Kachel „Unsere Gemeinden“
         widget: image
         required: false
-        hint: Leer = Bild für Startseite und Karte. Gut für eine Außenansicht, wenn das Startbild den Innenraum zeigt.
+        hint: 'Leer = Bild für Startseite und Karte. Gut für eine Außenansicht, wenn das Startbild den Innenraum zeigt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - name: teaserBild
         label: Bild für die Startseite, wenn nur diese Gemeinde aktiv ist
         widget: image
         required: false
-        hint: 'Nur wenn allein diese Gemeinde eingeschaltet ist: Foto im Startseiten-Abschnitt über die Gemeinde.'
+        hint: 'Nur wenn allein diese Gemeinde eingeschaltet ist: Foto im Startseiten-Abschnitt über die Gemeinde. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - name: kopfzeile
         label: Kleine Zeile oben auf der eigenen Website
         widget: string
@@ -2301,12 +2358,11 @@ collections:
         widget: text
         required: false
         hint: Erscheint groß unter dem Namen, wenn diese Gemeinde im Bildwechsel dran ist.
-      hint: 'Alle Gemeinden des Kirchspiels. Was hier steht, nutzen Startseite, Menü, Fußzeile und Gemeindeseiten.'
+      hint: 'Alle Gemeinden des Kirchspiels. Was hier steht, nutzen Startseite, Menü, Fußzeile und Gemeindeseiten. Eine abgeschaltete Gemeinde verschwindet vollständig von der Website: aus Navigation, Bildwechsel, Gemeindeauswahl, Terminen und Fußzeile. Ihre Inhalte bleiben erhalten und kommen beim Wiedereinschalten zurück. Neue Gemeinde: unten hinzufügen, Kurznamen und Farbe vergeben, „Auf der Website zeigen“ anhaken.'
       root: true
   - name: bueros
     label: 'Fußzeile: Büros, Logos und Kanäle'
     file: data/bueros.yaml
-    description: 'Eine Spalte je Büro, nicht je Gemeinde: Wesselburen und Neuenkirchen teilen sich das Büro in der Marktstraße und stehen deshalb zusammen in einer Spalte, mit beiden Logos. Ein Büro erscheint, solange mindestens eine der zugeordneten Gemeinden eingeschaltet ist — ruht Büsum, verschwindet seine Spalte von selbst.'
     fields:
     - name: bueros
       label: Büros
@@ -2363,7 +2419,7 @@ collections:
         summary: '{{fields.alt}}'
         hint: Stehen über der Anschrift. Auf dem dunklen Grund werden sie weiß dargestellt.
         fields:
-        - {name: bild, label: Logo, widget: image, hint: 'Logo in der Fußzeile beim Büro.'}
+        - {name: bild, label: Logo, widget: image, hint: 'Logo in der Fußzeile beim Büro. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
         - {name: alt, label: Bildbeschreibung (für Screenreader), widget: string, required: false, hint: 'Beschreibt das Logo für Menschen, die nicht sehen können.'}
       - name: socials
         label: Kanäle
@@ -2384,14 +2440,11 @@ collections:
         - {name: name, label: Beschriftung (für Screenreader), widget: string, hint: 'Unsichtbare Beschriftung für Screenreader, etwa „Instagram der Kirchengemeinde“.'}
 
         hint: 'Symbole der Kanäle (Instagram, Facebook …) in der Fußzeile beim Büro.'
-      hint: 'Die Kirchenbüros in der Fußzeile jeder Seite, nebeneinander.'
+      hint: 'Die Kirchenbüros in der Fußzeile jeder Seite, nebeneinander. Eine Spalte je Büro, nicht je Gemeinde: Wesselburen und Neuenkirchen teilen sich das Büro in der Marktstraße und stehen deshalb zusammen in einer Spalte, mit beiden Logos. Ein Büro erscheint, solange mindestens eine der zugeordneten Gemeinden eingeschaltet ist.'
       root: true
   - name: orte
     label: Orte und regionale Angebote
     file: data/orte.yaml
-    description: 'Angebote, die zur Region gehören und nicht zu einer einzelnen Gemeinde — etwa das Tauffest am Deich. Sie bleiben bestehen, auch wenn eine Gemeinde gerade nicht auf der Website erscheint.
-
-      '
     fields:
     - name: orte
       label: Orte
@@ -2426,12 +2479,11 @@ collections:
         widget: text
         required: false
         hint: 'Nur für die Redaktion, erscheint nicht auf der Website.'
-      hint: 'Regionale Angebote. Erscheinen als Karten überall dort, wo der Baustein „Orte“ steht.'
+      hint: 'Angebote, die zur Region gehören und nicht zu einer einzelnen Gemeinde, etwa das Tauffest am Deich. Sie erscheinen als Karten überall dort, wo der Baustein „Orte“ steht, und bleiben bestehen, auch wenn eine Gemeinde gerade nicht auf der Website erscheint.'
       root: true
   - name: personen
     label: Menschen im Kirchspiel
     file: data/personen.yaml
-    description: Einmal gepflegt, überall verwendbar.
     fields:
     - name: personen
       label: Personen
@@ -2447,6 +2499,23 @@ collections:
         label: Rolle
         widget: string
         hint: 'Aufgabe, etwa „Pastorin“ oder „Kirchenmusiker“. Beginnt sie mit „Pastor“, erscheint die Person in „Gut zu wissen“ automatisch.'
+      - name: gemeinden
+        label: Gehört zu welchen Gemeinden?
+        widget: select
+        multiple: true
+        required: false
+        hint: 'Bestimmt, auf welchen Websites die Person in den Übersichten der Menschen erscheint: nur dort, wo eine dieser Gemeinden gezeigt wird. Die Namen stehen als kleine Marken auf ihrer Karte, die erste Gemeinde gibt der Karte die Farbe.'
+        options:
+        - {label: Wesselburen, value: wessel}
+        - {label: Neuenkirchen, value: neuen}
+        - {label: Büsum, value: buesum}
+        - {label: Urlauberseelsorge, value: urlauber}
+        - {label: Helgoland, value: helgoland}
+      - name: fokus
+        label: Schwerpunkte
+        widget: string
+        required: false
+        hint: 'Stichworte mit Punkt dazwischen, etwa „Jugend · Konfi · Predigt“. Stehen auf der Karte der Person unter den Gemeinden.'
       - name: email
         label: E-Mail
         widget: string
@@ -2461,18 +2530,17 @@ collections:
         label: Foto
         widget: image
         required: false
-        hint: 'Porträt, wird quadratisch aus der Mitte zugeschnitten und als Kreis oder Karte gezeigt.'
+        hint: 'Porträt, wird quadratisch aus der Mitte zugeschnitten und als Kreis oder Karte gezeigt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
       - name: bildCredit
         label: Bildnachweis Foto
         widget: string
         required: false
         hint: 'Wer hat das Foto gemacht? Steht auf der Seite der Menschen.'
-      hint: 'Alle Menschen, die auf der Website erscheinen können. Bausteine greifen über den Namen auf sie zu.'
+      hint: 'Alle Menschen, die auf der Website erscheinen können. Einmal gepflegt, überall verwendbar: Bausteine greifen über den Namen auf sie zu.'
       root: true
   - name: kontakt
     label: Kirchenbüro (Anruf-Kasten und Gemeindeseiten)
     file: data/kontakt.yaml
-    description: Erscheinen in der Fußzeile jeder Seite.
     fields:
     - name: name
       label: Name

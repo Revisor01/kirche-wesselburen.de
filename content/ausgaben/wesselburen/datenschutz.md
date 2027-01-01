@@ -1,6 +1,8 @@
 ---
 gemeinden: [wessel, neuen]
 title: Datenschutz
+kopf: farbe
+kopffarbe: kirchspiel
 imFuss: true
 weight: 91
 description: Datenschutzhinweise der Ev.-Luth. Kirchengemeinden Wesselburen und Neuenkirchen.
