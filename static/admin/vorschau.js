@@ -95,7 +95,7 @@
   // Dieselbe Karte wie person-karte.html auf der Website; in schmalen Spalten als Zeile mit Foto links.
   const PersonKarte = ({ p, schmal }) => {
     const teile = p.name.trim().split(/\s+/);
-    return h('article', { className: 'member-card' + (schmal ? ' member-card--zeile' : ''), style: { '--member-c': p.farbe || 'var(--fg)' } },
+    return h('article', { className: 'member-card' + (schmal ? ' member-card--zeile' : ''), style: { '--member-c': p.farbe || 'var(--fg)', '--member-fokus': p.bildFokus || 'center' } },
       h('div', { className: 'member-img' }, p.bild
         ? h('picture', null, h('img', { src: p.bild, alt: p.name }))
         : h('span', { className: 'member-initialen', 'aria-hidden': true }, teile[0][0] + (teile.length > 1 ? teile[teile.length - 1][0] : ''))),

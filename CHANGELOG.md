@@ -101,6 +101,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Auf dem Handy füllen die Karten der Mitarbeitenden auf den Gemeindeseiten die Breite, zeigen das Gesicht ganz, und Mailadressen brechen nicht mehr mitten im Wort um.
 - Die Vorschau in der Redaktion zeigt Menschen als dieselben Karten wie die Website.
 - Im Kalender liegt das Datum beim Scrollen auf dem Handy nicht mehr über den Terminen und am Rechner nicht mehr hinter den Filtern.
 - Mohltied: Eine Spendenbescheinigung gibt es ab 300 €, nicht ab 100 €.

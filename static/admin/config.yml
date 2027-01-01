@@ -2561,6 +2561,11 @@ collections:
         widget: image
         required: false
         hint: 'Porträt, wird quadratisch aus der Mitte zugeschnitten und als Kreis oder Karte gezeigt. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
+      - name: bildFokus
+        label: Bildausschnitt
+        widget: string
+        required: false
+        hint: 'Wo das Gesicht im Foto sitzt, z. B. „20% center“ für weiter links. Wirkt auf schmalen Karten, etwa auf dem Handy. Leer = Mitte.'
       - name: bildCredit
         label: Bildnachweis Foto
         widget: string
