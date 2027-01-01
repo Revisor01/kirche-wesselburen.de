@@ -5,11 +5,11 @@ kopf: farbe
 kopffarbe: kirchspiel
 imFuss: true
 weight: 92
-description: Das Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen, Neuenkirchen und Büsum, mit den Stellen, an die man sich wenden kann.
+description: Das Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen und Neuenkirchen, mit den Stellen, an die man sich wenden kann.
 bausteine:
 - typ: hinweis
   titel: Das Schutzkonzept zum Nachlesen
-  text: Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen, Neuenkirchen und Büsum, Stand 10. September 2024, im Januar 2027 neu gesetzt und um die Vertrauenspersonen ergänzt, 18 Seiten.
+  text: Schutzkonzept für Kinder- und Jugendmaßnahmen der Kirchengemeinden Wesselburen und Neuenkirchen, Stand 16. März 2026, 19 Seiten.
   ziel: /dokumente/schutzkonzept-jugendmassnahmen.pdf
   zielText: PDF öffnen
 ---
@@ -23,11 +23,13 @@ So beginnt das Schutzkonzept für die Kinder- und Jugendmaßnahmen unserer Kirch
 ## Was es regelt
 
 - einen Verhaltenskodex, auf den sich alle Mitarbeiter:innen verpflichten,
-- Schulungen für Haupt- und Ehrenamtliche; wer ab 16 Jahren mitarbeitet, legt ein erweitertes Führungszeugnis vor,
+- Schulungen für Haupt- und Ehrenamtliche; wer ab 16 Jahren mitarbeitet, legt ein erweitertes Führungszeugnis vor und erneuert es spätestens nach fünf Jahren,
 - getrennte Schlaf- und Sanitärbereiche, feste Ruhezeiten und den Schutz der Privatsphäre auf Freizeiten und bei Übernachtungen,
 - mindestens eine weibliche und eine männliche Betreuungsperson bei jeder Maßnahme,
+- die Unterbringung von trans, nicht-binären und intergeschlechtlichen Jugendlichen, die vorab mit ihnen besprochen wird,
+- Fahrten, bei denen möglichst zwei Mitarbeiter:innen dabei sind,
 - den Umgang mit Fotos, Handys und sozialen Medien,
-- ein Beschwerdeverfahren mit zwei Vertrauenspersonen und einen Notfallplan für den Verdachtsfall,
+- ein Beschwerdeverfahren mit zwei Vertrauenspersonen und einen Notfallplan für den Verdachtsfall; der Schutz der betroffenen Person geht dabei vor,
 - eine Risikoanalyse zu jeder einzelnen Maßnahme,
 - einen Elternbrief vor jeder Maßnahme, der Schutzkonzept, Programm und Ansprechpersonen nennt.
 

@@ -137,7 +137,9 @@ test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und vo
   assert.match(seite, /ziel: \/dokumente\/schutzkonzept-jugendmassnahmen\.pdf/);
   const pdf = fs.readFileSync(path.join(wurzel, 'static/dokumente/schutzkonzept-jugendmassnahmen.pdf'));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.equal(pdf.length, 334641);
+  assert.equal(pdf.length, 343020);
+  assert.match(seite, /Wesselburen und Neuenkirchen, Stand 16\. März 2026, 19 Seiten\./);
+  assert.doesNotMatch(seite, /2024/);
   // Belegt am 01.01.2027 auf den Seiten des Kirchenkreises und der Ansprechstelle.
   for (const angabe of ['Ingrid Awanessi und Marie-Luise Maack', 'Lars Wulff', 'tel:+494832972456', 'meldebeauftragung@kirche-dithmarschen.de', 'Jenny Nehrdich', 'tel:+498000220099', 'una@wendepunkt-ev.de']) {
     assert.ok(seite.includes(angabe), angabe);
