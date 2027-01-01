@@ -122,3 +122,23 @@ test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Brows
   assert.match(lies('hugo.toml'), /^\s*umamiWebsiteId = ""$/m, 'mit Zählung müsste der Text sie nennen');
   assert.match(lies('layouts/partials/baustein.html'), /<iframe class="kasu-form-iframe"[^>]*loading="lazy"/s, 'Formulare laden erst beim Aufklappen');
 });
+
+test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und von den Jugendseiten aus erreichbar', () => {
+  const seite = lies('content/schutzkonzept.md');
+  assert.match(seite, /^gemeinden: \[wessel, neuen, buesum\]$/m);
+  assert.match(seite, /^imFuss: true$/m);
+  assert.match(seite, /ziel: \/dokumente\/schutzkonzept-jugendmassnahmen\.pdf/);
+  const pdf = fs.readFileSync(path.join(wurzel, 'static/dokumente/schutzkonzept-jugendmassnahmen.pdf'));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.equal(pdf.length, 143450);
+  // Belegt am 01.01.2027 auf den Seiten des Kirchenkreises und der Ansprechstelle.
+  for (const angabe of ['Lars Wulff', 'tel:+494832972456', 'meldebeauftragung@kirche-dithmarschen.de', 'Jenny Nehrdich', 'tel:+498000220099', 'una@wendepunkt-ev.de']) {
+    assert.ok(seite.includes(angabe), angabe);
+  }
+  for (const datei of ['content/segen/konfirmation.md', 'content/besonderes/jugendreise.md', 'content/besonderes/kinder-kirchen-uebernachtung.md']) {
+    assert.ok(lies(datei).includes('/schutzkonzept/'), datei);
+  }
+  const regeln = lies('data/weiterleitungen.yaml');
+  assert.doesNotMatch(regeln, /von: \/schutzkonzept,/, 'die Seite gibt es selbst');
+  assert.ok(regeln.includes('von: "/uploads/(uRAtGZyZ|VqBLN3o2)/SchutzkonzeptfurJugendmanahmen\\\\.pdf", nach: /dokumente/schutzkonzept-jugendmassnahmen.pdf'));
+});

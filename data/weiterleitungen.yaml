@@ -20,7 +20,7 @@ wesselburen:
   - {von: /predigt_details, nach: /predigten/}
   - {von: /mohltied, nach: /besonderes/mohltied/}
   - {von: /kontakt, nach: /gemeinden/wesselburen/}
-  - {von: /schutzkonzept, nach: /}
+  - {von: "/uploads/(uRAtGZyZ|VqBLN3o2)/SchutzkonzeptfurJugendmanahmen\\.pdf", nach: /dokumente/schutzkonzept-jugendmassnahmen.pdf}
   - {von: /sicherung, nach: /}
 
 helgoland:

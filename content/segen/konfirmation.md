@@ -145,6 +145,13 @@ bausteine:
     Planung der Points, als Begleitung zu Gottesdiensten (gerne als Familie) und
     mit Interesse an dem, was Ihr Kind erlebt.
     {{< /frage >}}
+
+    {{< frage titel="Wie sind die Jugendlichen geschützt?" >}}
+    Für Fahrten, Übernachtungen und alle anderen Angebote gilt unser Schutzkonzept
+    für Kinder- und Jugendmaßnahmen: mit Verhaltenskodex, geschulten
+    Mitarbeiter:innen und festen Ansprechpersonen.
+    [Zum Schutzkonzept](/schutzkonzept/)
+    {{< /frage >}}
     {{< /fragen >}}
   personenTitel: Wer euch begleitet
   personen:

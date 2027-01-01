@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Das Schutzkonzept für Kinder- und Jugendmaßnahmen hat eine eigene Seite: mit dem Dokument zum Herunterladen, einer Kurzfassung und den Stellen, an die man sich wenden kann. Sie ist unten auf jeder Seite verlinkt und von Konfirmation, Jugendreise und Kinder-Kirchen-Übernachtung aus erreichbar; die alten Adressen des Dokuments führen weiter dorthin.
 - Die Redaktion pflegt Impressum und Datenschutz je Website unter „Rechtliches“ und kann jede Seite mit einem Haken in der untersten Zeile verlinken.
 - Die Website von Wesselburen und Neuenkirchen hat ein eigenes Impressum und eigene Datenschutzhinweise; beide sind ganz unten auf jeder Seite verlinkt. Die Datenschutzhinweise nennen genau die Dienste, die beim Besuch erreicht werden.
 - Blogbeiträge aus ChurchDesk erscheinen von selbst bei den Geschichten und auf der Startseite, jeder mit eigener Seite.

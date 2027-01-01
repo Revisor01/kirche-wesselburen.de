@@ -58,6 +58,11 @@ bausteine:
   - kicker: Und dann?
     titel: "Deine Idee"
     text: Wohin es als Nächstes geht, entscheiden wir gemeinsam. Wer einen Vorschlag hat, bringt ihn mit.
+- typ: hinweis
+  titel: Gut aufgehoben unterwegs
+  text: Für die Reise gilt unser Schutzkonzept für Kinder- und Jugendmaßnahmen, mit Verhaltenskodex, geschultem Team und festen Ansprechpersonen.
+  ziel: /schutzkonzept/
+  zielText: Zum Schutzkonzept
 - typ: formular
   label: Mitfahren
   titel: Anmeldung zur Sommerfreizeit
