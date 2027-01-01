@@ -130,9 +130,9 @@ test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und vo
   assert.match(seite, /ziel: \/dokumente\/schutzkonzept-jugendmassnahmen\.pdf/);
   const pdf = fs.readFileSync(path.join(wurzel, 'static/dokumente/schutzkonzept-jugendmassnahmen.pdf'));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.equal(pdf.length, 143450);
+  assert.equal(pdf.length, 334576);
   // Belegt am 01.01.2027 auf den Seiten des Kirchenkreises und der Ansprechstelle.
-  for (const angabe of ['Lars Wulff', 'tel:+494832972456', 'meldebeauftragung@kirche-dithmarschen.de', 'Jenny Nehrdich', 'tel:+498000220099', 'una@wendepunkt-ev.de']) {
+  for (const angabe of ['Ingrid Awanessi und Marie Luise Maack', 'Lars Wulff', 'tel:+494832972456', 'meldebeauftragung@kirche-dithmarschen.de', 'Jenny Nehrdich', 'tel:+498000220099', 'una@wendepunkt-ev.de']) {
     assert.ok(seite.includes(angabe), angabe);
   }
   for (const datei of ['content/segen/konfirmation.md', 'content/besonderes/jugendreise.md', 'content/besonderes/kinder-kirchen-uebernachtung.md']) {
@@ -189,4 +189,16 @@ test('gestrichene Füllsätze kehren nicht zurück, die Wohnzimmerkirche bleibt 
   const reise = lies('content/besonderes/jugendreise.md');
   assert.doesNotMatch(reise, /^lead:/m, 'der Anriss kommt aus der Kurzbeschreibung, nicht aus einer Abschrift davon');
   assert.match(lies('content/besonderes/wohnzimmerkirche.md'), /^## Bei euch zu Hause$/m);
+});
+
+test('Angaben zu 2027 stehen überall gleich: Jugendreise, Konfirmation, Spendenbescheinigung, Gospelchor', () => {
+  const reise = lies('content/besonderes/jugendreise.md');
+  assert.match(reise, /11\. bis 24\. Juli 2027/);
+  assert.match(reise, /40 Jugendliche zwischen 13 und 16 Jahren/);
+  assert.doesNotMatch(reise, /eine Woche|die Woche|Italien/i);
+  const konfi = lies('content/segen/konfirmation.md');
+  assert.match(konfi, /Konfirmiert wird am 9\. Mai 2027 um 11 Uhr in St\. Bartholomäus/);
+  assert.doesNotMatch(konfi, /2\. Mai 2027/);
+  assert.match(lies('content/besonderes/mohltied.md'), /ab 300 € mit Spendenbescheinigung/);
+  assert.match(lies('content/musik.md'), /1\. und 3\. Donnerstag, 19\.30 Uhr\n    titel: "Gospelchor"/);
 });

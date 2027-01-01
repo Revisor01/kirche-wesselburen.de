@@ -99,6 +99,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Mohltied: Eine Spendenbescheinigung gibt es ab 300 €, nicht ab 100 €.
 - Beim ersten Öffnen springen Terminseite und Markenzeichen-Seiten nicht mehr, wenn die Schrift nachlädt: Die Filterknöpfe brachen dann neu um und schoben die Liste.
 - Überschriften der Termine im Bildwechsel werden nicht mehr mitten im Wort getrennt, und ein langer Titel macht den Kopf der Startseite nicht mehr höher.
 - Beim Öffnen einer einzelnen Geschichte springt die Seite nicht mehr, wenn der Text eintrifft.
@@ -202,6 +203,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Das Schutzkonzept ist im Design der Gemeinden neu gesetzt und nennt die beiden Vertrauenspersonen; eine Lücke und mehrere Schreibfehler sind behoben.
+- Der Sünndag zeigt die Hefte 15 bis 17; ältere Ausgaben stehen nicht mehr online.
+- Die Jugendreise nennt Ziel, Termin, Alter und Plätze für 2027: Südtirol, 11. bis 24. Juli, 40 Jugendliche von 13 bis 16 Jahren.
+- Die Musikseite nennt die Probenzeiten des Gospelchors, die Konfirmationsseite den Termin am 9. Mai 2027.
+- Die Kinderkonzerte zeigen ein eigenes Foto, die eigenen Fotos der Markenzeichen tragen einen Bildnachweis.
+- Das Impressum nennt die Vertretung des Kirchengemeinderats Neuenkirchen.
 - Die Filterleiste der Terminseite steht auf dem Papierton der Seite und beginnt links an derselben Kante wie Überschrift und Liste, statt weiß und mittig zu sitzen.
 - Der Bildwechsel oben auf der Startseite läuft eine Runde und bleibt dann stehen; neben den Strichen gibt es einen Knopf zum Anhalten und Fortsetzen, auch mit der Tastatur.
 - Im Bildwechsel der Startseite steht ein Termin jetzt auf einer Farbfläche in der Farbe seiner Gemeinde, das Plakat daneben als ganze Karte statt unter der Überschrift; dasselbe Plakat erscheint nur einmal, und es laufen höchstens zwei Termine mit.

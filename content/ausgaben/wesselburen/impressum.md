@@ -33,7 +33,7 @@ Marktstraße 2<br>
 
 ## Kirchengemeinde Neuenkirchen
 
-Diese Website ist auch der Auftritt der Ev.-Luth. Kirchengemeinde Neuenkirchen mit der Kirche St. Jacobi, Karkenweg 7, 25792 Neuenkirchen. Ihr Kirchenbüro sitzt in Wesselburen:
+Diese Website ist auch der Auftritt der Ev.-Luth. Kirchengemeinde Neuenkirchen mit der Kirche St. Jacobi, Karkenweg 7, 25792 Neuenkirchen. Den Kirchengemeinderat vertritt Pastor Simon Luthe, Telefon [04833 42862](tel:+49483342862), [simon.luthe@kirche-dithmarschen.de](mailto:simon.luthe@kirche-dithmarschen.de). Das Kirchenbüro sitzt in Wesselburen:
 
 Marktstraße 2<br>
 25764 Wesselburen<br>

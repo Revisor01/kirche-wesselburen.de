@@ -3,14 +3,15 @@ gemeinden: [wessel, neuen, buesum, urlauber]
 title: Jugendreise
 kachelTitel: Jugendreise
 kachelBild: /images/uploads/jugendreise-abend-am-meer.jpg
+heroCredit: Simon Luthe
 heroAlt: Fünf Jugendliche stehen von hinten gesehen am Meer und schauen in den Abendhimmel
 kachelCta: Zur Jugendreise
 weight: 20
 overline: Jugend unterwegs
 gemeinde: ""
-motto: Einmal im Jahr eine Woche raus.
-rhythmus: Einmal im Jahr
-kurzbeschreibung: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
+motto: Einmal im Jahr zusammen raus.
+rhythmus: 11. bis 24. Juli 2027
+kurzbeschreibung: Im Juli 2027 nach Südtirol — neue Orte, neue Erfahrungen und Zeit füreinander.
 kontaktName: Simon Luthe
 kontaktRolle: Pastor
 weitereKontakte:
@@ -24,16 +25,19 @@ mitmachenText: Wer mitfahren möchte oder Fragen zur Reise hat, meldet sich einf
 kopf: bild
 bausteine:
 - typ: erzaehlung
-  titel: Eine Woche raus
+  titel: Südtirol, 11. bis 24. Juli 2027
   text: |
     ## Wohin
 
-    Das Ziel wechselt. Was bleibt, ist die Woche: gemeinsam unterwegs, weit genug
-    weg vom Alltag, dass Gespräche anders laufen als zu Hause.
+    In ein Freizeitheim im Pustertal, zwischen Bergen und der Rienz, mit eigenem
+    Badesee und Sportplatz. Geplant sind Rafting, Wanderungen und Tagesausflüge in
+    die Städte der Umgebung. Geschlafen wird in Viererzimmern, gegessen gemeinsam,
+    gefahren mit dem Reisebus.
 
     ## Wer mitfährt
 
-    Jugendliche aus dem Kirchspiel. Begleitet wird die Reise von Simon Luthe und
+    40 Jugendliche zwischen 13 und 16 Jahren aus dem Kirchspiel West und der
+    Kirchengemeinde Hennstedt. Begleitet wird die Reise von Simon Luthe und
     Ulrike Verwold.
   bild: /images/uploads/unsplash-reise-1530541930.jpg
   bildCredit: Unsplash
@@ -41,11 +45,11 @@ bausteine:
 - typ: karten
   label: Wohin es ging
   titel: Immer woanders
-  intro: Das Ziel wechselt, die Woche bleibt. Ein paar der letzten Reisen.
+  intro: Das Ziel wechselt jedes Jahr. Die nächste Reise und ein paar der letzten.
   karten:
   - kicker: '2027'
-    titel: "Italien"
-    text: Eine Woche am Meer und in den Bergen. Anmeldung läuft.
+    titel: "Südtirol"
+    text: 11. bis 24. Juli, im Pustertal. Anmeldung läuft.
   - kicker: '2026'
     titel: "Norwegen"
     text: Fjorde, lange Abende und der Preikestolen.
@@ -63,7 +67,7 @@ bausteine:
 - typ: formular
   label: Mitfahren
   titel: Anmeldung zur Sommerfreizeit
-  intro: Die nächste Reise geht nach Italien. Wer mitfahren möchte, meldet sich hier an.
+  intro: Vom 11. bis 24. Juli 2027 geht es nach Südtirol, für Jugendliche von 13 bis 16 Jahren. Wer mitfahren möchte, meldet sich hier an.
   adresse: https://forms.churchdesk.com/f/gLQZT1qZTh/embed
   hoehe: 4400
   hoeheSchmal: 5600

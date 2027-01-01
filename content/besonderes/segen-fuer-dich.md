@@ -2,6 +2,7 @@
 title: Segen für dich
 kachelTitel: "Segen für dich"
 kachelBild: /images/uploads/kerzen-auf-den-altarstufen.jpg
+heroCredit: Simon Luthe
 heroAlt: Viele Teelichter und eine Laterne auf den Altarstufen von St. Bartholomäus
 kachelCta: Zum Gottesdienst
 kopf: bild

@@ -30,21 +30,17 @@
   </section>
   {{- end }}
 
-  {{- with $hefte }}
+  {{- with after 1 $hefte }}
   <section class="kasu-section alt">
     <div class="container-x">
       <div class="kasu-section-head">
         <div>
-          <div class="kasu-section-label">Archiv</div>
-          <h2 class="kasu-section-title">Alle Ausgaben</h2>
+          <h2 class="kasu-section-title">Weitere Ausgaben</h2>
         </div>
       </div>
-      {{- range .GroupByParam "jahr" "desc" }}
-        <h3 class="sd-jahr">{{ .Key }}</h3>
-        <div class="sd-raster">
-          {{- range .Pages.ByWeight }}{{ partial "suenndag-titel.html" . }}{{ end }}
-        </div>
-      {{- end }}
+      <div class="sd-raster">
+        {{- range . }}{{ partial "suenndag-titel.html" . }}{{ end }}
+      </div>
     </div>
   </section>
   {{- end }}
