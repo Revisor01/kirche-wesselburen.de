@@ -1,8 +1,8 @@
 ---
 title: Segen für dich
 kachelTitel: "Segen für dich"
-kachelBild: /images/uploads/unsplash-schulabgaenger-1523580494.jpg
-kachelBildCredit: Unsplash
+kachelBild: /images/uploads/kerzen-auf-den-altarstufen.jpg
+heroAlt: Viele Teelichter und eine Laterne auf den Altarstufen von St. Bartholomäus
 kachelCta: Zum Gottesdienst
 kopf: bild
 weight: 60

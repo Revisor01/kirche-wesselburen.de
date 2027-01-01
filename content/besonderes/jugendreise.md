@@ -2,8 +2,8 @@
 gemeinden: [wessel, neuen, buesum, urlauber]
 title: Jugendreise
 kachelTitel: Jugendreise
-kachelBild: /images/uploads/unsplash-reise-1530541930.jpg
-kachelBildCredit: Unsplash
+kachelBild: /images/uploads/jugendreise-abend-am-meer.jpg
+heroAlt: Fünf Jugendliche stehen von hinten gesehen am Meer und schauen in den Abendhimmel
 kachelCta: Zur Jugendreise
 weight: 20
 overline: Jugend unterwegs
