@@ -75,22 +75,23 @@
   {{ if and (not $hatHelfen) (or $kontakte .Params.anmeldung) }}
     <section class="projekt-mitmachen">
       <div class="container-x">
-      <h2>{{ .Params.mitmachenTitel | default "Mitmachen" }}</h2>
-      {{ with .Params.mitmachenText }}<p>{{ . }}</p>{{ end }}
+      <div class="projekt-mitmachen__text">
+        <h2>{{ .Params.mitmachenTitel | default "Mitmachen" }}</h2>
+        {{ with .Params.mitmachenText }}<p>{{ . }}</p>{{ end }}
+        {{ with .Params.anmeldung }}
+          <a class="btn btn--projekt" href="{{ . }}">
+            {{ $.Params.anmeldungText | default "Anmelden" }}
+          </a>
+        {{ end }}
+      </div>
 
       {{ with $kontakte }}
-        <div class="team-grid projekt-person">
+        <div class="team-grid personen-raster projekt-person">
         {{- range . }}
           {{- /* Ohne Datensatz dieselbe Karte mit Name und Rolle, damit es nur eine Form gibt. */ -}}
           {{- partial "person-karte.html" (dict "person" (.daten | default (dict "name" .name "rolle" .rolle))) }}
         {{- end }}
         </div>
-      {{ end }}
-
-      {{ with .Params.anmeldung }}
-        <a class="btn btn--projekt" href="{{ . }}">
-          {{ $.Params.anmeldungText | default "Anmelden" }}
-        </a>
       {{ end }}
       </div>
     </section>

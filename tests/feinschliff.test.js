@@ -56,3 +56,10 @@ test('Personen erscheinen überall als dieselbe Karte; ohne Foto stehen die Anfa
   assert.match(css, /\.personen-raster\.personen-raster, \.gemeinde-team \.team-grid \{\n  grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 15rem\), 17rem\)\) !important;/);
   assert.match(css, /\.member-initialen \{ position: absolute; inset: 0; display: grid; place-items: center;/);
 });
+
+test('Mitmachen: Text links, Personenkarten in fester Breite rechts', () => {
+  const l = lies('layouts/projekt/single.html');
+  assert.match(l, /<div class="projekt-mitmachen__text">\n\s+<h2>/);
+  assert.ok(l.includes('<div class="team-grid personen-raster projekt-person">'));
+  assert.match(css, /@media \(min-width: 900px\) \{\n  \.projekt-mitmachen > \.container-x \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
+});

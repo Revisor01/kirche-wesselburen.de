@@ -165,6 +165,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Am Ende der Markenzeichen-Seiten steht „Mitmachen“ links und die Ansprechperson rechts daneben, in derselben Kartengröße wie überall; vorher war die Karte je nach Anzahl sehr groß oder sehr klein.
 - Ansprechpersonen sehen überall gleich aus: eine Karte mit Foto, Aufgabe, Name und Durchwahl, auch bei Musik, Kita und „Wer euch begleitet“ auf den Seiten der Lebensfeste. Wer noch kein Foto hat, steht mit seinen Anfangsbuchstaben auf der Farbe der Gemeinde da. Bei ein oder zwei Personen steht die Überschrift links und die Karte rechts daneben.
 - Überschriften von Abschnitten stehen auf allen Unterseiten in derselben Größe über die volle Breite, der kurze Einleitungssatz linksbündig darunter; lange Überschriften brechen nicht mehr über vier Zeilen.
 - Die Seiten der Gemeinden zeigen im farbigen Kopf jetzt das Foto ihrer Kirche; die Anschrift steht nur noch einmal, in der Zeile darunter. Zwei Bilder im Text zur Kirche stehen nebeneinander statt untereinander.

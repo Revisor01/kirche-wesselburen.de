@@ -977,8 +977,12 @@ button, input, select, textarea { font-family: inherit; }
 }
 /* Ein oder zwei Menschen: Überschrift links, Karten rechts ab der Mitte; ab drei füllen die Karten die Breite selbst. */
 @media (min-width: 900px) {
+  .projekt-mitmachen > .container-x { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+  .projekt-mitmachen__text > :last-child { margin-bottom: 0; }
   :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s6); align-items: start; }
   :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) > * { grid-column: 1; }
   :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) > .team-grid { grid-column: 2; grid-row: 1 / span 3; }
   :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) > .kasu-section-head { margin-bottom: 0; }
 }
+.projekt-mitmachen .container-x > .projekt-mitmachen__text, .projekt-mitmachen .container-x > .personen-raster { max-width: none; }
+.projekt-mitmachen__text > p { max-width: 34rem; font-size: var(--t-text); line-height: 1.7; }
