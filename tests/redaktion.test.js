@@ -135,3 +135,14 @@ test('Die Hilfeseite erklärt jedes Stichwort, das die Website in ChurchDesk-Ter
     assert.ok(abruf.includes(marke), marke);
   }
 });
+
+test('Die Hilfeseite erklärt die Stichworte für Beiträge: Blog, Meldung und Wichtig samt Fristen', () => {
+  const hilfe = lies('static/admin/redaktion.js');
+  const abschnitt = hilfe.slice(hilfe.indexOf("['Stichworte in ChurchDesk-Beiträgen'"), hilfe.indexOf("['Bilder'"));
+  for (const wort of ['KAT: Blog', 'KAT: Meldung', 'KAT: Meldung, Wichtig', '14 Tage', 'zwölf Monate', 'Kategorie der Gemeinde', 'nur eine']) {
+    assert.ok(abschnitt.includes(wort), wort);
+  }
+  const meldungen = lies('assets/js/meldungen.js');
+  for (const marke of ["'meldung'", "'wichtig'", 'var FRIST = 14 * TAG;', 'var ARCHIV = 365 * TAG;']) assert.ok(meldungen.includes(marke), marke);
+  assert.ok(!hilfe.includes('Meldungen und Blog-Beiträge: Sie erscheinen von selbst zwischen den Geschichten'));
+});

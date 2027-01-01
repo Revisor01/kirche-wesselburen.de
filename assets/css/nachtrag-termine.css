@@ -53,3 +53,47 @@
 }
 
 /* Die Spaltenbreite der hervorgehobenen Karte steht nur in haupt.css. */
+
+/* Terminfolien im Startkopf: Farbfläche der Gemeinde, Text links, das Plakat rechts als ganze, leicht gekippte Karte. */
+.hero-folie.hero-folie--termin { background: color-mix(in srgb, var(--folien-farbe, var(--fg)) 84%, #0e1817); }
+.hero-folie.hero-folie--termin::before, .hero-folie.hero-folie--termin::after { content: none; }
+.hero-folie.hero-folie--termin img.hero-flyer {
+  position: absolute;
+  top: 50%; right: max(var(--rand), calc((100vw - 1600px) / 2 + var(--rand)));
+  width: auto; height: auto;
+  max-width: min(42vw, 44rem); max-height: 56svh;
+  object-fit: contain;
+  border-radius: var(--rund);
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  filter: none;
+  transform: translateY(-46%) rotate(1.6deg);
+  transition: none;
+}
+/* Außerhalb des Rasters der Gemeindetexte: eine lange Terminüberschrift darf den Kopf nicht höher machen. */
+.hero .hero-text.hero-text--termin { position: absolute; left: 0; bottom: 0; width: 100%; }
+.hero .hero-text.hero-text--termin .hero-title .reveal-line > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.hero .hero-text.hero-text--flyer { max-width: min(40rem, 50%); }
+.hero .hero-text.hero-text--termin .hero-title { font-size: var(--t-gross); line-height: 1.08; hyphens: manual; overflow-wrap: break-word; text-wrap: balance; }
+.hero .hero-text.hero-text--termin .hero-sub { display: block; }
+/* Schmal steht das Plakat in begrenzter Höhe über dem Text. */
+@media (max-width: 899px) {
+  .hero-folie.hero-folie--termin img.hero-flyer {
+    top: 5.75rem; right: auto; left: var(--rand);
+    max-width: calc(100% - 2 * var(--rand)); max-height: 26svh;
+    transform: rotate(-1.2deg);
+  }
+  .hero .hero-text.hero-text--flyer { max-width: none; }
+}
+/* Niedrige Fenster: das Plakat träfe den Text, dann trägt die Farbfläche allein. */
+@media (max-width: 899px) and (max-height: 699px), (max-height: 519px) {
+  .hero-folie.hero-folie--termin img.hero-flyer { display: none; }
+}
+/* Sehr schmal passt ein langes Wort nur eine Schriftstufe kleiner in die Zeile. */
+@media (max-width: 359px) { .hero .hero-text.hero-text--termin .hero-title { font-size: var(--t-karte); line-height: 1.15; } }
+
+/* Knopf zum Anhalten des Bildwechsels neben den Punkten; die Zeile hält ihre Höhe auch ohne Punkte. */
+.hero .hero-punkte { align-items: center; min-height: 44px; }
+.hero-pause { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: .5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.hero-pause:hover { background: rgba(255,255,255,.16); }
+.hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.hero-pause[data-laeuft="1"] .hero-pause-los, .hero-pause[data-laeuft="0"] .hero-pause-halt { display: none; }

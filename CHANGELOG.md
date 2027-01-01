@@ -8,6 +8,11 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Fußzeile verweist auf die Meldungen.
+- Die Hilfe der Redaktion erklärt, wie aus einem ChurchDesk-Beitrag eine Meldung wird, wie lange sie gilt und was das Stichwort „Wichtig“ bewirkt.
+- Eine Meldung mit dem zusätzlichen Stichwort „Wichtig“ erscheint als schmales Band auf jeder Seite, am Handy am unteren Rand; es lässt sich wegklicken und bleibt dann für diesen Besuch weg.
+- Die Startseite zeigt unter den Terminen bis zu drei aktuelle Meldungen mit Datum, Titel und einem Satz; gibt es keine, steht dort nichts.
+- Meldungen haben eine eigene Seite: oben, was gerade gilt, darunter „Vergangene Meldungen“ aus den letzten zwölf Monaten; jede Meldung hat eine eigene Ansicht mit Datum. Eine Meldung ist ein ChurchDesk-Beitrag mit dem Stichwort „Meldung“ und gilt bis zu ihrem Ablaufdatum, ohne Ablaufdatum 14 Tage.
 - Die Hilfe der Redaktion erklärt die Stichworte, die in ChurchDesk-Terminen etwas bewirken: Highlight, Slider, Ausgebucht, Geändert, die Zeilen für Anmeldung und eigene Adresse und die Absage im Titel.
 - Termine tragen Marken: „Ausgebucht“ und „Geändert“ (Stichwort in der KAT-Zeile in ChurchDesk) sowie „Mit Anmeldung“, wenn im Termin eine Zeile „ANMELDUNG:“ mit Adresse, Mail oder Telefon steht; die Terminseite zeigt dann den Knopf „Anmelden“.
 - Die Auswahl im Kalender (Gemeinde, Gottesdienste, Gruppen) steht in der Adresse: Ein Link auf eine gefilterte Liste lässt sich teilen, und der Weg zurück von einem Termin führt in dieselbe Auswahl.
@@ -94,6 +99,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Beim ersten Öffnen springen Terminseite und Markenzeichen-Seiten nicht mehr, wenn die Schrift nachlädt: Die Filterknöpfe brachen dann neu um und schoben die Liste.
+- Überschriften der Termine im Bildwechsel werden nicht mehr mitten im Wort getrennt, und ein langer Titel macht den Kopf der Startseite nicht mehr höher.
+- Beim Öffnen einer einzelnen Geschichte springt die Seite nicht mehr, wenn der Text eintrifft.
+- Lässt sich eine einzelne Geschichte gerade nicht laden, steht dort ein Hinweis mit „Erneut versuchen“ und der Nummer des Büros statt „Diese Geschichte finden wir nicht“.
 - Zwischentitel in Predigten überspringen keine Überschriftenebene mehr; Vorlesehilfen finden sie in der richtigen Reihenfolge.
 - Das Menü am Handy lässt sich mit der Tastatur bedienen: Beim Öffnen steht der Fokus auf dem ersten Eintrag, Tab bleibt im Menü, Esc und das Kreuz führen zurück zum Menüknopf. Oben im Menü steht derselbe Name wie in der Leiste.
 - „Nächster Gottesdienst“ steht am Handy als erste Zeile im Menü und ist auf breiten Bildschirmen früher zu sehen; der Knopf ist größer, meldet Vorlesehilfen seinen Zustand und schließt mit Esc.
@@ -193,6 +202,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Filterleiste der Terminseite steht auf dem Papierton der Seite und beginnt links an derselben Kante wie Überschrift und Liste, statt weiß und mittig zu sitzen.
+- Der Bildwechsel oben auf der Startseite läuft eine Runde und bleibt dann stehen; neben den Strichen gibt es einen Knopf zum Anhalten und Fortsetzen, auch mit der Tastatur.
+- Im Bildwechsel der Startseite steht ein Termin jetzt auf einer Farbfläche in der Farbe seiner Gemeinde, das Plakat daneben als ganze Karte statt unter der Überschrift; dasselbe Plakat erscheint nur einmal, und es laufen höchstens zwei Termine mit.
 - „Wer hier arbeitet“ auf den Gemeindeseiten füllt breite Bildschirme: links die Überschrift, rechts die Personen.
 - In der Predigtliste stehen Anlass, Bibeltext und Name direkt neben dem Titel statt am rechten Rand; lange Bibelstellen brechen um.
 - „Die letzte Predigt“ auf der Startseite nutzt die ganze Breite: links die Überschrift, rechts die Predigt.

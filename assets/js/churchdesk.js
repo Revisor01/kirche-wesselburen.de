@@ -14,7 +14,7 @@
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
   var ZEITLIMIT = 8000;
   /* Teil des Speicherschlüssels: bei geänderter Abruflogik hochzählen, sonst liefert der Sitzungsspeicher den alten Stand. */
-  var ABRUF_VERSION = 'v8';
+  var ABRUF_VERSION = 'v9';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -116,6 +116,16 @@
     return s.wochentagLang + ', ' + s.tag + '. ' + s.monatLang + ' ' + s.jahr;
   }
 
+  function monatJahr(d) {
+    var s = zeitStuecke(d);
+    return s.monatLang + ' ' + s.jahr;
+  }
+
+  function tagOhneWochentag(d) {
+    var s = zeitStuecke(d);
+    return s.tag + '. ' + s.monatLang + ' ' + s.jahr;
+  }
+
   function uhr(d, ohneWort) {
     var z = zeitTeile(d);
     return z.stunde + (z.minute ? '.' + zweistellig(z.minute) : '') + (ohneWort ? '' : ' Uhr');
@@ -146,7 +156,7 @@
 
   var zeit = {
     teile: zeitTeile, stuecke: zeitStuecke, tagSchluessel: tagSchluessel, tagKurz: tagKurz, tagLang: tagLang,
-    uhr: uhr, mehrtaegig: mehrtaegig, datum: terminDatum, zeit: terminZeit
+    uhr: uhr, monatJahr: monatJahr, tag: tagOhneWochentag, mehrtaegig: mehrtaegig, datum: terminDatum, zeit: terminZeit
   };
 
   /* ---------- Termine ---------------------------------------------- */
@@ -246,6 +256,7 @@
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       kategorieNummern: kategorien,
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
+      bildName: (roh.image && typeof roh.image.title === 'string' && roh.image.title) || '',
       bildNachweis: nachweis || '',
       /* Eine PERSONEN:-Zeile der Redaktion geht vor, weil sie ausdrücklich für die Website gedacht ist. */
       personen: (function () {
@@ -556,7 +567,8 @@
       })
       .catch(function (fehler) {
         console.warn('[ChurchDesk] Beiträge konnten nicht geladen werden:', fehler);
-        return [];
+        laufendBlogs = null;
+        throw new Error('Beiträge nicht erreichbar');
       });
 
     return laufendBlogs;

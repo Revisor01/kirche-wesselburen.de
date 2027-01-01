@@ -197,3 +197,68 @@ test('Kalender und Terminseite halten ihren Platz frei, bis die Termine da sind'
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(js.includes('if (einzeln) behaelter = [].filter.call(behaelter, function (b) { return b !== kalender; });'));
 });
+
+test('Terminfolie im Kopf: Plakat als ganze Karte neben dem Text, Titel ohne automatische Trennung', () => {
+  const lies = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+  const css = lies('assets/css/nachtrag-termine.css');
+  const flyer = /\.hero-folie\.hero-folie--termin img\.hero-flyer \{([^}]*)\}/.exec(css)[1];
+  assert.match(flyer, /object-fit: contain;/);
+  assert.match(flyer, /width: auto; height: auto;/);
+  assert.match(flyer, /rotate\(1\.6deg\)/);
+  assert.match(css, /\.hero-folie\.hero-folie--termin::before, \.hero-folie\.hero-folie--termin::after \{ content: none; \}/);
+  const titel = /\.hero \.hero-text\.hero-text--termin \.hero-title \{([^}]*)\}/.exec(css)[1];
+  assert.match(titel, /hyphens: manual;/);
+  assert.match(titel, /text-wrap: balance;/);
+  const js = lies('assets/js/haupt.js');
+  assert.ok(js.includes("img.className = 'hero-flyer';"));
+  assert.ok(js.includes("text.className = 'hero-text hero-text--termin' + (t.bild ? ' hero-text--flyer' : '');"));
+  assert.ok(!js.includes('termine.slice(0, 6)'));
+  /* Die Gemeindefolien kommen weiter aus dem Layout und tragen keine der neuen Klassen. */
+  assert.ok(!lies('layouts/home.html').includes('hero-text--termin'));
+});
+
+test('Der Bildwechsel läuft genau eine Runde und ruht dann wieder auf der ersten Folie', () => {
+  let stand = { folie: 0, schritte: 0 };
+  const gezeigt = [];
+  for (let n = 0; n < 4; n++) {
+    stand = termine.wechselSchritt(stand, 4);
+    gezeigt.push([stand.folie, stand.laeuft]);
+  }
+  assert.deepEqual(gezeigt, [[1, true], [2, true], [3, true], [0, false]]);
+  /* Kommen unterwegs Terminfolien dazu, gehören sie zur selben Runde. */
+  assert.deepEqual(termine.wechselSchritt({ folie: 1, schritte: 1 }, 4), { folie: 2, schritte: 2, laeuft: true });
+  assert.deepEqual(termine.wechselSchritt({ folie: 1, schritte: 1 }, 2), { folie: 0, schritte: 2, laeuft: false });
+});
+
+test('Neben den Punkten steht ein Knopf zum Anhalten, per Tastatur und Finger erreichbar', () => {
+  const lies = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+  const start = lies('layouts/home.html');
+  assert.ok(start.includes('<button type="button" class="hero-pause" data-hero-pause data-laeuft="1" aria-label="Bildwechsel anhalten" hidden>'));
+  assert.ok(start.indexOf('data-hero-punkte') < start.indexOf('data-hero-pause'));
+  const js = lies('assets/js/haupt.js');
+  assert.ok(js.includes("pause.setAttribute('aria-label', an ? 'Bildwechsel fortsetzen' : 'Bildwechsel anhalten');"));
+  assert.ok(js.includes('if (!ruhig && !ruht && !uhr && folien().length > 1) uhr = setInterval(weiter, DAUER);'));
+  assert.ok(js.includes('if (pause) pause.hidden = ruhig || soll < 2;'));
+  assert.match(lies('assets/css/nachtrag-termine.css'), /\.hero-pause \{[^}]*width: 44px; height: 44px;/);
+});
+
+test('Filterleiste der Terminseite: Papiergrund statt Weiß, linksbündig statt zentriert', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../assets/css/sektion-kalender.css'), 'utf8');
+  const ende = css.slice(css.lastIndexOf('/* Filterleiste auf Papiergrund'));
+  assert.match(ende, /\.k-filter-section \{ background: var\(--bg\);/);
+  assert.match(ende, /\.k-filter-inner, \.k-filter-inner > div \{ align-items: flex-start; justify-content: flex-start; justify-items: start; \}/);
+  assert.match(ende, /\.k-filters \{ justify-content: flex-start; \}/);
+  assert.match(ende, /\.k-filter-inner \{ padding-inline: var\(--rand\); \}/);
+  assert.doesNotMatch(ende, /center/);
+});
+
+test('Die Textschrift wird vorab geladen, damit Filterknöpfe nicht nach dem ersten Bild neu umbrechen', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/head.html'), 'utf8');
+  for (const schnitt of ['400', '500']) {
+    const datei = '/fonts/barlow-latin-' + schnitt + '-normal.woff2';
+    assert.ok(kopf.includes('<link rel="preload" href="' + datei + '" as="font" type="font/woff2" crossorigin>'), datei);
+    assert.ok(fs.existsSync(path.join(__dirname, '../static', datei)), datei);
+    assert.ok(kopf.indexOf(datei) < kopf.indexOf('/fonts/schriften.css'));
+  }
+});

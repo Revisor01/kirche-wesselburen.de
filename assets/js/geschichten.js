@@ -2,13 +2,12 @@
 (function () {
   'use strict';
 
-  var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-
-  /* Erscheint nur, was als Blog markiert, schon fällig, nicht abgelaufen und einer aktiven Gemeinde zugeordnet ist. */
+  /* Erscheint nur, was als Blog markiert, keine Meldung, schon fällig, nicht abgelaufen und einer aktiven Gemeinde zugeordnet ist. */
   function auswaehlen(alle, vorhanden, jetzt) {
     return alle.filter(function (b) {
       return b.gemeinde && b.datum && b.datum <= jetzt && !(b.ablauf && b.ablauf <= jetzt) &&
         b.kategorien.some(function (k) { return k.toLowerCase() === 'blog'; }) &&
+        !b.kategorien.some(function (k) { return k.toLowerCase() === 'meldung'; }) &&
         vorhanden.indexOf(String(b.id)) === -1;
     });
   }
@@ -62,9 +61,9 @@
     gruppe.hidden = belegt < 2;
   }
 
-  function seite(b) {
+  /* Der Langtext kommt als fertiger Baum herein, damit die Seite auch ohne Browser prüfbar bleibt. */
+  function seite(b, baum, datumszeile) {
     var m = window.Fremdtext.maskiert;
-    var dokument = new DOMParser().parseFromString(b.langtext || '', 'text/html');
     var knopf = function (ziel, text) { return ziel ? '<p><a class="btn" href="' + m(ziel) + '">' + text + '</a></p>' : ''; };
     return '<section class="m-hero" style="--c-this: ' + m(b.gemeinde.farbe) + '"><div class="container-x m-hero-grid"><div>' +
         '<div class="m-overline">Aus ' + m(b.gemeinde.name) + '</div><h1 class="m-title">' + m(b.titel) + '</h1>' +
@@ -72,8 +71,20 @@
         (b.bild ? '<figure class="m-hero-foto"><img src="' + m(b.bild) + '" alt="" fetchpriority="high" decoding="async">' +
           (b.bildNachweis ? '<figcaption class="bildnachweis">Foto: ' + m(b.bildNachweis) + '</figcaption>' : '') + '</figure>' : '') +
       '</div></section>' +
-      '<div class="container-x gesch-text seite-body">' + window.Fremdtext.reinigen(dokument.body) + knopf(b.link, 'Mehr dazu') + knopf(b.formular, 'Zum Formular') + '</div>' +
-      '<div class="container-x gesch-autor">' + MONATE[b.datum.getMonth()] + ' ' + b.datum.getFullYear() + '</div>';
+      '<div class="container-x gesch-text seite-body">' + window.Fremdtext.reinigen(baum) + knopf(b.link, 'Mehr dazu') + knopf(b.formular, 'Zum Formular') + '</div>' +
+      '<div class="container-x gesch-autor">' + m(datumszeile || window.ChurchDesk.zeit.monatJahr(b.datum)) + '</div>';
+  }
+
+  function baumAus(html) {
+    return new DOMParser().parseFromString(html || '', 'text/html').body;
+  }
+
+  var FEHLT = '<div class="container-x termin-fehlt"><h1 class="week-title">Diese Geschichte finden wir nicht</h1>' +
+    '<p>Vielleicht wurde sie zurückgezogen. Alle anderen stehen in der Übersicht.</p></div>';
+
+  /* Gescheiterter Abruf ist etwas anderes als eine zurückgezogene Geschichte. */
+  function fehlerSeite(text) {
+    return '<div class="container-x termin-fehlt">' + window.Termine.fehlerHtml(window.CD_BUERO, text) + '</div>';
   }
 
   function start() {
@@ -89,20 +100,24 @@
         var fest = document.querySelector('[data-blog="' + m[1] + '"]');
         if (fest) { location.replace(fest.getAttribute('href')); return; }
         var b = auswaehlen(alle, [], jetzt).filter(function (x) { return String(x.id) === m[1]; })[0];
+        if (!b && window.Meldungen.finden(alle, m[1], jetzt)) { location.replace('/meldungen/?id=' + m[1]); return; }
         if (b) document.title = b.titel;
-        ziel.innerHTML = b ? seite(b)
-          : '<div class="container-x termin-fehlt"><h1 class="week-title">Diese Geschichte finden wir nicht</h1><p>Vielleicht wurde sie zurückgezogen. Alle anderen stehen in der Übersicht.</p></div>';
+        ziel.innerHTML = b ? seite(b, baumAus(b.langtext)) : FEHLT;
         return;
       }
       raster.forEach(function (r) { einfuegen(r, auswaehlen(alle, JSON.parse(r.dataset.geschichten), jetzt)); });
       filterEinrichten();
       if (typeof window.gemeindewahlAnwenden === 'function') window.gemeindewahlAnwenden();
+    }).catch(function () {
+      /* Die Übersicht trägt ihre eigenen Geschichten; nur die einzelne Seite steht sonst leer da. */
+      if (ziel) ziel.innerHTML = fehlerSeite('Die Geschichte lässt sich gerade nicht laden.');
     });
   }
 
+  if (typeof window !== 'undefined') window.Geschichten = { seite: seite, baumAus: baumAus, fehlerSeite: fehlerSeite };
   if (typeof document !== 'undefined') {
     if (document.readyState !== 'loading') start();
     else document.addEventListener('DOMContentLoaded', start);
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { auswaehlen: auswaehlen, kuerzen: kuerzen };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { auswaehlen: auswaehlen, kuerzen: kuerzen, seite: seite, fehlerSeite: fehlerSeite };
 })();

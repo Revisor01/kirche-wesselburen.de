@@ -95,7 +95,7 @@ test('jede Ausgabe hat Impressum und Datenschutz unter /impressum/ und /datensch
   }
   for (const seite of ['impressum', 'datenschutz']) assert.ok(!fs.existsSync(path.join(wurzel, `content/${seite}.md`)), `${seite} gehört in den Ordner einer Ausgabe`);
   const fuss = lies('layouts/partials/footer.html');
-  assert.ok(fuss.includes('{{- range where site.RegularPages.ByWeight "Params.imFuss" true }}{{ if partial "sichtbar.html" . }}'));
+  assert.ok(fuss.includes('{{- range where site.Pages.ByWeight "Params.imFuss" true }}{{ if partial "sichtbar.html" . }}'));
   assert.doesNotMatch(fuss, /site\.Menus\.recht/);
 });
 

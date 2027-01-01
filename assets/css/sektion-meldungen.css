@@ -1,0 +1,56 @@
+/* Meldungen: Zeilen auf der Übersicht und der Startseite. */
+
+.meldungen { max-width: 62rem; min-height: 100svh; padding-block: var(--s6) var(--abschnitt); }
+.meldungen-liste { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.meldung {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .3rem;
+  overflow-wrap: anywhere;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+  text-decoration: none;
+}
+.meldung[hidden] { display: none; }
+.meldung-datum { font-size: var(--t-klein); color: color-mix(in srgb, var(--fg) 72%, var(--bg)); }
+.meldung-titel { font-family: 'Spectral', serif; font-size: var(--t-karte); line-height: 1.2; text-wrap: balance; }
+.meldung-satz { font-size: var(--t-text); line-height: 1.5; max-width: 44rem; }
+.meldung-mehr { font-size: var(--t-klein); font-weight: 500; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, var(--fg) 40%, transparent); padding-block: .4rem; }
+.meldung:hover .meldung-titel, .meldung:focus-visible .meldung-titel { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.meldung:hover .meldung-mehr { text-decoration-color: currentColor; }
+.meldungen-zwischen { margin: var(--s6) 0 var(--s3); font-family: 'Spectral', serif; font-weight: 400; font-size: var(--t-gross); line-height: 1.1; }
+.meldungen-liste--alt .meldung-titel { font-size: var(--t-text); font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; }
+.meldungen-liste--alt .meldung-satz { display: none; }
+.meldungen .cd-leer { font-size: var(--t-text); color: var(--fg); }
+
+@media (min-width: 800px) {
+  .meldung { grid-template-columns: 17rem minmax(0, 1fr); column-gap: 2rem; align-items: baseline; }
+  .meldung-datum { grid-row: 1 / span 3; }
+  .meldung > :not(.meldung-datum) { grid-column: 2; }
+}
+
+/* Einzelne Meldung oder Geschichte: Fuß und Rückweg warten außerhalb des Blickfelds, bis der Inhalt da ist. */
+.eine-geschichte .gesch-einzeln { min-height: 100svh; }
+.gesch-einzeln:has(.cd-lade) .termin-zurueck { display: none; }
+.gesch-einzeln:not(:has(.m-hero)) > [data-meldung-inhalt]::before { content: ''; display: block; height: 5.5rem; background: var(--fg); }
+
+/* Startseite: die Zeilen bleiben in der Lesebreite, der Abschnitt schließt dichter an die Termine an. */
+.meldungen-start { padding-top: 0; scroll-margin-top: 9rem; }
+.meldungen-start .meldungen-liste { max-width: 62rem; }
+
+/* Band für eine wichtige Meldung: schmal am unteren Rand, breit unter der Kopfleiste über dem Seitenkopf; beides Überlagerung, damit nichts rutscht. */
+.meldeband { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--bg); color: var(--fg); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
+body:has(.meldeband) { padding-bottom: 3.75rem; }
+@media (min-width: 1000px) {
+  .meldeband:not(.meldeband--unten) { position: absolute; top: var(--band-oben, 4.9rem); bottom: auto; border-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+  body:has(.meldeband:not(.meldeband--unten)) { padding-bottom: 0; }
+}
+.meldeband-innen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; }
+.meldeband-text { display: flex; align-items: baseline; gap: .75rem; min-width: 0; padding-block: .55rem; color: inherit; text-decoration: none; font-size: var(--t-klein); line-height: 1.35; }
+.meldeband-text strong { flex: none; font-weight: 600; color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
+.meldeband-text span { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-decoration: underline; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, var(--fg) 40%, transparent); }
+.meldeband-text:hover span { text-decoration-color: currentColor; }
+.meldeband-zu { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.85rem; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.meldeband-zu:focus-visible, .meldeband-text:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+@media print { .meldeband { display: none; } }

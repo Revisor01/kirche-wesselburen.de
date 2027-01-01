@@ -292,3 +292,10 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 /* Platz halten, bis die Termine da sind: sonst springen Knopf und Fußzeile beim Füllen durch das Bild. */
 .k-feed { min-height: 100svh; }
 .ein-termin .termin-einzeln { min-height: 100svh; }
+/* Filterleiste auf Papiergrund und linksbündig an der Kante, an der auch Kopf und Liste beginnen. */
+.k-filter-section { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.k-filter-inner, .k-filter-inner > div { align-items: flex-start; justify-content: flex-start; justify-items: start; }
+/* Der eigene Innenabstand hatte den Seitenrand des Containers überschrieben. */
+.k-filter-inner { padding-inline: var(--rand); }
+.k-filters { justify-content: flex-start; }
+@media (min-width: 900px) { .k-filter-inner { flex-wrap: wrap; gap: 1rem 2rem; } }

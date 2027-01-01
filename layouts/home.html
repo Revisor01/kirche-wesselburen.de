@@ -46,15 +46,20 @@
       {{- end }}
     </div>
 
-    {{- if gt (len $aktive) 1 }}
-    <div class="hero-punkte" role="group" aria-label="Folie wählen" data-hero-punkte>
+    {{- /* Steht auch bei nur einer Gemeinde da, damit Punkte für Terminfolien später nichts verschieben. */}}
+    <div class="hero-punkte" role="group" aria-label="Bildwechsel" data-hero-punkte>
+      {{- if gt (len $aktive) 1 }}
       {{- range $i, $g := $aktive }}
         <button type="button" class="hero-punkt{{ if eq $i 0 }} ist-aktiv{{ end }}"
                 data-folie="{{ $i }}" style="--punkt-farbe: {{ $g.farbe }}"
                 aria-label="{{ $g.name }}"></button>
       {{- end }}
+      {{- end }}
+      <button type="button" class="hero-pause" data-hero-pause data-laeuft="1" aria-label="Bildwechsel anhalten" hidden>
+        <svg class="hero-pause-halt" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <svg class="hero-pause-los" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      </button>
     </div>
-    {{- end }}
   </div>
 
 </section>
@@ -83,6 +88,28 @@
     </div>
   </div>
 </section>
+
+{{- /* Steht erst mit einer aktuellen Meldung da; ein leerer Kasten hilft niemandem. */ -}}
+{{- with site.GetPage "/meldungen" }}{{ if partial "sichtbar.html" . }}
+<section class="week meldungen-start" id="meldungen" data-meldungen-start hidden>
+  <div class="container-x">
+    <div class="week-head">
+      <div>
+        <h2 class="week-title">Meldungen</h2>
+      </div>
+    </div>
+
+    <div class="meldungen-liste" data-meldungen-start-liste></div>
+
+    <div class="week-foot">
+      <a href="{{ .RelPermalink }}" class="btn">
+        Alle Meldungen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{{ end }}{{ end }}
 
 {{- /* Geschichten direkt nach den Terminen: was ansteht, zieht an; was geschah, zeigt, warum es lohnt. */ -}}
 {{ partial "geschichten-start.html" . }}

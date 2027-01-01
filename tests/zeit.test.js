@@ -108,3 +108,9 @@ test('Kein Terminskript rechnet mehr mit der Uhr des Geräts', () => {
     assert.doesNotMatch(js, /toDateString|toLocale/, datei);
   }
 });
+
+test('Monat mit Jahr und Tag ohne Wochentag folgen der Ortszeit Berlin', () => {
+  assert.equal(zeit.monatJahr(new Date('2026-12-31T23:30:00Z')), 'Januar 2027');
+  assert.equal(zeit.tag(new Date('2026-12-31T22:30:00Z')), '31. Dezember 2026');
+  assert.equal(zeit.tag(new Date('2027-03-05T11:00:00Z')), '5. März 2027');
+});

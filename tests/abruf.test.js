@@ -56,7 +56,7 @@ test('Ein vollständiges Ergebnis wird gespeichert und beim nächsten Aufruf ohn
   const ersatz = (adresse) => { abrufe++; return antwort(200, [terminRoh(abrufe, fensterStart(adresse))]); };
   const erster = frisch(ersatz);
   assert.equal((await erster.cd.termine()).length, 7);
-  assert.deepEqual([...erster.speicher.keys()], ['cd-termine-v8']);
+  assert.deepEqual([...erster.speicher.keys()], ['cd-termine-v9']);
   assert.equal(abrufe, 7);
 
   delete require.cache[PFAD];
@@ -96,4 +96,18 @@ test('Einzelner Termin: unbekannte Nummer ist leer, ein Fehler bleibt ein Fehler
   assert.equal((await frisch(() => antwort(200, terminRoh(5, '2027-01-10T10:00:00.000Z'))).cd.termin('5')).id, 5);
   await assert.rejects(frisch(() => antwort(500, {})).cd.termin('5'));
   await assert.rejects(frisch(() => Promise.reject(new TypeError('Failed to fetch'))).cd.termin('5'));
+});
+
+test('Scheitert der Abruf der Beiträge, meldet er einen Fehler, speichert nichts und versucht es danach neu', async () => {
+  let abrufe = 0;
+  const { cd, speicher } = frisch(() => { abrufe++; return abrufe === 1 ? antwort(500, {}) : antwort(200, [{ id: 5, title: 'Neu', publishDate: '2026-12-20T10:00:00.000Z', summary: '' }]); });
+  await assert.rejects(cd.beitraege(), /Beiträge/);
+  assert.deepEqual([...speicher.keys()], []);
+  assert.deepEqual((await cd.beitraege()).map((b) => b.id), [5]);
+  assert.deepEqual([...speicher.keys()], ['cd-beitraege-v9']);
+});
+
+test('Kein Beitrag vorhanden ist kein Fehler', async () => {
+  const { cd } = frisch(() => antwort(200, []));
+  assert.equal((await cd.beitraege()).length, 0);
 });

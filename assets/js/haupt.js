@@ -23,7 +23,8 @@
     if (!buehne || !mitte) return;
 
     var punkteLeiste = document.querySelector('[data-hero-punkte]');
-    var jetzt = 0, uhr = null;
+    var pause = document.querySelector('[data-hero-pause]');
+    var jetzt = 0, uhr = null, schritte = 0, ruht = false;
     var DAUER = 7000;
 
     function folien()  { return buehne.querySelectorAll('.hero-folie'); }
@@ -52,41 +53,59 @@
       }
     }
 
-    function starten()  { if (!ruhig && !uhr && folien().length > 1) uhr = setInterval(function () { zeigen(jetzt + 1); }, DAUER); }
+    function weiter() {
+      var s = window.Termine.wechselSchritt({ folie: jetzt, schritte: schritte }, folien().length);
+      schritte = s.schritte;
+      zeigen(s.folie);
+      if (!s.laeuft) ruhen(true);
+    }
+    function starten()  { if (!ruhig && !ruht && !uhr && folien().length > 1) uhr = setInterval(weiter, DAUER); }
     function anhalten() { clearInterval(uhr); uhr = null; }
+
+    /* Ruhe gilt, bis jemand ausdrücklich fortsetzt; Maus und Tabwechsel starten dann nichts mehr. */
+    function ruhen(an) {
+      ruht = an;
+      if (an) anhalten(); else { schritte = 0; starten(); }
+      if (!pause) return;
+      pause.dataset.laeuft = an ? '0' : '1';
+      pause.setAttribute('aria-label', an ? 'Bildwechsel fortsetzen' : 'Bildwechsel anhalten');
+    }
 
     function punkteNeu() {
       if (!punkteLeiste) return;
       var soll = folien().length;
-      while (punkteLeiste.children.length < soll) {
+      for (var n = punkte().length; n < soll; n++) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'hero-punkt';
-        b.dataset.folie = punkteLeiste.children.length;
-        b.setAttribute('aria-label', 'Folie ' + (punkteLeiste.children.length + 1));
-        punkteLeiste.appendChild(b);
+        b.dataset.folie = n;
+        b.setAttribute('aria-label', 'Folie ' + (n + 1));
+        punkteLeiste.insertBefore(b, pause && pause.parentNode === punkteLeiste ? pause : null);
       }
-      punkteLeiste.querySelectorAll('.hero-punkt').forEach(function (b) {
+      punkte().forEach(function (b, k) {
+        b.classList.toggle('ist-aktiv', k === jetzt);
         b.onclick = function () { anhalten(); zeigen(parseInt(b.dataset.folie, 10)); starten(); };
       });
+      if (pause) pause.hidden = ruhig || soll < 2;
     }
 
-    /* Termine als weitere Folien anhängen */
+    /* Termine als weitere Folien: Farbfläche der Gemeinde, das Plakat als ganze Karte daneben statt unter der Schrift. */
     window.heroTermineAnhaengen = function (termine) {
       if (!termine || !termine.length) return;
-      termine.slice(0, 6).forEach(function (t) {
+      termine.forEach(function (t) {
         var folie = document.createElement('div');
         folie.className = 'hero-folie hero-folie--termin';
         folie.style.setProperty('--folien-farbe', t.farbe || 'var(--fg)');
         if (t.bild) {
           var img = document.createElement('img');
+          img.className = 'hero-flyer';
           img.src = t.bild; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
           folie.appendChild(img);
         }
         buehne.appendChild(folie);
 
         var text = document.createElement('div');
-        text.className = 'hero-text';
+        text.className = 'hero-text hero-text--termin' + (t.bild ? ' hero-text--flyer' : '');
         text.innerHTML = window.Termine.folieHtml(t);
         mitte.appendChild(text);
       });
@@ -94,6 +113,7 @@
     };
 
     punkteNeu();
+    if (pause) pause.addEventListener('click', function () { ruhen(!ruht); });
     document.addEventListener('visibilitychange', function () {
       document.hidden ? anhalten() : starten();
     });

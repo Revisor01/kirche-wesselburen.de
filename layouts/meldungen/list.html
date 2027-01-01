@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $farbwelt := .Params.kopffarbe | default "kirchspiel" -}}
+{{- /* Vor dem Inhalt, sonst blitzt bei einer einzelnen Meldung erst die Übersicht auf. */ -}}
+<script>if (/[?&]id=\d+/.test(location.search)) document.documentElement.classList.add('eine-geschichte');</script>
+<article class="seite geschichte gesch-einzeln">
+  <div data-meldung-inhalt aria-live="polite"><p class="container-x cd-lade termin-lade">Die Meldung wird geladen …</p></div>
+  <div class="container-x termin-zurueck"><a href="{{ "/meldungen/" | relURL }}" class="btn">Alle Meldungen</a></div>
+</article>
+
+<article class="seite kasu gesch-uebersicht" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt "overline" (.Params.overline | default "Aus dem Kirchspiel")) }}
+
+  <div class="container-x">
+    <div class="meldungen" data-meldungen aria-live="polite">
+      <p class="cd-lade">Meldungen werden geladen …</p>
+    </div>
+  </div>
+</article>
+{{ end }}

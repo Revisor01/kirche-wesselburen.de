@@ -571,10 +571,10 @@
   }
 
   /* Dritter Zustand neben Liste und „nichts eingetragen“: der Abruf ist gescheitert. */
-  function fehlerHtml(buero) {
+  function fehlerHtml(buero, text) {
     var nummer = buero && buero.telefon ? String(buero.telefon).replace(/[^+0-9]/g, '') : '';
     return '<div class="cd-fehler" role="alert">' +
-      '<p class="cd-fehler-text">Die Termine lassen sich gerade nicht laden.</p>' +
+      '<p class="cd-fehler-text">' + m(text || 'Die Termine lassen sich gerade nicht laden.') + '</p>' +
       '<div class="cd-fehler-wege"><button type="button" class="btn" data-erneut="1">Erneut versuchen</button>' +
         (nummer ? '<p class="cd-fehler-tel">' + m(buero.name || 'Kirchenbüro') + ': <a href="tel:' + m(nummer) + '">' +
           m(buero.telefonAnzeige || buero.telefon) + '</a></p>' : '') +
@@ -596,14 +596,40 @@
     return t.abgesagt || t.beginn < jetzt ? null : motivFuer(t);
   }
 
-  /* Kopf-Folien: Highlights im Vorlauf zuerst, dann ausdrücklich als Slider Markiertes, aufgefüllt mit bebilderten Terminen. */
+  /* Dasselbe Plakat hängt oft an mehreren Terminen; die Adresse trägt die Terminnummer, deshalb zählt der Name der Datei. */
+  function bildSchluessel(t) {
+    return (t.bildName || t.bild.split('?')[0].split('/').pop()).toLowerCase();
+  }
+
+  function ohneBildDoppel(liste) {
+    var erster = {};
+    liste.forEach(function (t) {
+      if (!t.bild) return;
+      var k = bildSchluessel(t);
+      if (!erster[k] || t.beginn < erster[k].beginn) erster[k] = t;
+    });
+    return liste.filter(function (t) { return !t.bild || erster[bildSchluessel(t)] === t; });
+  }
+
+  var HOECHSTENS_IM_KOPF = 2;
+
+  /* Kopf-Folien: Highlights im Vorlauf zuerst, dann ausdrücklich als Slider Markiertes, aufgefüllt mit bebilderten Terminen; je Bild eine, höchstens zwei. */
   function fuerKopf(alle, jetzt) {
     var offen = alle.filter(function (t) { return !t.abgesagt; });
     var cd = window.ChurchDesk;
-    var markiert = cd.nachVorrang(offen.filter(function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); }), jetzt);
-    var folien = markiert.concat(offen.filter(function (t) { return t.bild && markiert.indexOf(t) === -1; })
-      .slice(0, Math.max(0, 3 - markiert.length)));
-    return folien.length ? folien : offen.slice(0, 2);
+    var gewollt = function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); };
+    var markiert = ohneBildDoppel(cd.nachVorrang(offen.filter(gewollt), jetzt));
+    /* Ein Lückenfüller darf kein Bild wiederholen, das eine markierte Folie schon zeigt. */
+    var belegt = {};
+    markiert.forEach(function (t) { if (t.bild) belegt[bildSchluessel(t)] = true; });
+    var folien = markiert.concat(ohneBildDoppel(offen.filter(function (t) { return t.bild && !gewollt(t) && !belegt[bildSchluessel(t)]; })));
+    return (folien.length ? folien : offen).slice(0, HOECHSTENS_IM_KOPF);
+  }
+
+  /* Der Bildwechsel läuft eine volle Runde und ruht dann auf der ersten Folie; Dauerbewegung lenkt vom Lesen ab. */
+  function wechselSchritt(stand, anzahl) {
+    var schritte = stand.schritte + 1;
+    return { folie: (stand.folie + 1) % anzahl, schritte: schritte, laeuft: schritte < anzahl };
   }
 
   function naechsterGottesdienst(alle) {
@@ -625,7 +651,7 @@
   }
 
   window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel, folieHtml: folieHtml, fehlerHtml: fehlerHtml,
-    istRegelmaessig: istGruppe };
+    istRegelmaessig: istGruppe, wechselSchritt: wechselSchritt };
 
   /* Der nächste passende Termin auf jedem Markenzeichen; ohne Treffer bleibt die Zeile weg. */
   function markenzeichenTermine(alle) {
@@ -735,6 +761,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { fuerKopf: fuerKopf, fuerGottesdienstKnopf: fuerGottesdienstKnopf, fuerMarkenzeichen: fuerMarkenzeichen, gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+    module.exports = { fuerKopf: fuerKopf, fuerGottesdienstKnopf: fuerGottesdienstKnopf, fuerMarkenzeichen: fuerMarkenzeichen, gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, wechselSchritt: wechselSchritt, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
   }
 })();

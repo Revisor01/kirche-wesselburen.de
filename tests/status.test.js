@@ -108,3 +108,24 @@ test('Highlight steht erst 42 Tage vorher vorn, und höchstens drei auf einmal',
   const slider = t({ id: 7, startDate: inTagen(90), summary: 'KAT: Slider' });
   assert.deepEqual(termine.fuerKopf([h(2, 10), h(3, 80), slider], JETZT).map((x) => x.id), [2, 7]);
 });
+
+test('Im Kopf steht je Bild nur eine Folie, der frühere Termin, und höchstens zwei Terminfolien', () => {
+  const bild = (nummer, datei, name) => ({ 'span4_16-9': 'https://edge.churchdesk.com/event-' + nummer + '/span4_16-9/public/o/2729/' + datei + '?t=1', title: name });
+  const spaet = t({ id: 1, startDate: inTagen(9), summary: 'KAT: Slider', image: bild(1, 'tmpab_mohltied-karte_1.jpg', 'Mohltied-Karte.jpg') });
+  const frueh = t({ id: 2, startDate: inTagen(2), summary: 'KAT: Slider', image: bild(2, 'tmpab_mohltied-karte.jpg', 'mohltied-karte.jpg') });
+  const anders = t({ id: 3, startDate: inTagen(4), summary: 'KAT: Slider', image: bild(3, 'lesung.jpg', 'Lesung.jpg') });
+  const dritter = t({ id: 4, startDate: inTagen(5), summary: 'KAT: Slider', image: bild(4, 'konzert.jpg', 'Konzert.jpg') });
+  assert.deepEqual(termine.fuerKopf([frueh, anders, spaet], JETZT).map((x) => x.id), [2, 3]);
+  assert.deepEqual(termine.fuerKopf([spaet, frueh], JETZT).map((x) => x.id), [2]);
+  assert.deepEqual(termine.fuerKopf([frueh, anders, dritter], JETZT).map((x) => x.id), [2, 3]);
+  /* Ohne Bildnamen entscheidet der Dateiname, die Nummer des Termins im Pfad zählt nicht. */
+  const a = t({ id: 5, startDate: inTagen(2), summary: 'KAT: Slider', image: { 'span4_16-9': 'https://edge.churchdesk.com/event-5/x/flyer.jpg?t=1' } });
+  const b = t({ id: 6, startDate: inTagen(3), summary: 'KAT: Slider', image: { 'span4_16-9': 'https://edge.churchdesk.com/event-6/x/flyer.jpg?t=2' } });
+  assert.deepEqual(termine.fuerKopf([a, b], JETZT).map((x) => x.id), [5]);
+  /* Ein Highlight weicht keinem früheren gewöhnlichen Termin mit demselben Bild; der wiederholt es dann nicht. */
+  const alltag = t({ id: 9, startDate: inTagen(1), image: bild(9, 'kirche.jpg', 'Kirche.jpg') });
+  const fest = t({ id: 10, startDate: inTagen(20), summary: 'KAT: Highlight', image: bild(10, 'kirche_1.jpg', 'Kirche.jpg') });
+  assert.deepEqual(termine.fuerKopf([alltag, fest, anders], JETZT).map((x) => x.id), [10, 3]);
+  /* Termine ohne Bild gelten nie als doppelt. */
+  assert.deepEqual(termine.fuerKopf([t({ id: 7, summary: 'KAT: Slider' }), t({ id: 8, startDate: inTagen(4), summary: 'KAT: Slider' })], JETZT).map((x) => x.id), [7, 8]);
+});

@@ -24,6 +24,9 @@
 
 
 {{- /* Hausschriften des Kirchspiels: Spectral, Barlow, Barlow Condensed. */ -}}
+{{- /* Die beiden Textschnitte vorab: trifft Barlow erst nach dem ersten Bild ein, brechen Filterknöpfe und Zeilen neu um und die Seite springt. */ -}}
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/schriften.css">
 
 <link rel="canonical" href="{{ .Permalink }}">
@@ -59,7 +62,7 @@
 {{- /* Alles zu einer Datei zusammengefügt: ein Stylesheet statt vieler Abrufe. */ -}}
 {{- /* Reihenfolge zählt: Grundlagen, dann Sektionen, dann Ergänzungen. */ -}}
 {{- $teile := slice (resources.Get "css/basis.css") (resources.Get "css/hero.css") }}
-{{- range (slice "navigation" "switcher" "week" "sermon" "team" "gem-section" "jk-section" "kasualien" "kalender" "usps" "unterseite" "kasualien-seite" "lebensfeste" "mohltied" "fusszeile" "bilder" "gemeindeseite" "konzerte" "geschichten" "suenndag") }}
+{{- range (slice "navigation" "switcher" "week" "sermon" "team" "gem-section" "jk-section" "kasualien" "kalender" "usps" "unterseite" "kasualien-seite" "lebensfeste" "mohltied" "fusszeile" "bilder" "gemeindeseite" "konzerte" "geschichten" "meldungen" "suenndag") }}
   {{- with resources.Get (printf "css/sektion-%s.css" .) }}{{ $teile = $teile | append . }}{{ end }}
 {{- end }}
 {{- range (slice "nachtrag-termine" "nachtrag-portraet") }}

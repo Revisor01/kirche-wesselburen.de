@@ -1460,6 +1460,92 @@ collections:
       - {label: Urlauberseelsorge, value: urlauber}
       - {label: Helgoland, value: helgoland}
       hint: 'Leer = die Seite steht immer da. Sonst nur, solange eine der angekreuzten Gemeinden eingeschaltet ist.'
+  - name: uebersicht-meldungen
+    label: Meldungen
+    file: content/meldungen/_index.md
+    fields:
+    - name: abschnitt_kopf
+      label: 1 · Kopf der Übersicht
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Die Übersicht der Meldungen; die Meldungen selbst kommen aus ChurchDesk. Was ganz oben auf der Seite /meldungen/ steht.'
+    - name: imFuss
+      label: Ganz unten auf jeder Seite verlinken
+      widget: boolean
+      required: false
+      default: false
+      hint: 'Mit Haken steht ein Link auf die Meldungen in der untersten Zeile jeder Seite, neben Impressum und Datenschutz.'
+    - name: overline
+      label: Kleine Zeile über der Überschrift
+      widget: string
+      required: false
+      hint: 'Ganz klein über der großen Überschrift.'
+    - name: kachelTitel
+      label: Große Überschrift
+      widget: string
+      required: false
+      hint: 'Die große Überschrift im Kopf. Leer = der Titel aus Abschnitt 3.'
+    - name: lead
+      label: Anriss darunter
+      widget: text
+      required: false
+      hint: 'Ein, zwei Sätze unter der Überschrift. Leer = der Untertitel.'
+    - name: subtitle
+      label: Untertitel
+      widget: string
+      required: false
+      hint: 'Kurzer Satz unter der Überschrift, wenn kein Anriss eingetragen ist; steht auch im Menü.'
+    - name: kopffarbe
+      label: Farbe des Kopfes
+      widget: select
+      required: false
+      options:
+      - {label: Kirchspiel (dunkel), value: kirchspiel}
+      - {label: Musik (grün), value: musik}
+      - {label: Predigten (blau), value: predigt}
+      - {label: Markenzeichen (Akzentfarbe der Website), value: besonderes}
+      - {label: Taufe (petrol), value: taufe}
+      - {label: Konfi (ocker), value: konfi}
+      - {label: Seelsorge (blau), value: seelsorge}
+      - {label: Rituale (malve), value: rituale}
+      hint: 'Die Farbe der Fläche oben.'
+    - name: abschnitt_google
+      label: 3 · Name im Menü und bei Google
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Steht im Browser-Tab, im Menü und bei Google.'
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /meldungen/ im Browser-Tab und im Menü.'}
+    - name: description
+      label: Beschreibung für Google
+      widget: text
+      required: false
+      hint: 'Ein Satz, der bei Google unter dem Titel erscheint.'
+    - name: abschnitt_einstellungen
+      label: 4 · Einstellungen
+      widget: abschnitt
+      required: false
+      preview: false
+      hint: 'Reihenfolge im Menü und für welche Gemeinden die Seite erscheint.'
+    - name: weight
+      label: Reihenfolge
+      widget: number
+      required: false
+      value_type: int
+      hint: 'Kleinere Zahl = weiter vorne im Menü.'
+    - name: gemeinden
+      label: Nur zeigen für
+      widget: select
+      required: false
+      multiple: true
+      options:
+      - {label: Wesselburen, value: wessel}
+      - {label: Neuenkirchen, value: neuen}
+      - {label: Büsum, value: buesum}
+      - {label: Urlauberseelsorge, value: urlauber}
+      - {label: Helgoland, value: helgoland}
+      hint: 'Leer = die Seite steht immer da. Sonst nur, solange eine der angekreuzten Gemeinden eingeschaltet ist.'
   - name: uebersicht-gemeinden
     label: Unsere Gemeinden
     file: content/gemeinden/_index.md
