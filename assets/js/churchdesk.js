@@ -224,14 +224,20 @@
     var nachweis = roh.image && roh.image.copyright;
     if (nachweis === 'null') nachweis = '';
 
+    var absage = ABSAGE.exec(roh.title || '');
+    var ausgebucht = hatMarke(roh.summary, 'ausgebucht');
+
     return {
       id: roh.id,
-      titel: anfuehrung(roh.title),
+      titel: anfuehrung(absage ? roh.title.slice(absage[0].length) : roh.title),
       beginn: roh.startDate ? new Date(roh.startDate) : null,
       ende: roh.endDate ? new Date(roh.endDate) : null,
       ganztags: !!roh.allDay,
       zeigtEnde: roh.showEndtime === true || roh.hideEndTime === false,
-      abgesagt: !!roh.cancelledAt,
+      abgesagt: !!roh.cancelledAt || !!absage,
+      ausgebucht: ausgebucht,
+      geaendert: hatMarke(roh.summary, 'geändert') || hatMarke(roh.summary, 'geaendert'),
+      anmeldung: anmeldungAusText(roh.summary),
       adresse: adresseAus(roh.locationObj),
       preis: roh.price ? String(roh.price).trim() : '',
       langtext: ohneMarkerAbsaetze(roh.description),
@@ -251,8 +257,31 @@
       beschreibung: ohneMarker(roh.summary),
       highlight: hatMarke(roh.summary, 'highlight'),
       slider: hatMarke(roh.summary, 'highlight') || hatMarke(roh.summary, 'slider'),
+      sliderMarke: hatMarke(roh.summary, 'slider'),
       link: zielAusText(roh.summary)
     };
+  }
+
+  /* So schreibt die Redaktion Absagen in den Titel; das Vorwort wird zur Marke und fällt aus dem Titel. */
+  var ABSAGE = /^\s*(abgesagt|fällt aus|entfällt)\s*:\s*/i;
+
+  /* Anmeldung nur über verschlüsselte Adresse, Mail oder Telefon; alles andere könnte Skript sein. */
+  function anmeldungAusText(text) {
+    var m = (text || '').match(/ANMELDUNG:\s*([^<\s]+)/i);
+    var z = m ? m[1] : '';
+    if (/["'<>\\]/.test(z)) return '';
+    if (/^https:\/\/\S+$/.test(z) || /^mailto:[^@:]+@[^@:]+$/i.test(z) || /^tel:\+?[0-9]+$/i.test(z)) return z;
+    return /^[^@:\/]+@[^@:\/]+\.[a-z]{2,}$/i.test(z) ? 'mailto:' + z : '';
+  }
+
+  /* Die Marken eines Termins in fester Folge; eine Absage macht die übrigen gegenstandslos. */
+  function marken(t) {
+    if (t.abgesagt) return ['Fällt aus'];
+    var liste = [];
+    if (t.geaendert) liste.push('Geändert');
+    if (t.ausgebucht) liste.push('Ausgebucht');
+    else if (t.anmeldung) liste.push('Mit Anmeldung');
+    return liste;
   }
 
   /* Eine URL:-Zeile führt die Folie im Kopf auf eine eigene Seite statt in die Terminliste. */
@@ -265,10 +294,18 @@
     return kategorienAusText(text).some(function (k) { return k.toLowerCase() === marke; });
   }
 
-  /* Highlights stehen vorn, untereinander und dahinter bleibt die Zeitfolge. */
-  function nachVorrang(liste) {
-    return liste.filter(function (t) { return t.highlight; })
-      .concat(liste.filter(function (t) { return !t.highlight; }));
+  var VORLAUF = 42 * 24 * 3600 * 1000;
+  var HOECHSTENS_VORN = 3;
+
+  /* Ein Highlight wirbt erst sechs Wochen vorher, sonst stünde ein Sommerfest schon im Januar vorn. */
+  function imVorlauf(t, jetzt) {
+    return !!t.highlight && !t.abgesagt && t.beginn - (jetzt || new Date()) <= VORLAUF;
+  }
+
+  /* Höchstens drei Highlights stehen vorn, untereinander und dahinter bleibt die Zeitfolge. */
+  function nachVorrang(liste, jetzt) {
+    var vorn = liste.filter(function (t) { return imVorlauf(t, jetzt); }).slice(0, HOECHSTENS_VORN);
+    return vorn.concat(liste.filter(function (t) { return vorn.indexOf(t) === -1; }));
   }
 
   /* Ausgewählte Termine nach ihrer Nummer aus ChurchDesk; die Zeitfolge der Liste bleibt. */
@@ -418,7 +455,7 @@
   var laufendBlogs = null;
 
   /* Marker stehen als <p> oder als Text mit Umbruch; beides abräumen, sonst stehen sie auf der Karte. */
-  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT';
+  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT|ANMELDUNG';
 
   function ohneMarker(roh) {
     return (roh || '')
@@ -442,7 +479,7 @@
     var i = text.indexOf('KAT:');
     if (i === -1) return [];
     var rest = text.slice(i + 4);
-    ['</p>', 'URL:', 'EMBED:', '\n'].forEach(function (ende) {
+    ['</p>', 'URL:', 'EMBED:', 'ANMELDUNG:', '\n'].forEach(function (ende) {
       var j = rest.indexOf(ende);
       if (j !== -1) rest = rest.slice(0, j);
     });
@@ -526,8 +563,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { zeit: zeit, maskiert: maskiert, klartext: klartext, termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
+  window.ChurchDesk = { zeit: zeit, maskiert: maskiert, klartext: klartext, termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, marken: marken, imVorlauf: imVorlauf, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { zeit: zeit, maskiert: maskiert, klartext: klartext, sichereBildadresse: sichereBildadresse, sicheresZiel: sicheresZiel, widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
+    module.exports = { zeit: zeit, maskiert: maskiert, klartext: klartext, sichereBildadresse: sichereBildadresse, sicheresZiel: sicheresZiel, widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, marken: marken, imVorlauf: imVorlauf, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();

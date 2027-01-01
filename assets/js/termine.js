@@ -85,6 +85,13 @@
     return (wort > 60 ? stueck.slice(0, wort) : stueck) + ' …';
   }
 
+  /* Fällt aus, Geändert, Ausgebucht, Mit Anmeldung: überall dieselbe Marke, lesbar am Wort, nicht an der Farbe. */
+  function markenHtml(t) {
+    return window.ChurchDesk.marken(t).map(function (text) {
+      return '<span class="marke' + (text === 'Fällt aus' ? ' marke--aus' : '') + '">' + text + '</span>';
+    }).join('');
+  }
+
   /* Alles aus ChurchDesk ist fremder Text und wird maskiert, bevor es ins Dokument kommt. */
   function kachelHtml(t) {
     var q = bildFuer(t);
@@ -106,6 +113,7 @@
           '<span class="event-day">' + zeit.datum(t, 'kurz') + '</span>' +
           (t.ganztags ? '' : '<span class="event-time">' + zeit.zeit(t) + '</span>') +
         '</div>' +
+        (markenHtml(t) ? '<div class="event-marken">' + markenHtml(t) + '</div>' : '') +
         '<h3 class="event-title">' + m(t.titel) + '</h3>' +
         '<div class="event-meta">' +
           (t.gemeinde ? '<span class="event-ort">' + m(t.gemeinde.name) + '</span>' : '') +
@@ -138,7 +146,7 @@
     return '<div class="k-event-time">' + zeit.zeit(t) + '</div>' +
       '<div class="k-event-body">' +
         '<div class="k-event-tags">' +
-          (t.abgesagt ? '<span class="k-event-cat k-event-cat--aus">Fällt aus</span>' : '') +
+          markenHtml(t) +
           (art ? '<span class="k-event-cat">' + m(art) + '</span>' : '') +
           (t.gemeinde ? '<span class="k-event-gem">' + m(t.gemeinde.name) + '</span>' : '') +
         '</div>' +
@@ -459,8 +467,6 @@
     if (nurKategorie) {
       liste = liste.filter(function (t) { return t.kategorien.indexOf(nurKategorie) !== -1; });
     }
-    /* Abgesagtes steht nur noch im Kalender, dort mit Hinweis. */
-    if (behaelter.dataset.ansicht !== 'liste') liste = liste.filter(function (t) { return !t.abgesagt; });
     /* Auf der Startseite ohne die wöchentlichen Gruppen. */
     if (behaelter.dataset.ohneGruppen !== undefined) {
       liste = liste.filter(function (t) { return !istGruppe(t); });
@@ -581,10 +587,29 @@
     behaelter.innerHTML = fehlerHtml(window.CD_BUERO);
   }
 
+  /* Abgesagtes wirbt nirgends: nicht im Knopf, nicht im Kopf, nicht auf den Markenzeichen. */
+  function fuerGottesdienstKnopf(alle) {
+    return alle.filter(function (t) { return t.istGottesdienst && !t.abgesagt; });
+  }
+
+  function fuerMarkenzeichen(t, jetzt) {
+    return t.abgesagt || t.beginn < jetzt ? null : motivFuer(t);
+  }
+
+  /* Kopf-Folien: Highlights im Vorlauf zuerst, dann ausdrücklich als Slider Markiertes, aufgefüllt mit bebilderten Terminen. */
+  function fuerKopf(alle, jetzt) {
+    var offen = alle.filter(function (t) { return !t.abgesagt; });
+    var cd = window.ChurchDesk;
+    var markiert = cd.nachVorrang(offen.filter(function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); }), jetzt);
+    var folien = markiert.concat(offen.filter(function (t) { return t.bild && markiert.indexOf(t) === -1; })
+      .slice(0, Math.max(0, 3 - markiert.length)));
+    return folien.length ? folien : offen.slice(0, 2);
+  }
+
   function naechsterGottesdienst(alle) {
     var knopf = document.getElementById('navLive');
     if (!knopf) return;
-    var gd = alle.filter(function (t) { return t.istGottesdienst && !t.abgesagt; });
+    var gd = fuerGottesdienstKnopf(alle);
     if (!gd.length) return;
 
     var angaben = gottesdienstKnopf(gd);
@@ -607,10 +632,10 @@
     var karten = {};
     document.querySelectorAll('[data-markenzeichen]').forEach(function (k) { karten[k.getAttribute('href')] = k; });
     alle.forEach(function (t) {
-      var m = t.abgesagt || t.beginn < new Date() ? null : motivFuer(t);
-      var k = m && karten[m.url];
+      var motiv = fuerMarkenzeichen(t, new Date());
+      var k = motiv && karten[motiv.url];
       if (!k) return;
-      delete karten[m.url];
+      delete karten[motiv.url];
       var zeile = k.querySelector('[data-mz-termin]');
       zeile.textContent = markenzeichenText(t);
       zeile.hidden = false;
@@ -650,12 +675,7 @@
 
       /* Die ersten Termine wandern als weitere Folien in den Kopf. */
       if (typeof window.heroTermineAnhaengen === 'function') {
-        /* Mit Highlight oder Slider markierte Termine kommen immer in den Kopf, Highlights zuerst. */
-        var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider && !t.abgesagt; }));
-        var fuerHero = markiert.concat(alle.filter(function (t) { return t.bild && !t.slider && !t.abgesagt; })
-          .slice(0, Math.max(0, 3 - markiert.length)));
-        if (!fuerHero.length) fuerHero = alle.slice(0, 2);
-        window.heroTermineAnhaengen(fuerHero.map(alsFolie));
+        window.heroTermineAnhaengen(fuerKopf(alle, new Date()).map(alsFolie));
       }
 
       /* Damit der Umschalter die Listen neu füllen kann. */
@@ -712,6 +732,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+    module.exports = { fuerKopf: fuerKopf, fuerGottesdienstKnopf: fuerGottesdienstKnopf, fuerMarkenzeichen: fuerMarkenzeichen, gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
   }
 })();

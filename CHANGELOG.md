@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Termine tragen Marken: „Ausgebucht“ und „Geändert“ (Stichwort in der KAT-Zeile in ChurchDesk) sowie „Mit Anmeldung“, wenn im Termin eine Zeile „ANMELDUNG:“ mit Adresse, Mail oder Telefon steht; die Terminseite zeigt dann den Knopf „Anmelden“.
 - Die Auswahl im Kalender (Gemeinde, Gottesdienste, Gruppen) steht in der Adresse: Ein Link auf eine gefilterte Liste lässt sich teilen, und der Weg zurück von einem Termin führt in dieselbe Auswahl.
 - Jedes Bildfeld der Redaktion erinnert an Einwilligung der Abgebildeten und Bildnachweis.
 - Anschrift, Öffnungszeit, Anreise und Kartenverweis einer Gemeinde sowie Gemeinden und Schwerpunkte der Menschen lassen sich in der Redaktion pflegen.
@@ -16,7 +17,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Sechs Geschichten aus dem Gemeindeleben: Frauenhilfe, Spende für Mohltied, Orange Day der Kita, Zwiebelturm und Glocken, Stimmen zu Mohltied und die App Moin Kark.
 - Fünf weitere Geschichten zum Lesen: Heiligabend in St. Jacobi, der Mittagstisch beim Mohltied, eine Frage aus der Konfi-Zeit, das Tauffest am Meer und die Worte am Grab. Jede führt am Ende auf die passende Seite.
 - Jeder Termin hat eine eigene Seite mit Bild, Beschreibung, Uhrzeit, Ort und Weg, Mitwirkenden und Eintritt; er lässt sich in den eigenen Kalender übernehmen und teilen. Die Seiten füllen sich von selbst aus ChurchDesk.
-- Abgesagte Termine stehen im Kalender mit dem Hinweis „Fällt aus“ und nicht mehr auf der Startseite.
+- Abgesagte Termine bleiben bis zu ihrem Tag im Kalender und auf den Terminkarten stehen, mit der Marke „Fällt aus“; im Bildwechsel oben, auf den Markenzeichen und beim nächsten Gottesdienst erscheinen sie nicht. Als abgesagt gilt auch ein Termin, dessen Titel mit „Abgesagt:“, „Fällt aus:“ oder „Entfällt:“ beginnt.
 - Drei neue Predigten von Simon Luthe aus dem Advent 2026: „Bereitet den Weg“, „Es begab sich aber zu der Zeit“ und „Wo würde Jesus heute geboren?“.
 - Die Redaktion hat einen Bereich „Übersichtsseiten“: Kopf und Text der Seiten für Markenzeichen, Geschichten, Gemeinden, Predigten, Termine und Sünndag lassen sich dort bearbeiten, mit Vorschau.
 - Sünndag hat eine eigene Rubrik im Menü: alle Ausgaben seit 2022 mit ihren Themen, jede zum Blättern und als PDF zum Herunterladen; neue Hefte trägt die Redaktion unter „Sünndag“ ein.
@@ -37,7 +38,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Abschied, Seelsorge und Rituale folgen dem Muster der Taufseite: Fotoraster oder Bild neben der Überschrift, „Gut zu wissen“ mit Fragen, Begleitung und Hinweis, zum Schluss die Telefonnummern. Der Abschied trägt den Text der bisherigen Website.
 - Die Helgoländer Lebensfeste zeigen ihre Bräuche mit historischen Bildern und das Anmeldeformular in „Gut zu wissen“.
 - „Gut zu wissen“ kann in der Redaktionsoberfläche nur die Pastor:innen zeigen, ohne die Musiker:innen.
-- Termine mit „Highlight“ in der KAT-Zeile stehen auf der Startseite bei „Was ansteht“ ganz vorn; mit „Highlight“ oder „Slider“ markierte Termine laufen immer im großen Bildwechsel oben mit.
+- Termine mit „Highlight“ in der KAT-Zeile stehen ab sechs Wochen vor ihrem Tag auf der Startseite bei „Was ansteht“ ganz vorn und laufen im großen Bildwechsel oben mit, höchstens drei zugleich; mit „Slider“ markierte Termine laufen immer im Bildwechsel mit.
 - Die Trauungsseite folgt dem Muster der Taufseite, mit dem Text der bisherigen Website, einem Fotoraster, „Gut zu wissen“ mit allen, die trauen, und der Anfrage auf Knopfdruck.
 - Die Konfiseite zeigt mehr Bilder: Fotoraster auch bei „Dein Glaube“ und „Dein Weg“, mit Eindrücken aus der Gemeinde.
 - Auch Text-Bausteine können ein Bild oder Fotoraster neben der Überschrift tragen.

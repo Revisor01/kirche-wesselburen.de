@@ -75,11 +75,17 @@
     return wert ? '<div class="m-info-item">' + titel + '<br><b>' + wert + '</b></div>' : '';
   }
 
-  function aufbauen(t, bild, langtext) {
+  function aufbauen(t, bild, langtext, jetzt) {
     var ort = maskiert(window.Termine.raum(t) || t.ort);
     var karte = t.adresse ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(t.adresse) : '';
     var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Termin');
-    var vorbei = (t.ende || t.beginn) < new Date();
+    var vorbei = (t.ende || t.beginn) < (jetzt || new Date());
+    var offen = !vorbei && !t.abgesagt;
+    var hinweis = t.abgesagt ? 'Dieser Termin fällt aus.' : vorbei ? 'Dieser Termin ist vorbei.'
+      : t.ausgebucht ? 'Dieser Termin ist ausgebucht.' : t.geaendert ? 'Bei diesem Termin hat sich etwas geändert.' : '';
+    /* Netzadressen öffnen daneben, Mail und Telefon übernimmt das Gerät. */
+    var anmelden = offen && !t.ausgebucht && t.anmeldung
+      ? '<a class="btn btn-solid" href="' + maskiert(t.anmeldung) + '"' + (/^https:/.test(t.anmeldung) ? ' target="_blank" rel="noopener"' : '') + '>Anmelden</a>' : '';
     var motiv = window.Termine.motivFuer(t);
     var ziel = t.link || (motiv && motiv.url) || '';
     var zielText = t.link ? 'Mehr dazu' : (motiv ? 'Mehr zu: ' + maskiert(motiv.name) : '');
@@ -88,10 +94,9 @@
         '<div class="m-overline">' + maskiert(art) + ' · ' + maskiert(t.gemeinde.name) + '</div>' +
         '<h1 class="m-title">' + maskiert(t.titel) + '</h1>' +
         '<p class="termin-wann">' + datumText(t) + '<br>' + zeitText(t) + '</p>' +
-        (t.abgesagt ? '<p class="termin-hinweis">Dieser Termin fällt aus.</p>' : '') +
-        (vorbei && !t.abgesagt ? '<p class="termin-hinweis">Dieser Termin ist vorbei.</p>' : '') +
-        '<div class="m-actions">' +
-          (vorbei || t.abgesagt ? '' : '<button class="btn btn-solid" type="button" data-termin-kalender>In meinen Kalender</button>') +
+        (hinweis ? '<p class="termin-hinweis">' + hinweis + '</p>' : '') +
+        '<div class="m-actions">' + anmelden +
+          (offen ? '<button class="btn' + (anmelden ? '' : ' btn-solid') + '" type="button" data-termin-kalender>In meinen Kalender</button>' : '') +
           '<button class="btn" type="button" data-termin-teilen>Teilen</button>' +
         '</div></div>' +
         (bild ? '<figure class="m-hero-foto termin-foto"><img src="' + maskiert(bild.bild) + '" alt="" fetchpriority="high" decoding="async">' +
@@ -182,6 +187,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { nummerAus: nummerAus, umwegAus: umwegAus, reinigen: reinigen, datumText: datumText, zeitText: zeitText, kalenderdatei: kalenderdatei };
+    module.exports = { aufbauen: aufbauen, nummerAus: nummerAus, umwegAus: umwegAus, reinigen: reinigen, datumText: datumText, zeitText: zeitText, kalenderdatei: kalenderdatei };
   }
 })();
