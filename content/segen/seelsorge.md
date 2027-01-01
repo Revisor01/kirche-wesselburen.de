@@ -62,15 +62,14 @@ bausteine:
     {{< /frage >}}
 
     {{< frage titel="Was kostet ein Gespräch?" >}}
-    Nichts. Seelsorge ist vertraulich, unverbindlich und kostenfrei — nie eine
-    Rechnung.
+    Nichts. Seelsorge ist vertraulich, unverbindlich und kostenfrei.
     {{< /frage >}}
     {{< /fragen >}}
   personenTitel: Mit wem Sie sprechen können
   ohneMusik: true
   hinweis:
     titel: Es gilt das Seelsorgegeheimnis
-    text: Was besprochen wird, bleibt hier — auch vor Gericht. Wir dürfen schweigen, und wir tun es.
+    text: Was besprochen wird, bleibt hier — auch vor Gericht.
 - typ: anruf
   titel: Einfach anrufen
   text: Kein Formular, keine Anmeldung. Suchen Sie sich aus, wen Sie mögen.

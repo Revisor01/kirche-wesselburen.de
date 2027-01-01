@@ -16,7 +16,7 @@ bausteine:
   label: Was wir schon gefeiert haben
   titel: Aus echten Lebensgeschichten
   intro: Taufe, Konfirmation, Trauung, Beerdigung — die vier großen Kasualien. Aber das Leben hat mehr
-    als vier Wenden. Was hier steht, ist Anregung, keine Speisekarte.
+    als vier Wenden.
   bilder:
   - bild: /images/uploads/wohnzimmerkirche.jpg
     alt: Sofas, Sessel und ein Weihnachtsbaum mitten im Kirchraum von St. Bartholomäus
@@ -57,7 +57,7 @@ bausteine:
   - kicker: Erinnerung
     titel: Trost und Erinnerung
     text: Eine Andacht zum Todestag, das gemeinsame Anzünden einer Kerze, eine kleine Feier zum Gedenken
-      an ein Sternenkind. Trauer braucht Form.
+      an ein Sternenkind.
 - typ: wissen
   label: Gut zu wissen
   titel: Wenn nichts davon passt

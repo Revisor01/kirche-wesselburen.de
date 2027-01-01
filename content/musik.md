@@ -64,14 +64,13 @@ bausteine:
       im Jahr, Chorreisen alle zwei Jahre. Gesucht werden Tenöre und Bässe.
   - kicker: Wesselburen
     titel: "Kinderchor"
-    text: Für Kinder ab sieben Jahren. Singen, schauspielern, am Ende ein Publikum
-      verzaubern — mit eigenen Kinderkonzerten und Familiengottesdiensten.
+    text: Für Kinder ab sieben Jahren. Sie singen und spielen Theater, in eigenen
+      Kinderkonzerten und in Familiengottesdiensten.
     ziel: /besonderes/kinderkonzerte/
     zielText: Zu den Kinderkonzerten
   - kicker: Wesselburen · Pop
     titel: "Gospelchor"
-    text: Modern, rhythmisch, mitreißend. Bei Gottesdiensten, bei Hochzeiten,
-      manchmal auch einfach so — wenn der Sound die Kirche füllt.
+    text: Moderne, rhythmische Musik, bei Gottesdiensten und bei Hochzeiten.
   - kicker: Wesselburen · Sommer
     titel: "Orgelsommer"
     text: Die Konzertreihe an der Klapmeyer-Orgel. Mit Gunnar Sundebo und

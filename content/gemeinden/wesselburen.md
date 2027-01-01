@@ -85,8 +85,8 @@ Schnitger, dem bedeutendsten Orgelbauer jener Zeit.
 Erhalten blieb davon zunächst nur das Sichtbare: Der Barockprospekt wurde
 immer geschätzt und deshalb nie zerstört. Das Instrument dahinter wurde im
 19. und 20. Jahrhundert dem jeweiligen Zeitgeschmack angepasst und komplett
-verändert — zuletzt stand eine minderwertige Orgel hinter der barocken
-Fassade.
+verändert — zuletzt stand hinter der barocken Fassade eine ganz andere
+Orgel.
 
 Beim notwendigen Neubau kam deshalb nur eine Lösung in Frage: kein neuer
 Fremdkörper im alten Gehäuse, sondern eine Rekonstruktion im Stil der Orgel

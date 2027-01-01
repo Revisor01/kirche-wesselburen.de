@@ -82,8 +82,6 @@ bausteine:
   - bild: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
     alt: Der Mittelgang in St. Bartholomäus mit rotem Teppich bis zum Altar
     credit: Christine Raczka
-  intro: Die Konfi-Zeit ist eine besondere Phase in deinem Leben. Sie bietet dir die Chance, neue Erfahrungen
-    zu sammeln, Gemeinschaft zu erleben und deinen eigenen Weg zu finden.
   karten:
   - kicker: Phase 1
     titel: Kennenlernen und Grundlagen
@@ -138,8 +136,7 @@ bausteine:
     Etwas über den Glauben lernen heißt auch, darüber im Gespräch sein. Nicht nur
     im Unterricht, sondern mit allen, die einem nahestehen. Begleiten Sie Ihr Kind
     auf seinem Weg und seien Sie dabei authentisch: Erzählen Sie von Ihren
-    Hoffnungen, Ihren Zweifeln und Ihrem eigenen Glaubensweg. Wer weiß, vielleicht
-    entdecken Sie Ihren Glauben ja auch noch einmal neu.
+    Hoffnungen, Ihren Zweifeln und Ihrem eigenen Glaubensweg.
 
     Unterstützen können Sie mit Ermutigung zur regelmäßigen Teilnahme, bei der
     Planung der Points, als Begleitung zu Gottesdiensten (gerne als Familie) und

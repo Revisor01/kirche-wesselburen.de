@@ -47,13 +47,11 @@ bausteine:
 - typ: karten
   label: Feier-Orte
   titel: Wo wir Abschied feiern
-  intro: Eine Kapelle für den engsten Kreis, zwei Kirchen für die große Trauergemeinde. Und zwei Friedhöfe,
-    jeder mit eigenem Charakter.
+  intro: Eine Kapelle für den engsten Kreis, zwei Kirchen für die große Trauergemeinde. Und zwei Friedhöfe.
   karten:
   - kicker: Wesselburen
     titel: Kapelle Wesselburen
-    text: Mit eigenem Abschiedsraum für die engsten Angehörigen. Still, warm, geschützt. Auch eine Trauerfeier
-      ist hier möglich.
+    text: Mit eigenem Abschiedsraum für die engsten Angehörigen. Auch eine Trauerfeier ist hier möglich.
   - kicker: Wesselburen
     titel: St. Bartholomäus
     text: Klapmeyer-Orgel, weiter Raum, getragene Lieder. Für eine große Trauergemeinde — und für viele
@@ -120,7 +118,7 @@ bausteine:
   hinweis:
     titel: Fragen zu Grab und Pflege?
     text: Zu Grabarten, Nutzungsrechten, Gebühren und Pflege gibt die Friedhofsverwaltung im Kirchenbüro
-      Auskunft — in Ruhe und ohne Eile.
+      Auskunft.
     ziel: tel:+49483342860
     zielText: Kirchenbüro anrufen
 - typ: anruf

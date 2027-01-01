@@ -52,7 +52,7 @@ bausteine:
   anker: stimmen
   label: Stimmen zu Mohltied
   titel: Warum wir mitmachen
-  intro: Menschen, die Mohltied tragen, erzählen in einer Minute, was dieser Tisch für sie bedeutet. Jede Woche kommt eine neue Stimme dazu.
+  intro: Menschen, die Mohltied tragen, erzählen in einer Minute, was dieser Tisch für sie bedeutet. Nach und nach kommen weitere dazu.
   hinweis:
     text: "Mehr auf Instagram: @kirche.wesselburen"
     ziel: https://www.instagram.com/kirche.wesselburen/

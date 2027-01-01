@@ -178,3 +178,15 @@ test('zwei Ansprechpersonen mit derselben Rolle stehen auf der Karte in der Mehr
   assert.ok(kachel.includes('{{- if gt (len (where $kontakte "rolle" $rolle)) 1 }}{{ $rolle = index $mehrzahl $rolle | default $rolle }}{{ end }}'));
   assert.match(lies('content/besonderes/meersegen.md'), /kontaktRolle: Pastor\nweitereKontakte:\n- name: Christian Verwold\n  rolle: Pastor\n/);
 });
+
+test('gestrichene Füllsätze kehren nicht zurück, die Wohnzimmerkirche bleibt beim Du', () => {
+  const inhalte = dateien('content', '.md').filter((d) => !d.startsWith('content/predigten/')).map(lies).join('\n');
+  for (const satz of ['besondere Phase in deinem Leben', 'keine Speisekarte', 'Trauer braucht Form', 'jeder mit eigenem Charakter',
+    'Still, warm, geschützt', 'ohne Eile', 'nie eine\n    Rechnung', 'und wir tun es', 'minderwertige Orgel', 'Jede Woche kommt eine neue Stimme dazu',
+    'in der etwas entstehen darf', 'wenn der Sound die Kirche füllt']) {
+    assert.ok(!inhalte.includes(satz), satz);
+  }
+  const reise = lies('content/besonderes/jugendreise.md');
+  assert.doesNotMatch(reise, /^lead:/m, 'der Anriss kommt aus der Kurzbeschreibung, nicht aus einer Abschrift davon');
+  assert.match(lies('content/besonderes/wohnzimmerkirche.md'), /^## Bei euch zu Hause$/m);
+});
