@@ -1034,3 +1034,4 @@ button, input, select, textarea { font-family: inherit; }
   .sermon-grid:not(:has(.sermon-img-wrap)) > div > * { grid-column: 2; }
   .sermon-grid:not(:has(.sermon-img-wrap)) > div > .week-title { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
 }
+.skip-link { display: inline-flex; align-items: center; min-height: 2.75rem; }

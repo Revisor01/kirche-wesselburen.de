@@ -132,3 +132,7 @@ test('Predigt: Zwischentitel rücken auf die zweite Ebene, wenn der Text keine h
   assert.ok(v.includes('<div class="seite-body predigt-text lese-text">{{ $text }}</div>'));
   assert.match(css, /\.predigt-text h2 \{ font-size: var\(--t-karte\);/);
 });
+
+test('Sprunglink bleibt in der kleinen Schriftstufe eine Tippfläche von 44 px', () => {
+  assert.match(css, /\.skip-link \{ display: inline-flex; align-items: center; min-height: 2\.75rem; \}/);
+});
