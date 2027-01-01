@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Hilfe der Redaktion erklärt, wie aus einem ChurchDesk-Beitrag eine Meldung wird, wie lange sie gilt und was das Stichwort „Wichtig“ bewirkt.
 - Eine Meldung mit dem zusätzlichen Stichwort „Wichtig“ erscheint als schmales Band auf jeder Seite, am Handy am unteren Rand; es lässt sich wegklicken und bleibt dann für diesen Besuch weg.
 - Die Startseite zeigt unter den Terminen bis zu drei aktuelle Meldungen mit Datum, Titel und einem Satz; gibt es keine, steht dort nichts.
 - Meldungen haben eine eigene Seite: oben, was gerade gilt, darunter „Vergangene Meldungen“ aus den letzten zwölf Monaten; jede Meldung hat eine eigene Ansicht mit Datum. Eine Meldung ist ein ChurchDesk-Beitrag mit dem Stichwort „Meldung“ und gilt bis zu ihrem Ablaufdatum, ohne Ablaufdatum 14 Tage.

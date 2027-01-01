@@ -69,7 +69,8 @@
     ]],
     ['Was nicht hier, sondern in ChurchDesk gepflegt wird', [
       'Termine und Gottesdienste: Sie erscheinen von selbst im Kalender, auf der Startseite und auf den Gemeindeseiten.',
-      'Meldungen und Blog-Beiträge: Sie erscheinen von selbst zwischen den Geschichten.',
+      'Blog-Beiträge: Sie erscheinen von selbst zwischen den Geschichten.',
+      'Meldungen: Sie erscheinen von selbst auf der Startseite und auf der Seite „Meldungen“.',
       'Neue Predigten: Sie werden in ChurchDesk angelegt und kommen von dort hierher.',
     ]],
     ['Stichworte in ChurchDesk-Terminen', [
@@ -80,7 +81,13 @@
       'Eine Zeile „ANMELDUNG:“ mit einer Adresse, die mit https:// beginnt, einer Mailadresse oder „tel:“ und der Nummer ohne Leerzeichen: Der Termin trägt die Marke „Mit Anmeldung“, seine Seite den Knopf „Anmelden“.',
       'Eine Zeile „URL:“ mit einer Adresse: Der Knopf im Bildwechsel führt dorthin statt auf die Seite des Termins, etwa „URL: /besonderes/mohltied/“.',
       'Absage: „Abgesagt:“, „Fällt aus:“ oder „Entfällt:“ vor den Titel schreiben oder den Termin in ChurchDesk absagen. Er bleibt mit der Marke „Fällt aus“ im Kalender stehen und wird nirgends mehr beworben.',
-      'Bei Blog-Beiträgen sorgt „KAT: Blog“ dafür, dass der Beitrag zwischen den Geschichten erscheint.',
+    ]],
+    ['Stichworte in ChurchDesk-Beiträgen', [
+      'Auch bei Beiträgen steht die Zeile „KAT:“ in der Kurzbeschreibung. Der Beitrag braucht außerdem die Kategorie der Gemeinde, sonst erscheint er nirgends.',
+      '„KAT: Blog“: Der Beitrag erscheint zwischen den Geschichten.',
+      '„KAT: Meldung“: Der Beitrag erscheint als Meldung auf der Startseite und auf der Seite „Meldungen“, mit Datum, Titel und dem ersten Satz der Kurzbeschreibung. Er gilt bis zu dem Ablaufdatum, das in ChurchDesk für den Beitrag eingetragen ist, ohne Ablaufdatum 14 Tage. Danach steht er zwölf Monate unter „Vergangene Meldungen“.',
+      '„KAT: Meldung, Wichtig“: Die Meldung steht zusätzlich als schmales Band auf jeder Seite, bis sie abläuft. Es erscheint immer nur eine, die neueste. Bitte sparsam verwenden, etwa für einen verlegten Gottesdienst.',
+      'Eine Meldung erscheint nicht zwischen den Geschichten, auch wenn zusätzlich „Blog“ dasteht.',
     ]],
     ['Bilder', [
       'Alles, was Sie hochladen, ist öffentlich einsehbar, auch bevor es auf einer Seite steht.',
