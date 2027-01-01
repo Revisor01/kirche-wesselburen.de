@@ -465,7 +465,7 @@
   var laufendBlogs = null;
 
   /* Marker stehen als <p> oder als Text mit Umbruch; beides abräumen, sonst stehen sie auf der Karte. */
-  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT|ANMELDUNG';
+  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT|ANMELDUNG|BIS';
 
   function ohneMarker(roh) {
     return (roh || '')
@@ -489,7 +489,7 @@
     var i = text.indexOf('KAT:');
     if (i === -1) return [];
     var rest = text.slice(i + 4);
-    ['</p>', 'URL:', 'EMBED:', 'ANMELDUNG:', '\n'].forEach(function (ende) {
+    ['</p>', 'URL:', 'EMBED:', 'ANMELDUNG:', 'BIS:', '\n'].forEach(function (ende) {
       var j = rest.indexOf(ende);
       if (j !== -1) rest = rest.slice(0, j);
     });
@@ -498,6 +498,17 @@
                .split(',')
                .map(function (k) { return k.trim(); })
                .filter(Boolean);
+  }
+
+  /* BIS: 10.1.2027 gilt bis Tagesende vor Ort; mit dem Ablaufdatum von ChurchDesk liefert die API den Beitrag gar nicht mehr. */
+  function bisAusText(text) {
+    var m = /(?:^|[\s>])BIS:(?:\s|&nbsp;)*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/.exec(text || '');
+    if (!m) return null;
+    var tag = +m[1], monat = +m[2] - 1, jahr = +m[3];
+    var mittag = new Date(Date.UTC(jahr, monat, tag, 12));
+    if (mittag.getUTCDate() !== tag || mittag.getUTCMonth() !== monat) return null;
+    var ende = new Date(Date.UTC(jahr, monat, tag, 22));
+    return tagSchluessel(ende) === tagSchluessel(mittag) ? new Date(ende.getTime() + 3600 * 1000) : ende;
   }
 
   function beitragAufbereiten(roh) {
@@ -516,7 +527,7 @@
       id: roh.id,
       titel: anfuehrung(roh.title),
       langtext: ohneMarkerAbsaetze(roh.body),
-      ablauf: roh.scheduleUnpublish ? new Date(roh.scheduleUnpublish) : null,
+      ablauf: bisAusText(text) || (roh.scheduleUnpublish ? new Date(roh.scheduleUnpublish) : null),
       link: zielAusText(text),
       formular: (/EMBED:\s*(https:\/\/forms\.churchdesk\.com\/[^<\s]+)/i.exec(text) || [])[1] || '',
       /* Das Feld heißt publishDate, nicht publishedAt. */

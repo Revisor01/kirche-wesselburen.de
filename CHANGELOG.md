@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Eine Zeile „BIS:“ mit Datum in einer Meldung legt fest, wie lange sie aktuell ist; danach steht sie unter „Vergangene Meldungen“.
 - Die Fußzeile verweist auf die Meldungen.
 - Die Hilfe der Redaktion erklärt, wie aus einem ChurchDesk-Beitrag eine Meldung wird, wie lange sie gilt und was das Stichwort „Wichtig“ bewirkt.
 - Eine Meldung mit dem zusätzlichen Stichwort „Wichtig“ erscheint als schmales Band auf jeder Seite, am Handy am unteren Rand; es lässt sich wegklicken und bleibt dann für diesen Besuch weg.
@@ -207,7 +208,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Das Schutzkonzept ist im Design der Gemeinden neu gesetzt und nennt die beiden Vertrauenspersonen; eine Lücke und mehrere Schreibfehler sind behoben.
 - Der Sünndag zeigt die Hefte 15 bis 17; ältere Ausgaben stehen nicht mehr online.
 - Die Jugendreise nennt Ziel, Termin, Alter und Plätze für 2027: Südtirol, 11. bis 24. Juli, 40 Jugendliche von 13 bis 16 Jahren.
-- Die Musikseite nennt die Probenzeiten des Gospelchors, die Konfirmationsseite den Termin am 9. Mai 2027.
+- Die Musikseite nennt die Probenzeiten des Gospelchors, die Konfirmationsseite die Termine am 1., 8. und 9. Mai 2027.
 - Die Kinderkonzerte zeigen ein eigenes Foto, die eigenen Fotos der Markenzeichen tragen einen Bildnachweis.
 - Das Impressum nennt die Vertretung des Kirchengemeinderats Neuenkirchen.
 - Die Filterleiste der Terminseite steht auf dem Papierton der Seite und beginnt links an derselben Kante wie Überschrift und Liste, statt weiß und mittig zu sitzen.

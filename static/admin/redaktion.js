@@ -85,7 +85,8 @@
     ['Stichworte in ChurchDesk-Beiträgen', [
       'Auch bei Beiträgen steht die Zeile „KAT:“ in der Kurzbeschreibung. Der Beitrag braucht außerdem die Kategorie der Gemeinde, sonst erscheint er nirgends.',
       '„KAT: Blog“: Der Beitrag erscheint zwischen den Geschichten.',
-      '„KAT: Meldung“: Der Beitrag erscheint als Meldung auf der Startseite und auf der Seite „Meldungen“, mit Datum, Titel und dem ersten Satz der Kurzbeschreibung. Er gilt bis zu dem Ablaufdatum, das in ChurchDesk für den Beitrag eingetragen ist, ohne Ablaufdatum 14 Tage. Danach steht er zwölf Monate unter „Vergangene Meldungen“.',
+      '„KAT: Meldung“: Der Beitrag erscheint als Meldung auf der Startseite und auf der Seite „Meldungen“, mit Datum, Titel und dem ersten Satz der Kurzbeschreibung. Er gilt 14 Tage, danach steht er zwölf Monate unter „Vergangene Meldungen“.',
+      'Eine eigene Zeile „BIS:“ mit einem Datum, etwa „BIS: 10.1.2027“: Die Meldung gilt bis zum Ende dieses Tages statt 14 Tage. Das Ablaufdatum von ChurchDesk bitte nur setzen, wenn die Meldung danach ganz verschwinden soll, auch aus den vergangenen Meldungen.',
       '„KAT: Meldung, Wichtig“: Die Meldung steht zusätzlich als schmales Band auf jeder Seite, bis sie abläuft. Es erscheint immer nur eine, die neueste. Bitte sparsam verwenden, etwa für einen verlegten Gottesdienst.',
       'Eine Meldung erscheint nicht zwischen den Geschichten, auch wenn zusätzlich „Blog“ dasteht.',
     ]],

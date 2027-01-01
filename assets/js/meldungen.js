@@ -12,7 +12,7 @@
 
   function istMeldung(b) { return hat(b, 'meldung'); }
 
-  /* Ohne Ablaufdatum in ChurchDesk gilt eine Meldung zwei Wochen, sonst stünde sie ewig oben. */
+  /* Ohne die Zeile BIS: gilt eine Meldung zwei Wochen, sonst stünde sie ewig oben. */
   function endet(b) {
     return b.ablauf || new Date(b.datum.getTime() + FRIST);
   }
