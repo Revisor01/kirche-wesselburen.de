@@ -1,5 +1,5 @@
 ---
-gemeinden: [wessel, neuen, buesum]
+gemeinden: [wessel, neuen]
 title: Schutzkonzept
 kopf: farbe
 kopffarbe: kirchspiel
