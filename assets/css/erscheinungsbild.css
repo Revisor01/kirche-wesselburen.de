@@ -986,3 +986,20 @@ button, input, select, textarea { font-family: inherit; }
 }
 .projekt-mitmachen .container-x > .projekt-mitmachen__text, .projekt-mitmachen .container-x > .personen-raster { max-width: none; }
 .projekt-mitmachen__text > p { max-width: 34rem; font-size: var(--t-text); line-height: 1.7; }
+
+/* ---- Unterseiten auf den fünf Schriftstufen: Mohltied, Musik, Gemeinde und Lebensfeste trugen bis zu 24 Größen. ---- */
+.kasu-title.kasu-title, .m-hero .m-title, .projekt-hero .projekt-hero__text h1, .seite-termine .week-title.week-title { font-size: var(--t-titel); line-height: 1.02; }
+.m-story .m-story-headline, .m-karte .m-karte-titel, .m-stimmen .m-stimmen-titel, .m-help .m-help-title, .ka-call .ka-call-headline { font-size: var(--t-gross); line-height: 1.1; letter-spacing: -.015em; font-weight: 400; text-wrap: balance; }
+.m-story .m-story-pull, .kasu .kasu-hl-title.kasu-hl-title, .kasu-hl-title, .kasu .kasu-xref-name.kasu-xref-name, .kasu-wissen__titel.kasu-wissen__titel, .m-story-text.m-story-text h2, .kasu-resource-title,
+.mobile-nav .mobile-nav-logo, .mobile-nav .mobile-nav-toggle, .mobile-nav .mobile-nav-item { font-size: var(--t-karte); line-height: 1.2; }
+.m-story-text.m-story-text, .m-story-text.m-story-text > p, .m-story-text.m-story-text > ul, .m-story-text.m-story-text > ol,
+.kasu .kasu-hl-text.kasu-hl-text, .kasu-hl-text, .kasu-wissen__block, .kasu-wissen__block p, .kasu-wissen__hinweis.kasu-wissen__hinweis p, .frage, .frage summary, .frage__antwort, .frage__antwort p,
+.m-hero .m-claim, .m-hero .m-sub, .kasu-hero .kasu-lead, .projekt-hero .projekt-motto, .projekt-hero .projekt-anriss, .m-stimmen-intro, .m-karte-body, .m-karte-body p, .m-karte-hinweis, .m-help-text,
+.m-info-item.m-info-item b, .m-stimme-zitat, .m-stimme-person, .m-help-item-titel, .b-contact-col, .b-contact-col strong, .kasu-resource-text, .ka-call-text, .nav .nav-logo__kurz { font-size: var(--t-text); }
+.m-label, .m-stimme-rolle, .m-stimme-insta, .m-wende-hilfe, .m-stimmen-hinweis, .m-karte-angebot, .m-karte-angebot dt, .m-karte-angebot dd, .m-hero-preis, .m-hero-traeger, .m-help-item-text,
+.m-magazine-titel, .m-magazine-open, .kasu-form-meta-label, .kasu .kasu-xref-num.kasu-xref-num, .kasu-wissen__knopf, .kasu-resource-cta, .bild-figur figcaption, .bilder__text, .skip-link,
+.footer-col.footer-col > a, .m-story .m-story-pull cite.m-story-pull cite, .gemeinde-story .m-story-pull cite { font-size: var(--t-klein); }
+/* Rubrik über Abschnittstiteln in einer Fassung: Akzentfarbe mit kurzem Strich, wie auf der Startseite. */
+.m-label.m-label, .m-stimmen .m-label { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s2); font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
+.m-label::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center; }
+.section-label, .kasu-section-label, .m-label { margin-bottom: var(--s2); }

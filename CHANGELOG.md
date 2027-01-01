@@ -165,6 +165,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Mohltied, Musik, die Seiten der Gemeinden und der Lebensfeste nutzen dieselben fünf Schriftgrößen wie die Startseite; kleine Fließtexte sind größer geworden, und die kleine Zeile über Abschnittstiteln sieht überall gleich aus.
 - Am Ende der Markenzeichen-Seiten steht „Mitmachen“ links und die Ansprechperson rechts daneben, in derselben Kartengröße wie überall; vorher war die Karte je nach Anzahl sehr groß oder sehr klein.
 - Ansprechpersonen sehen überall gleich aus: eine Karte mit Foto, Aufgabe, Name und Durchwahl, auch bei Musik, Kita und „Wer euch begleitet“ auf den Seiten der Lebensfeste. Wer noch kein Foto hat, steht mit seinen Anfangsbuchstaben auf der Farbe der Gemeinde da. Bei ein oder zwei Personen steht die Überschrift links und die Karte rechts daneben.
 - Überschriften von Abschnitten stehen auf allen Unterseiten in derselben Größe über die volle Breite, der kurze Einleitungssatz linksbündig darunter; lange Überschriften brechen nicht mehr über vier Zeilen.

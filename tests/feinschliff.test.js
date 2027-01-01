@@ -63,3 +63,13 @@ test('Mitmachen: Text links, Personenkarten in fester Breite rechts', () => {
   assert.ok(l.includes('<div class="team-grid personen-raster projekt-person">'));
   assert.match(css, /@media \(min-width: 900px\) \{\n  \.projekt-mitmachen > \.container-x \{ display: grid; grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/);
 });
+
+test('Unterseiten auf den fünf Stufen: Titel, Abschnittstitel, Kartentitel, Fließtext und Kleines je eine Regel; kein Fließtext unter der Textstufe', () => {
+  const block = css.slice(css.indexOf('/* ---- Unterseiten auf den fünf Schriftstufen'));
+  assert.match(block, /\.m-story \.m-story-headline, \.m-karte \.m-karte-titel, \.m-stimmen \.m-stimmen-titel, \.m-help \.m-help-title[^{]*\{ font-size: var\(--t-gross\);/);
+  const text = block.match(/\n\.m-story-text\.m-story-text,[^{]*\{ font-size: var\(--t-text\); \}/);
+  assert.ok(text);
+  for (const klasse of ['.kasu-hl-text', '.kasu-wissen__block', '.frage__antwort', '.m-karte-body', '.b-contact-col']) assert.ok(text[0].includes(klasse), klasse);
+  assert.doesNotMatch(block.split('/* Rubrik über Abschnittstiteln')[0], /font-size: (?!var\(--t-(titel|gross|karte|text|klein)\))/);
+  assert.match(block, /\.m-label\.m-label, \.m-stimmen \.m-label \{[^}]*color: color-mix\(in srgb, var\(--akzent\) 88%, var\(--fg\)\); \}/);
+});
