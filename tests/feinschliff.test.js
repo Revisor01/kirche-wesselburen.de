@@ -38,3 +38,9 @@ test('Gemeindeseite: Kirchenfoto im Farbkopf, keine Anschrift im Kopf, das Kopfb
   assert.ok(!l.includes('.Params.storyBild | default .Params.hero'));
   assert.match(css, /\.gemeinde-story \.m-story-text > \.bild-figur \+ \.bild-figur \{ grid-column: 2; \}/);
 });
+
+test('Abschnittskopf: Titel in der großen Stufe über die volle Breite, Anriss darunter mit höchstens 60 Zeichen', () => {
+  assert.match(css, /\.kasu-section-head\.kasu-section-head \{ display: block;/);
+  assert.match(css, /\.kasu-section-head \.kasu-section-title\.kasu-section-title \{ font-size: var\(--t-gross\);[^}]*text-wrap: balance; \}/);
+  assert.match(css, /\.kasu-section-head \.kasu-section-intro\.kasu-section-intro \{[^}]*max-width: 60ch;/);
+});

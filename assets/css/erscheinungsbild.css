@@ -944,3 +944,8 @@ button, input, select, textarea { font-family: inherit; }
   .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div > * { grid-column: 1; }
   .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div > .m-story-text { grid-column: 2; grid-row: 1 / span 3; }
 }
+
+/* ---- Abschnittskopf: Überschrift über die volle Breite in der großen Stufe, Anriss linksbündig darunter; vierzeilige Titel mit hängendem Anriss entfallen. ---- */
+.kasu-section-head.kasu-section-head { display: block; margin-bottom: var(--s4); }
+.kasu-section-head .kasu-section-title.kasu-section-title { font-size: var(--t-gross); line-height: 1.1; letter-spacing: -.015em; font-weight: 400; margin-top: var(--s1); max-width: 24em; text-wrap: balance; }
+.kasu-section-head .kasu-section-intro.kasu-section-intro { margin: var(--s2) 0 0; max-width: 60ch; font-size: var(--t-text); line-height: 1.6; text-wrap: pretty; }
