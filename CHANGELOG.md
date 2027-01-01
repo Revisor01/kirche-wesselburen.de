@@ -207,7 +207,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Das Schutzkonzept ist im Design der Gemeinden neu gesetzt und nennt die beiden Vertrauenspersonen; eine Lücke und mehrere Schreibfehler sind behoben.
 - Der Sünndag zeigt die Hefte 15 bis 17; ältere Ausgaben stehen nicht mehr online.
 - Die Jugendreise nennt Ziel, Termin, Alter und Plätze für 2027: Südtirol, 11. bis 24. Juli, 40 Jugendliche von 13 bis 16 Jahren.
-- Die Musikseite nennt die Probenzeiten des Gospelchors, die Konfirmationsseite den Termin am 9. Mai 2027.
+- Die Musikseite nennt die Probenzeiten des Gospelchors, die Konfirmationsseite die Termine am 1., 8. und 9. Mai 2027.
 - Die Kinderkonzerte zeigen ein eigenes Foto, die eigenen Fotos der Markenzeichen tragen einen Bildnachweis.
 - Das Impressum nennt die Vertretung des Kirchengemeinderats Neuenkirchen.
 - Die Filterleiste der Terminseite steht auf dem Papierton der Seite und beginnt links an derselben Kante wie Überschrift und Liste, statt weiß und mittig zu sitzen.

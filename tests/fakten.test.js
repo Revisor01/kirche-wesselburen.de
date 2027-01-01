@@ -197,7 +197,7 @@ test('Angaben zu 2027 stehen überall gleich: Jugendreise, Konfirmation, Spenden
   assert.match(reise, /40 Jugendliche zwischen 13 und 16 Jahren/);
   assert.doesNotMatch(reise, /eine Woche|die Woche|Italien/i);
   const konfi = lies('content/segen/konfirmation.md');
-  assert.match(konfi, /Konfirmiert wird am 9\. Mai 2027 um 11 Uhr in St\. Bartholomäus/);
+  assert.match(konfi, /Konfirmiert wird am 1\. Mai 2027 um 14 Uhr in St\. Clemens Büsum\s+sowie am 8\. und 9\. Mai 2027 um 11 Uhr in St\. Bartholomäus Wesselburen\./);
   assert.doesNotMatch(konfi, /2\. Mai 2027/);
   assert.match(lies('content/besonderes/mohltied.md'), /ab 300 € mit Spendenbescheinigung/);
   assert.match(lies('content/musik.md'), /1\. und 3\. Donnerstag, 19\.30 Uhr\n    titel: "Gospelchor"/);
