@@ -956,13 +956,16 @@ button, input, select, textarea { font-family: inherit; }
 .kasu-wissen__personen { display: grid; gap: var(--s1); }
 .kasu-wissen__block--personen { background: none; padding: 0; }
 .kasu-wissen__block--personen .kasu-wissen__titel { font-size: var(--t-karte); }
+/* Schmale Ausschnitte rücken auf das Gesicht: bildFokus in data/personen.yaml. */
+.member-card .member-img img { object-position: var(--member-fokus, center); }
+/* Auf dem Handy Bild links, Text rechts, über die volle Breite. */
 @media (max-width: 599px) {
-  .personen-raster.personen-raster { grid-template-columns: 1fr !important; gap: .75rem; }
-  .personen-raster .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }
-  .personen-raster .member-img { aspect-ratio: auto; height: 100%; min-height: 9rem; margin: 0; }
-  .personen-raster .member-img picture { display: block; height: 100%; }
-  .personen-raster .member-body { padding: 1rem; }
-  .personen-raster .member-mail { overflow-wrap: anywhere; }
+  .personen-raster.personen-raster, .gemeinde-team .team-grid { grid-template-columns: 1fr !important; gap: .75rem; }
+  :is(.personen-raster, .gemeinde-team) .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }
+  :is(.personen-raster, .gemeinde-team) .member-img { aspect-ratio: auto; height: 100%; min-height: 9rem; margin: 0; border-bottom: 0; }
+  :is(.personen-raster, .gemeinde-team) .member-img picture { display: block; height: 100%; }
+  :is(.personen-raster, .gemeinde-team) .member-body { padding: 1rem; }
+  :is(.personen-raster, .gemeinde-team) .member-mail { overflow-wrap: anywhere; }
 }
 /* Ein oder zwei Menschen: Überschrift links, Karten rechts ab der Mitte; ab drei füllen die Karten die Breite selbst. */
 @media (min-width: 900px) {

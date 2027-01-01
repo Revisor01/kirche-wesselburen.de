@@ -98,9 +98,16 @@ test('die Kontaktleiste steht unter ihrem Titel in drei Spalten mit Fließtextgr
   assert.match(datei, /\.b-contact-title \{ grid-column: 1 \/ -1; \}/);
 });
 
-test('auf dem Handy stehen die Menschen einer Gemeinde quer über die volle Breite', () => {
-  const datei = lies('assets/css/sektion-gemeindeseite.css');
-  assert.ok(datei.includes('.gemeinde-team .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }'));
+test('auf dem Handy stehen Menschen überall quer über die volle Breite, mit dem Gesicht im Bild', () => {
+  const datei = lies('assets/css/erscheinungsbild.css');
+  const breit = datei.indexOf('minmax(min(100%, 15rem), 17rem)) !important');
+  const schmal = datei.indexOf('.personen-raster.personen-raster, .gemeinde-team .team-grid { grid-template-columns: 1fr !important; gap: .75rem; }');
+  assert.ok(breit > 0 && schmal > breit, 'die Handyregel muss die feste Spaltenbreite für beide Raster überstimmen');
+  assert.ok(datei.includes('.member-card .member-img img { object-position: var(--member-fokus, center); }'));
+  assert.doesNotMatch(lies('assets/css/sektion-gemeindeseite.css'), /\.gemeinde-team \.member-card/);
+  const karte = lies('layouts/partials/person-karte.html');
+  assert.ok(karte.includes('--member-fokus: {{ . | safeCSS }}'));
+  assert.ok(karte.includes('replace . "@" "@<wbr>"'), 'Mailadressen brechen am @, nicht mitten im Wort');
 });
 
 test('Formularelemente und der Blätterer nutzen Hausschrift und Tinte', () => {
