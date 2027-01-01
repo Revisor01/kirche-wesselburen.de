@@ -934,7 +934,7 @@ collections:
     label: Worum geht es?
     widget: string
     required: false
-    hint: 'Steht klein über der Überschrift. Etwa: Eine Trauung · Ein Abschied · Aus der Konfizeit'
+    hint: 'Steht klein über der Überschrift. Etwa: Eine Trauung · Ein Abschied · Aus der Konfi-Zeit'
   - name: gemeinde
     label: Gemeinde
     widget: select
@@ -1964,8 +1964,8 @@ collections:
   label_singular: Seite
   folder: content
   create: true
-  description: 'Einzelne Seiten wie Musik, Kita, Impressum. Ins Menü kommen neue Seiten nicht von selbst.'
-  fields:
+  description: 'Einzelne Seiten wie Musik, Kita oder Schutzkonzept. Impressum und Datenschutz stehen unter „Rechtliches“.'
+  fields: &seitenfelder
   - name: abschnitt_kopf
     label: 1 · Kopf der Seite
     widget: abschnitt
@@ -2117,6 +2117,12 @@ collections:
     - {label: Büsum, value: buesum}
     - {label: Urlauberseelsorge, value: urlauber}
     - {label: Helgoland, value: helgoland}
+  - name: imFuss
+    label: Ganz unten auf jeder Seite verlinken
+    widget: boolean
+    required: false
+    default: false
+    hint: 'Mit Haken steht ein Link auf diese Seite in der untersten Zeile jeder Seite, neben Impressum und Datenschutz. Die Reihenfolge dort folgt der Zahl bei „Reihenfolge“.'
   - name: weight
     label: Reihenfolge
     widget: number
@@ -2129,6 +2135,20 @@ collections:
     required: false
     default: false
     hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
+- name: recht-wesselburen
+  label: ⚖️ Rechtliches Wesselburen und Neuenkirchen
+  label_singular: Seite
+  folder: content/ausgaben/wesselburen
+  create: true
+  description: 'Impressum und Datenschutz für Wesselburen und Neuenkirchen. Der Dateiname ist die Adresse.'
+  fields: *seitenfelder
+- name: recht-helgoland
+  label: ⚖️ Rechtliches Helgoland
+  label_singular: Seite
+  folder: content/ausgaben/helgoland
+  create: true
+  description: 'Impressum und Datenschutz für Helgoland. Der Dateiname ist die Adresse.'
+  fields: *seitenfelder
 - name: suenndag
   label: 📰 Sünndag
   label_singular: Sünndag

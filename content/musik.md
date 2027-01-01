@@ -11,7 +11,7 @@ kachelTitel: "Wo es klingt"
 lead: |
   Zwei Chöre, eine rekonstruierte Barockorgel und eine Konzertreihe, die den
   Sommer über läuft. In St. Bartholomäus ist regelmäßig das Schleswig-Holstein
-  Musikfestival zu Gast.
+  Musik Festival zu Gast.
 bausteine:
 
 # Der Kern der Seite: die Konzerte, live aus ChurchDesk. Als Reihe zum
@@ -58,20 +58,19 @@ bausteine:
   intro: Mitsingen ist keine Frage der Ausbildung. Wer Lust hat, kommt zu einer Probe
     und schaut, ob es passt.
   karten:
-  - kicker: Wesselburen · Dienstag
+  - kicker: Wesselburen · Mittwoch, 19.30 Uhr
     titel: "Kantorei"
     text: Etwa 30 Sängerinnen und Sänger unter KMD Gunnar Sundebo. Ein großes Konzert
       im Jahr, Chorreisen alle zwei Jahre. Gesucht werden Tenöre und Bässe.
   - kicker: Wesselburen
     titel: "Kinderchor"
-    text: Für Kinder ab sieben Jahren. Singen, schauspielern, am Ende ein Publikum
-      verzaubern — mit eigenen Kinderkonzerten und Familiengottesdiensten.
+    text: Für Kinder ab sieben Jahren. Sie singen und spielen Theater, in eigenen
+      Kinderkonzerten und in Familiengottesdiensten.
     ziel: /besonderes/kinderkonzerte/
     zielText: Zu den Kinderkonzerten
   - kicker: Wesselburen · Pop
     titel: "Gospelchor"
-    text: Modern, rhythmisch, mitreißend. Bei Gottesdiensten, bei Hochzeiten,
-      manchmal auch einfach so — wenn der Sound die Kirche füllt.
+    text: Moderne, rhythmische Musik, bei Gottesdiensten und bei Hochzeiten.
   - kicker: Wesselburen · Sommer
     titel: "Orgelsommer"
     text: Die Konzertreihe an der Klapmeyer-Orgel. Mit Gunnar Sundebo und

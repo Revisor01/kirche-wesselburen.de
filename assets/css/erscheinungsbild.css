@@ -888,3 +888,6 @@ button, input, select, textarea { font-family: inherit; }
 .projekt-hero:has(picture) .projekt-motto { opacity: 1; margin-bottom: .5rem; }
 .projekt-hero:has(picture) .projekt-anriss { max-width: 60ch; margin-bottom: 0; }
 .projekt-hero > .bildnachweis { position: absolute; z-index: 1; right: 1rem; bottom: .75rem; margin: 0; color: #fff; }
+
+/* Verweise der untersten Zeile brauchen Abstand, seit dort mehr als zwei stehen. */
+.footer-bottom a + a { margin-left: 1.25rem; }

@@ -64,7 +64,7 @@ test('Die Konfiguration nutzt nur Angaben, die die Redaktion auch auswertet', ()
 
 test('Jede Sammlung erklärt in einer Zeile, wofür sie da ist', () => {
   const sammlungen = konfig.split(/^(?=- name: )/m).slice(1);
-  assert.equal(sammlungen.length, 11);
+  assert.equal(sammlungen.length, 13);
   const texte = {};
   for (const s of sammlungen) {
     const name = s.match(/^- name: (.+)$/m)[1];

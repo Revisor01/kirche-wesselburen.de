@@ -1,6 +1,7 @@
 ---
 gemeinden: [helgoland]
 title: Datenschutz
+imFuss: true
 weight: 91
 description: Datenschutzhinweise der Ev.-Luth. Kirchengemeinde Helgoland.
 ---

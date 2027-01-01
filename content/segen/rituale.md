@@ -16,7 +16,7 @@ bausteine:
   label: Was wir schon gefeiert haben
   titel: Aus echten Lebensgeschichten
   intro: Taufe, Konfirmation, Trauung, Beerdigung — die vier großen Kasualien. Aber das Leben hat mehr
-    als vier Wenden. Was hier steht, ist Anregung, keine Speisekarte.
+    als vier Wenden.
   bilder:
   - bild: /images/uploads/wohnzimmerkirche.jpg
     alt: Sofas, Sessel und ein Weihnachtsbaum mitten im Kirchraum von St. Bartholomäus
@@ -43,7 +43,7 @@ bausteine:
       zur Schöpfung — und in den Segen.
   - kicker: Vor der Taufe
     titel: Segen für ein Neugeborenes
-    text: Manche Eltern wollen erst einmal nur „Hallo" sagen und noch nicht taufen. Ein Segen reicht für
+    text: Manche Eltern wollen erst einmal nur „Hallo“ sagen und noch nicht taufen. Ein Segen reicht für
       den Anfang.
     ziel: /segen/taufe/
     zielText: Zur Taufe
@@ -57,7 +57,7 @@ bausteine:
   - kicker: Erinnerung
     titel: Trost und Erinnerung
     text: Eine Andacht zum Todestag, das gemeinsame Anzünden einer Kerze, eine kleine Feier zum Gedenken
-      an ein Sternenkind. Trauer braucht Form.
+      an ein Sternenkind.
 - typ: wissen
   label: Gut zu wissen
   titel: Wenn nichts davon passt
