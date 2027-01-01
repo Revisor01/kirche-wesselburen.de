@@ -256,6 +256,7 @@
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
       kategorieNummern: kategorien,
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
+      bildName: (roh.image && typeof roh.image.title === 'string' && roh.image.title) || '',
       bildNachweis: nachweis || '',
       /* Eine PERSONEN:-Zeile der Redaktion geht vor, weil sie ausdrücklich für die Website gedacht ist. */
       personen: (function () {

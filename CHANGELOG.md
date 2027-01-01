@@ -98,6 +98,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Überschriften der Termine im Bildwechsel werden nicht mehr mitten im Wort getrennt, und ein langer Titel macht den Kopf der Startseite nicht mehr höher.
 - Beim Öffnen einer einzelnen Geschichte springt die Seite nicht mehr, wenn der Text eintrifft.
 - Lässt sich eine einzelne Geschichte gerade nicht laden, steht dort ein Hinweis mit „Erneut versuchen“ und der Nummer des Büros statt „Diese Geschichte finden wir nicht“.
 - Zwischentitel in Predigten überspringen keine Überschriftenebene mehr; Vorlesehilfen finden sie in der richtigen Reihenfolge.
@@ -199,6 +200,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Im Bildwechsel der Startseite steht ein Termin jetzt auf einer Farbfläche in der Farbe seiner Gemeinde, das Plakat daneben als ganze Karte statt unter der Überschrift; dasselbe Plakat erscheint nur einmal, und es laufen höchstens zwei Termine mit.
 - „Wer hier arbeitet“ auf den Gemeindeseiten füllt breite Bildschirme: links die Überschrift, rechts die Personen.
 - In der Predigtliste stehen Anlass, Bibeltext und Name direkt neben dem Titel statt am rechten Rand; lange Bibelstellen brechen um.
 - „Die letzte Predigt“ auf der Startseite nutzt die ganze Breite: links die Überschrift, rechts die Predigt.

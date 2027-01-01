@@ -417,7 +417,8 @@ test('Startseite: Highlights vorn in „Was ansteht“, markierte Termine immer 
   assert.ok(home.includes('data-termine data-ohne-gruppen data-highlights-zuerst data-anzahl="7"'));
   const t = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(t.includes('window.heroTermineAnhaengen(fuerKopf(alle, new Date()).map(alsFolie));'));
-  assert.ok(t.includes('var markiert = cd.nachVorrang(offen.filter(function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); }), jetzt);'));
+  assert.ok(t.includes('var gewollt = function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); };'));
+  assert.ok(t.includes('var markiert = ohneBildDoppel(cd.nachVorrang(offen.filter(gewollt), jetzt));'));
 });
 
 test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Muster der Taufseite', () => {

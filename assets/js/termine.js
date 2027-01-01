@@ -596,14 +596,34 @@
     return t.abgesagt || t.beginn < jetzt ? null : motivFuer(t);
   }
 
-  /* Kopf-Folien: Highlights im Vorlauf zuerst, dann ausdrücklich als Slider Markiertes, aufgefüllt mit bebilderten Terminen. */
+  /* Dasselbe Plakat hängt oft an mehreren Terminen; die Adresse trägt die Terminnummer, deshalb zählt der Name der Datei. */
+  function bildSchluessel(t) {
+    return (t.bildName || t.bild.split('?')[0].split('/').pop()).toLowerCase();
+  }
+
+  function ohneBildDoppel(liste) {
+    var erster = {};
+    liste.forEach(function (t) {
+      if (!t.bild) return;
+      var k = bildSchluessel(t);
+      if (!erster[k] || t.beginn < erster[k].beginn) erster[k] = t;
+    });
+    return liste.filter(function (t) { return !t.bild || erster[bildSchluessel(t)] === t; });
+  }
+
+  var HOECHSTENS_IM_KOPF = 2;
+
+  /* Kopf-Folien: Highlights im Vorlauf zuerst, dann ausdrücklich als Slider Markiertes, aufgefüllt mit bebilderten Terminen; je Bild eine, höchstens zwei. */
   function fuerKopf(alle, jetzt) {
     var offen = alle.filter(function (t) { return !t.abgesagt; });
     var cd = window.ChurchDesk;
-    var markiert = cd.nachVorrang(offen.filter(function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); }), jetzt);
-    var folien = markiert.concat(offen.filter(function (t) { return t.bild && markiert.indexOf(t) === -1; })
-      .slice(0, Math.max(0, 3 - markiert.length)));
-    return folien.length ? folien : offen.slice(0, 2);
+    var gewollt = function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); };
+    var markiert = ohneBildDoppel(cd.nachVorrang(offen.filter(gewollt), jetzt));
+    /* Ein Lückenfüller darf kein Bild wiederholen, das eine markierte Folie schon zeigt. */
+    var belegt = {};
+    markiert.forEach(function (t) { if (t.bild) belegt[bildSchluessel(t)] = true; });
+    var folien = markiert.concat(ohneBildDoppel(offen.filter(function (t) { return t.bild && !gewollt(t) && !belegt[bildSchluessel(t)]; })));
+    return (folien.length ? folien : offen).slice(0, HOECHSTENS_IM_KOPF);
   }
 
   function naechsterGottesdienst(alle) {

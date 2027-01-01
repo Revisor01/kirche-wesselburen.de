@@ -71,22 +71,23 @@
       });
     }
 
-    /* Termine als weitere Folien anhängen */
+    /* Termine als weitere Folien: Farbfläche der Gemeinde, das Plakat als ganze Karte daneben statt unter der Schrift. */
     window.heroTermineAnhaengen = function (termine) {
       if (!termine || !termine.length) return;
-      termine.slice(0, 6).forEach(function (t) {
+      termine.forEach(function (t) {
         var folie = document.createElement('div');
         folie.className = 'hero-folie hero-folie--termin';
         folie.style.setProperty('--folien-farbe', t.farbe || 'var(--fg)');
         if (t.bild) {
           var img = document.createElement('img');
+          img.className = 'hero-flyer';
           img.src = t.bild; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
           folie.appendChild(img);
         }
         buehne.appendChild(folie);
 
         var text = document.createElement('div');
-        text.className = 'hero-text';
+        text.className = 'hero-text hero-text--termin' + (t.bild ? ' hero-text--flyer' : '');
         text.innerHTML = window.Termine.folieHtml(t);
         mitte.appendChild(text);
       });

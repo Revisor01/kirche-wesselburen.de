@@ -197,3 +197,22 @@ test('Kalender und Terminseite halten ihren Platz frei, bis die Termine da sind'
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(js.includes('if (einzeln) behaelter = [].filter.call(behaelter, function (b) { return b !== kalender; });'));
 });
+
+test('Terminfolie im Kopf: Plakat als ganze Karte neben dem Text, Titel ohne automatische Trennung', () => {
+  const lies = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+  const css = lies('assets/css/nachtrag-termine.css');
+  const flyer = /\.hero-folie\.hero-folie--termin img\.hero-flyer \{([^}]*)\}/.exec(css)[1];
+  assert.match(flyer, /object-fit: contain;/);
+  assert.match(flyer, /width: auto; height: auto;/);
+  assert.match(flyer, /rotate\(1\.6deg\)/);
+  assert.match(css, /\.hero-folie\.hero-folie--termin::before, \.hero-folie\.hero-folie--termin::after \{ content: none; \}/);
+  const titel = /\.hero \.hero-text\.hero-text--termin \.hero-title \{([^}]*)\}/.exec(css)[1];
+  assert.match(titel, /hyphens: manual;/);
+  assert.match(titel, /text-wrap: balance;/);
+  const js = lies('assets/js/haupt.js');
+  assert.ok(js.includes("img.className = 'hero-flyer';"));
+  assert.ok(js.includes("text.className = 'hero-text hero-text--termin' + (t.bild ? ' hero-text--flyer' : '');"));
+  assert.ok(!js.includes('termine.slice(0, 6)'));
+  /* Die Gemeindefolien kommen weiter aus dem Layout und tragen keine der neuen Klassen. */
+  assert.ok(!lies('layouts/home.html').includes('hero-text--termin'));
+});
