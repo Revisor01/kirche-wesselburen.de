@@ -158,7 +158,14 @@
     if (!nav) return;
     var hero = document.querySelector('.hero');
     var schwelle = hero ? hero.offsetHeight - 80 : 80;
-    function pruefen() { nav.classList.toggle('scrolled', window.scrollY > schwelle); }
+    /* Die Leiste des Telefons folgt der Kopfzeile, sonst liegt ein dunkler Streifen über hellem Papier. */
+    var leiste = document.querySelector('meta[name="theme-color"]');
+    var dunkel = leiste && leiste.content;
+    function pruefen() {
+      var unten = window.scrollY > schwelle;
+      if (nav.classList.contains('scrolled') !== unten && leiste) leiste.content = unten ? '#F4F1EA' : dunkel;
+      nav.classList.toggle('scrolled', unten);
+    }
     window.addEventListener('scroll', pruefen, { passive: true });
     pruefen();
 

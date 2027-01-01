@@ -84,8 +84,12 @@
   }
   .hero .hero-text.hero-text--flyer { max-width: none; }
 }
-/* Niedrige Fenster: das Plakat träfe den Text, dann trägt die Farbfläche allein. */
-@media (max-width: 899px) and (max-height: 699px), (max-height: 519px) {
+/* iPhone mit Safari-Leisten: rund 660 px hoch, das Plakat rückt an die Kopfleiste und wird kleiner. */
+@media (max-width: 899px) and (max-height: 699px) {
+  .hero-folie.hero-folie--termin img.hero-flyer { top: 5rem; max-height: 21svh; }
+}
+/* Sehr niedrige Fenster: das Plakat träfe den Text, dann trägt die Farbfläche allein. */
+@media (max-width: 899px) and (max-height: 619px), (max-height: 519px) {
   .hero-folie.hero-folie--termin img.hero-flyer { display: none; }
 }
 /* Sehr schmal passt ein langes Wort nur eine Schriftstufe kleiner in die Zeile. */

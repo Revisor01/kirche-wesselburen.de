@@ -9,7 +9,7 @@ weight: 30
 overline: Konzertreihe
 gemeinde: wessel
 motto: Ein Barockinstrument, wie man es selten hört.
-rhythmus: Jeden Sommer
+rhythmus: Freitagabends, Ende Juli bis Ende August
 kurzbeschreibung: In den Sommermonaten erklingt die rekonstruierte Klapmeyer-Orgel von 1741 in einer Konzertreihe.
 lead: |
   Die Klapmeyer-Orgel in St. Bartholomäus ist ein seltenes Instrument. Im

@@ -43,7 +43,7 @@ test('Präparierter Termin erzeugt in Karte, Zeile, Folie und Gottesdienst-Knopf
   assert.ok(karte.includes('&lt;img src=x onerror=alert(1)&gt;'));
   assert.ok(karte.includes('&quot;&gt;&lt;script&gt;'));
   assert.ok(!knoten(termine.zeileHtml(mitBild)).includes('script'));
-  assert.deepEqual(knoten(termine.folieHtml(termine.alsFolie(mitBild))), ['p', 'h2', 'span', 'span', 'p', 'span', 'div', 'a', 'a']);
+  assert.deepEqual(knoten(termine.folieHtml(termine.alsFolie(mitBild))), ['h2', 'span', 'span', 'p', 'span', 'div', 'a', 'a']);
   assert.deepEqual(knoten(termine.gottesdienstZeilenHtml([mitBild])), ['div', 'span', 'span', 'span', 'span']);
 });
 

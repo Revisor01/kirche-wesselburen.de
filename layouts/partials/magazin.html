@@ -36,6 +36,12 @@
     window.DFLIP = window.DFLIP || {};
     DFLIP.defaults = DFLIP.defaults || {};
     DFLIP.defaults.enableDownload = false;
+    /* Schmal zeigt das Heft Einzelseiten in passender Höhe; sonst stünde eine halbe Doppelseite in viel Leere. */
+    if (window.innerWidth < 700) {
+      DFLIP.defaults.pageMode = 1;
+      DFLIP.defaults.hideControls = 'zoomIn,zoomOut,share,search,print,more';
+      document.querySelectorAll('._df_book').forEach(function (b) { b.setAttribute('height', Math.round(b.clientWidth * 1.42 + 70)); });
+    }
     DFLIP.defaults.moreControls = 'pageMode,startPage,endPage,sound';
     DFLIP.defaults.text = {
       toggleSound: 'Ton an und aus',

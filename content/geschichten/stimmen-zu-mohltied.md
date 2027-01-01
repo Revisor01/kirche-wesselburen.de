@@ -14,4 +14,4 @@ Im Januar öffnet St. Bartholomäus wieder für Mohltied: zum gemeinsamen Essen,
 
 Alle Videos, die Termine und das Programm finden Sie [auf unserer Mohltied-Seite](/besonderes/mohltied/). Nach und nach kommen weitere Stimmen dazu.
 
-Mohltied '27 in St. Bartholomäus Wesselburen. Eröffnungsgottesdienst am Sonntag, 10. Januar 2027, um 11 Uhr. Viel Gutes für alle.
+Mohltied ’27 in St. Bartholomäus Wesselburen. Eröffnungsgottesdienst am Sonntag, 10. Januar 2027, um 11 Uhr. Viel Gutes für alle.

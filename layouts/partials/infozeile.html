@@ -4,8 +4,18 @@
 <section class="m-info-strip">
   <div class="container-x m-info-grid">
     {{- range . }}{{ if .wert }}
+      {{- $wert := .wert -}}
+      {{- if findRE `^[^\s@]+@[^\s@]+$` $wert -}}
+        {{- $wert = printf `<a href="mailto:%s">%s</a>` $wert (replace $wert "@" "@<wbr>") | safeHTML -}}
+      {{- else if findRE `^[0-9][0-9 ·/-]{5,}$` $wert -}}
+        {{- $wert = printf `<a href="tel:%s">%s</a>` (replaceRE `^0` "+49" (replaceRE `[^0-9]` "" $wert)) $wert | safeHTML -}}
+      {{- else -}}
+        {{- /* Uhrzeit, Zeitspanne und Namen bleiben beim Umbruch zusammen. */ -}}
+        {{- $wert = replaceRE `(\d) Uhr` "${1}\u00a0Uhr" $wert | replaceRE `(\S)–(\S)` "${1}\u2060–\u2060${2}" -}}
+        {{- if findRE `^(Pastor|Ansprech)` .label }}{{ $wert = replaceRE `(\p{Lu}\p{Ll}+) (\p{Lu})` "${1}\u00a0${2}" $wert }}{{ end -}}
+      {{- end -}}
       {{- /* Der Wert steht in <b>: dort setzt das CSS die Serifenschrift. */ -}}
-      <div class="m-info-item">{{ .label }}<br><b>{{ .wert }}</b></div>
+      <div class="m-info-item">{{ .label }}<br><b>{{ $wert }}</b></div>
     {{- end }}{{ end }}
   </div>
 </section>

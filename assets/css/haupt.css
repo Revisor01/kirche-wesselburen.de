@@ -270,12 +270,6 @@
 }
 .hero-text.ist-aktiv { opacity: 1; visibility: visible; }
 
-.hero-kicker {
-  font-family: 'Barlow', system-ui, sans-serif;
-  font-size: .66rem;
-  color: rgba(252,250,245,.7);
-  margin: 0 0 .9rem;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-text { transition: none; }
