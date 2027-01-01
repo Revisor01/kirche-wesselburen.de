@@ -1,7 +1,6 @@
-{{- /* Ob eine Seite erscheint: ohne Gemeindeangabe immer, sonst nur, wenn eine ihrer Gemeinden aktiv ist (gemeinde oder gemeinden, auch per cascade). */ -}}
+{{- /* Ob eine Seite erscheint: ohne Gemeindeangabe immer, sonst nur, wenn eine ihrer Gemeinden aktiv ist. Die eigene Angabe gemeinde geht dem per cascade geerbten gemeinden vor, sonst zeigte jede Ausgabe die Geschichten aller Gemeinden. */ -}}
 {{- $liste := slice -}}
-{{- with .Params.gemeinde }}{{ $liste = $liste | append . }}{{ end -}}
-{{- with .Params.gemeinden }}{{ $liste = $liste | append . }}{{ end -}}
+{{- with .Params.gemeinde }}{{ $liste = slice . }}{{ else }}{{ with .Params.gemeinden }}{{ $liste = $liste | append . }}{{ end }}{{ end -}}
 {{- $ok := true -}}
 {{- if $liste -}}
   {{- $ok = false -}}

@@ -18,3 +18,9 @@ test('Übersichtsseiten tragen keine Technik, die beim Speichern in der Redaktio
     assert.ok(toml.includes(`type = "${typ}"`) && toml.includes(`path = "${pfad}"`), typ);
   }
 });
+
+test('Die eigene Gemeinde einer Seite geht den geerbten Gemeinden vor', () => {
+  const vorlage = lies('layouts/partials/sichtbar.html');
+  assert.ok(vorlage.includes('{{- with .Params.gemeinde }}{{ $liste = slice . }}{{ else }}{{ with .Params.gemeinden }}{{ $liste = $liste | append . }}{{ end }}{{ end -}}'));
+  assert.doesNotMatch(vorlage, /with \.Params\.gemeinde \}\}\{\{ \$liste = \$liste \| append/);
+});
