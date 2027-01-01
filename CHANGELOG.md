@@ -205,6 +205,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die beiden Haltungspapiere zur Landtagswahl liegen jetzt direkt auf der Website.
+- Die Datenschutzhinweise nennen den Anbieter des Servers, die Speicherdauer der Protokolle und die Statistik.
 - Über den Geschichten steht keine kleine Zeile mehr wie „Danke“ oder „Ein Abschied“.
 - Über den Abschnittsüberschriften stehen keine kleinen Zeilen mehr wie „Begleitung durchs Leben“ oder „Gut zu wissen“; einige Überschriften sagen dafür selbst deutlicher, worum es geht.
 - Das Impressum nennt Pastor Simon Luthe als Vorsitzenden des Kirchengemeinderats und als inhaltlich verantwortlich.

@@ -115,7 +115,7 @@ test('die Redaktion erreicht die Rechtstexte jeder Ausgabe', () => {
   assert.match(konfig, /\n  - name: imFuss\n/);
 });
 
-test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Browser erreicht, und keine Zählung', () => {
+test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Browser erreicht, den Hoster und die Protokolle', () => {
   const text = lies('content/ausgaben/wesselburen/datenschutz.md');
   // Gemessen am 01.01.2027: beim Laden api2, api, edge; nach dem Aufklappen eines Formulars die übrigen.
   for (const host of ['api2.churchdesk.com', 'api.churchdesk.com', 'edge.churchdesk.com', 'forms.churchdesk.com',
@@ -125,7 +125,9 @@ test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Brows
   assert.match(text, /DSG-EKD/);
   assert.match(text, /Sitzungsspeicher/);
   assert.match(text, /öffnet eine Seite dieser Website, nicht ChurchDesk/);
-  assert.match(text, /zählt keine Besuche/);
+  // Gemessen am 01.01.2027 auf dem Server: Wechsel wöchentlich, vier ältere Stände, IP darin gekürzt; AWStats speichert sie ganz.
+  for (const angabe of ['netcup GmbH', 'höchstens eine Woche', 'nach rund fünf Wochen', 'AWStats', 'Hetzner Online GmbH']) assert.ok(text.includes(angabe), angabe);
+  assert.doesNotMatch(text, /zählt keine Besuche|nach kurzer Zeit gelöscht/);
   assert.match(lies('hugo.toml'), /^\s*umamiWebsiteId = ""$/m, 'mit Zählung müsste der Text sie nennen');
   assert.match(lies('layouts/partials/baustein.html'), /<iframe class="kasu-form-iframe"[^>]*loading="lazy"/s, 'Formulare laden erst beim Aufklappen');
 });
@@ -211,4 +213,13 @@ test('Angaben zu 2027 stehen überall gleich: Jugendreise, Konfirmation, Spenden
   assert.doesNotMatch(konfi, /2\. Mai 2027/);
   assert.match(lies('content/besonderes/mohltied.md'), /ab 300 € mit Spendenbescheinigung/);
   assert.match(lies('content/musik.md'), /1\. und 3\. Donnerstag, 19\.30 Uhr\n    titel: "Gospelchor"/);
+});
+
+test('Dokumente liegen auf der Website selbst, nicht in einer privaten Cloud', () => {
+  const haltung = lies('content/haltung.md');
+  const pdfs = [...haltung.matchAll(/\]\((\/dokumente\/haltung\/[^)]+\.pdf)\)/g)].map((m) => m[1]);
+  assert.equal(pdfs.length, 2);
+  for (const pdf of pdfs) assert.equal(fs.readFileSync(path.join(wurzel, 'static', pdf)).subarray(0, 5).toString(), '%PDF-', pdf);
+  const inhalte = fs.readdirSync(path.join(wurzel, 'content'), { recursive: true }).filter((d) => d.endsWith('.md'));
+  for (const datei of inhalte) assert.doesNotMatch(lies(`content/${datei}`), /https?:\/\/(?:nextcloud|cloud)\./, datei);
 });

@@ -32,11 +32,20 @@ Telefon [04832 972 375](tel:+494832972375)<br>
 
 ## Was beim Besuch dieser Seite passiert
 
-Diese Website setzt keine Cookies, zählt keine Besuche und bindet keine Werbung ein. Die Schriften liegen auf unserem eigenen Server, ebenso die Videos, das Magazin und die Sünndag-Hefte zum Blättern.
+Diese Website setzt keine Cookies, bindet keine Werbung ein und enthält keine Zählprogramme, die Sie im Browser verfolgen. Die Schriften liegen auf unserem eigenen Server, ebenso die Videos, das Magazin und die Sünndag-Hefte zum Blättern.
 
-Beim Aufruf verarbeitet unser Webserver technisch notwendige Angaben, die Ihr Browser übermittelt: IP-Adresse, Zeitpunkt, aufgerufene Seite, verweisende Seite, Browser und Betriebssystem. Wir brauchen sie, um die Seite auszuliefern und vor Missbrauch zu schützen, und führen sie nicht mit anderen Daten zusammen. Diese Protokolle werden nach kurzer Zeit gelöscht.
+Beim Aufruf verarbeitet unser Webserver technisch notwendige Angaben, die Ihr Browser übermittelt: IP-Adresse, Zeitpunkt, aufgerufene Seite, verweisende Seite, Browser und Betriebssystem. Wir brauchen sie, um die Seite auszuliefern und vor Missbrauch zu schützen, und führen sie nicht mit anderen Daten zusammen.
 
 Die Verbindung zu dieser Website ist verschlüsselt (https).
+
+## Server, Protokolle und Statistik
+
+Die Website liegt auf einem Server bei der netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe. Pastor Simon Luthe betreut ihn.
+
+- **Zugriffsprotokolle** enthalten die vollständige IP-Adresse höchstens eine Woche. Danach wird sie automatisch gekürzt, nach rund fünf Wochen wird das Protokoll gelöscht.
+- **Fehlerprotokolle** entstehen nur, wenn beim Abruf etwas schiefgeht. Sie enthalten die IP-Adresse und werden ebenfalls nach rund fünf Wochen gelöscht.
+- **Statistik:** Aus den Zugriffsprotokollen erstellt der Server mit dem Programm AWStats eine Übersicht je Monat, etwa wie oft eine Seite aufgerufen wurde. Ihre Datei enthält auch die IP-Adressen der Besuche und wird nicht automatisch gelöscht.
+- **Sicherungskopien** des Servers sind verschlüsselt und liegen bei der Hetzner Online GmbH sowie auf einem eigenen Gerät. Dort können Protokolle bis zu sieben Wochen länger enthalten sein.
 
 ## Zwischenspeicher im Browser
 
