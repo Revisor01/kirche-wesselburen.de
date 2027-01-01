@@ -30,8 +30,7 @@ bausteine:
 
     Fragen zu freien Plätzen und zur Anmeldung beantwortet die Kita direkt.
 - typ: personen
-  label: Ansprechperson
-  titel: Für die Kirchengemeinde
+  titel: Ansprechperson für die Kirchengemeinde
   personen:
   - Ina Brinkmann
 ---

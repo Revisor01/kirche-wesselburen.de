@@ -77,10 +77,9 @@
   {{- with $gefunden }}
     <section class="kasu-section personen-abschnitt">
       <div class="container-x">
-        {{- if or $b.titel $b.label }}
+        {{- if $b.titel }}
           <div class="kasu-section-head">
             <div>
-              <div class="kasu-section-label">{{ $b.label | default "Ansprechpersonen" }}</div>
               {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
             </div>
           </div>
@@ -100,7 +99,6 @@
     <div class="container-x">
       <div class="kasu-section-head">
         <div>
-          <div class="kasu-section-label">{{ $b.label | default "Was ansteht" }}</div>
           <h2 class="kasu-section-title">{{ ($b.titel | default "Termine") | markdownify }}</h2>
         </div>
         {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
@@ -153,7 +151,6 @@
     <div class="container-x">
       <div class="kasu-section-head">
         <div>
-          <div class="kasu-section-label">{{ $b.label | default "Wo das geht" }}</div>
           <h2 class="kasu-section-title">{{ ($b.titel | default "Orte") | markdownify }}</h2>
         </div>
         {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
@@ -182,10 +179,9 @@
   {{- with $b.adresse }}
     <section class="kasu-section">
       <div class="container-x">
-        {{- if or $b.titel $b.label }}
+        {{- if $b.titel }}
           <div class="kasu-section-head">
             <div>
-              <div class="kasu-section-label">{{ $b.label | default "Anfragen" }}</div>
               {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
             </div>
             {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
@@ -297,7 +293,6 @@
     <section class="m-stimmen" id="{{ $b.anker | default "stimmen" }}">
       <div class="container-x m-stimmen-grid">
         <div class="m-stimmen-kopf">
-          <div class="m-label">{{ $b.label | default "Stimmen" }}</div>
           {{- with $b.titel }}<h2 class="m-stimmen-titel">{{ . | markdownify }}</h2>{{ end }}
           {{- with $b.intro }}<p class="m-stimmen-intro">{{ . }}</p>{{ end }}
           {{- with $b.hinweis }}{{ if .ziel }}
@@ -334,7 +329,6 @@
   <section class="m-karte"{{ with $b.anker }} id="{{ . }}"{{ end }}>
     <div class="container-x m-karte-grid">
       <div class="m-karte-text">
-        <div class="m-label">{{ $b.label | default "Auf einen Blick" }}</div>
         {{- with $b.titel }}<h2 class="m-karte-titel">{{ . | markdownify }}</h2>{{ end }}
         {{- with $b.text }}<div class="m-karte-body">{{ $seite.RenderString (dict "display" "block") . }}</div>{{ end }}
         {{- with $b.angebote }}
@@ -402,10 +396,9 @@
   {{- /* Fragen links, rechts wer begleitet und ein Hinweis: ein Abschnitt statt drei. */ -}}
   <section class="kasu-section kasu-wissen">
     <div class="container-x">
-      {{- if or $b.titel $b.label }}
+      {{- if $b.titel }}
         <div class="kasu-section-head">
           <div>
-            {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
             {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
           </div>
           {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
@@ -457,10 +450,9 @@
   {{- with $b.bilder }}
     <section class="kasu-section bilder-abschnitt">
       <div class="container-x">
-        {{- if or $b.titel $b.label }}
+        {{- if $b.titel }}
           <div class="kasu-section-head">
             <div>
-              {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
               {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
             </div>
             {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}
@@ -509,10 +501,9 @@
   {{- with $b.bild }}
     <section class="kasu-section">
       <div class="container-x">
-        {{- if or $b.titel $b.label }}
+        {{- if $b.titel }}
           <div class="kasu-section-head">
             <div>
-              {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
               {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
             </div>
           </div>

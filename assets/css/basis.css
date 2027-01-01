@@ -424,13 +424,6 @@ a { color: inherit; text-decoration: none; }
 /* ============================ */
 /* Section heading              */
 /* ============================ */
-.section-label {
-  display:inline-flex; align-items:center; gap:.7rem;
-  font-family:'Barlow', system-ui, sans-serif; font-size:.72rem;
-}
-.section-label::before {
-  content:""; width: 28px; height:1px; background: currentColor;
-}
 
 /* ============================ */
 /* Buttons                      */
@@ -1211,15 +1204,6 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 700px) { .kw-people-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
 
 /* === KW.SECTION-LABEL (einheitlich) === */
-.kw-section-label {
-  display:inline-flex; align-items:center; gap:.7rem;
-  font-family:'Barlow', system-ui, sans-serif; font-size:.72rem;
-  color: var(--c-this, var(--c-buesum));
-  margin-bottom: 1.2rem;
-}
-.kw-section-label::before {
-  content:""; width: 28px; height:1px; background: currentColor;
-}
 
 /* === KW.CTA-CARD === */
 .kw-cta { padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 7rem); }
@@ -1478,7 +1462,6 @@ a { color: inherit; text-decoration: none; }
 
 /* === Section-Label-Margin auf Mobile kürzer === */
 @media (max-width: 600px) {
-  .section-label { font-size: .62rem; }
   .b-section-title, .kw-story-headline { font-size: clamp(1.9rem, 7vw, 3rem) !important; }
 }
 

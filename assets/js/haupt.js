@@ -284,7 +284,7 @@
   /* Überschriften einmal beim Erscheinen aufziehen: ohne Bewegung tot, mit Dauerbewegung unruhig. */
   function ueberschriftenAufziehen() {
     if (ruhig || !('IntersectionObserver' in window)) return;
-    var titel = document.querySelectorAll('.week-title, .usps-title, .sermon-title, .section-label');
+    var titel = document.querySelectorAll('.week-title, .usps-title, .sermon-title');
     if (!titel.length) return;
 
     titel.forEach(function (t) { t.classList.add('zieht-auf'); });
@@ -293,9 +293,7 @@
       eintraege.forEach(function (e) {
         if (!e.isIntersecting) return;
         var el = e.target;
-        /* Die Marginalie eine Spur vor der Überschrift */
-        var verzug = el.classList.contains('section-label') ? 0 : 120;
-        setTimeout(function () { el.classList.add('ist-aufgezogen'); }, verzug);
+        setTimeout(function () { el.classList.add('ist-aufgezogen'); }, 120);
         beob.unobserve(el);
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });

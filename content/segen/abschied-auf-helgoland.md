@@ -11,14 +11,12 @@ description: Bestattung auf Helgoland, Friedhof an St. Nicolai, Seegrabfeld, Ged
 lead: Im Trauerfall sind wir für Sie da. Der Helgoländer Friedhof liegt rund um die St.-Nicolai-Kirche.
 bausteine:
 - typ: text
-  label: Ein Brauch der Insel
   titel: Totengeläut
   bild: /images/helgoland/historisch-trauerzug.jpg
   bildAlt: 'Historische Aufnahme: Trauerzug vor einem Haus auf Helgoland'
   intro: 'Stirbt ein Mensch von der Insel oder jemand, der eng mit Helgoland verbunden war, läuten die Glocken für ihn. Bitte melden Sie sich dafür bis spätestens einen Tag nach dem Tod im Kirchenbüro. Wir machen einen Aushang und läuten um 13 Uhr zum Gedenken.'
 - typ: text
   hellerGrund: true
-  label: Der Friedhof
   titel: Seegrabfeld
   bild: /images/helgoland/seegrabfeld.jpg
   bildAlt: Das Seegrabfeld mit Gedenkstein, umgeben von blühenden Hortensien
@@ -26,7 +24,6 @@ bausteine:
   text: |
     Immer mehr Familien wählen die Seebestattung. Dann gibt es oft keinen Ort, an dem man trauern kann. Deshalb kann am Gedenkstein auch ein Bronzeschild für einen Menschen angebracht werden, der auf See bestattet wurde.
 - typ: wissen
-  label: Gut zu wissen
   titel: Erste Schritte
   text: |
     Im Trauerfall ist Friedhofswart Axel Grünler für Sie da: Telefon

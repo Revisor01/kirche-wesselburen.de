@@ -13,7 +13,6 @@ lead: 'Dein Glaube, dein Weg, deine Konfi-Zeit. Konfi-Zeit ist eine Zeit der Ent
   Menschen kennen, stellst wichtige Fragen und findest deinen eigenen Weg zum Glauben.'
 bausteine:
 - typ: text
-  label: Dein Glaube
   titel: Entdecke, was du glaubst
   bilder:
   - bild: /images/uploads/kerzen-in-der-kirche.jpg
@@ -41,7 +40,6 @@ bausteine:
     - Eigenständige spirituelle Erfahrungen
     - Aktive Teilnahme an Ritualen und deren Reflexion
 - typ: karten
-  label: Dein Weg
   titel: Gestalte, wie du ihn gehst
   bilder:
   - bild: /images/uploads/mohltied-team.jpg
@@ -68,7 +66,6 @@ bausteine:
     text: 'Für alle, die ihre Zeit gut einteilen und vorausplanen möchten. Zehn Gottesdienste, ein Gemeindenachmittag,
       Gemeindebrief austragen, ein Fest oder Basar. Gut planbar, mit festen Terminen.'
 - typ: karten
-  label: Deine Zeit
   titel: Erlebe, was Gemeinschaft bedeutet
   bilder:
   - bild: /images/uploads/konfis-2025.jpg
@@ -99,7 +96,6 @@ bausteine:
     text: Im April der Abendmahlsgottesdienst. Konfirmiert wird am 1. Mai 2027 um 14 Uhr in St. Clemens Büsum
       sowie am 8. und 9. Mai 2027 um 11 Uhr in St. Bartholomäus Wesselburen.
 - typ: wissen
-  label: Gut zu wissen
   titel: Häufige Fragen zur Konfi-Zeit
   text: |
     {{< fragen >}}
@@ -160,7 +156,6 @@ bausteine:
     ziel: https://konfi-quest.de
     zielText: Zur Konfi-Quest-App
 - typ: formular
-  label: Anfragen
   titel: Anmeldung zur Konfi-Zeit
   intro: Wer im nächsten Jahrgang dabei sein möchte, meldet sich hier an.
   knopf: Zur Konfi-Zeit anmelden

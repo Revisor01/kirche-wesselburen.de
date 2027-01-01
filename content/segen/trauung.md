@@ -14,7 +14,6 @@ lead: Zwei Menschen, ein Versprechen, ein Tag — und Gottes Segen über dem, wa
   würdig.
 bausteine:
 - typ: karten
-  label: Eure Momente
   titel: Individuell gestaltet
   bilder:
   - bild: /images/uploads/hochzeitstafel.jpg
@@ -44,7 +43,6 @@ bausteine:
     text: Ihr meldet euch an, wir verabreden ein Vorgespräch. Da besprechen wir Ablauf, Lieder, Lesungen,
       Wunschort und alles Weitere.
 - typ: karten
-  label: Wo
   titel: Trauungen zwischen Marsch und Meer
   intro: Wir trauen euch in St. Bartholomäus Wesselburen oder St. Jacobi Neuenkirchen, am Strand in Büsum,
     im Wesselburener Koog am Wattenmeer oder an dem Ort, der für euch zählt.
@@ -70,7 +68,6 @@ bausteine:
     text: Ihr möchtet dort heiraten, wo ihr herkommt oder wo es euch gefällt? Das geht — wir stellen die
       nötige Bescheinigung aus und kommen auf Wunsch mit.
 - typ: wissen
-  label: Gut zu wissen
   titel: Häufige Fragen zur Trauung
   text: |
     {{< fragen >}}
@@ -118,7 +115,6 @@ bausteine:
     ziel: https://www.trauspruch.de
     zielText: Trauspruch finden
 - typ: formular
-  label: Anfragen
   titel: Anfrage zur Trauung
   intro: Sagt uns kurz Bescheid. Anfragen lieber früh — die Sommermonate sind beliebt.
   knopf: Trauung anfragen

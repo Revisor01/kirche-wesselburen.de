@@ -58,6 +58,7 @@
   font-size: 1.05rem;
   line-height: 1.2;
 }
+.sd-nummer { margin: .4rem 0 0; font-size: var(--t-klein); color: var(--muted); }
 .sd-untertitel { margin: .4rem 0 0; font-size: 1.1rem; opacity: .8; }
 .sd-heft-nr {
   display: block;

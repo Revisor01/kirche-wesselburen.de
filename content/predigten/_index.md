@@ -1,7 +1,6 @@
 ---
 gemeinden: [wessel, neuen, buesum, urlauber]
 title: Predigten
-subtitle: Zum Nachlesen
 weight: 50
 ---
 

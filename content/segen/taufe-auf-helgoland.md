@@ -11,7 +11,6 @@ description: Taufe auf Helgoland in St. Nicolai, mit dem alten Brauch der Kinder
 lead: Eine Taufe auf Helgoland ist ein Fest für die ganze Straße. Wir feiern sie in St. Nicolai, im Gottesdienst oder als eigene Feier.
 bausteine:
 - typ: text
-  label: Ein Brauch der Insel
   titel: Die Kinder bringen das Wasser
   bild: /images/helgoland/historisch-kinder.jpg
   bildAlt: 'Historische Aufnahme: Kinder versammeln sich vor dem Haus einer Tauffamilie'
@@ -19,7 +18,6 @@ bausteine:
   text: |
     Früher war Süßwasser auf der Insel kostbar, es kam aus der Regentonne. In der Zeit der Evakuierung holten sich Familien, wenn sie konnten, Wasser aus dem Meer rund um die Insel, um ihr Kind damit taufen zu lassen.
 - typ: wissen
-  label: Gut zu wissen
   titel: Anmelden
   text: Melden Sie sich im Kirchenbüro unter [04725 301](tel:+494725301) oder schicken Sie uns das Anmeldeformular.
   personenTitel: Auf der Insel für Sie da

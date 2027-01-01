@@ -1,11 +1,10 @@
-{{- /* Kopf eines Bausteins: Label, Überschrift, Einleitung, rechts daneben Bild oder Fotoraster. Aufruf mit (dict "b" $b "seite" $seite). */ -}}
+{{- /* Kopf eines Bausteins: Überschrift, Einleitung, rechts daneben Bild oder Fotoraster. Aufruf mit (dict "b" $b "seite" $seite). */ -}}
 {{- $b := .b -}}
 {{- $seite := .seite -}}
-      {{- if or $b.titel $b.label $b.bild $b.bilder }}
+      {{- if or $b.titel $b.bild $b.bilder }}
         <div class="kasu-section-kopf">
         <div class="kasu-section-head">
           <div>
-            {{- with $b.label }}<div class="kasu-section-label">{{ . }}</div>{{ end }}
             {{- with $b.titel }}<h2 class="kasu-section-title">{{ . | markdownify }}</h2>{{ end }}
           </div>
           {{- with $b.intro }}<p class="kasu-section-intro">{{ . }}</p>{{ end }}

@@ -50,7 +50,6 @@ bausteine:
 
 - typ: stimmen
   anker: stimmen
-  label: Stimmen zu Mohltied
   titel: Warum wir mitmachen
   intro: Menschen, die Mohltied tragen, erzählen in einer Minute, was dieser Tisch für sie bedeutet. Nach und nach kommen weitere dazu.
   hinweis:
@@ -146,8 +145,7 @@ bausteine:
 
 - typ: postkarte
   anker: auf-einen-blick
-  label: "Mohltied '27 auf einen Blick"
-  titel: Gemeinsam statt allein
+  titel: "Mohltied '27: Gemeinsam statt allein"
   text: |
     Gemeinsam essen, reden und Zeit miteinander verbringen: Drei Wochen lang
     ist St. Bartholomäus montags bis freitags von 11 bis 16 Uhr geöffnet. Das
@@ -177,7 +175,6 @@ bausteine:
   rueckseiteAlt: "Rückseite der Postkarte mit dem offenen Mittagstisch, dem Fahrdienst und den regelmäßigen Angeboten der Woche."
 
 - typ: termine
-  label: Drei Abende, drei Lesungen
   titel: Prominente Gäste lesen für Mohltied
   intro: An drei Abenden unterstützen bekannte Gesichter Mohltied mit Lesungen in St. Bartholomäus. Die Einnahmen kommen dem Projekt zugute.
   nummern: "55313200, 55313004, 51475106"

@@ -60,11 +60,6 @@
   grid-template-columns: 1fr;
   margin-bottom: clamp(1.6rem, 3.5vw, 3.0rem);
 }
-.kasu-section-label {
-  font-family:'Barlow', system-ui, sans-serif; font-size:.7rem; color: var(--c-this);
-  display: flex; align-items: center; gap: .75rem;
-}
-.kasu-section-label::before { content:""; width: 24px; height: 1px; background: currentColor; }
 .kasu-section-title {
   font-family:'Spectral', serif; font-weight: 300;
   font-size: clamp(2.2rem, 5vw, 4rem); line-height: .95;

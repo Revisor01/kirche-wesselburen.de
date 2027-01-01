@@ -37,7 +37,6 @@ bausteine:
     alkoholfreien Cocktails, Snacks und Musik. In den Ferien gelten eigene
     Öffnungszeiten, mit Ferienangeboten und Ausflügen.
 - typ: personen
-  label: Ansprechperson
   titel: Fragen zum Haus der Jugend
   personen:
   - Simon Luthe

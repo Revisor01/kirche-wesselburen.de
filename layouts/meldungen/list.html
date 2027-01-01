@@ -8,7 +8,7 @@
 </article>
 
 <article class="seite kasu gesch-uebersicht" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
-  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt "overline" (.Params.overline | default "Aus dem Kirchspiel")) }}
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt) }}
 
   <div class="container-x">
     <div class="meldungen" data-meldungen aria-live="polite">

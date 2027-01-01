@@ -15,7 +15,6 @@ storyBild: /images/helgoland/glocke.jpg
 storyBildAlt: Die beiden Glocken von St. Nicolai im Glockenstuhl, auf der unteren steht „Weer drenn ip Lunn“
 bausteine:
 - typ: bilder
-  label: Die Insel
   titel: Rotes Gestein, weites Wasser
   intro: Wer nach Helgoland kommt, kommt übers Meer. Die Kirche steht mitten auf dem Oberland, immer dem Kirchturm nach.
   anordnung: collage
@@ -40,7 +39,6 @@ bausteine:
     alt: Wolken über der Nordsee, am Horizont bricht das Abendlicht durch
     gross: false
 - typ: bilder
-  label: Die Glocken
   titel: Erst ein Gerüst, dann ein Turm
   intro: 1952 hingen die geschenkten Glocken in einem Gerüst über den Trümmern. Die kleinere steht heute auf der Düne.
   anordnung: collage
@@ -58,7 +56,6 @@ bausteine:
     text: Auf dem Friedhof der Namenlosen
     gross: false
 - typ: bilder
-  label: Die Kirche
   titel: St. Nicolai von innen.
   intro: Ein Kirchraum aus den Fünfzigern, voller Licht, mit Schiffen unter der Decke.
   anordnung: collage

@@ -13,7 +13,6 @@ lead: Eine Taufe ist Zusage — für ein Kind, eine Jugendliche, einen Erwachsen
   Gottesdienst, als eigene Familienfeier, am Strand oder im Watt. So individuell, wie ihr seid.
 bausteine:
 - typ: karten
-  label: Unsere Formate
   titel: Viele Wege, Ja zu sagen
   bild: /images/uploads/meersegen-tauffest.jpg
   bildAlt: Tauffest am Meer in der Perlebucht, von oben gesehen
@@ -41,7 +40,6 @@ bausteine:
     ziel: /segen/konfirmation/
     zielText: Zur Konfi-Zeit
 - typ: wissen
-  label: Gut zu wissen
   titel: Häufige Fragen zur Taufe
   text: |
     {{< fragen >}}
@@ -87,7 +85,6 @@ bausteine:
     ziel: https://www.taufspruch.de
     zielText: Taufspruch finden
 - typ: formular
-  label: Anfragen
   titel: Anfrage zur Taufe
   intro: Sagt uns kurz Bescheid — wir antworten innerhalb von zwei Werktagen.
   knopf: Taufe anfragen

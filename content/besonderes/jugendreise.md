@@ -43,8 +43,7 @@ bausteine:
   bildCredit: Unsplash
   bildAlt: Jugendliche unterwegs in den Bergen
 - typ: karten
-  label: Wohin es ging
-  titel: Immer woanders
+  titel: Wohin es schon ging
   intro: Das Ziel wechselt jedes Jahr. Die nächste Reise und ein paar der letzten.
   karten:
   - kicker: '2027'
@@ -65,7 +64,6 @@ bausteine:
   ziel: /schutzkonzept/
   zielText: Zum Schutzkonzept
 - typ: formular
-  label: Mitfahren
   titel: Anmeldung zur Sommerfreizeit
   intro: Vom 11. bis 24. Juli 2027 geht es nach Südtirol, für Jugendliche von 13 bis 16 Jahren. Wer mitfahren möchte, meldet sich hier an.
   adresse: https://forms.churchdesk.com/f/gLQZT1qZTh/embed

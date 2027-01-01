@@ -26,7 +26,7 @@
          "spalte" (dict "oben" $preis "unten" $traeger)) }}
   {{ else }}
     {{- /* Ohne eigenes Kopfbild das Bild der Kachel: besser als ein leerer Kopf, eine Pflegestelle weniger. */ -}}
-    {{ partial "seitenkopf.html" (dict "seite" . "art" "bild" "overline" (.Params.overline | default "Was uns besonders macht")
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "bild" "overline" .Params.overline
          "ort" (and $g $g.name) "titel" .Title "claim" .Params.motto
          "bild" (cond (ne (.Params.hero | default .Params.kachelBild) nil) (dict "src" (.Params.hero | default .Params.kachelBild)
            "alt" (.Params.heroAlt | default "")
