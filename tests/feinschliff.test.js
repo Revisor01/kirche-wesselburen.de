@@ -115,3 +115,20 @@ test('Gottesdienstknopf: kein Block im Knopf, Zustand und Ziel benannt, Kennunge
   assert.ok(js.includes("live.setAttribute('aria-expanded', live.classList.contains('open') ? 'true' : 'false');"));
   assert.ok(js.includes("if (live && live.classList.contains('open')) { live.classList.remove('open'); live.focus(); }"));
 });
+
+test('Kleines: Heftknopf als gewöhnlicher Knopf, Predigtliste im Raster mit umbrechenden Angaben, letzte Predigt zweispaltig', () => {
+  const magazin = lies('layouts/partials/magazin.html');
+  assert.ok(magazin.includes('<a class="btn" href="{{ . }}" target="_blank" rel="noopener">'));
+  assert.ok(!magazin.includes('m-magazine-open'));
+  assert.match(css, /\.pred-eintrag\.pred-eintrag \{ grid-template-columns: 5\.5rem minmax\(0, 24rem\) minmax\(0, 1fr\);/);
+  assert.match(css, /\.pred-meta\.pred-meta \{ flex-direction: row; flex-wrap: wrap;[^}]*text-align: left;/);
+  assert.match(css, /\.pred-meta > \* \{ min-width: 0; overflow-wrap: anywhere; \}/);
+  assert.match(css, /\.sermon-grid:not\(:has\(\.sermon-img-wrap\)\) > div \{ display: grid; grid-template-columns: 1fr 1fr;/);
+});
+
+test('Predigt: Zwischentitel rücken auf die zweite Ebene, wenn der Text keine hat', () => {
+  const v = lies('layouts/predigt/single.html');
+  assert.ok(v.includes('{{- if not (findRE `<h2[ >]` $text 1) }}{{ $text = replaceRE `<(/?)h3([ >])` `<${1}h2$2` $text | safeHTML }}{{ end }}'));
+  assert.ok(v.includes('<div class="seite-body predigt-text lese-text">{{ $text }}</div>'));
+  assert.match(css, /\.predigt-text h2 \{ font-size: var\(--t-karte\);/);
+});

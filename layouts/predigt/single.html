@@ -15,8 +15,11 @@
     {{ partial "seitenkopf.html" (dict "seite" . "farbe" "predigt" "titel" .Title "overline" ($zeile | safeHTML) "anriss" $person) }}
   {{ end }}
 
+  {{- /* Zwischentitel stehen im Text als dritte Ebene; ohne zweite dazwischen rücken sie auf, damit die Gliederung keine Stufe überspringt. */ -}}
+  {{- $text := .Content }}
+  {{- if not (findRE `<h2[ >]` $text 1) }}{{ $text = replaceRE `<(/?)h3([ >])` `<${1}h2$2` $text | safeHTML }}{{ end }}
   <div class="container-x lese">
-    <div class="seite-body predigt-text lese-text">{{ .Content }}</div>
+    <div class="seite-body predigt-text lese-text">{{ $text }}</div>
 
     {{- /* Die Angaben des Kopfs bleiben beim Lesen einer langen Predigt neben dem Text stehen. */ -}}
     <aside class="lese-rand" aria-label="Zu dieser Predigt">

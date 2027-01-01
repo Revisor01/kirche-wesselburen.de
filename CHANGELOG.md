@@ -85,6 +85,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Zwischentitel in Predigten überspringen keine Überschriftenebene mehr; Vorlesehilfen finden sie in der richtigen Reihenfolge.
 - Das Menü am Handy lässt sich mit der Tastatur bedienen: Beim Öffnen steht der Fokus auf dem ersten Eintrag, Tab bleibt im Menü, Esc und das Kreuz führen zurück zum Menüknopf. Oben im Menü steht derselbe Name wie in der Leiste.
 - „Nächster Gottesdienst“ steht am Handy als erste Zeile im Menü und ist auf breiten Bildschirmen früher zu sehen; der Knopf ist größer, meldet Vorlesehilfen seinen Zustand und schließt mit Esc.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
@@ -167,6 +168,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- In der Predigtliste stehen Anlass, Bibeltext und Name direkt neben dem Titel statt am rechten Rand; lange Bibelstellen brechen um.
+- „Die letzte Predigt“ auf der Startseite nutzt die ganze Breite: links die Überschrift, rechts die Predigt.
+- Die Knöpfe unter den Heften zum Blättern sehen aus wie alle anderen Knöpfe.
 - Mohltied, Musik, die Seiten der Gemeinden und der Lebensfeste nutzen dieselben fünf Schriftgrößen wie die Startseite; kleine Fließtexte sind größer geworden, und die kleine Zeile über Abschnittstiteln sieht überall gleich aus.
 - Am Ende der Markenzeichen-Seiten steht „Mitmachen“ links und die Ansprechperson rechts daneben, in derselben Kartengröße wie überall; vorher war die Karte je nach Anzahl sehr groß oder sehr klein.
 - Ansprechpersonen sehen überall gleich aus: eine Karte mit Foto, Aufgabe, Name und Durchwahl, auch bei Musik, Kita und „Wer euch begleitet“ auf den Seiten der Lebensfeste. Wer noch kein Foto hat, steht mit seinen Anfangsbuchstaben auf der Farbe der Gemeinde da. Bei ein oder zwei Personen steht die Überschrift links und die Karte rechts daneben.
