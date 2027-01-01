@@ -73,7 +73,7 @@ test('Terminbilder sind rechteckig und ohne Schatten, Termine stehen nicht in KÃ
 
 test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Zeichen', () => {
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
-  assert.ok(js.includes('<div class="event-kal"><strong>\' + t.beginn.getDate() + \'</strong>'));
+  assert.ok(js.includes('<div class="event-kal"><strong>\' + tag.tag + \'</strong>'));
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
 });
 

@@ -30,13 +30,8 @@
 
   var m = window.ChurchDesk.maskiert;
 
-  var WOCHENTAG = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-  var MONAT = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sept','Okt','Nov','Dez'];
-
-  function uhrzeit(d) {
-    return d.getHours().toString().padStart(2,'0') + '.' +
-           d.getMinutes().toString().padStart(2,'0') + ' Uhr';
-  }
+  /* Datum und Uhrzeit schreibt allein der Formatierer des Abrufs. */
+  var zeit = window.ChurchDesk.zeit;
 
   /* ChurchDesk-Ortsnamen enthalten oft schon die Gemeinde; doppelt genannt wirkt es ungepflegt. */
   function raum(t) {
@@ -100,16 +95,16 @@
         '</div>'
       : '<div class="event-img event-img--leer"></div>';
 
+    var tag = zeit.stuecke(t.beginn);
     return bild +
       '<div class="event-body">' +
-        '<div class="event-kal"><strong>' + t.beginn.getDate() + '</strong>' +
-          '<span>' + WOCHENTAG[t.beginn.getDay()] + ' · ' + MONAT[t.beginn.getMonth()] + '</span>' +
-          (t.ganztags ? '' : '<span>' + uhrzeit(t.beginn) + '</span>') +
+        '<div class="event-kal"><strong>' + tag.tag + '</strong>' +
+          '<span>' + tag.wochentagKurz + ' · ' + tag.monatKurz + '</span>' +
+          (t.ganztags ? '' : '<span>' + zeit.zeit(t) + '</span>') +
         '</div>' +
         '<div class="event-date">' +
-          '<span class="event-day">' + WOCHENTAG[t.beginn.getDay()] + ' ' +
-            t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] + '</span>' +
-          (t.ganztags ? '' : '<span class="event-time">' + uhrzeit(t.beginn) + '</span>') +
+          '<span class="event-day">' + zeit.datum(t, 'kurz') + '</span>' +
+          (t.ganztags ? '' : '<span class="event-time">' + zeit.zeit(t) + '</span>') +
         '</div>' +
         '<h3 class="event-title">' + m(t.titel) + '</h3>' +
         '<div class="event-meta">' +
@@ -135,16 +130,12 @@
 
 
   /* Tagesliste: bei vielen Terminen lesbarer als ein Kachelraster. */
-  var WOCHENTAG_LANG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-
-  function tagesSchluessel(d) {
-    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
-  }
+  var tagesSchluessel = zeit.tagSchluessel;
 
   function zeileHtml(t) {
     var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || '');
 
-    return '<div class="k-event-time">' + (t.ganztags ? 'ganztags' : uhrzeit(t.beginn)) + '</div>' +
+    return '<div class="k-event-time">' + zeit.zeit(t) + '</div>' +
       '<div class="k-event-body">' +
         '<div class="k-event-tags">' +
           (t.abgesagt ? '<span class="k-event-cat k-event-cat--aus">Fällt aus</span>' : '') +
@@ -196,12 +187,12 @@
     tage.forEach(function (tag) {
       var block = document.createElement('div');
       block.className = 'k-day-block' + (tag.schluessel === heute ? ' is-today' : '');
-      var d = tag.datum;
+      var d = zeit.stuecke(tag.datum);
 
       var kopf = document.createElement('div');
       kopf.className = 'k-day-date';
-      kopf.innerHTML = '<strong>' + d.getDate() + '. ' + MONAT[d.getMonth()] + '</strong>' +
-                       '<span>' + WOCHENTAG_LANG[d.getDay()] + '</span>' +
+      kopf.innerHTML = '<strong>' + d.tag + '. ' + d.monatKurz + '</strong>' +
+                       '<span>' + d.wochentagLang + '</span>' +
                        (tag.schluessel === heute ? '<span class="k-heute">Heute</span>' : '');
 
       var spalte = document.createElement('div');
@@ -216,7 +207,6 @@
 
   /* ---------- Voller Kalender der Terminseite ---------- */
 
-  var MONAT_LANG = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   var MONATE_ANFANG = 2;
 
   function kalenderAuswahl(alle, wahl) {
@@ -230,10 +220,11 @@
   function nachMonaten(liste) {
     var monate = [];
     liste.forEach(function (t) {
-      var schluessel = t.beginn.getFullYear() + '-' + t.beginn.getMonth();
+      var d = zeit.stuecke(t.beginn);
+      var schluessel = d.jahr + '-' + d.monatNummer;
       var letzter = monate[monate.length - 1];
       if (!letzter || letzter.schluessel !== schluessel) {
-        letzter = { schluessel: schluessel, titel: MONAT_LANG[t.beginn.getMonth()], jahr: t.beginn.getFullYear(), termine: [] };
+        letzter = { schluessel: schluessel, titel: d.monatLang, jahr: d.jahr, termine: [] };
         monate.push(letzter);
       }
       letzter.termine.push(t);
@@ -526,7 +517,7 @@
   function gottesdienstZeilenHtml(amTag) {
     return amTag.map(function (t) {
       return '<div class="nav-live-row">' +
-        '<span class="nav-live-time">' + uhrzeit(t.beginn) + '</span>' +
+        '<span class="nav-live-time">' + zeit.zeit(t) + '</span>' +
         '<span class="nav-live-body">' +
           (t.gemeinde ? '<span class="nav-live-parish" data-gem="' + m(t.gemeinde.slug) + '">' +
                         m(t.gemeinde.name) + '</span>' : '') +
@@ -535,14 +526,28 @@
     }).join('');
   }
 
+  function wannKurz(t) {
+    return zeit.datum(t, 'kurz') + (t.ganztags ? '' : ' · ' + zeit.zeit(t));
+  }
+
+  /* Knopf der Kopfleiste: der nächste Gottesdiensttag mit allen Gottesdiensten dieses Tages. */
+  function gottesdienstKnopf(gd) {
+    var tag = tagesSchluessel(gd[0].beginn);
+    var amTag = gd.filter(function (t) { return tagesSchluessel(t.beginn) === tag; });
+    return { text: wannKurz(gd[0]), tag: zeit.tagLang(gd[0].beginn), zeilen: gottesdienstZeilenHtml(amTag) };
+  }
+
+  function markenzeichenText(t) {
+    return 'Nächster Termin: ' + wannKurz(t);
+  }
+
   /* Eine Kopf-Folie: Angaben eines Termins und ihr Text, beides für den Bildwechsel der Startseite. */
   function alsFolie(t) {
     return {
       titel: t.titel,
       kicker: t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Als Nächstes'),
-      wann: WOCHENTAG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' +
-            MONAT[t.beginn.getMonth()] + (t.ganztags ? '' : ' · ' + uhrzeit(t.beginn)),
-      ort: t.ort,
+      wann: wannKurz(t),
+      ort: (t.ort || '').replace(/\s*\|\s*/g, ' · '),
       bild: t.bild,
       farbe: t.gemeinde ? t.gemeinde.farbe : '',
       url: t.link || '/termine/?id=' + t.id
@@ -582,17 +587,10 @@
     var gd = alle.filter(function (t) { return t.istGottesdienst && !t.abgesagt; });
     if (!gd.length) return;
 
-    var erster = gd[0];
-    var tag = tagesSchluessel(erster.beginn);
-    var amTag = gd.filter(function (t) { return tagesSchluessel(t.beginn) === tag; });
-
-    document.getElementById('navLiveLabel').textContent =
-      WOCHENTAG[erster.beginn.getDay()] + ' ' + uhrzeit(erster.beginn);
-    document.getElementById('navLivePopDate').textContent =
-      WOCHENTAG_LANG[erster.beginn.getDay()] + ', ' + erster.beginn.getDate() + '. ' +
-      MONAT[erster.beginn.getMonth()];
-
-    document.getElementById('navLivePopRows').innerHTML = gottesdienstZeilenHtml(amTag);
+    var angaben = gottesdienstKnopf(gd);
+    document.getElementById('navLiveLabel').textContent = angaben.text;
+    document.getElementById('navLivePopDate').textContent = angaben.tag;
+    document.getElementById('navLivePopRows').innerHTML = angaben.zeilen;
 
     knopf.hidden = false;
     knopf.addEventListener('click', function () { knopf.classList.toggle('open'); });
@@ -614,8 +612,7 @@
       if (!k) return;
       delete karten[m.url];
       var zeile = k.querySelector('[data-mz-termin]');
-      zeile.textContent = 'Nächster Termin: ' + WOCHENTAG_LANG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] +
-        (t.ganztags ? '' : ', ' + uhrzeit(t.beginn));
+      zeile.textContent = markenzeichenText(t);
       zeile.hidden = false;
     });
   }
@@ -715,6 +712,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+    module.exports = { gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
   }
 })();

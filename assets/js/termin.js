@@ -2,8 +2,7 @@
 (function () {
   'use strict';
 
-  var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var zeit = window.ChurchDesk.zeit;
   var ERLAUBT = { P: 'p', BR: 'br', STRONG: 'strong', B: 'strong', EM: 'em', I: 'em', UL: 'ul', OL: 'ol', LI: 'li', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', BLOCKQUOTE: 'blockquote' };
   var VERWORFEN = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, TEMPLATE: 1, NOSCRIPT: 1, SVG: 1, FORM: 1 };
 
@@ -50,32 +49,19 @@
     return aus;
   }
 
-  function zwei(n) { return (n < 10 ? '0' : '') + n; }
-  function uhr(d) { return d.getHours() + (d.getMinutes() ? '.' + zwei(d.getMinutes()) : ''); }
-  function tag(d) { return d.getDate() + '. ' + MONATE[d.getMonth()] + ' ' + d.getFullYear(); }
-  function gleicherTag(a, b) { return a.toDateString() === b.toDateString(); }
-
-  function datumText(t) {
-    if (t.ende && !gleicherTag(t.beginn, t.ende) && (t.ganztags || t.ende - t.beginn > 18 * 3600 * 1000)) {
-      return tag(t.beginn) + ' bis ' + tag(t.ende);
-    }
-    return TAGE[t.beginn.getDay()] + ', ' + tag(t.beginn);
-  }
-
-  function zeitText(t) {
-    if (t.ganztags) return 'Ganztägig';
-    var mitEnde = t.zeigtEnde && t.ende && t.ende > t.beginn && gleicherTag(t.beginn, t.ende);
-    return uhr(t.beginn) + (mitEnde ? ' bis ' + uhr(t.ende) : '') + ' Uhr';
-  }
+  function datumText(t) { return zeit.datum(t, 'lang'); }
+  function zeitText(t) { return zeit.zeit(t, true); }
 
   function icsZeit(d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); }
-  function icsTag(d) { return '' + d.getFullYear() + zwei(d.getMonth() + 1) + zwei(d.getDate()); }
+  function icsTag(d) { return zeit.tagSchluessel(d).replace(/-/g, ''); }
   function icsText(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
 
   function kalenderdatei(t, adresse) {
     var ende = t.ende || new Date(t.beginn.getTime() + 3600 * 1000);
     /* Bei ganztägigen Terminen ist DTEND nach RFC 5545 der Tag danach. */
-    var danach = new Date(ende.getFullYear(), ende.getMonth(), ende.getDate() + 1);
+    var z = zeit.teile(ende);
+    /* Mittags gerechnet, damit die Zeitumstellung den Folgetag nicht verschiebt. */
+    var danach = new Date(Date.UTC(z.jahr, z.monat, z.tag + 1, 12));
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kirchspiel West//Termine//DE', 'BEGIN:VEVENT',
       'UID:churchdesk-' + t.id + '@kirchspiel-west', 'DTSTAMP:' + icsZeit(new Date()),
       t.ganztags ? 'DTSTART;VALUE=DATE:' + icsTag(t.beginn) : 'DTSTART:' + icsZeit(t.beginn),

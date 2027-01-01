@@ -67,6 +67,89 @@
     return abruf(u.toString()).then(function (d) { return Array.isArray(d) ? d : (d.items || []); });
   }
 
+  /* ---------- Zeit ----------
+     Der einzige Ort, an dem Datum und Uhrzeit zu Text werden; fest auf Berlin, damit ein Gerät in anderer Zeitzone dieselbe Zeit zeigt. */
+
+  var ZONE = 'Europe/Berlin';
+  var TAG_KURZ = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var TAG_LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MONAT_KURZ = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
+  var MONAT_LANG = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var ZERLEGER = new Intl.DateTimeFormat('en-GB', {
+    timeZone: ZONE, hourCycle: 'h23', weekday: 'short',
+    year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
+  });
+  var WOCHENTAG_NUMMER = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  function zeitTeile(d) {
+    var roh = {};
+    ZERLEGER.formatToParts(d).forEach(function (teil) { roh[teil.type] = teil.value; });
+    return {
+      jahr: +roh.year, monat: +roh.month - 1, tag: +roh.day,
+      stunde: +roh.hour % 24, minute: +roh.minute, wochentag: WOCHENTAG_NUMMER[roh.weekday]
+    };
+  }
+
+  function zweistellig(n) { return (n < 10 ? '0' : '') + n; }
+
+  function tagSchluessel(d) {
+    var z = zeitTeile(d);
+    return z.jahr + '-' + zweistellig(z.monat + 1) + '-' + zweistellig(z.tag);
+  }
+
+  /* Einzelteile für Stellen mit eigener Anordnung, etwa die große Tageszahl der Karte. */
+  function zeitStuecke(d) {
+    var z = zeitTeile(d);
+    return {
+      tag: z.tag, jahr: z.jahr, monatNummer: z.monat,
+      wochentagKurz: TAG_KURZ[z.wochentag], wochentagLang: TAG_LANG[z.wochentag],
+      monatKurz: MONAT_KURZ[z.monat], monatLang: MONAT_LANG[z.monat]
+    };
+  }
+
+  function tagKurz(d) {
+    var s = zeitStuecke(d);
+    return s.wochentagKurz + ', ' + s.tag + '. ' + s.monatKurz;
+  }
+
+  function tagLang(d) {
+    var s = zeitStuecke(d);
+    return s.wochentagLang + ', ' + s.tag + '. ' + s.monatLang + ' ' + s.jahr;
+  }
+
+  function uhr(d, ohneWort) {
+    var z = zeitTeile(d);
+    return z.stunde + (z.minute ? '.' + zweistellig(z.minute) : '') + (ohneWort ? '' : ' Uhr');
+  }
+
+  /* Mehrtägig ist, was ganztägig über Tage läuft oder länger als 18 Stunden dauert; ein Abend bis nach Mitternacht bleibt ein Tag. */
+  function mehrtaegig(t) {
+    return !!t.ende && tagSchluessel(t.beginn) !== tagSchluessel(t.ende) &&
+      (t.ganztags || t.ende - t.beginn > 18 * 3600 * 1000);
+  }
+
+  function terminDatum(t, form) {
+    var lang = form === 'lang';
+    if (!mehrtaegig(t)) return lang ? tagLang(t.beginn) : tagKurz(t.beginn);
+    var a = zeitStuecke(t.beginn), b = zeitStuecke(t.ende);
+    var gleichesJahr = a.jahr === b.jahr;
+    var von = a.tag + '.' +
+      (gleichesJahr && a.monatNummer === b.monatNummer ? '' : ' ' + a.monatLang) +
+      (lang && !gleichesJahr ? ' ' + a.jahr : '');
+    return von + ' bis ' + b.tag + '. ' + b.monatLang + (lang ? ' ' + b.jahr : '');
+  }
+
+  function terminZeit(t, mitEnde) {
+    if (t.ganztags) return 'Ganztägig';
+    var ende = mitEnde && t.zeigtEnde && t.ende && t.ende > t.beginn && tagSchluessel(t.beginn) === tagSchluessel(t.ende);
+    return ende ? uhr(t.beginn, true) + ' bis ' + uhr(t.ende) : uhr(t.beginn);
+  }
+
+  var zeit = {
+    teile: zeitTeile, stuecke: zeitStuecke, tagSchluessel: tagSchluessel, tagKurz: tagKurz, tagLang: tagLang,
+    uhr: uhr, mehrtaegig: mehrtaegig, datum: terminDatum, zeit: terminZeit
+  };
+
   /* ---------- Termine ---------------------------------------------- */
 
   /* Genau 100 Treffer heißt Grenze erreicht, es fehlen still Termine: dann teilen. */
@@ -443,8 +526,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { maskiert: maskiert, klartext: klartext, termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
+  window.ChurchDesk = { zeit: zeit, maskiert: maskiert, klartext: klartext, termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { maskiert: maskiert, klartext: klartext, sichereBildadresse: sichereBildadresse, sicheresZiel: sicheresZiel, widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
+    module.exports = { zeit: zeit, maskiert: maskiert, klartext: klartext, sichereBildadresse: sichereBildadresse, sicheresZiel: sicheresZiel, widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();

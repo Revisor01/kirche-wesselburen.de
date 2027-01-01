@@ -89,6 +89,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Termine zeigen immer die Uhrzeit vor Ort, auch wenn das Gerät auf eine andere Zeitzone eingestellt ist, etwa im Urlaub.
 - Der Knopf „Nächster Gottesdienst“ in der Kopfleiste erscheint jetzt auf jeder Seite, auch dort, wo keine Terminliste steht, etwa bei den Geschichten und Predigten.
 - Verweise der früheren Website auf einen einzelnen Termin oder Beitrag führen wieder dorthin: zum Termin im Kalender und zum Beitrag bei den Geschichten, statt nur auf die allgemeine Terminliste.
 - Hängt die Verbindung zu ChurchDesk, endet das Warten nach acht Sekunden; ein gescheiterter Abruf bleibt nicht mehr zehn Minuten lang als leerer Kalender stehen.
@@ -177,6 +178,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Datum und Uhrzeit eines Termins stehen überall gleich: kurz „So, 10. Jan.“, ausgeschrieben „Sonntag, 10. Januar 2027“, die Uhrzeit als „11 Uhr“ oder „11.30 Uhr“, mehrtägige Termine als „10. bis 12. Januar“.
 - Chorproben und andere wöchentliche Gruppen stehen im Kalender erst nach einem Klick auf „Wöchentliche Gruppen zeigen“, damit Gottesdienste und besondere Termine nicht zwischen ihnen untergehen.
 - Der Kalender zeigt alle Termine, nach Monaten gegliedert: zuerst zwei Monate, mit „Weitere Monate zeigen“ nach und nach alles Eingetragene. Bisher brach die Liste nach 120 Zeilen ohne Hinweis ab.
 - Die Auswahl „Gemeinde“ in der Redaktion nennt alle fünf Gemeinden und keine Farbnamen mehr; jeder Bereich erklärt in einer Zeile, wofür er da ist.
