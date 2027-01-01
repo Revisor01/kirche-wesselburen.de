@@ -241,3 +241,13 @@ test('Neben den Punkten steht ein Knopf zum Anhalten, per Tastatur und Finger er
   assert.ok(js.includes('if (pause) pause.hidden = ruhig || soll < 2;'));
   assert.match(lies('assets/css/nachtrag-termine.css'), /\.hero-pause \{[^}]*width: 44px; height: 44px;/);
 });
+
+test('Filterleiste der Terminseite: Papiergrund statt Weiß, linksbündig statt zentriert', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../assets/css/sektion-kalender.css'), 'utf8');
+  const ende = css.slice(css.lastIndexOf('/* Filterleiste auf Papiergrund'));
+  assert.match(ende, /\.k-filter-section \{ background: var\(--bg\);/);
+  assert.match(ende, /\.k-filter-inner, \.k-filter-inner > div \{ align-items: flex-start; justify-content: flex-start; justify-items: start; \}/);
+  assert.match(ende, /\.k-filters \{ justify-content: flex-start; \}/);
+  assert.match(ende, /\.k-filter-inner \{ padding-inline: var\(--rand\); \}/);
+  assert.doesNotMatch(ende, /center/);
+});
