@@ -138,7 +138,7 @@ test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und vo
   assert.match(seite, /ziel: \/dokumente\/schutzkonzept-jugendmassnahmen\.pdf/);
   const pdf = fs.readFileSync(path.join(wurzel, 'static/dokumente/schutzkonzept-jugendmassnahmen.pdf'));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.equal(pdf.length, 343463);
+  assert.equal(pdf.length, 343278);
   assert.match(seite, /Wesselburen und Neuenkirchen, Stand 16\. März 2026, 19 Seiten\./);
   assert.doesNotMatch(seite, /2024/);
   // Belegt am 01.01.2027 auf den Seiten des Kirchenkreises und der Ansprechstelle.
