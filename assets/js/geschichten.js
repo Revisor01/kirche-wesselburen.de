@@ -2,11 +2,12 @@
 (function () {
   'use strict';
 
-  /* Erscheint nur, was als Blog markiert, schon fällig, nicht abgelaufen und einer aktiven Gemeinde zugeordnet ist. */
+  /* Erscheint nur, was als Blog markiert, keine Meldung, schon fällig, nicht abgelaufen und einer aktiven Gemeinde zugeordnet ist. */
   function auswaehlen(alle, vorhanden, jetzt) {
     return alle.filter(function (b) {
       return b.gemeinde && b.datum && b.datum <= jetzt && !(b.ablauf && b.ablauf <= jetzt) &&
         b.kategorien.some(function (k) { return k.toLowerCase() === 'blog'; }) &&
+        !b.kategorien.some(function (k) { return k.toLowerCase() === 'meldung'; }) &&
         vorhanden.indexOf(String(b.id)) === -1;
     });
   }
@@ -99,6 +100,7 @@
         var fest = document.querySelector('[data-blog="' + m[1] + '"]');
         if (fest) { location.replace(fest.getAttribute('href')); return; }
         var b = auswaehlen(alle, [], jetzt).filter(function (x) { return String(x.id) === m[1]; })[0];
+        if (!b && window.Meldungen.finden(alle, m[1], jetzt)) { location.replace('/meldungen/?id=' + m[1]); return; }
         if (b) document.title = b.titel;
         ziel.innerHTML = b ? seite(b, baumAus(b.langtext)) : FEHLT;
         return;

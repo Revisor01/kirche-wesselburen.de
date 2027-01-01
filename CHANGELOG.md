@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Meldungen haben eine eigene Seite: oben, was gerade gilt, darunter „Vergangene Meldungen“ aus den letzten zwölf Monaten; jede Meldung hat eine eigene Ansicht mit Datum. Eine Meldung ist ein ChurchDesk-Beitrag mit dem Stichwort „Meldung“ und gilt bis zu ihrem Ablaufdatum, ohne Ablaufdatum 14 Tage.
 - Die Hilfe der Redaktion erklärt die Stichworte, die in ChurchDesk-Terminen etwas bewirken: Highlight, Slider, Ausgebucht, Geändert, die Zeilen für Anmeldung und eigene Adresse und die Absage im Titel.
 - Termine tragen Marken: „Ausgebucht“ und „Geändert“ (Stichwort in der KAT-Zeile in ChurchDesk) sowie „Mit Anmeldung“, wenn im Termin eine Zeile „ANMELDUNG:“ mit Adresse, Mail oder Telefon steht; die Terminseite zeigt dann den Knopf „Anmelden“.
 - Die Auswahl im Kalender (Gemeinde, Gottesdienste, Gruppen) steht in der Adresse: Ein Link auf eine gefilterte Liste lässt sich teilen, und der Weg zurück von einem Termin führt in dieselbe Auswahl.
@@ -94,6 +95,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Beim Öffnen einer einzelnen Geschichte springt die Seite nicht mehr, wenn der Text eintrifft.
 - Lässt sich eine einzelne Geschichte gerade nicht laden, steht dort ein Hinweis mit „Erneut versuchen“ und der Nummer des Büros statt „Diese Geschichte finden wir nicht“.
 - Zwischentitel in Predigten überspringen keine Überschriftenebene mehr; Vorlesehilfen finden sie in der richtigen Reihenfolge.
 - Das Menü am Handy lässt sich mit der Tastatur bedienen: Beim Öffnen steht der Fokus auf dem ersten Eintrag, Tab bleibt im Menü, Esc und das Kreuz führen zurück zum Menüknopf. Oben im Menü steht derselbe Name wie in der Leiste.

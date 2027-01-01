@@ -1,0 +1,35 @@
+/* Meldungen: Zeilen auf der Übersicht und der Startseite. */
+
+.meldungen { max-width: 62rem; min-height: 60svh; padding-block: var(--s6) var(--abschnitt); }
+.meldungen-liste { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.meldung {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .3rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg);
+  text-decoration: none;
+}
+.meldung[hidden] { display: none; }
+.meldung-datum { font-size: var(--t-klein); color: color-mix(in srgb, var(--fg) 72%, var(--bg)); }
+.meldung-titel { font-family: 'Spectral', serif; font-size: var(--t-karte); line-height: 1.2; text-wrap: balance; }
+.meldung-satz { font-size: var(--t-text); line-height: 1.5; max-width: 44rem; }
+.meldung-mehr { font-size: var(--t-klein); font-weight: 500; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: color-mix(in srgb, var(--fg) 40%, transparent); padding-block: .4rem; }
+.meldung:hover .meldung-titel, .meldung:focus-visible .meldung-titel { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.meldung:hover .meldung-mehr { text-decoration-color: currentColor; }
+.meldungen-zwischen { margin: var(--s6) 0 var(--s3); font-family: 'Spectral', serif; font-weight: 400; font-size: var(--t-gross); line-height: 1.1; }
+.meldungen-liste--alt .meldung-titel { font-size: var(--t-text); font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; }
+.meldungen-liste--alt .meldung-satz { display: none; }
+.meldungen .cd-leer { font-size: var(--t-text); color: var(--fg); }
+
+@media (min-width: 800px) {
+  .meldung { grid-template-columns: 17rem 1fr; column-gap: 2rem; align-items: baseline; }
+  .meldung-datum { grid-row: 1 / span 3; }
+  .meldung > :not(.meldung-datum) { grid-column: 2; }
+}
+
+/* Einzelne Meldung oder Geschichte: Fuß und Rückweg warten außerhalb des Blickfelds, bis der Inhalt da ist. */
+.eine-geschichte .gesch-einzeln { min-height: 100svh; }
+.gesch-einzeln:has(.cd-lade) .termin-zurueck { display: none; }
+.gesch-einzeln:not(:has(.m-hero)) > [data-meldung-inhalt]::before { content: ''; display: block; height: 5.5rem; background: var(--fg); }
