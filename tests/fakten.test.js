@@ -132,12 +132,13 @@ test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Brows
 
 test('das Schutzkonzept hat eine eigene Seite mit PDF, ist unten verlinkt und von den Jugendseiten aus erreichbar', () => {
   const seite = lies('content/schutzkonzept.md');
-  assert.match(seite, /^gemeinden: \[wessel, neuen\]$/m, 'gilt nicht für Büsum');
+  assert.match(seite, /^gemeinden: \[wessel, neuen\]$/m);
+  assert.match(seite, /Für die Konfi-Zeit und die Jugendreise gilt es auch in Büsum\./);
   assert.match(seite, /^imFuss: true$/m);
   assert.match(seite, /ziel: \/dokumente\/schutzkonzept-jugendmassnahmen\.pdf/);
   const pdf = fs.readFileSync(path.join(wurzel, 'static/dokumente/schutzkonzept-jugendmassnahmen.pdf'));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  assert.equal(pdf.length, 343055);
+  assert.equal(pdf.length, 343463);
   assert.match(seite, /Wesselburen und Neuenkirchen, Stand 16\. März 2026, 19 Seiten\./);
   assert.doesNotMatch(seite, /2024/);
   // Belegt am 01.01.2027 auf den Seiten des Kirchenkreises und der Ansprechstelle.

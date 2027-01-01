@@ -207,7 +207,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ### Geändert
 - Über den Abschnittsüberschriften stehen keine kleinen Zeilen mehr wie „Begleitung durchs Leben“ oder „Gut zu wissen“; einige Überschriften sagen dafür selbst deutlicher, worum es geht.
 - Das Impressum nennt Pastor Simon Luthe als Vorsitzenden des Kirchengemeinderats und als inhaltlich verantwortlich.
-- Das Schutzkonzept steht in der Fassung vom 16. März 2026 auf der Seite, im Design der Gemeinden neu gesetzt und mit den beiden Vertrauenspersonen. Neu sind Abschnitte zu Fahrten, Geschlechtervielfalt und Datenschutz sowie die Erneuerung der Führungszeugnisse nach fünf Jahren. Es gilt für Wesselburen und Neuenkirchen.
+- Das Schutzkonzept steht in der Fassung vom 16. März 2026 auf der Seite, im Design der Gemeinden neu gesetzt und mit den beiden Vertrauenspersonen. Neu sind Abschnitte zu Fahrten, Geschlechtervielfalt und Datenschutz sowie die Erneuerung der Führungszeugnisse nach fünf Jahren. Es gilt für Wesselburen und Neuenkirchen, bei Konfi-Zeit und Jugendreise auch für Büsum.
 - Der Sünndag zeigt die Hefte 15 bis 17; ältere Ausgaben stehen nicht mehr online.
 - Die Jugendreise nennt Ziel, Termin, Alter und Plätze für 2027: Südtirol, 11. bis 24. Juli, 40 Jugendliche von 13 bis 16 Jahren.
 - Die Musikseite nennt die Probenzeiten des Gospelchors, die Konfirmationsseite die Termine am 1., 8. und 9. Mai 2027.
