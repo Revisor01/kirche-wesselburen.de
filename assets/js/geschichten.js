@@ -102,6 +102,7 @@
         if (!b && window.Meldungen.finden(alle, m[1], jetzt)) { location.replace('/meldungen/?id=' + m[1]); return; }
         if (b) document.title = b.titel;
         ziel.innerHTML = b ? seite(b, baumAus(b.langtext)) : FEHLT;
+        document.dispatchEvent(new CustomEvent('seite:bereit'));
         return;
       }
       raster.forEach(function (r) { einfuegen(r, auswaehlen(alle, JSON.parse(r.dataset.geschichten), jetzt)); });
@@ -109,6 +110,7 @@
       if (typeof window.gemeindewahlAnwenden === 'function') window.gemeindewahlAnwenden();
     }).catch(function () {
       /* Die Übersicht trägt ihre eigenen Geschichten; nur die einzelne Seite steht sonst leer da. */
+      if (ziel) document.dispatchEvent(new CustomEvent('seite:fehler'));
       if (ziel) ziel.innerHTML = fehlerSeite('Die Geschichte lässt sich gerade nicht laden.');
     });
   }
