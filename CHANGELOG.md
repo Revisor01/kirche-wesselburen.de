@@ -94,6 +94,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Zwischentitel in Predigten überspringen keine Überschriftenebene mehr; Vorlesehilfen finden sie in der richtigen Reihenfolge.
+- Das Menü am Handy lässt sich mit der Tastatur bedienen: Beim Öffnen steht der Fokus auf dem ersten Eintrag, Tab bleibt im Menü, Esc und das Kreuz führen zurück zum Menüknopf. Oben im Menü steht derselbe Name wie in der Leiste.
+- „Nächster Gottesdienst“ steht am Handy als erste Zeile im Menü und ist auf breiten Bildschirmen früher zu sehen; der Knopf ist größer, meldet Vorlesehilfen seinen Zustand und schließt mit Esc.
 - Der Kalender und die Seite eines Termins springen beim Laden nicht mehr: Knopf und Fußzeile stehen von Anfang an unterhalb des Inhalts.
 - Termine zeigen immer die Uhrzeit vor Ort, auch wenn das Gerät auf eine andere Zeitzone eingestellt ist, etwa im Urlaub.
 - Der Knopf „Nächster Gottesdienst“ in der Kopfleiste erscheint jetzt auf jeder Seite, auch dort, wo keine Terminliste steht, etwa bei den Geschichten und Predigten.
@@ -190,6 +193,16 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- „Wer hier arbeitet“ auf den Gemeindeseiten füllt breite Bildschirme: links die Überschrift, rechts die Personen.
+- In der Predigtliste stehen Anlass, Bibeltext und Name direkt neben dem Titel statt am rechten Rand; lange Bibelstellen brechen um.
+- „Die letzte Predigt“ auf der Startseite nutzt die ganze Breite: links die Überschrift, rechts die Predigt.
+- Die Knöpfe unter den Heften zum Blättern sehen aus wie alle anderen Knöpfe.
+- Mohltied, Musik, die Seiten der Gemeinden und der Lebensfeste nutzen dieselben fünf Schriftgrößen wie die Startseite; kleine Fließtexte sind größer geworden, und die kleine Zeile über Abschnittstiteln sieht überall gleich aus.
+- Am Ende der Markenzeichen-Seiten steht „Mitmachen“ links und die Ansprechperson rechts daneben, in derselben Kartengröße wie überall; vorher war die Karte je nach Anzahl sehr groß oder sehr klein.
+- Ansprechpersonen sehen überall gleich aus: eine Karte mit Foto, Aufgabe, Name und Durchwahl, auch bei Musik, Kita und „Wer euch begleitet“ auf den Seiten der Lebensfeste. Wer noch kein Foto hat, steht mit seinen Anfangsbuchstaben auf der Farbe der Gemeinde da. Bei ein oder zwei Personen steht die Überschrift links und die Karte rechts daneben.
+- Überschriften von Abschnitten stehen auf allen Unterseiten in derselben Größe über die volle Breite, der kurze Einleitungssatz linksbündig darunter; lange Überschriften brechen nicht mehr über vier Zeilen.
+- Die Seiten der Gemeinden zeigen im farbigen Kopf jetzt das Foto ihrer Kirche; die Anschrift steht nur noch einmal, in der Zeile darunter. Zwei Bilder im Text zur Kirche stehen nebeneinander statt untereinander.
+- Lesetexte stehen auf breiten Bildschirmen nicht mehr allein am linken Rand: Predigten und Geschichten zeigen rechts daneben ihre Angaben, lange Seiten ein Inhaltsverzeichnis, und bei kurzen Abschnitten steht die Überschrift links und der Text rechts daneben. Die Zeilen bleiben überall gut lesbar kurz.
 - Datum und Uhrzeit eines Termins stehen überall gleich: kurz „So, 10. Jan.“, ausgeschrieben „Sonntag, 10. Januar 2027“, die Uhrzeit als „11 Uhr“ oder „11.30 Uhr“, mehrtägige Termine als „10. bis 12. Januar“.
 - Chorproben und andere wöchentliche Gruppen stehen im Kalender erst nach einem Klick auf „Wöchentliche Gruppen zeigen“, damit Gottesdienste und besondere Termine nicht zwischen ihnen untergehen.
 - Der Kalender zeigt alle Termine, nach Monaten gegliedert: zuerst zwei Monate, mit „Weitere Monate zeigen“ nach und nach alles Eingetragene. Bisher brach die Liste nach 120 Zeilen ohne Hinweis ab.

@@ -1,4 +1,4 @@
-{{- /* Karte einer Person, ein Ort für ihr Aussehen.
+{{- /* Karte einer Person, ein Ort für ihr Aussehen; mit "zeile" liegt das Foto links, für schmale Spalten.
    Aufruf: {{ partial "person-karte.html" (dict "person" $p "farbe" "#123B38") }} */ -}}
 {{- $p := .person -}}
 {{- $orte := true -}}
@@ -11,13 +11,19 @@
   {{- end -}}
 {{- end -}}
 
-<article class="member-card" data-gemeinden="{{ delimit ($p.gemeinden | default slice) " " }}" style="--member-c: {{ $farbe | default "var(--fg)" | safeCSS }}">
+{{- $zeile := .zeile | default false -}}
+{{- $teile := split (replaceRE `\s+` " " (trim $p.name " ")) " " -}}
+{{- $initialen := printf "%s%s" (substr (index $teile 0) 0 1) (cond (gt (len $teile) 1) (substr (index (last 1 $teile) 0) 0 1) "") -}}
+<article class="member-card{{ if $zeile }} member-card--zeile{{ end }}" data-gemeinden="{{ delimit ($p.gemeinden | default slice) " " }}" style="--member-c: {{ $farbe | default "var(--fg)" | safeCSS }}">
   <div class="member-img">
     {{- with $p.bild }}
       {{- /* Nachweis im Datensatz statt am Bild, dort verdeckte er das Gesicht. */ -}}
       {{ partial "bild.html" (dict "src" . "alt" $p.name "variante" "portrait"
            "credit" ($p.bildCredit | default "") "ohneNachweis" true
            "seite" (printf "personen.yaml → %s" $p.name)) }}
+    {{- else }}
+      {{- /* Ohne Foto die Anfangsbuchstaben auf der Gemeindefarbe statt eines leeren Kastens. */ -}}
+      <span class="member-initialen" aria-hidden="true">{{ $initialen }}</span>
     {{- end }}
   </div>
   <div class="member-body">
@@ -35,10 +41,10 @@
       </div>
     {{- end }}
 
-    {{- with $p.fokus }}<p class="member-focus">{{ . }}</p>{{ end }}
+    {{- if not $zeile }}{{ with $p.fokus }}<p class="member-focus">{{ . }}</p>{{ end }}{{ end }}
     {{- with $p.telefon }}
       <a class="member-tel" href="tel:{{ replaceRE `[^+0-9]` "" . }}">{{ . }}</a>
     {{- end }}
-    {{- with $p.email }}<a class="member-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    {{- if not $zeile }}{{ with $p.email }}<a class="member-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}{{ end }}
   </div>
 </article>

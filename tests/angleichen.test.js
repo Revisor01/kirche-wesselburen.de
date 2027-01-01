@@ -140,7 +140,7 @@ test('Startseiten-Abschnitte wiederholen ihre Überschrift nicht in einer Überz
 });
 
 test('Der Gottesdienstknopf ragt bei zwei Gemeindenamen nicht aus der Leiste', () => {
-  assert.match(lies('assets/css/sektion-navigation.css'), /@media \(max-width: 1559px\) \{ \.nav-inner:has\(\.nav-logo--mehrere\) \.nav-live \{ display: none !important; \} \}/);
+  assert.match(lies('assets/css/sektion-navigation.css'), /@media \(max-width: 1519px\) \{ \.nav-inner:has\(\.nav-logo--mehrere\) \.nav-live-huelle \{ display: none !important; \} \}/);
 });
 
 test('Markenzeichen zeigen den nächsten Termin aus ChurchDesk und tragen keine alten Kartenregeln mehr', () => {

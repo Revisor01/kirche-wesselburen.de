@@ -889,5 +889,157 @@ button, input, select, textarea { font-family: inherit; }
 .projekt-hero:has(picture) .projekt-anriss { max-width: 60ch; margin-bottom: 0; }
 .projekt-hero > .bildnachweis { position: absolute; z-index: 1; right: 1rem; bottom: .75rem; margin: 0; color: #fff; }
 
+/* ---- Lesespalte: Text an der Linie des Titels mit 60 bis 72 Zeichen, Angaben rechts an der Containerkante. ---- */
+.lese { display: grid; gap: var(--s6); align-items: start; padding-block: clamp(3rem, 6vw, 5rem); }
+.lese > .lese-text { padding-block: 0; min-width: 0; }
+.seite-body, .seite-body p, .seite-body ul, .seite-body ol, .kasu-body, .kasu-body p, .kasu-body li { font-size: var(--t-text); line-height: 1.7; }
+.seite-body > *, .kasu-body:not(.kasu-wissen__fragen) > * { max-width: 34rem; }
+.seite-body h2 { font-size: var(--t-gross); line-height: 1.1; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+.seite-body h3 { font-size: var(--t-karte); line-height: 1.15; }
+.seite-body :is(h2, h3) { scroll-margin-top: calc(var(--nav-hoehe, 4.6rem) + var(--s3)); }
+.seite-body p, .kasu-body p { text-wrap: pretty; }
+.lese-rand { display: grid; gap: var(--s3); justify-items: start; }
+.lese-angaben { margin: 0; }
+.lese-angaben__breit { display: none; }
+.lese-angaben > div { padding-block: .7rem; border-top: 1px solid var(--linie); }
+.lese-angaben > div:first-child { border-top: 0; padding-top: 0; }
+.lese-angaben dt, .lese-rand__titel, .gesch-kanaele-label { font-size: var(--t-klein); color: var(--muted); }
+.lese-angaben dd { margin: .1rem 0 0; font-family: 'Spectral', serif; font-size: var(--t-text); line-height: 1.35; }
+.lese-inhalt { display: none; }
+.lese-rand .gesch-kanaele { margin: 0; padding: 0; border: 0; }
+@media (min-width: 1100px) {
+  .lese:has(> .lese-rand) { grid-template-columns: minmax(0, 34rem) minmax(0, 22rem); justify-content: space-between; }
+  .lese-rand { position: sticky; top: calc(var(--nav-hoehe, 4.6rem) + var(--s4)); padding: var(--s3); border-radius: var(--rund); background: var(--surface); border: 1px solid var(--linie); }
+  .lese-angaben__breit { display: block; }
+  .lese-rand > :is(dl, nav) { justify-self: stretch; }
+  .lese-inhalt { display: grid; gap: var(--s2); }
+  .lese-inhalt ul { list-style: none; margin: 0; padding: 0; }
+  .lese-inhalt ul ul { display: none; }
+  .lese-inhalt li + li { border-top: 1px solid var(--linie); }
+  .lese-inhalt a { display: flex; align-items: center; min-height: 2.5rem; padding-block: .35rem; font-family: 'Spectral', serif; font-size: var(--t-text); line-height: 1.3; color: var(--fg); text-decoration: none; }
+  .lese-inhalt a:hover { color: var(--akzent); }
+}
+/* Abschnitte mit Überschrift: Titel links an der Kopflinie, Text rechts ab der Mitte, dort wo sonst das Bild beginnt. */
+.projekt-body, .projekt-body p, .projekt-body ul, .projekt-body ol { font-size: var(--t-text); line-height: 1.7; }
+.projekt-body > * { max-width: 34rem; }
+.projekt-body h2, .projekt-termine h2, .projekt-mitmachen h2 { font-size: var(--t-gross); line-height: 1.1; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+@media (min-width: 1100px) {
+  .kasu-section--text > .container-x, .projekt-body:has(> h2:first-child) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+  .kasu-section--text .kasu-section-kopf .kasu-section-head.kasu-section-head { display: block; margin-bottom: 0; }
+  .projekt-body:has(> h2:first-child) > * { grid-column: 2; }
+  .projekt-body:has(> h2:first-child) > h2 { grid-column: 1; margin: 0; }
+  .projekt-body:has(> h2:first-child) > h2 ~ h2, .projekt-body:has(> h2:first-child) > h2 ~ h2 + * { margin-top: var(--s6); }
+}
+
+/* ---- Gemeindeseite: zwei Bilder im Text nebeneinander; ohne eigenes Motiv steht die Überschrift links und der Text rechts. ---- */
+@media (min-width: 700px) {
+  .gemeinde-story .m-story-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s3); align-items: start; }
+  .gemeinde-story .m-story-text > * { grid-column: 1 / -1; }
+  .gemeinde-story .m-story-text > .bild-figur:has(+ .bild-figur) { grid-column: 1; }
+  .gemeinde-story .m-story-text > .bild-figur + .bild-figur { grid-column: 2; }
+}
+@media (min-width: 1000px) {
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) { row-gap: 0; grid-template-rows: auto auto 1fr; }
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div { display: contents; }
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div > * { grid-column: 1; }
+  .gemeinde-story .m-story-grid:not(:has(.m-story-bild)) > div > .m-story-text { grid-column: 2; grid-row: 1 / span 3; }
+}
+
+/* ---- Abschnittskopf: Überschrift über die volle Breite in der großen Stufe, Anriss linksbündig darunter; vierzeilige Titel mit hängendem Anriss entfallen. ---- */
+.kasu-section-head.kasu-section-head { display: block; margin-bottom: var(--s4); }
+.kasu-section-head .kasu-section-title.kasu-section-title { font-size: var(--t-gross); line-height: 1.1; letter-spacing: -.015em; font-weight: 400; margin-top: var(--s1); max-width: 24em; text-wrap: balance; }
+.kasu-section-head .kasu-section-intro.kasu-section-intro { margin: var(--s2) 0 0; max-width: 60ch; font-size: var(--t-text); line-height: 1.6; text-wrap: pretty; }
+
+/* ---- Personen: überall dieselbe Fotokarte in fester Breite; ohne Foto die Anfangsbuchstaben auf der Gemeindefarbe. ---- */
+.personen-raster.personen-raster, .gemeinde-team .team-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 17rem)) !important;
+  justify-content: start; gap: var(--s3); max-width: none; margin-top: 0;
+}
+.member-initialen { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Spectral', serif; font-size: var(--t-gross); color: var(--surface); }
+.member-card { cursor: default; }
+/* Zeilenform der Karte für schmale Spalten und das Handy: Foto links, Angaben rechts. */
+.member-card--zeile { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); padding: 0; }
+.member-card--zeile .member-img { aspect-ratio: auto; height: 100%; min-height: 5.5rem; margin: 0; }
+.member-card--zeile .member-img picture { display: block; height: 100%; }
+.member-card--zeile .member-img img { width: 100%; height: 100%; object-fit: cover; }
+.member-card--zeile .member-body { padding: .75rem 1rem; gap: .1rem; justify-content: center; }
+.member-card--zeile .member-initialen { font-size: var(--t-karte); }
+.kasu-wissen__personen { display: grid; gap: var(--s1); }
+.kasu-wissen__block--personen { background: none; padding: 0; }
+.kasu-wissen__block--personen .kasu-wissen__titel { font-size: var(--t-karte); }
+@media (max-width: 599px) {
+  .personen-raster.personen-raster { grid-template-columns: 1fr !important; gap: .75rem; }
+  .personen-raster .member-card { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding: 0; }
+  .personen-raster .member-img { aspect-ratio: auto; height: 100%; min-height: 9rem; margin: 0; }
+  .personen-raster .member-img picture { display: block; height: 100%; }
+  .personen-raster .member-body { padding: 1rem; }
+  .personen-raster .member-mail { overflow-wrap: anywhere; }
+}
+/* Ein oder zwei Menschen: Überschrift links, Karten rechts ab der Mitte; ab drei füllen die Karten die Breite selbst. */
+@media (min-width: 900px) {
+  .projekt-mitmachen > .container-x { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s6); align-items: start; }
+  .projekt-mitmachen__text > :last-child { margin-bottom: 0; }
+  :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s6); align-items: start; }
+  :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) > * { grid-column: 1; }
+  :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) > .team-grid { grid-column: 2; grid-row: 1 / span 3; }
+  :is(.personen-abschnitt, .gemeinde-team) > .container-x:not(:has(.team-grid > :nth-child(3))) > .kasu-section-head { margin-bottom: 0; }
+}
+.projekt-mitmachen .container-x > .projekt-mitmachen__text, .projekt-mitmachen .container-x > .personen-raster { max-width: none; }
+.projekt-mitmachen__text > p { max-width: 34rem; font-size: var(--t-text); line-height: 1.7; }
+
+/* ---- Unterseiten auf den fünf Schriftstufen: Mohltied, Musik, Gemeinde und Lebensfeste trugen bis zu 24 Größen. ---- */
+.kasu-title.kasu-title, .m-hero .m-title, .projekt-hero .projekt-hero__text h1, .seite-termine .week-title.week-title { font-size: var(--t-titel); line-height: 1.02; }
+.m-story .m-story-headline, .m-karte .m-karte-titel, .m-stimmen .m-stimmen-titel, .m-help .m-help-title, .ka-call .ka-call-headline { font-size: var(--t-gross); line-height: 1.1; letter-spacing: -.015em; font-weight: 400; text-wrap: balance; }
+.m-story .m-story-pull, .kasu .kasu-hl-title.kasu-hl-title, .kasu-hl-title, .kasu .kasu-xref-name.kasu-xref-name, .kasu-wissen__titel.kasu-wissen__titel, .m-story-text.m-story-text h2, .kasu-resource-title,
+.mobile-nav .mobile-nav-logo, .mobile-nav .mobile-nav-toggle, .mobile-nav .mobile-nav-item { font-size: var(--t-karte); line-height: 1.2; }
+.m-story-text.m-story-text, .m-story-text.m-story-text > p, .m-story-text.m-story-text > ul, .m-story-text.m-story-text > ol,
+.kasu .kasu-hl-text.kasu-hl-text, .kasu-hl-text, .kasu-wissen__block, .kasu-wissen__block p, .kasu-wissen__hinweis.kasu-wissen__hinweis p, .frage, .frage summary, .frage__antwort, .frage__antwort p,
+.m-hero .m-claim, .m-hero .m-sub, .kasu-hero .kasu-lead, .projekt-hero .projekt-motto, .projekt-hero .projekt-anriss, .m-stimmen-intro, .m-karte-body, .m-karte-body p, .m-karte-hinweis, .m-help-text,
+.m-info-item.m-info-item b, .m-stimme-zitat, .m-stimme-person, .m-help-item-titel, .b-contact-col, .b-contact-col strong, .kasu-resource-text, .ka-call-text, .nav .nav-logo__kurz { font-size: var(--t-text); }
+.m-label, .m-stimme-rolle, .m-stimme-insta, .m-wende-hilfe, .m-stimmen-hinweis, .m-karte-angebot, .m-karte-angebot dt, .m-karte-angebot dd, .m-hero-preis, .m-hero-traeger, .m-help-item-text,
+.m-magazine-titel, .m-magazine-open, .kasu-form-meta-label, .kasu .kasu-xref-num.kasu-xref-num, .kasu-wissen__knopf, .kasu-resource-cta, .bild-figur figcaption, .bilder__text, .skip-link,
+.footer-col.footer-col > a, .m-story .m-story-pull cite.m-story-pull cite, .gemeinde-story .m-story-pull cite { font-size: var(--t-klein); }
+/* Rubrik über Abschnittstiteln in einer Fassung: Akzentfarbe mit kurzem Strich, wie auf der Startseite. */
+.m-label.m-label, .m-stimmen .m-label { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s2); font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
+.m-label::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center; }
+.section-label, .kasu-section-label, .m-label { margin-bottom: var(--s2); }
+
+/* ---- Nächster Gottesdienst: Knopf 44 px hoch, das Fenster steht neben ihm; am Handy ist er die erste Zeile im Menü. ---- */
+.nav-live-huelle { position: relative; display: inline-flex; }
+.nav-live-huelle:has(> .nav-live[hidden]) { display: none; }
+.nav-live { min-height: 2.75rem; }
+.nav-live-pop, .nav-live-pop-date, #navLivePopRows { display: block; }
+.nav-live.open + .nav-live-pop { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.nav-live-pop, .nav-live-pop *, .mobile-nav-live .nav-live-row * { font-size: var(--t-klein); }
+.mobile-nav-live { display: grid; gap: .15rem; margin-bottom: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--rund); background: var(--flaeche); color: var(--fg); text-decoration: none; }
+.mobile-nav-live-label { font-size: var(--t-klein); color: var(--muted); }
+.mobile-nav-live-wann { font-family: 'Spectral', serif; font-size: var(--t-karte); line-height: 1.2; }
+.mobile-nav-live-rows { display: block; margin-top: .3rem; }
+.mobile-nav-live .nav-live-row { border-bottom-color: var(--border); }
+
+/* ---- Kleines: Predigtliste als Raster, Zwischentitel der Predigt, letzte Predigt ohne Bild zweispaltig. ---- */
+.pred-eintrag.pred-eintrag { grid-template-columns: 5.5rem minmax(0, 24rem) minmax(0, 1fr); column-gap: var(--s4); }
+.pred-meta.pred-meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: .1rem var(--s3); text-align: left; font-size: var(--t-klein); }
+.pred-meta > * { min-width: 0; overflow-wrap: anywhere; }
+.pred-titel { text-wrap: balance; }
+.pred-jahr.pred-jahr { font-size: var(--t-klein); }
+@media (max-width: 899px) {
+  .pred-eintrag.pred-eintrag { grid-template-columns: 1fr; row-gap: .3rem; }
+}
+.predigt-text.predigt-text { font-size: var(--t-text); }
+.predigt-text h2 { font-size: var(--t-karte); line-height: 1.15; letter-spacing: 0; margin-top: var(--s5); }
+@media (min-width: 1000px) {
+  .sermon-grid:not(:has(.sermon-img-wrap)) { grid-template-columns: 1fr; }
+  .sermon-grid:not(:has(.sermon-img-wrap)) > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s6); align-items: start; }
+  .sermon-grid:not(:has(.sermon-img-wrap)) > div > * { grid-column: 2; }
+  .sermon-grid:not(:has(.sermon-img-wrap)) > div > .week-title { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
+}
+.skip-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* ---- Team der Gemeindeseite: drei Karten stehen neben der Überschrift, sonst bliebe rechts die halbe Seite leer. ---- */
+@media (min-width: 1400px) {
+  .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s6); align-items: start; }
+  .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > * { grid-column: 1; }
+  .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > .team-grid { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
 /* Verweise der untersten Zeile brauchen Abstand, seit dort mehr als zwei stehen. */
 .footer-bottom a + a { margin-left: 1.25rem; }

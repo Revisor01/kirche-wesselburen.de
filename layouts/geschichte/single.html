@@ -11,32 +11,38 @@
   {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "farbe" $farbe "titel" (.Title | markdownify)
        "overline" (.Params.anlass | default "Eine Geschichte") "anriss" .Params.vorspann "foto" $foto) }}
 
-  <div class="container-x gesch-text seite-body">
-    {{ .Content }}
-  </div>
-
-  {{- /* Verweise auf den konkreten Beitrag, nicht aufs Profil: wer klickt, will diese Geschichte. */ -}}
-  {{- if or .Params.instagram .Params.facebook }}
-    <div class="container-x gesch-kanaele">
-      <span class="gesch-kanaele-label">Auch hier zu finden</span>
-      <div class="gesch-kanaele-liste">
-        {{- with .Params.instagram }}
-          <a href="{{ . }}" rel="noopener" target="_blank" class="gesch-kanal">
-            {{ partial "social-symbol.html" "instagram" }}<span>Instagram</span>
-          </a>
-        {{- end }}
-        {{- with .Params.facebook }}
-          <a href="{{ . }}" rel="noopener" target="_blank" class="gesch-kanal">
-            {{ partial "social-symbol.html" "facebook" }}<span>Facebook</span>
-          </a>
-        {{- end }}
-      </div>
+  <div class="container-x lese">
+    <div class="gesch-text seite-body lese-text">
+      {{ .Content }}
     </div>
-  {{- end }}
 
-  {{- /* Der Monat steht am Ende: „in diesem Jahr“ braucht ein Datum, im Kopf ließe es die Geschichte alt wirken. */ -}}
-  <div class="container-x gesch-autor">
-    {{- with .Params.aufgeschriebenVon }}Aufgeschrieben von {{ . }}, {{ end }}{{ time.Format "January 2006" .Date -}}
+    <aside class="lese-rand" aria-label="Zu dieser Geschichte">
+      {{- /* Der Monat steht am Rand statt im Kopf: dort ließe er die Geschichte alt wirken. */ -}}
+      <dl class="lese-angaben">
+        {{- with .Params.anlass }}<div class="lese-angaben__breit"><dt>Anlass</dt><dd>{{ . }}</dd></div>{{ end }}
+        {{- with $g }}<div class="lese-angaben__breit"><dt>Gemeinde</dt><dd>{{ .name }}</dd></div>{{ end }}
+        <div><dt>Aufgeschrieben</dt><dd>{{ with .Params.aufgeschriebenVon }}von {{ . }}, {{ end }}{{ time.Format "January 2006" .Date -}}</dd></div>
+      </dl>
+
+      {{- /* Verweise auf den konkreten Beitrag, nicht aufs Profil: wer klickt, will diese Geschichte. */ -}}
+      {{- if or .Params.instagram .Params.facebook }}
+        <div class="gesch-kanaele">
+          <span class="gesch-kanaele-label">Auch hier zu finden</span>
+          <div class="gesch-kanaele-liste">
+            {{- with .Params.instagram }}
+              <a href="{{ . }}" rel="noopener" target="_blank" class="gesch-kanal">
+                {{ partial "social-symbol.html" "instagram" }}<span>Instagram</span>
+              </a>
+            {{- end }}
+            {{- with .Params.facebook }}
+              <a href="{{ . }}" rel="noopener" target="_blank" class="gesch-kanal">
+                {{ partial "social-symbol.html" "facebook" }}<span>Facebook</span>
+              </a>
+            {{- end }}
+          </div>
+        </div>
+      {{- end }}
+    </aside>
   </div>
 
   {{- /* Wer eine Geschichte zu Ende liest, ist der wahrscheinlichste Leser der nächsten. */ -}}

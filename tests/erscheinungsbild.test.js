@@ -336,14 +336,15 @@ test('Taufseite als Muster: viele Wege, Bild, „Gut zu wissen“ statt Orte, Fo
   assert.ok(l.includes('{{ if and $mehrere (eq (len (.Params.gemeinden | default slice)) 1) }}{{ continue }}{{ end }}'));
 });
 
-test('Taufseite: Bild neben „Viele Wege“, Farbkopf ohne Bild, Begleitung als Kreise aller Pastor:innen und Musiker:innen, Taufspruch im neuen Fenster', () => {
+test('Taufseite: Bild neben „Viele Wege“, Farbkopf ohne Bild, Begleitung als Karten aller Pastor:innen und Musiker:innen, Taufspruch im neuen Fenster', () => {
   const l = fs.readFileSync(path.join(__dirname, '../layouts/segen/single.html'), 'utf8');
   assert.ok(!l.includes('kasu-hero__bild'), 'Farbkopf bleibt ohne Bild');
   assert.ok(fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein-kopf.html'), 'utf8').includes('<div class="kasu-section-bild">'));
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein.html'), 'utf8');
   assert.ok(b.includes('(or (hasPrefix .rolle "Pastor") (and (not $b.ohneMusik) (findRE `(?i)musik|kantor` .rolle)))'));
   assert.ok(b.includes('{{- with $seite.Params.gemeinden }}{{ if not (intersect . ($p.gemeinden | default slice)) }}{{ $aktiv = false }}{{ end }}{{ end }}'));
-  assert.ok(b.includes('<ul class="kasu-wissen__kreise">'));
+  assert.ok(b.includes('{{- partial "person-karte.html" (dict "person" . "orte" false "zeile" true) }}'));
+  assert.ok(!b.includes('kasu-wissen__kreise'), 'Personen sind Kacheln, keine Kreise');
   assert.ok(b.includes('{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}'));
   const t = fs.readFileSync(path.join(__dirname, '../content/segen/taufe.md'), 'utf8');
   assert.ok(!/- typ: wissen[\s\S]*?\n  personen:\n/.test(t.split('- typ: formular')[0]));
