@@ -13,8 +13,7 @@ lead: Manchmal hilft es, jemandem zu erzählen, was sich gerade schwer anfühlt 
   durcheinander. Wir hören zu. Wir urteilen nicht. Wir bringen die Zeit mit.
 bausteine:
 - typ: karten
-  label: Worüber Menschen mit uns sprechen
-  titel: Über alles
+  titel: Worüber Menschen mit uns sprechen
   intro: Es gibt keine zu kleinen und keine zu großen Themen. Manche Gespräche dauern eine Stunde, manche
     begleiten über Monate. Wir richten uns nach Ihnen.
   bild: /images/wesselburen/kirche-st-bartholomaeus-8465.jpg
@@ -42,7 +41,6 @@ bausteine:
     titel: Einfach reden
     text: Es muss nicht akut sein. Manchmal ist Reden über das, was ist, schon genug.
 - typ: wissen
-  label: Gut zu wissen
   titel: Häufige Fragen zur Seelsorge
   text: |
     {{< fragen >}}

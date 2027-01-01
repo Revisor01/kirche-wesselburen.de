@@ -15,13 +15,13 @@
   {{- /* Kopf in Gemeindefarbe mit dem Kirchenfoto daneben; die Anschrift steht in der Infozeile darunter. */ -}}
   {{ $claim := and $g $g.claim }}
   {{ if eq .Params.kopf "bild" }}
-    {{ partial "seitenkopf.html" (dict "seite" . "art" "bild" "overline" "Unsere Gemeinden" "titel" .Title
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "bild" "titel" .Title
          "ort" (and $g $g.kirche) "claim" $claim
          "bild" (cond (ne .Params.hero nil) (dict "src" .Params.hero "alt" (.Params.heroAlt | default "")
            "credit" (.Params.heroCredit | default "")
            "style" (cond (ne .Params.heroFokus nil) (printf "object-position: %s" .Params.heroFokus) "")) false)) }}
   {{ else }}
-    {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "overline" "Unsere Gemeinden" "titel" .Title
+    {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "titel" .Title
          "claim" $claim
          "knoepfe" (slice (dict "ziel" "#termine" "text" "Nächste Termine") (dict "ziel" "#kontakt-gemeinde" "text" "Kommen Sie vorbei" "schlicht" true))
          "foto" (cond (ne .Params.hero nil) (dict "src" .Params.hero "alt" (.Params.heroAlt | default "")
@@ -59,7 +59,6 @@
     <section id="kirche" class="m-story gemeinde-story">
       <div class="container-x m-story-grid">
         <div>
-          <div class="section-label">{{ with $g }}{{ .kirche }}{{ else }}Die Kirche{{ end }}</div>
           {{ with .Params.storyTitel }}
             <h2 class="m-story-headline">{{ . | markdownify }}</h2>
           {{ end }}
@@ -97,7 +96,6 @@
     <section class="usps gemeinde-usps" id="besonderes">
       <div class="container-x">
         <div class="usps-head">
-          <div class="section-label">Markenzeichen{{ with $g }} in {{ .name }}{{ end }}</div>
           <h2 class="usps-title">Was es bei uns gibt</h2>
         </div>
         <div class="mz-raster">
@@ -111,7 +109,6 @@
   {{ with .Params.gemeinde }}
     <section class="week seite-termine" id="termine">
       <div class="container-x">
-        <div class="section-label">Was ansteht</div>
         <h2 class="week-title">Diese Tage{{ with $g }} bei {{ $g.kirche }}{{ end }}</h2>
         <div class="event-grid" data-termine data-ohne-gruppen data-highlights-zuerst
              data-gemeinde="{{ . }}"
@@ -135,7 +132,6 @@
   {{ with $team }}
     <section class="team gemeinde-team" id="team">
       <div class="container-x">
-        <div class="section-label">Mitarbeitende</div>
         <h2 class="week-title">Wer hier arbeitet</h2>
 
         <div class="team-grid">

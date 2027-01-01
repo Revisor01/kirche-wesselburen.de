@@ -23,13 +23,11 @@ bausteine:
   nurKonzerte: true
   ortsfilter: true
   anzahl: 12
-  label: Was kommt
   titel: "Konzerte, Auftritte, Klassik"
   intro: Was in den nächsten Monaten in unseren Kirchen erklingt. Die wöchentlichen
     Proben stehen im vollen Kalender.
 
 - typ: erzaehlung
-  label: St. Bartholomäus · Wesselburen
   titel: "Die Klapmeyer-Orgel"
   text: |
     **Johann Hinrich Klapmeyer** baute sie 1741. Er war ein Schüler von Arp
@@ -53,7 +51,6 @@ bausteine:
   zitatQuelle: KMD Hans-Martin Petersen · Orgelbausachverständiger der Nordkirche
 
 - typ: karten
-  label: Chöre und Ensembles
   titel: "Wer hier singt und spielt"
   intro: Mitsingen ist keine Frage der Ausbildung. Wer Lust hat, kommt zu einer Probe
     und schaut, ob es passt.
@@ -80,7 +77,6 @@ bausteine:
     zielText: Zum Orgelsommer
 
 - typ: personen
-  label: Ansprechpersonen
   titel: "Wer die Musik macht"
   personen: [Gunnar Sundebo]
 ---

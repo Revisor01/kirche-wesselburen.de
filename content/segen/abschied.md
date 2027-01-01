@@ -13,7 +13,6 @@ lead: Wenn ein Mensch gegangen ist, bleibt eine Lücke. Wir sind da — vor der 
   und danach.
 bausteine:
 - typ: karten
-  label: Ihre Momente
   titel: Abschied zwischen Marsch und Meer
   intro: Wir kommen schon vor dem Bestatter zur Aussegnung zu Ihnen, hören im Trauergespräch zu und gestalten
     gemeinsam mit Ihnen eine Feier in St. Bartholomäus Wesselburen oder St. Jacobi Neuenkirchen, am Grab
@@ -45,7 +44,6 @@ bausteine:
     text: Lieder, die berühren. Stille, die heilt. Wir nehmen uns Zeit, um eine Trauerfeier zu gestalten,
       die zur verstorbenen Person und zu Ihnen passt.
 - typ: karten
-  label: Feier-Orte
   titel: Wo wir Abschied feiern
   intro: Eine Kapelle für den engsten Kreis, zwei Kirchen für die große Trauergemeinde. Und zwei Friedhöfe.
   karten:
@@ -64,7 +62,6 @@ bausteine:
     text: Der Friedhof der Kirchengemeinde Wesselburen und der Friedhof St. Jacobi rund um die Kirche
       in Neuenkirchen. Erd- und Urnengräber, klassische und naturnahe Felder.
 - typ: wissen
-  label: Gut zu wissen
   titel: Häufige Fragen zu Trauerfeier und Bestattung
   text: |
     {{< fragen >}}

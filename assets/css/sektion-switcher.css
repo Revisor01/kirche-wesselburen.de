@@ -154,8 +154,7 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
   }
 
   /* Die Schrift lässt wenig Oberlänge, daher beginnt die Überschrift optisch über ihrem Kasten. */
-  .switcher-section + .week .week-head,
-  .switcher-section + section .section-label:first-child {
+  .switcher-section + .week .week-head {
     padding-top: 1.2rem;
   }
   .switcher-label { font-size: .62rem; flex: none; }

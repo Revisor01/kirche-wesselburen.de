@@ -487,10 +487,6 @@
 .sermon .btn { border-color: rgba(252,250,245,.35); color: var(--surface); }
 .sermon .btn-solid { background: var(--surface); color: var(--fg); border-color: var(--surface); }
 
-/* Die Marginalien sind im Original farbig gesetzt, nicht dunkel. */
-.section-label { color: var(--c-konfi, #E8A33D); }
-.sermon .section-label,
-.gem-section .section-label { color: var(--c-konfi, #E8A33D); }
 
 /* Beiträge und Menschen stehen auf der ruhigen hellen Fläche. */
 .team { background: var(--surface); }
@@ -571,7 +567,7 @@
   .nav-inner { gap: 1rem; }
 }
 
-/* Die Navigationspunkte in derselben Schrift wie die Marginalien. */
+/* Die Navigationspunkte in der Grundschrift. */
 .nav-links > a,
 .nav-dropdown > a {
   font-family: 'Barlow', system-ui, sans-serif;

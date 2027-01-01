@@ -19,8 +19,18 @@ test('Monatsnamen kommen auf Deutsch: kein .Format mit Monatsnamen', () => {
 
 const css = alleDateien('assets/css', '.css').map(lies).join('\n');
 
-test('die Gemeindefarbe trägt alle Rubriken der Gemeindeseite, nicht nur den Kirchenabschnitt', () => {
-  assert.match(css, /\n\.gemeinde-seite \.section-label \{ color: var\(--a-text, var\(--akzent\)\); \}/);
+test('über Abschnittsüberschriften steht keine kleine Zeile: nicht in Vorlagen, Stilen, Inhalten oder der Redaktion', () => {
+  const klasse = /class="[^"]*\b(?:kasu-|kw-)?section-label\b|class="m-label\b|ka-overline/;
+  for (const datei of alleDateien('layouts', '.html')) assert.doesNotMatch(lies(datei), klasse, datei);
+  assert.doesNotMatch(css, /\.(?:kasu-|kw-)?section-label\b|\.m-label\b|\.ka-overline\b/);
+  for (const datei of alleDateien('content', '.md')) {
+    const kopf = lies(datei).split(/^---$/m)[1] || '';
+    assert.doesNotMatch(kopf, /\n  label:/, datei);
+    if (datei.endsWith('_index.md')) assert.doesNotMatch(kopf, /\noverline:/, datei);
+  }
+  const felder = lies('static/admin/config.yml').split('\n').filter((z) => z.includes('Kleine Zeile über der Überschrift'));
+  assert.deepEqual(felder, ['    label: Kleine Zeile über der Überschrift'], 'nur im Kopf der einzelnen Seiten');
+  assert.doesNotMatch(lies('static/admin/vorschau.js'), /section-label|m-label/);
 });
 
 test('die Infozeile bricht nicht bei fünf Angaben um: Spalten richten sich nach der Zahl der Angaben', () => {

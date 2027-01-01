@@ -11,8 +11,8 @@
              "variante" "inhalt" "sizes" "(min-width: 900px) 420px, 90vw" "lazy" false "seite" .File.Path) }}
       </a>
       <div>
-        <div class="kasu-section-label">Neue Ausgabe · # {{ .Params.nummer }} · {{ .Params.jahr }}</div>
         <h2 class="kasu-section-title">{{ .Title }}</h2>
+        <p class="sd-nummer">Neue Ausgabe · # {{ .Params.nummer }} · {{ .Params.jahr }}</p>
         {{- with .Params.untertitel }}
         <p class="sd-untertitel">{{ . }}</p>
         {{- end }}

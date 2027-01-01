@@ -53,7 +53,7 @@ test('Ein Klick in die Vorschau führt zum Feld: Bausteine und Seitenkopf tragen
   const js = fs.readFileSync(path.join(wurzel, 'static/admin/vorschau.js'), 'utf8');
   assert.match(js, /'data-key-path'/);
   assert.match(js, /kp\('bausteine\.' \+ i, erstes\)/);
-  for (const feld of ['titel', 'intro', 'label', 'text']) assert.ok(js.includes(`kp(p, '${feld}')`), feld);
+  for (const feld of ['titel', 'intro', 'text']) assert.ok(js.includes(`kp(p, '${feld}')`), feld);
   for (const feld of ['title', 'body']) assert.ok(js.includes(`kp('', '${feld}')`), feld);
 });
 

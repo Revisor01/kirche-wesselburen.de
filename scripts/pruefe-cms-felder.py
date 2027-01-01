@@ -345,8 +345,8 @@ for sammlung in konfig['collections']:
         if len(felder) == 1 and felder[0].get('root'):
             daten = {felder[0]['name']: daten}
         pruefe_schluessel(felder, daten, eintrag['file'])
-# Der Baustein „Erzählung“ zeigt Label und Zitatquelle nicht an; ein Feld dafür liefe ins Leere.
-OHNE_ANZEIGE = {'content/musik.md.bausteine[]<erzaehlung>: label', 'content/musik.md.bausteine[]<erzaehlung>: zitatQuelle'}
+# Der Baustein „Erzählung“ zeigt die Zitatquelle nicht an; ein Feld dafür liefe ins Leere.
+OHNE_ANZEIGE = {'content/musik.md.bausteine[]<erzaehlung>: zitatQuelle'}
 ohne_feld = sorted({re.sub(r'\.\d+', '[]', z) for z in ohne_feld} - OHNE_ANZEIGE)
 if ohne_feld:
     print('Diese Angaben haben kein Feld im Formular ihrer Datei oder Sammlung; die Redaktion kann sie nicht pflegen:')

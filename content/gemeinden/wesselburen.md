@@ -17,7 +17,6 @@ storyBildAlt: Pfeifen der Klapmeyer-Orgel hinter vergoldetem Schnitzwerk
 storyBildCredit: Christine Raczka
 bausteine:
 - typ: bilder
-  label: Die Kirche
   titel: St. Bartholomäus in Bildern.
   intro: Innen, außen und an der Orgel.
   anordnung: collage

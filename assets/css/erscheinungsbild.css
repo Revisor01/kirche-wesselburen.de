@@ -56,7 +56,7 @@ h1 em, h2 em, h3 em,
   color: inherit;
 }
 
-/* Große Abschnittstitel tragen die Gliederung; die Rubrik darüber bleibt klein. */
+/* Große Abschnittstitel tragen die Gliederung. */
 .week-title, .usps-title, .team-title, .gem-title, .jk-title, .kasu-section-title,
 .kw-people-title, .b-contact-title, .footer-headline {
   font-size: clamp(2.8rem, 7vw, 6rem);
@@ -66,8 +66,7 @@ h1 em, h2 em, h3 em,
 }
 
 /* Rubrik in der Akzentfarbe, in Satzschreibung: gesperrte Versalien wirkten wie ein Baukasten. */
-.section-label, .kasu-section-label, .kw-section-label, .kw-story-label, .jk-overline,
-.ka-overline, .m-overline, .special-overline, .projekt-kicker {
+.kw-story-label, .jk-overline, .m-overline, .special-overline, .projekt-kicker {
   display: flex;
   align-items: baseline;
   gap: .6rem;
@@ -81,12 +80,11 @@ h1 em, h2 em, h3 em,
   border-bottom: 1px solid var(--border);
 }
 /* Auf Farbflächen der Gemeinde trägt die Rubrik Weiß, Akzent auf Grundfarbe wäre zu kontrastarm. */
-.jk-overline, .m-overline, .special-overline, .ka-overline {
+.jk-overline, .m-overline, .special-overline {
   color: rgba(255,255,255,.78);
   border-bottom-color: rgba(255,255,255,.22);
 }
-.section-label::before, .kasu-section-label::before, .kw-section-label::before, .jk-overline::before,
-.ka-overline::before, .m-overline::before, .special-overline::before {
+.jk-overline::before, .m-overline::before, .special-overline::before {
   content: none;
 }
 
@@ -396,13 +394,10 @@ h1 em, h2 em, h3 em,
 :root { --rund: 14px; --rund-klein: 8px; }
 
 /* Rubrik ohne durchgehende Linie, nur ein kurzer Strich: die Linie über jeder Überschrift wirkte wie Formular. */
-.section-label, .kasu-section-label, .kw-section-label, .kw-story-label, .projekt-kicker {
+.kw-story-label, .projekt-kicker {
   border-bottom: 0; padding-bottom: 0; width: auto;
 }
-.section-label::before, .kasu-section-label::before, .kw-section-label::before {
-  content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center;
-}
-.jk-overline, .m-overline, .special-overline, .ka-overline { border-bottom: 0; padding-bottom: 0; }
+.jk-overline, .m-overline, .special-overline { border-bottom: 0; padding-bottom: 0; }
 
 /* Knöpfe rund wie Kiesel, nicht wie Formularfelder. */
 .btn, .pill, .switcher-auswahl select, .nav-live { border-radius: 999px; }
@@ -469,13 +464,11 @@ body { background: var(--bg); }
 .week, .usps, .team, .kasualien, .gem-section, .sermon, .gesch-start { padding-block: var(--abschnitt); }
 .team + .gem-section { padding-top: var(--abschnitt); }
 
-/* Abschnittskopf: Rubrik, Titel, Vorspann darunter, dann immer derselbe Abstand zum Inhalt. */
-.section-label { margin-bottom: var(--s2); font-size: .8125rem; }
+/* Abschnittskopf: Titel, Vorspann darunter, dann immer derselbe Abstand zum Inhalt. */
 .week-title, .usps-title { margin: 0 0 var(--s6); }
 .week-head { display: block; margin-bottom: var(--s6); }
 .week-head .week-title { margin-bottom: var(--s2); }
 .week-intro, .sektion-sub { max-width: 38rem; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); text-align: left; }
-.kasualien .week-title { margin-bottom: var(--s2); }
 .kasualien .sektion-sub { margin-bottom: var(--s6); }
 .week-foot { margin-top: var(--s6); padding-top: 0; border-top: 0; }
 
@@ -798,10 +791,9 @@ button, input, select, textarea { font-family: inherit; }
 .bildnachweis, .seite-body .bildnachweis, .projekt-body .bildnachweis, .m-story-bild .bildnachweis, .bilder__nachweis,
 .event-credit, .event-day, .event-time, .footer-bottom, .footer-bottom span, .member-tag, .nav-logo__kirche, .pred-datum { font-size: .8125rem; }
 .kasu-hero[data-farbwelt="musik"], .ka-hero { background-color: color-mix(in srgb, var(--c-this) 76%, var(--fg)); }
-.m-overline, .ka-overline, .kasu-hero-meta, .kasu-hero-meta a, .ka-sub, .kasu-lead { color: var(--surface); opacity: 1; }
+.m-overline, .kasu-hero-meta, .kasu-hero-meta a, .ka-sub, .kasu-lead { color: var(--surface); opacity: 1; }
 .kasu-hl-num, .kasu-hl-link, .kasu-contact-role { color: color-mix(in srgb, var(--c-this) 72%, var(--fg)); }
 .kasu[data-farbwelt] .kasu-xref-num, .kasu[data-farbwelt] .kasu-xref-card:hover .kasu-xref-num { color: #fff; }
-.kasualien .section-label, .kasu-section-label { color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
 .footer-col-title { color: rgba(255,255,255,.72); }
 [data-farbwelt="konfi"] .ka-call-card { background: color-mix(in srgb, var(--c-this) 76%, var(--fg)); color: var(--surface); }
 .ka-call-row-label { color: inherit; }
@@ -840,7 +832,7 @@ button, input, select, textarea { font-family: inherit; }
 .event-anriss, .event-grid > .event-card .event-anriss, .gesch-karte-anriss, .mz-kurz, .kasu-card .kasu-text, .sermon .sermon-lead, .hero .hero-sub,
 .mz-personname, .hero-link, .nav-logo__ort, .nav-logo__kurz { font-size: var(--t-text); line-height: 1.5; }
 .nav-links > a, .nav-links > .nav-dropdown > a, .nav-logo__kirche, .nav-dropdown-menu-group, .nav-dropdown-menu-title, .dd-sub, .nav-live, .nav-live *,
-.hero-kicker, .hero .hero-kirche, .switcher-label, .switcher-auswahl select, .pill, .btn, .section-label, .kasu-section-label,
+.hero-kicker, .hero .hero-kirche, .switcher-label, .switcher-auswahl select, .pill, .btn,
 .event-grid .event-kal span, .event-grid > .event-card .event-meta, .event-grid > .event-card .event-person, .event-meta span,
 .gesch-karte-label, .mz-wann, .mz-termin, .mz-rolle, .mz-mehr, .sermon-meta, .kasu-card .kasu-num, .kasu-card .kasu-cta,
 .member-role, .member-tag, .member-focus, .member-tel, .member-mail, .gem-info-church, .gem-info-arrow,
@@ -867,7 +859,7 @@ button, input, select, textarea { font-family: inherit; }
 /* Seiten- und Abschnittstitel teilen eine Stufe; lange Titel von Terminen und Geschichten bleiben kleiner. */
 .kasu-hero .kasu-title, .ka-hero .ka-title, .k-hero .week-title, .kasu .kasu-section-title, .gemeinde-seite .m-title, .kw-people-title, .b-contact-title { font-size: var(--t-titel); line-height: 1.02; }
 .kasu[data-farbwelt] .kasu-section-title { font-size: var(--t-gross); line-height: 1.1; }
-.kasu-hero-meta, .m-info-item, .k-filter-label, .m-overline, .ka-overline, .ka-num, .ka-cta, .ka-call-row-label, .kasu-hl-num, .kasu-hl-link, .kasu-contact-role,
+.kasu-hero-meta, .m-info-item, .k-filter-label, .m-overline, .ka-num, .ka-cta, .ka-call-row-label, .kasu-hl-num, .kasu-hl-link, .kasu-contact-role,
 .kasu-xref-num, .k-event-cat, .k-event-gem, .k-event-people, .k-day-date span, .pred-datum { font-size: var(--t-klein); }
 .nav-dropdown-menu .dd-sub.dd-sub, .mobile-nav .dd-sub.dd-sub, .nav-dropdown-menu a .dd-sub, .footer .footer-spende strong, .footer-spende b { font-size: var(--t-klein); }
 @media (min-width: 700px) { .k-event { grid-template-columns: 5.75rem 1fr auto; } }
@@ -996,13 +988,10 @@ button, input, select, textarea { font-family: inherit; }
 .kasu .kasu-hl-text.kasu-hl-text, .kasu-hl-text, .kasu-wissen__block, .kasu-wissen__block p, .kasu-wissen__hinweis.kasu-wissen__hinweis p, .frage, .frage summary, .frage__antwort, .frage__antwort p,
 .m-hero .m-claim, .m-hero .m-sub, .kasu-hero .kasu-lead, .projekt-hero .projekt-motto, .projekt-hero .projekt-anriss, .m-stimmen-intro, .m-karte-body, .m-karte-body p, .m-karte-hinweis, .m-help-text,
 .m-info-item.m-info-item b, .m-stimme-zitat, .m-stimme-person, .m-help-item-titel, .b-contact-col, .b-contact-col strong, .kasu-resource-text, .ka-call-text, .nav .nav-logo__kurz { font-size: var(--t-text); }
-.m-label, .m-stimme-rolle, .m-stimme-insta, .m-wende-hilfe, .m-stimmen-hinweis, .m-karte-angebot, .m-karte-angebot dt, .m-karte-angebot dd, .m-hero-preis, .m-hero-traeger, .m-help-item-text,
+.m-stimme-rolle, .m-stimme-insta, .m-wende-hilfe, .m-stimmen-hinweis, .m-karte-angebot, .m-karte-angebot dt, .m-karte-angebot dd, .m-hero-preis, .m-hero-traeger, .m-help-item-text,
 .m-magazine-titel, .m-magazine-open, .kasu-form-meta-label, .kasu .kasu-xref-num.kasu-xref-num, .kasu-wissen__knopf, .kasu-resource-cta, .bild-figur figcaption, .bilder__text, .skip-link,
 .footer-col.footer-col > a, .m-story .m-story-pull cite.m-story-pull cite, .gemeinde-story .m-story-pull cite { font-size: var(--t-klein); }
-/* Rubrik über Abschnittstiteln in einer Fassung: Akzentfarbe mit kurzem Strich, wie auf der Startseite. */
-.m-label.m-label, .m-stimmen .m-label { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s2); font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
-.m-label::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center; }
-.section-label, .kasu-section-label, .m-label { margin-bottom: var(--s2); }
+/* Ende der Schriftstufen. */
 
 /* ---- Nächster Gottesdienst: Knopf 44 px hoch, das Fenster steht neben ihm; am Handy ist er die erste Zeile im Menü. ---- */
 .nav-live-huelle { position: relative; display: inline-flex; }

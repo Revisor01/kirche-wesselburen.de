@@ -208,11 +208,6 @@ collections:
       label: Karten — Überschrift, daneben Foto, darunter Kärtchen in einer Reihe
       summary: 'Karten: {{fields.titel}}'
       fields:
-      - name: label
-        label: Kleine Zeile über der Überschrift
-        widget: string
-        required: false
-        hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'
       - name: titel
         label: Überschrift
         widget: string
@@ -267,7 +262,6 @@ collections:
       label: Text — Überschrift, Fließtext oder Fragen, daneben Foto
       summary: 'Text: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
       - name: titel
         label: Überschrift
         widget: string
@@ -323,7 +317,6 @@ collections:
       label: Ansprechpersonen — Karten mit Name, Telefon, E-Mail
       summary: 'Personen: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Ansprechpersonen“.'}
       - name: titel
         label: Überschrift
         widget: string
@@ -344,7 +337,6 @@ collections:
       label: Gut zu wissen — links Fragen, rechts runde Fotos und Hinweis
       summary: 'Gut zu wissen: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
       - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: text
@@ -390,7 +382,6 @@ collections:
         widget: string
         required: false
         hint: 'Kurzes Wort ohne Leerzeichen, etwa "konzerte". Damit lässt sich aus dem Menü direkt auf diesen Abschnitt verlinken (/musik/#konzerte).'
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Was ansteht“.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift über den Terminen. Leer = „Termine“.'}
       - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: kategorie
@@ -446,7 +437,6 @@ collections:
       label: Orte — Karten der regionalen Angebote aus der Verwaltung
       summary: 'Orte: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Wo das geht“.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift über den Ortskarten. Leer = „Orte“.'}
       - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: hinweis
@@ -458,7 +448,6 @@ collections:
       label: Formular — Knopf, der ein ChurchDesk-Formular aufklappt
       summary: 'Formular: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift. Leer = „Anfragen“.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Überschrift über dem Formular-Knopf.'}
       - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: knopf
@@ -584,7 +573,6 @@ collections:
       summary: 'Stimmen: {{fields.titel}}'
       fields:
       - {name: anker, label: Sprungmarke, widget: string, required: false, hint: 'Kurzes Wort ohne Leerzeichen für Knöpfe wie #stimmen. Leer = „stimmen“.'}
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift links. Leer = „Stimmen“.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift links neben den Videos.'}
       - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis zwei Sätze unter der Überschrift.'}
       - name: hinweis
@@ -617,7 +605,6 @@ collections:
       summary: 'Postkarte: {{fields.titel}}'
       fields:
       - {name: anker, label: Sprungmarke, widget: string, required: false, hint: 'Kurzes Wort ohne Leerzeichen für Knöpfe wie #auf-einen-blick.'}
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein über der Überschrift links. Leer = „Auf einen Blick“.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift links neben der Karte.'}
       - {name: text, label: Text, widget: markdown, required: false, hint: 'Links unter der Überschrift.'}
       - name: angebote
@@ -675,7 +662,6 @@ collections:
       label: Mehrere Bilder — Raster, Collage oder Karussell
       summary: 'Bilder: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
       - {name: intro, label: Einleitung, widget: text, required: false, hint: 'Ein bis drei Sätze unter der Überschrift, etwas größer als der übrige Text.'}
       - name: anordnung
@@ -720,7 +706,6 @@ collections:
       label: Bild — ein Foto über die ganze Breite
       summary: 'Bild: {{fields.titel}}'
       fields:
-      - {name: label, label: Kleine Zeile über der Überschrift, widget: string, required: false, hint: 'Ganz klein in Großbuchstaben mit Strich davor, direkt über der Überschrift dieses Abschnitts. Leer = keine Zeile.'}
       - {name: titel, label: Überschrift, widget: string, required: false, hint: 'Große Überschrift dieses Abschnitts. Ein Wort kursiv: mit Sternchen umschließen, etwa Drei Wege, *Ja* zu sagen.'}
       - {name: bild, label: Bild, widget: image, hint: 'Ein Foto über die volle Breite des Textbereichs. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'}
       - name: credit
@@ -1239,12 +1224,6 @@ collections:
       required: false
       preview: false
       hint: 'Der Kopf und der Anruf-Kasten der Seite, auf der alle sechs Lebensfeste stehen. Was ganz oben auf der Seite /segen/ steht.'
-    - name: overline
-      label: Kleine Zeile über der Überschrift
-      widget: string
-      required: false
-      default: Lebensfeste im Kirchspiel
-      hint: 'Ganz klein über der Überschrift der Übersicht. Leer = „Lebensfeste im Kirchspiel“.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1311,11 +1290,6 @@ collections:
       required: false
       preview: false
       hint: 'Die Übersicht aller Markenzeichen; die Karten entstehen aus den einzelnen Angeboten. Was ganz oben auf der Seite /besonderes/ steht.'
-    - name: overline
-      label: Kleine Zeile über der Überschrift
-      widget: string
-      required: false
-      hint: 'Ganz klein über der großen Überschrift.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1390,11 +1364,6 @@ collections:
       required: false
       preview: false
       hint: 'Die Übersicht aller Geschichten. Was ganz oben auf der Seite /geschichten/ steht.'
-    - name: overline
-      label: Kleine Zeile über der Überschrift
-      widget: string
-      required: false
-      hint: 'Ganz klein über der großen Überschrift.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1476,11 +1445,6 @@ collections:
       required: false
       default: false
       hint: 'Mit Haken steht ein Link auf die Meldungen in der untersten Zeile jeder Seite, neben Impressum und Datenschutz.'
-    - name: overline
-      label: Kleine Zeile über der Überschrift
-      widget: string
-      required: false
-      hint: 'Ganz klein über der großen Überschrift.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1556,11 +1520,6 @@ collections:
       required: false
       preview: false
       hint: 'Die Übersicht mit den Bildkacheln der Gemeinden. Was ganz oben auf der Seite /gemeinden/ steht.'
-    - name: overline
-      label: Kleine Zeile über der Überschrift
-      widget: string
-      required: false
-      hint: 'Ganz klein über der großen Überschrift.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1635,11 +1594,6 @@ collections:
       required: false
       preview: false
       hint: 'Die Liste aller Predigten nach Jahrgang. Was ganz oben auf der Seite /predigten/ steht.'
-    - name: subtitle
-      label: Untertitel
-      widget: string
-      required: false
-      hint: 'Kleine Zeile über der Überschrift „Predigten“. Leer = „Zum Nachlesen“.'
     - name: abschnitt_inhalt
       label: 2 · Text
       widget: abschnitt
@@ -1736,11 +1690,6 @@ collections:
       required: false
       preview: false
       hint: 'Die Seite mit allen Heften; die Hefte selbst stehen unter „Sünndag“. Was ganz oben auf der Seite /suenndag/ steht.'
-    - name: overline
-      label: Kleine Zeile über der Überschrift
-      widget: string
-      required: false
-      hint: 'Ganz klein über der großen Überschrift.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string

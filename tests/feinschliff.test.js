@@ -70,8 +70,7 @@ test('Unterseiten auf den fünf Stufen: Titel, Abschnittstitel, Kartentitel, Fli
   const text = block.match(/\n\.m-story-text\.m-story-text,[^{]*\{ font-size: var\(--t-text\); \}/);
   assert.ok(text);
   for (const klasse of ['.kasu-hl-text', '.kasu-wissen__block', '.frage__antwort', '.m-karte-body', '.b-contact-col']) assert.ok(text[0].includes(klasse), klasse);
-  assert.doesNotMatch(block.split('/* Rubrik über Abschnittstiteln')[0], /font-size: (?!var\(--t-(titel|gross|karte|text|klein)\))/);
-  assert.match(block, /\.m-label\.m-label, \.m-stimmen \.m-label \{[^}]*color: color-mix\(in srgb, var\(--akzent\) 88%, var\(--fg\)\); \}/);
+  assert.doesNotMatch(block.split('/* Ende der Schriftstufen')[0], /font-size: (?!var\(--t-(titel|gross|karte|text|klein)\))/);
 });
 
 const navi = require('../assets/js/navi.js');

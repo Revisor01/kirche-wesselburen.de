@@ -13,8 +13,7 @@ lead: Es gibt Schwellen im Leben, für die es noch kein Ritual gibt — oder kei
   neue. Mit euch. Für eure Geschichte.
 bausteine:
 - typ: karten
-  label: Was wir schon gefeiert haben
-  titel: Aus echten Lebensgeschichten
+  titel: Was wir schon gefeiert haben
   intro: Taufe, Konfirmation, Trauung, Beerdigung — die vier großen Kasualien. Aber das Leben hat mehr
     als vier Wenden.
   bilder:
@@ -59,7 +58,6 @@ bausteine:
     text: Eine Andacht zum Todestag, das gemeinsame Anzünden einer Kerze, eine kleine Feier zum Gedenken
       an ein Sternenkind.
 - typ: wissen
-  label: Gut zu wissen
   titel: Wenn nichts davon passt
   text: Dann erfinden wir etwas. Sagt uns, worum es geht — den Rest überlegen wir gemeinsam.
   personenTitel: Wer mit euch überlegt

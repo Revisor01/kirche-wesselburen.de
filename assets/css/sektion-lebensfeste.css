@@ -23,23 +23,6 @@
   position: relative;
   z-index: 1;
 }
-.ka-overline {
-  font-family:'Barlow', system-ui, sans-serif;
-  font-size:.7rem;
-  color: rgba(252,250,245,.85);
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-.ka-overline::before {
-  content:"";
-  width: 40px;
-  height: 1px;
-  background: var(--surface);
-  flex-shrink: 0;
-  border-radius: 0;
-}
 .ka-title {
   font-family:'Spectral', serif;
   font-weight: 300;

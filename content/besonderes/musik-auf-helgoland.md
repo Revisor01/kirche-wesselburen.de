@@ -18,7 +18,6 @@ kontaktRolle: Inselkantor
 aufStartseite: true
 bausteine:
 - typ: bilder
-  label: Die Instrumente
   titel: Zwei Orgeln und ein Flügel
   anordnung: collage
   spalten: 2

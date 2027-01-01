@@ -17,7 +17,6 @@ lead: |
 aufStartseite: true
 bausteine:
 - typ: bilder
-  label: In der Kirche
   titel: Schiffe unter der Decke
   anordnung: collage
   spalten: 3
