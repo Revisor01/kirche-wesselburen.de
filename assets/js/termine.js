@@ -626,6 +626,12 @@
     return (folien.length ? folien : offen).slice(0, HOECHSTENS_IM_KOPF);
   }
 
+  /* Der Bildwechsel läuft eine volle Runde und ruht dann auf der ersten Folie; Dauerbewegung lenkt vom Lesen ab. */
+  function wechselSchritt(stand, anzahl) {
+    var schritte = stand.schritte + 1;
+    return { folie: (stand.folie + 1) % anzahl, schritte: schritte, laeuft: schritte < anzahl };
+  }
+
   function naechsterGottesdienst(alle) {
     var knopf = document.getElementById('navLive');
     if (!knopf) return;
@@ -645,7 +651,7 @@
   }
 
   window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel, folieHtml: folieHtml, fehlerHtml: fehlerHtml,
-    istRegelmaessig: istGruppe };
+    istRegelmaessig: istGruppe, wechselSchritt: wechselSchritt };
 
   /* Der nächste passende Termin auf jedem Markenzeichen; ohne Treffer bleibt die Zeile weg. */
   function markenzeichenTermine(alle) {
@@ -755,6 +761,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { fuerKopf: fuerKopf, fuerGottesdienstKnopf: fuerGottesdienstKnopf, fuerMarkenzeichen: fuerMarkenzeichen, gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+    module.exports = { fuerKopf: fuerKopf, fuerGottesdienstKnopf: fuerGottesdienstKnopf, fuerMarkenzeichen: fuerMarkenzeichen, gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, wechselSchritt: wechselSchritt, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
   }
 })();

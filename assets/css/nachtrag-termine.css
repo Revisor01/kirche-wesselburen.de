@@ -90,3 +90,10 @@
 }
 /* Sehr schmal passt ein langes Wort nur eine Schriftstufe kleiner in die Zeile. */
 @media (max-width: 359px) { .hero .hero-text.hero-text--termin .hero-title { font-size: var(--t-karte); line-height: 1.15; } }
+
+/* Knopf zum Anhalten des Bildwechsels neben den Punkten; die Zeile hält ihre Höhe auch ohne Punkte. */
+.hero .hero-punkte { align-items: center; min-height: 44px; }
+.hero-pause { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: .5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+.hero-pause:hover { background: rgba(255,255,255,.16); }
+.hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.hero-pause[data-laeuft="1"] .hero-pause-los, .hero-pause[data-laeuft="0"] .hero-pause-halt { display: none; }

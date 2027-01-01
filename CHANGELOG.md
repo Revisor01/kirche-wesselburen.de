@@ -200,6 +200,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Der Bildwechsel oben auf der Startseite läuft eine Runde und bleibt dann stehen; neben den Strichen gibt es einen Knopf zum Anhalten und Fortsetzen, auch mit der Tastatur.
 - Im Bildwechsel der Startseite steht ein Termin jetzt auf einer Farbfläche in der Farbe seiner Gemeinde, das Plakat daneben als ganze Karte statt unter der Überschrift; dasselbe Plakat erscheint nur einmal, und es laufen höchstens zwei Termine mit.
 - „Wer hier arbeitet“ auf den Gemeindeseiten füllt breite Bildschirme: links die Überschrift, rechts die Personen.
 - In der Predigtliste stehen Anlass, Bibeltext und Name direkt neben dem Titel statt am rechten Rand; lange Bibelstellen brechen um.

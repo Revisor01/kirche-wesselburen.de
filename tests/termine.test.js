@@ -216,3 +216,28 @@ test('Terminfolie im Kopf: Plakat als ganze Karte neben dem Text, Titel ohne aut
   /* Die Gemeindefolien kommen weiter aus dem Layout und tragen keine der neuen Klassen. */
   assert.ok(!lies('layouts/home.html').includes('hero-text--termin'));
 });
+
+test('Der Bildwechsel läuft genau eine Runde und ruht dann wieder auf der ersten Folie', () => {
+  let stand = { folie: 0, schritte: 0 };
+  const gezeigt = [];
+  for (let n = 0; n < 4; n++) {
+    stand = termine.wechselSchritt(stand, 4);
+    gezeigt.push([stand.folie, stand.laeuft]);
+  }
+  assert.deepEqual(gezeigt, [[1, true], [2, true], [3, true], [0, false]]);
+  /* Kommen unterwegs Terminfolien dazu, gehören sie zur selben Runde. */
+  assert.deepEqual(termine.wechselSchritt({ folie: 1, schritte: 1 }, 4), { folie: 2, schritte: 2, laeuft: true });
+  assert.deepEqual(termine.wechselSchritt({ folie: 1, schritte: 1 }, 2), { folie: 0, schritte: 2, laeuft: false });
+});
+
+test('Neben den Punkten steht ein Knopf zum Anhalten, per Tastatur und Finger erreichbar', () => {
+  const lies = (p) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+  const start = lies('layouts/home.html');
+  assert.ok(start.includes('<button type="button" class="hero-pause" data-hero-pause data-laeuft="1" aria-label="Bildwechsel anhalten" hidden>'));
+  assert.ok(start.indexOf('data-hero-punkte') < start.indexOf('data-hero-pause'));
+  const js = lies('assets/js/haupt.js');
+  assert.ok(js.includes("pause.setAttribute('aria-label', an ? 'Bildwechsel fortsetzen' : 'Bildwechsel anhalten');"));
+  assert.ok(js.includes('if (!ruhig && !ruht && !uhr && folien().length > 1) uhr = setInterval(weiter, DAUER);'));
+  assert.ok(js.includes('if (pause) pause.hidden = ruhig || soll < 2;'));
+  assert.match(lies('assets/css/nachtrag-termine.css'), /\.hero-pause \{[^}]*width: 44px; height: 44px;/);
+});

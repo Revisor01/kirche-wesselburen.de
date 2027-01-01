@@ -46,15 +46,20 @@
       {{- end }}
     </div>
 
-    {{- if gt (len $aktive) 1 }}
-    <div class="hero-punkte" role="group" aria-label="Folie wählen" data-hero-punkte>
+    {{- /* Steht auch bei nur einer Gemeinde da, damit Punkte für Terminfolien später nichts verschieben. */}}
+    <div class="hero-punkte" role="group" aria-label="Bildwechsel" data-hero-punkte>
+      {{- if gt (len $aktive) 1 }}
       {{- range $i, $g := $aktive }}
         <button type="button" class="hero-punkt{{ if eq $i 0 }} ist-aktiv{{ end }}"
                 data-folie="{{ $i }}" style="--punkt-farbe: {{ $g.farbe }}"
                 aria-label="{{ $g.name }}"></button>
       {{- end }}
+      {{- end }}
+      <button type="button" class="hero-pause" data-hero-pause data-laeuft="1" aria-label="Bildwechsel anhalten" hidden>
+        <svg class="hero-pause-halt" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <svg class="hero-pause-los" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      </button>
     </div>
-    {{- end }}
   </div>
 
 </section>
