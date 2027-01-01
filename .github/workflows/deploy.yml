@@ -50,7 +50,9 @@ jobs:
     secrets:
       ssh-key-b64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
       ssh-ziel: ${{ secrets.DEPLOY_ZIEL }}
-      build-env: ${{ secrets.BUILD_ENV }}
+      build-env: |
+        ${{ secrets.BUILD_ENV }}
+        ${{ secrets.UMAMI_ENV }}
 
   # Standort-Ausgabe Helgoland: gleicher Code, HUGO_ENVIRONMENT=helgoland aus BUILD_ENV_HELGOLAND.
   helgoland:
@@ -116,7 +118,9 @@ jobs:
     secrets:
       ssh-key-b64: ${{ secrets.DEPLOY_SSH_KEY_B64_AUSGABE_WESSELBUREN }}
       ssh-ziel: ${{ secrets.DEPLOY_ZIEL_AUSGABE_WESSELBUREN }}
-      build-env: ${{ secrets.BUILD_ENV_AUSGABE_WESSELBUREN }}
+      build-env: |
+        ${{ secrets.BUILD_ENV_AUSGABE_WESSELBUREN }}
+        ${{ secrets.UMAMI_ENV_AUSGABE_WESSELBUREN }}
 
   # Büsum hat keine eigene Adresse: gebaut und geprüft, zum Ansehen als Artefakt.
   ausgaben:
