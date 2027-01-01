@@ -2,7 +2,6 @@
 title: "Moin Kark: Die Kirchen-App ist da"
 date: 2026-12-17
 draft: false
-anlass: "Die neue Kirchen-App"
 gemeinde: "wessel"
 vorspann: "Alle Gottesdienste, Konzerte und Veranstaltungen in Dithmarschen auf einer Karte. Kostenlos für iPhone und Android."
 bild: https://edge.churchdesk.com/blog-247808/span12_16-9/public/o/2729/tmpl3dmsmkz_moin-kark-startseite.jpg

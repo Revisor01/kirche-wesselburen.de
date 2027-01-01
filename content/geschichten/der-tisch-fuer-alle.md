@@ -3,7 +3,6 @@
 title: "Drei Wochen lang ein gedeckter Tisch"
 date: 2026-08-20
 draft: false
-anlass: Beim Mohltied
 bild: /images/uploads/mohltied-mittagstisch.jpg
 bildAlt: Ehrenamtliche mit Mohltied-Schürze tragen Teller durch die Kirche, an gedeckten Tischen sitzen Gäste
 bildCredit: ABE Film

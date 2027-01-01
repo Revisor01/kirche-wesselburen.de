@@ -689,9 +689,6 @@ html:not([data-gemeinde]) .kasu-card--auswahl, html[data-gemeinde="all"] .kasu-c
 .kasu-section-bild picture, .kasu-section-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Begleitung nur als Kreise; Name und Rolle stehen im Tooltip und für Screenreader. */
-.kasu-wissen__kreise { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1); }
-.kasu-wissen__kreise li { width: 3.5rem; height: 3.5rem; border-radius: 50%; overflow: hidden; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); }
-.kasu-wissen__kreise picture, .kasu-wissen__kreise img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---------- „Andere Lebensfeste“: farbige Kacheln wie auf der Startseite, schmal als Zeilen; leicht abgedunkelt, damit weißer Text auch auf Konfi-Gelb reicht ---------- */
 .kasu[data-farbwelt] .kasu-xref-grid {
@@ -834,7 +831,7 @@ button, input, select, textarea { font-family: inherit; }
 .nav-links > a, .nav-links > .nav-dropdown > a, .nav-logo__kirche, .nav-dropdown-menu-group, .nav-dropdown-menu-title, .dd-sub, .nav-live, .nav-live *,
 .hero-kicker, .hero .hero-kirche, .switcher-label, .switcher-auswahl select, .pill, .btn,
 .event-grid .event-kal span, .event-grid > .event-card .event-meta, .event-grid > .event-card .event-person, .event-meta span,
-.gesch-karte-label, .mz-wann, .mz-termin, .mz-rolle, .mz-mehr, .sermon-meta, .kasu-card .kasu-num, .kasu-card .kasu-cta,
+.mz-wann, .mz-termin, .mz-rolle, .mz-mehr, .sermon-meta, .kasu-card .kasu-num, .kasu-card .kasu-cta,
 .member-role, .member-tag, .member-focus, .member-tel, .member-mail, .gem-info-church, .gem-info-arrow,
 .footer-col, .footer-col a, .footer-col p, .footer-col span, .footer-col-title, .footer-zeiten, .footer-spende, .footer-spende *, .footer-iban, .footer-bottom, .footer-bottom span { font-size: var(--t-klein); }
 @media (max-width: 699px) { .switcher-auswahl select { font-size: 1rem; } }

@@ -9,7 +9,7 @@
 {{- end }}
 <article class="seite geschichte" style="--c-seite: {{ $farbe | safeCSS }}">
   {{ partial "seitenkopf.html" (dict "seite" . "art" "farbe" "farbe" $farbe "titel" (.Title | markdownify)
-       "overline" (.Params.anlass | default "Eine Geschichte") "anriss" .Params.vorspann "foto" $foto) }}
+       "anriss" .Params.vorspann "foto" $foto) }}
 
   <div class="container-x lese">
     <div class="gesch-text seite-body lese-text">
@@ -19,7 +19,6 @@
     <aside class="lese-rand" aria-label="Zu dieser Geschichte">
       {{- /* Der Monat steht am Rand statt im Kopf: dort ließe er die Geschichte alt wirken. */ -}}
       <dl class="lese-angaben">
-        {{- with .Params.anlass }}<div class="lese-angaben__breit"><dt>Anlass</dt><dd>{{ . }}</dd></div>{{ end }}
         {{- with $g }}<div class="lese-angaben__breit"><dt>Gemeinde</dt><dd>{{ .name }}</dd></div>{{ end }}
         <div><dt>Aufgeschrieben</dt><dd>{{ with .Params.aufgeschriebenVon }}von {{ . }}, {{ end }}{{ time.Format "January 2006" .Date -}}</dd></div>
       </dl>

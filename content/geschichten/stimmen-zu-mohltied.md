@@ -2,7 +2,6 @@
 title: "Viel Gutes für alle: Stimmen zu Mohltied"
 date: 2026-12-08
 draft: false
-anlass: "Aus dem Mohltied"
 gemeinde: "wessel"
 vorspann: "Was ist Mohltied? Menschen aus Wesselburen erzählen es in kurzen Videos. Nach und nach kommen weitere Stimmen dazu."
 bild: https://edge.churchdesk.com/blog-246521/span12_16-9/public/o/2729/tmpnk3pgdo6_mohltied-27-karte.jpg

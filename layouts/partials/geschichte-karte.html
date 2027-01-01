@@ -17,7 +17,6 @@
     {{- end }}
   </div>
   <div class="gesch-karte-text">
-    {{- with .Params.anlass }}<div class="gesch-karte-label">{{ . }}</div>{{ end }}
     <h3 class="gesch-karte-titel">{{ .Title | markdownify }}</h3>
     {{- with .Params.vorspann }}
       <p class="gesch-karte-anriss">{{ . | plainify | truncate 150 }}</p>

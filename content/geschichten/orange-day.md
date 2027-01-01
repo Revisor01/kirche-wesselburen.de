@@ -2,7 +2,6 @@
 title: "Orange Day: Gewalt kommt uns nicht in die Tüte"
 date: 2026-11-26
 draft: false
-anlass: "Aus der Kita"
 gemeinde: "wessel"
 vorspann: "Die Kita Tausendfüßler hat sich wieder am Aktionstag gegen häusliche Gewalt beteiligt – mit Brötchentüten der Bäckerei Menzel."
 bild: https://edge.churchdesk.com/blog-244845/span12_16-9/public/o/2729/tmpfjhkgzhe_orange-16zu9.jpg

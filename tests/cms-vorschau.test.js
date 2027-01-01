@@ -84,9 +84,22 @@ test('Die Listen der Verwaltung sind ganze Dateien', () => {
 test('Die Vorschau-Daten einer Ausgabe enthalten nur Menschen und Bilder, die sie selbst zeigt', () => {
   const vorlage = fs.readFileSync(path.join(wurzel, 'layouts/partials/vorschau-daten.html'), 'utf8');
   assert.ok(vorlage.includes('{{- range site.Pages }}{{ if partial "sichtbar.html" . }}'));
-  assert.ok(vorlage.includes('{{- if or $aktiv (and (not $p.gemeinden) (in $text (printf "%q" $p.name))) -}}'));
+  assert.ok(vorlage.includes('{{- if or $aktiv (in $text (printf "%q" $p.name)) -}}'));
   assert.ok(vorlage.includes('(in $verwendet .Name) -}}'));
   const pruefung = fs.readFileSync(path.join(wurzel, 'scripts/pruefe-ruhende-gemeinden.py'), 'utf8');
   assert.ok(pruefung.includes("glob.glob('public/**/*.json', recursive=True)"));
   assert.ok(pruefung.includes("if p.get('gemeinden') and set(p['gemeinden']) <= inaktiv]"));
+  assert.ok(pruefung.includes('fremde = [name for name in fremde if name not in genannt]'));
+});
+
+test('Menschen stehen in der Vorschau als dieselben Karten wie auf der Website, Karten ohne erfundene Nummer', () => {
+  const js = fs.readFileSync(path.join(wurzel, 'static/admin/vorschau.js'), 'utf8');
+  const karte = fs.readFileSync(path.join(wurzel, 'layouts/partials/person-karte.html'), 'utf8');
+  for (const klasse of ['member-card', 'member-card--zeile', 'member-img', 'member-initialen', 'member-body', 'member-role', 'member-name', 'member-focus', 'member-tel', 'member-mail']) {
+    assert.ok(js.includes(klasse), klasse);
+    assert.ok(karte.includes(klasse), klasse);
+  }
+  assert.doesNotMatch(js, /kasu-contact-|kasu-wissen__kreise|padStart/);
+  const daten = fs.readFileSync(path.join(wurzel, 'layouts/partials/vorschau-daten.html'), 'utf8');
+  for (const feld of ['bild', 'email', 'farbe', 'fokus', 'name', 'rolle', 'telefon']) assert.ok(daten.includes(`"${feld}"`), feld);
 });

@@ -49,7 +49,7 @@ Unsere Stimme ist unvereinbar mit extremistischen menschenfeindlichen Äußerung
 
 ## Zum Herunterladen
 
-- [Haltungspapier, ausführliche Fassung (PDF)](https://nextcloud.simonluthe.de/s/LoCSL8bHADLRo6D/download)
-- [Haltungspapier, Kurzfassung mit Bischöfin Nora Steen (PDF)](https://nextcloud.simonluthe.de/s/oyWrz7LJGrWg7rB/download)
+- [Haltungspapier, ausführliche Fassung (PDF)](/dokumente/haltung/haltungspapier-ausfuehrliche-fassung.pdf)
+- [Haltungspapier, Kurzfassung mit Bischöfin Nora Steen (PDF)](/dokumente/haltung/haltungspapier-kurzfassung.pdf)
 
 Ab dem 14. Dezember gibt es weiteres Material auf [zusammenhalt.nordkirche.de](https://zusammenhalt.nordkirche.de).

@@ -3,7 +3,6 @@
 title: "Getauft, wo das Wasser hingehört"
 date: 2026-08-28
 draft: false
-anlass: Tauffest am Meer
 bild: /images/geschichten/taufe-am-deich.jpg
 bildAlt: Menschen stehen in der Brandung am Strand
 bildCredit: Grace Anne Bobadilla / Unsplash

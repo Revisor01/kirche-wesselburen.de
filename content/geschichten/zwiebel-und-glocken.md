@@ -2,7 +2,6 @@
 title: "Zwiebel und Glocken brauchen Sie"
 date: 2026-11-16
 draft: false
-anlass: "Unsere Kirche"
 gemeinde: "wessel"
 vorspann: "Unserem Zwiebelturm fehlt die Spitze, und die Glocken sind nach über 100 Jahren am Ende. Die Glöcknertruppe, unser Förderverein „Wir für St. Bartholomäus“, kümmert sich darum. Mit einer Spende, einem Glas Kleingeld oder als Mitglied sind Sie dabei."
 bild: https://edge.churchdesk.com/blog-243019/span12_16-9/public/o/2729/tmp27sfh2ae_turmspitze-1738.jpg

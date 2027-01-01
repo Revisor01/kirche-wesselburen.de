@@ -100,6 +100,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Die Vorschau in der Redaktion zeigt Menschen als dieselben Karten wie die Website.
 - Im Kalender liegt das Datum beim Scrollen auf dem Handy nicht mehr über den Terminen und am Rechner nicht mehr hinter den Filtern.
 - Mohltied: Eine Spendenbescheinigung gibt es ab 300 €, nicht ab 100 €.
 - Beim ersten Öffnen springen Terminseite und Markenzeichen-Seiten nicht mehr, wenn die Schrift nachlädt: Die Filterknöpfe brachen dann neu um und schoben die Liste.
@@ -205,6 +206,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die beiden Haltungspapiere zur Landtagswahl liegen jetzt direkt auf der Website.
+- Die Datenschutzhinweise nennen den Anbieter des Servers, die Speicherdauer der Protokolle und die Statistik.
+- Über den Geschichten steht keine kleine Zeile mehr wie „Danke“ oder „Ein Abschied“.
 - Über den Abschnittsüberschriften stehen keine kleinen Zeilen mehr wie „Begleitung durchs Leben“ oder „Gut zu wissen“; einige Überschriften sagen dafür selbst deutlicher, worum es geht.
 - Das Impressum nennt Pastor Simon Luthe als Vorsitzenden des Kirchengemeinderats und als inhaltlich verantwortlich.
 - Das Schutzkonzept steht in der Fassung vom 16. März 2026 auf der Seite, mit den beiden Vertrauenspersonen. Neu sind Abschnitte zu Fahrten, Geschlechtervielfalt und Datenschutz sowie die Erneuerung der Führungszeugnisse nach fünf Jahren. Es gilt für Wesselburen und Neuenkirchen, bei Konfi-Zeit und Jugendreise auch für Büsum.

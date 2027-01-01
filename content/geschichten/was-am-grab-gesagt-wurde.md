@@ -3,7 +3,6 @@
 title: "Was am Grab gesagt wurde"
 date: 2026-09-04
 draft: false
-anlass: Ein Abschied
 bild: /images/geschichten/was-am-grab-gesagt-wurde.jpg
 bildAlt: Weiße Blumen auf einer Grabplatte
 bildCredit: Michael Pointner / Unsplash

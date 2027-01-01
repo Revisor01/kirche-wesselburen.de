@@ -2,7 +2,6 @@
 title: "Die Frauenhilfe: Jetzt erkennt man sie sofort"
 date: 2026-12-03
 draft: false
-anlass: "Menschen in der Gemeinde"
 gemeinde: "wessel"
 vorspann: "Ohne die Frauenhilfe wäre unsere Gemeinde ärmer. Jetzt tragen die Frauen T-Shirts mit ihrem Namen und unserer Kirche darauf."
 bild: https://edge.churchdesk.com/blog-245890/span12_16-9/public/o/2729/tmpb_lw08lj_frauenhilfe-2026-blur.jpg
