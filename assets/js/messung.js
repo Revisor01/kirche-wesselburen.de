@@ -95,9 +95,9 @@
     return plus(p, { url: adresse(p.url), referrer: /^\//.test(p.referrer || '') ? adresse(p.referrer) : p.referrer });
   }
 
+  /* Der Seitentitel statt der Überschrift: „Taufe“ sagt in der Statistik mehr als „Ein Anfang“. */
   function seitenname() {
-    var h = document.querySelector('h1');
-    return ((h && h.textContent) || document.title).replace(/\s+/g, ' ').trim();
+    return document.title.split(' — ')[0].replace(/\s+/g, ' ').trim();
   }
 
   function klicks() {

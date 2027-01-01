@@ -58,7 +58,7 @@ function fahren({ pfad = '/', suche = '', gpc = false, mitSkript = true } = {}) 
   const document = {
     readyState: 'complete', title: 'Titel', referrer: '',
     addEventListener: (n, f) => { (hoerer[n] = hoerer[n] || []).push(f); },
-    querySelector: (s) => (s === 'script[data-website-id]' ? (mitSkript ? skript : null) : s === 'h1' ? { textContent: ' Eine  Seite ' } : null),
+    querySelector: (s) => (s === 'script[data-website-id]' ? (mitSkript ? skript : null) : null),
   };
   const window = { ChurchDesk: window0.ChurchDesk };
   const kontext = { window, document, navigator: { globalPrivacyControl: gpc }, location: { pathname: pfad, search: suche, hash: '', hostname: 'beispiel.de' }, setTimeout: (f) => wecker.push(f), Date };
@@ -103,9 +103,11 @@ test('Seelsorge und Schutzkonzept: nur der Aufruf, keine Klicks, keine Ladezeite
     assert.equal(s.window.messungVorSenden('performance', { url: pfad }), null);
   }
   const offen = fahren({ pfad: '/segen/taufe/' });
+  offen.document.title = 'Taufe — Kirchengemeinden';
   offen.laden();
   offen.klick({ tagName: 'A', dataset: {}, href: 'tel:+49483342862', closest: () => null });
   assert.deepEqual(offen.gesendet.map((g) => g[0]), ['Aufruf', 'Anruf']);
+  assert.equal(offen.gesendet[1][1].seite, 'Taufe');
 });
 
 test('Global Privacy Control verwirft alles, sonst geht nur die bereinigte Adresse hinaus', () => {
