@@ -1035,3 +1035,9 @@ button, input, select, textarea { font-family: inherit; }
   .sermon-grid:not(:has(.sermon-img-wrap)) > div > .week-title { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
 }
 .skip-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* ---- Team der Gemeindeseite: drei Karten stehen neben der Überschrift, sonst bliebe rechts die halbe Seite leer. ---- */
+@media (min-width: 1400px) {
+  .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s6); align-items: start; }
+  .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > * { grid-column: 1; }
+  .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > .team-grid { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}

@@ -136,3 +136,9 @@ test('Predigt: Zwischentitel rücken auf die zweite Ebene, wenn der Text keine h
 test('Sprunglink bleibt in der kleinen Schriftstufe eine Tippfläche von 44 px', () => {
   assert.match(css, /\.skip-link \{ display: inline-flex; align-items: center; min-height: 2\.75rem; \}/);
 });
+
+test('Team der Gemeindeseite: genau drei Karten stehen ab 1400 px neben der Überschrift', () => {
+  const s = '.gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4)))';
+  assert.ok(css.includes(`@media (min-width: 1400px) {\n  ${s} { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);`));
+  assert.ok(css.includes(`${s} > .team-grid { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }`));
+});

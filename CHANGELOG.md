@@ -168,6 +168,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- „Wer hier arbeitet“ auf den Gemeindeseiten füllt breite Bildschirme: links die Überschrift, rechts die Personen.
 - In der Predigtliste stehen Anlass, Bibeltext und Name direkt neben dem Titel statt am rechten Rand; lange Bibelstellen brechen um.
 - „Die letzte Predigt“ auf der Startseite nutzt die ganze Breite: links die Überschrift, rechts die Predigt.
 - Die Knöpfe unter den Heften zum Blättern sehen aus wie alle anderen Knöpfe.
