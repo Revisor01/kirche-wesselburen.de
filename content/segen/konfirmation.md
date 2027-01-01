@@ -96,8 +96,8 @@ bausteine:
     text: Acht Konfi-Samstage von 10 bis 15 Uhr, vom 12. September 2026 bis zum 17. April 2027.
   - kicker: Phase 4
     titel: Konfirmation
-    text: Im April der Abendmahlsgottesdienst. Konfirmiert wird am 9. Mai 2027 um 11 Uhr in St. Bartholomäus
-      Wesselburen.
+    text: Im April der Abendmahlsgottesdienst. Konfirmiert wird am 1. Mai 2027 um 14 Uhr in St. Clemens Büsum
+      sowie am 8. und 9. Mai 2027 um 11 Uhr in St. Bartholomäus Wesselburen.
 - typ: wissen
   label: Gut zu wissen
   titel: Häufige Fragen zur Konfi-Zeit
