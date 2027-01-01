@@ -72,6 +72,16 @@
       'Meldungen und Blog-Beiträge: Sie erscheinen von selbst zwischen den Geschichten.',
       'Neue Predigten: Sie werden in ChurchDesk angelegt und kommen von dort hierher.',
     ]],
+    ['Stichworte in ChurchDesk-Terminen', [
+      'Stichworte stehen in der Kurzbeschreibung des Termins in einer eigenen Zeile, die mit „KAT:“ beginnt, mehrere mit Komma getrennt, etwa „KAT: Highlight, Ausgebucht“. Die Zeile selbst erscheint nicht auf der Website.',
+      '„Highlight“: Der Termin steht ab sechs Wochen vor seinem Tag auf der Startseite ganz vorn und läuft im großen Bildwechsel oben mit. Höchstens drei Termine zugleich.',
+      '„Slider“: Der Termin läuft ab sofort im Bildwechsel oben mit, ohne vorn zu stehen.',
+      '„Ausgebucht“ und „Geändert“: Der Termin trägt überall die passende Marke.',
+      'Eine Zeile „ANMELDUNG:“ mit einer Adresse, die mit https:// beginnt, einer Mailadresse oder „tel:“ und der Nummer ohne Leerzeichen: Der Termin trägt die Marke „Mit Anmeldung“, seine Seite den Knopf „Anmelden“.',
+      'Eine Zeile „URL:“ mit einer Adresse: Der Knopf im Bildwechsel führt dorthin statt auf die Seite des Termins, etwa „URL: /besonderes/mohltied/“.',
+      'Absage: „Abgesagt:“, „Fällt aus:“ oder „Entfällt:“ vor den Titel schreiben oder den Termin in ChurchDesk absagen. Er bleibt mit der Marke „Fällt aus“ im Kalender stehen und wird nirgends mehr beworben.',
+      'Bei Blog-Beiträgen sorgt „KAT: Blog“ dafür, dass der Beitrag zwischen den Geschichten erscheint.',
+    ]],
     ['Bilder', [
       'Alles, was Sie hochladen, ist öffentlich einsehbar, auch bevor es auf einer Seite steht.',
       'Bitte nur Bilder hochladen, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben. Bei Kindern und Jugendlichen braucht es immer die Zustimmung der Sorgeberechtigten.',

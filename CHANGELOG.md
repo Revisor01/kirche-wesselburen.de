@@ -8,6 +8,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Die Hilfe der Redaktion erklärt die Stichworte, die in ChurchDesk-Terminen etwas bewirken: Highlight, Slider, Ausgebucht, Geändert, die Zeilen für Anmeldung und eigene Adresse und die Absage im Titel.
 - Termine tragen Marken: „Ausgebucht“ und „Geändert“ (Stichwort in der KAT-Zeile in ChurchDesk) sowie „Mit Anmeldung“, wenn im Termin eine Zeile „ANMELDUNG:“ mit Adresse, Mail oder Telefon steht; die Terminseite zeigt dann den Knopf „Anmelden“.
 - Die Auswahl im Kalender (Gemeinde, Gottesdienste, Gruppen) steht in der Adresse: Ein Link auf eine gefilterte Liste lässt sich teilen, und der Weg zurück von einem Termin führt in dieselbe Auswahl.
 - Jedes Bildfeld der Redaktion erinnert an Einwilligung der Abgebildeten und Bildnachweis.
