@@ -65,7 +65,7 @@
     var m = window.Fremdtext.maskiert;
     var knopf = function (ziel, text) { return ziel ? '<p><a class="btn" href="' + m(ziel) + '">' + text + '</a></p>' : ''; };
     return '<section class="m-hero" style="--c-this: ' + m(b.gemeinde.farbe) + '"><div class="container-x m-hero-grid"><div>' +
-        '<div class="m-overline">Aus ' + m(b.gemeinde.name) + '</div><h1 class="m-title">' + m(b.titel) + '</h1>' +
+        '<h1 class="m-title">' + m(b.titel) + '</h1>' +
         (b.anriss ? '<p class="m-sub">' + m(b.anriss) + '</p>' : '') + '</div>' +
         (b.bild ? '<figure class="m-hero-foto"><img src="' + m(b.bild) + '" alt="" fetchpriority="high" decoding="async">' +
           (b.bildNachweis ? '<figcaption class="bildnachweis">Foto: ' + m(b.bildNachweis) + '</figcaption>' : '') + '</figure>' : '') +
