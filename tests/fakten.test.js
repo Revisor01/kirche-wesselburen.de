@@ -156,3 +156,25 @@ test('alte Adressen ohne Nachfolger führen weiter, die eigene Fehlerseite wird 
   assert.ok(lies('layouts/partials/ruhend.html').includes('data-ruhend'), 'daran erkennt das Skript gesperrte Seiten');
   assert.ok(fs.existsSync(path.join(wurzel, 'layouts/404.html')));
 });
+
+test('Angaben und Schreibungen sind einheitlich: Kantorei mittwochs, Kirchenmusikdirektor, Musik Festival, Konfi-Zeit', () => {
+  // Probe laut ChurchDesk und bisheriger Website: mittwochs 19.30 Uhr.
+  assert.match(lies('content/musik.md'), /kicker: Wesselburen · Mittwoch, 19\.30 Uhr\n    titel: "Kantorei"/);
+  assert.match(lies('data/personen.yaml'), /- name: Gunnar Sundebo\n  rolle: Kirchenmusikdirektor\n/);
+  const inhalte = [...dateien('content', '.md'), ...dateien('data', '.yaml')].filter((d) => !d.startsWith('content/predigten/'));
+  for (const datei of inhalte) {
+    const text = lies(datei);
+    assert.doesNotMatch(text, /kontaktName: Gunnar Sundebo\nkontaktRolle: (?!Kirchenmusikdirektor\n)/, datei);
+    assert.doesNotMatch(text, /Musikfestival|Musik-Festival/, datei);
+    assert.doesNotMatch(text, /Konfizeit/, datei);
+    assert.doesNotMatch(text, /„[^“”"\n]*"/, `${datei}: gerades Schlusszeichen nach „`);
+  }
+  assert.match(lies('content/segen/abschied.md'), /Die Termine stehen im Sünndag und unter\n    \[Termine\]\(\/termine\/\)\./);
+});
+
+test('zwei Ansprechpersonen mit derselben Rolle stehen auf der Karte in der Mehrzahl', () => {
+  const kachel = lies('layouts/partials/projekt-kachel.html');
+  assert.ok(kachel.includes('{{- $mehrzahl := dict "Pastor" "Pastoren" "Pastorin" "Pastorinnen" }}'));
+  assert.ok(kachel.includes('{{- if gt (len (where $kontakte "rolle" $rolle)) 1 }}{{ $rolle = index $mehrzahl $rolle | default $rolle }}{{ end }}'));
+  assert.match(lies('content/besonderes/meersegen.md'), /kontaktRolle: Pastor\nweitereKontakte:\n- name: Christian Verwold\n  rolle: Pastor\n/);
+});

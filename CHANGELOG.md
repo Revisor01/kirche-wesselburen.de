@@ -88,6 +88,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Das Trauercafé verweist für seine Termine auf den Sünndag und die Terminseite.
+- Die Kantorei probt mittwochs um 19.30 Uhr, nicht dienstags; Gunnar Sundebo steht überall als Kirchenmusikdirektor, das Schleswig-Holstein Musik Festival und die Konfi-Zeit sind einheitlich geschrieben, und beim Meersegen stehen zwei Pastoren statt „Pastor“.
 - Drei weitere alte Adressen der bisherigen Website führen auf die passenden neuen Seiten.
 - Wer eine Adresse aufruft, die es nicht gibt, sieht die eigene Hinweisseite mit Weg zur Startseite statt einer kahlen Fehlermeldung; Seiten von Gemeinden, die auf einer Website nicht dabei sind, gelten dort als nicht vorhanden.
 - Die Symbole für Facebook und Instagram in der Fußzeile führen zu den Kanälen der Gemeinden Wesselburen und Büsum; Verweise auf Kanäle, die es nicht gibt, sind entfernt.

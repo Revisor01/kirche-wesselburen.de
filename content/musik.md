@@ -11,7 +11,7 @@ kachelTitel: "Wo es klingt"
 lead: |
   Zwei Chöre, eine rekonstruierte Barockorgel und eine Konzertreihe, die den
   Sommer über läuft. In St. Bartholomäus ist regelmäßig das Schleswig-Holstein
-  Musikfestival zu Gast.
+  Musik Festival zu Gast.
 bausteine:
 
 # Der Kern der Seite: die Konzerte, live aus ChurchDesk. Als Reihe zum
@@ -58,7 +58,7 @@ bausteine:
   intro: Mitsingen ist keine Frage der Ausbildung. Wer Lust hat, kommt zu einer Probe
     und schaut, ob es passt.
   karten:
-  - kicker: Wesselburen · Dienstag
+  - kicker: Wesselburen · Mittwoch, 19.30 Uhr
     titel: "Kantorei"
     text: Etwa 30 Sängerinnen und Sänger unter KMD Gunnar Sundebo. Ein großes Konzert
       im Jahr, Chorreisen alle zwei Jahre. Gesucht werden Tenöre und Bässe.

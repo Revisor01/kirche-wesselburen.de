@@ -99,7 +99,7 @@ nach Bach/Barnes. Auf zwei Manualen und Pedal verteilen sich Hauptwerck,
 Brustwerck und Pedal, dazu Koppeln, zwei Tremulanten und ein Cimbelstern.
 
 Seit vielen Jahren ist St. Bartholomäus Spielort des **Schleswig-Holstein
-Musikfestivals** — wegen der Akustik und wegen der Schönheit und Schlichtheit
+Musik Festivals** — wegen der Akustik und wegen der Schönheit und Schlichtheit
 des Raumes. Dazu kommt der Orgelsommer mit seiner eigenen Konzertreihe.
 
 ## Der Zwiebelturm
@@ -122,4 +122,4 @@ abmontiert.
 Der Bund fördert die Sanierung mit 782.500 Euro aus dem
 Denkmalschutz-Sonderprogramm. Rund die Hälfte der auf 1,6 Millionen Euro
 geschätzten Gesamtkosten tragen Kirchenkreis und Kirchengemeinde — unterstützt
-vom Verein „Wir für St. Bartholomäus".
+vom Verein „Wir für St. Bartholomäus“.

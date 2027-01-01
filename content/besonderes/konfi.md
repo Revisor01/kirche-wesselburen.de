@@ -1,7 +1,7 @@
 ---
 gemeinden: [wessel, neuen, buesum, urlauber]
 title: Konfi-Zeit
-kachelTitel: "Konfizeit"
+kachelTitel: "Konfi-Zeit"
 kachelBild: /images/uploads/konfi-italien.jpg
 kachelCta: Zur Konfi-Zeit
 kopf: bild

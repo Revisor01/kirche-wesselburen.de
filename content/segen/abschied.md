@@ -104,8 +104,8 @@ bausteine:
 
     {{< frage titel="Gibt es ein Trauercafé?" >}}
     Ja, wir haben in der Gemeinde ein Trauercafé, in dem Sie gemeinsam mit anderen
-    Trauernden Trost finden können. Die Termine stehen im Gemeindebrief und auf der
-    Startseite.
+    Trauernden Trost finden können. Die Termine stehen im Sünndag und unter
+    [Termine](/termine/).
     {{< /frage >}}
 
     {{< frage titel="Was kostet eine Trauerfeier?" >}}

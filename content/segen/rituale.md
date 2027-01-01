@@ -43,7 +43,7 @@ bausteine:
       zur Schöpfung — und in den Segen.
   - kicker: Vor der Taufe
     titel: Segen für ein Neugeborenes
-    text: Manche Eltern wollen erst einmal nur „Hallo" sagen und noch nicht taufen. Ein Segen reicht für
+    text: Manche Eltern wollen erst einmal nur „Hallo“ sagen und noch nicht taufen. Ein Segen reicht für
       den Anfang.
     ziel: /segen/taufe/
     zielText: Zur Taufe

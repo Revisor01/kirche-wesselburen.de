@@ -368,7 +368,7 @@ test('Konfiseite nach dem Muster: Fotoraster mit vier Fotos, „Gut zu wissen“
   assert.equal((k.match(/^- typ: wissen$/gm) || []).length, 1);
   assert.ok(!k.includes('- typ: personen'));
   assert.ok(!k.includes('- typ: hinweis'));
-  assert.ok(k.includes('  knopf: Zur Konfizeit anmelden\n'));
+  assert.ok(k.includes('  knopf: Zur Konfi-Zeit anmelden\n'));
   const b = fs.readFileSync(path.join(__dirname, '../layouts/partials/baustein-kopf.html'), 'utf8');
   assert.ok(b.includes('<div class="kasu-section-bilder">'));
   assert.match(css, /\.kasu-section-bilder__feld:nth-child\(4n\+1\), \.kasu-section-bilder__feld:nth-child\(4n\) \{ grid-column: span 3; \}/);

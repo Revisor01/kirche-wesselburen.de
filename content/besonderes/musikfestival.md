@@ -18,7 +18,7 @@ lead: |
 aufStartseite: true
 inNavigation: true
 kontaktName: Gunnar Sundebo
-kontaktRolle: Kirchenmusiker
+kontaktRolle: Kirchenmusikdirektor
 ---
 
 ## Warum Wesselburen

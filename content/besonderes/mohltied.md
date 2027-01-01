@@ -191,7 +191,7 @@ bausteine:
   - titel: Zeit spenden
     text: Service, Küche, Auf- und Abbau. Einen Tag oder mehrere — Tatkraft und Zuwendung.
   - titel: Sachen spenden
-    text: Über das „Kaufhaus mit Herz" der AWO Wesselburen — warme Kleidung und mehr.
+    text: Über das „Kaufhaus mit Herz“ der AWO Wesselburen — warme Kleidung und mehr.
   - titel: Geld spenden
     text: "IBAN DE22 5206 0410 3306 4031 07 · Stichwort: Mohltied-Kirche · ab 100 € mit Spendenbescheinigung"
   personen:

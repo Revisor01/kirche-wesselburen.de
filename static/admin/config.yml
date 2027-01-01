@@ -914,7 +914,7 @@ collections:
     label: Worum geht es?
     widget: string
     required: false
-    hint: 'Steht klein über der Überschrift. Etwa: Eine Trauung · Ein Abschied · Aus der Konfizeit'
+    hint: 'Steht klein über der Überschrift. Etwa: Eine Trauung · Ein Abschied · Aus der Konfi-Zeit'
   - name: gemeinde
     label: Gemeinde
     widget: select

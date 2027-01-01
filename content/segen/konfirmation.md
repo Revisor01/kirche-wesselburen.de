@@ -87,7 +87,7 @@ bausteine:
   karten:
   - kicker: Phase 1
     titel: Kennenlernen und Grundlagen
-    text: 'Willkommen in deiner Konfizeit am 31. Mai 2026: um 9:30 Uhr Gottesdienst in Büsum, danach bis
+    text: 'Willkommen in deiner Konfi-Zeit am 31. Mai 2026: um 9:30 Uhr Gottesdienst in Büsum, danach bis
       12 Uhr gemeinsam mit den Eltern, bis 15 Uhr nur die Konfis mit App, Gottesdienst und Bibel.'
   - kicker: Phase 2
     titel: Intensivzeit
@@ -103,7 +103,7 @@ bausteine:
       (14 Uhr).
 - typ: wissen
   label: Gut zu wissen
-  titel: Häufige Fragen zur Konfizeit
+  titel: Häufige Fragen zur Konfi-Zeit
   text: |
     {{< fragen >}}
     {{< frage titel="Wofür gibt es Points?" >}}
@@ -120,11 +120,11 @@ bausteine:
     {{< /frage >}}
 
     {{< frage titel="Muss man getauft sein?" >}}
-    Nein. Wer nicht getauft ist, wird während der Konfizeit getauft — oft ist das
+    Nein. Wer nicht getauft ist, wird während der Konfi-Zeit getauft — oft ist das
     einer der schönsten Momente des Jahres.
     {{< /frage >}}
 
-    {{< frage titel="Was kostet die Konfizeit?" >}}
+    {{< frage titel="Was kostet die Konfi-Zeit?" >}}
     Die Konfi-Fahrt kostet etwa 100 Euro, die Kirchenübernachtung 10 Euro. Bei
     finanziellen Fragen finden wir gemeinsam eine Lösung.
     {{< /frage >}}
@@ -165,9 +165,9 @@ bausteine:
     zielText: Zur Konfi-Quest-App
 - typ: formular
   label: Anfragen
-  titel: Anmeldung zur Konfizeit
+  titel: Anmeldung zur Konfi-Zeit
   intro: Wer im nächsten Jahrgang dabei sein möchte, meldet sich hier an.
-  knopf: Zur Konfizeit anmelden
+  knopf: Zur Konfi-Zeit anmelden
   adresse: https://forms.churchdesk.com/f/khAlKq0Dtq/embed
   hoehe: 5000
 ---
