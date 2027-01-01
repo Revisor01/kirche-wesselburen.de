@@ -85,6 +85,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Jede Website gibt für die Vorschau der Redaktion nur noch Menschen und Bilder weiter, die sie selbst zeigt; Angaben ruhender Gemeinden liegen nicht mehr daneben.
 - Die Website einer Gemeinde zeigt bei den Geschichten nur noch die eigenen und die des ganzen Kirchspiels, nicht mehr die der Nachbargemeinden.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
 - Kleine Schriften sind größer, blasse Texte kräftiger, Knöpfe und Links am Handy leichter zu treffen.
