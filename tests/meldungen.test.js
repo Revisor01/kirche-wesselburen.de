@@ -125,3 +125,21 @@ test('Die Seite /meldungen/ trägt Ladezustand, Übersicht und einzelne Meldung 
   assert.ok(skripte.indexOf('js/meldungen.js') < skripte.indexOf('js/haupt.js'));
   assert.ok(lies('layouts/partials/head.html').includes('"meldungen"'));
 });
+
+test('Die Startseite zeigt höchstens drei aktuelle Meldungen, bei gewählter Gemeinde nur deren', () => {
+  const tag = (n) => '2026-12-' + n + 'T09:00:00.000Z';
+  const alle = [mit({ id: 1, publishDate: tag(28) }), mit({ id: 2, publishDate: tag(29), category: { name: 'Neuenkirchen' } }), mit({ id: 3, publishDate: tag(30) }),
+    mit({ id: 4, publishDate: tag(31) }), mit({ id: 5, publishDate: '2026-10-01T09:00:00.000Z' }), mit({ id: 6, publishDate: tag(27), category: { name: 'Neuenkirchen' } })];
+  assert.deepEqual(nummern(meldungen.fuerStart(alle, JETZT)), [4, 3, 2]);
+  assert.deepEqual(nummern(meldungen.fuerStart(alle, JETZT, 'all')), [4, 3, 2]);
+  assert.deepEqual(nummern(meldungen.fuerStart(alle, JETZT, 'neuen')), [2, 6]);
+  assert.deepEqual(nummern(meldungen.fuerStart([alle[4]], JETZT)), []);
+});
+
+test('Der Abschnitt der Startseite ist zunächst verborgen und steht zwischen Terminen und Geschichten', () => {
+  const start = lies('layouts/home.html');
+  assert.ok(start.includes('<section class="week meldungen-start" id="meldungen" data-meldungen-start hidden>'));
+  assert.ok(start.indexOf('id="woche"') < start.indexOf('data-meldungen-start'));
+  assert.ok(start.indexOf('data-meldungen-start') < start.indexOf('partial "geschichten-start.html"'));
+  assert.ok(start.indexOf('data-meldungen-start') < start.indexOf('id="besonderes"'));
+});

@@ -1,4 +1,4 @@
-/* Meldungen aus ChurchDesk (KAT: Meldung): Übersicht und einzelne Meldung unter /meldungen/. */
+/* Meldungen aus ChurchDesk (KAT: Meldung): Übersicht und einzelne Meldung unter /meldungen/, Abschnitt der Startseite. */
 (function () {
   'use strict';
 
@@ -63,6 +63,19 @@
         '<div class="meldungen-liste meldungen-liste--alt">' + zeilen(teile.vergangen) + '</div>' : '');
   }
 
+  /* Die Startseite zeigt höchstens drei aktuelle, bei gewählter Gemeinde nur deren. */
+  function fuerStart(alle, jetzt, wahl) {
+    return aufteilen(alle, jetzt).aktuell.filter(function (b) {
+      return !wahl || wahl === 'all' || b.gemeinde.slug === wahl;
+    }).slice(0, 3);
+  }
+
+  function startFuellen(abschnitt, alle) {
+    var liste = fuerStart(alle, new Date(), document.documentElement.dataset.gemeinde);
+    abschnitt.querySelector('[data-meldungen-start-liste]').innerHTML = liste.map(zeileHtml).join('');
+    abschnitt.hidden = !liste.length;
+  }
+
   function finden(alle, nummer, jetzt) {
     return alle.filter(function (b) { return String(b.id) === String(nummer) && stand(b, jetzt); })[0] || null;
   }
@@ -86,7 +99,8 @@
     var m = /[?&]id=(\d+)(?:&|$)/.exec(location.search);
     var einzel = m && document.querySelector('[data-meldung-inhalt]');
     var uebersicht = document.querySelector('[data-meldungen]');
-    if (!einzel && !uebersicht) return;
+    var abschnitt = document.querySelector('[data-meldungen-start]');
+    if (!einzel && !uebersicht && !abschnitt) return;
 
     window.ChurchDesk.beitraege().then(function (alle) {
       var jetzt = new Date();
@@ -96,10 +110,16 @@
         einzel.innerHTML = einzelHtml(b, jetzt, b && window.Geschichten.baumAus(b.langtext));
         return;
       }
-      uebersicht.innerHTML = listeHtml(aufteilen(alle, jetzt));
+      if (uebersicht) uebersicht.innerHTML = listeHtml(aufteilen(alle, jetzt));
+      if (abschnitt) {
+        startFuellen(abschnitt, alle);
+        /* Die Gemeindewahl der Startseite steht am Wurzelelement; ändert sie sich, ändert sich die Auswahl. */
+        new MutationObserver(function () { startFuellen(abschnitt, alle); })
+          .observe(document.documentElement, { attributes: true, attributeFilter: ['data-gemeinde'] });
+      }
     }).catch(function () {
       if (einzel) einzel.innerHTML = window.Geschichten.fehlerSeite('Die Meldung lässt sich gerade nicht laden.');
-      else uebersicht.innerHTML = fehler('Die Meldungen lassen sich gerade nicht laden.');
+      else if (uebersicht) uebersicht.innerHTML = fehler('Die Meldungen lassen sich gerade nicht laden.');
     });
   }
 
@@ -109,6 +129,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { istMeldung: istMeldung, stand: stand, aufteilen: aufteilen, ersterSatz: ersterSatz, zeileHtml: zeileHtml, listeHtml: listeHtml, finden: finden, einzelHtml: einzelHtml };
+    module.exports = { istMeldung: istMeldung, stand: stand, aufteilen: aufteilen, ersterSatz: ersterSatz, zeileHtml: zeileHtml, listeHtml: listeHtml, finden: finden, einzelHtml: einzelHtml, fuerStart: fuerStart };
   }
 })();

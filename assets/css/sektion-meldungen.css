@@ -33,3 +33,7 @@
 .eine-geschichte .gesch-einzeln { min-height: 100svh; }
 .gesch-einzeln:has(.cd-lade) .termin-zurueck { display: none; }
 .gesch-einzeln:not(:has(.m-hero)) > [data-meldung-inhalt]::before { content: ''; display: block; height: 5.5rem; background: var(--fg); }
+
+/* Startseite: die Zeilen bleiben in der Lesebreite, der Abschnitt schließt dichter an die Termine an. */
+.meldungen-start { padding-top: 0; scroll-margin-top: 9rem; }
+.meldungen-start .meldungen-liste { max-width: 62rem; }
