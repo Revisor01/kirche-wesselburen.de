@@ -174,3 +174,18 @@ test('Ein überlanges Wort in einer Meldung bricht um, statt die Seite zu verbre
   assert.match(css, /\.meldung \{[^}]*grid-template-columns: minmax\(0, 1fr\);[^}]*overflow-wrap: anywhere;/);
   assert.match(css, /\.meldeband-text span \{ overflow-wrap: anywhere;/);
 });
+
+test('Die Zeile BIS gilt bis zum Ende des Tages vor Ort, im Winter wie im Sommer, und steht nicht im Text', () => {
+  const bis = (tag) => mit({ summary: `<p>KAT: Meldung, Wichtig</p><p>BIS: ${tag}</p><p>Das Büro ist zu.</p>` });
+  const winter = bis('10.1.2027');
+  assert.equal(winter.ablauf.toISOString(), '2027-01-10T23:00:00.000Z');
+  assert.equal(bis('10. 07. 2027').ablauf.toISOString(), '2027-07-10T22:00:00.000Z');
+  assert.equal(winter.anriss, 'Das Büro ist zu.');
+  assert.deepEqual(winter.kategorien, ['Meldung', 'Wichtig']);
+  assert.equal(meldungen.stand(winter, new Date('2027-01-10T22:59:00.000Z')), 'aktuell');
+  assert.equal(meldungen.stand(winter, new Date('2027-01-10T23:00:00.000Z')), 'vergangen');
+});
+
+test('Ein unmögliches Datum hinter BIS zählt nicht, dann gelten 14 Tage', () => {
+  assert.equal(mit({ summary: '<p>KAT: Meldung</p><p>BIS: 31.2.2027</p>' }).ablauf, null);
+});
