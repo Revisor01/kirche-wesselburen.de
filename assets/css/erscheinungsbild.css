@@ -1003,3 +1003,16 @@ button, input, select, textarea { font-family: inherit; }
 .m-label.m-label, .m-stimmen .m-label { display: flex; align-items: baseline; gap: .6rem; margin-bottom: var(--s2); font-family: 'Barlow', system-ui, sans-serif; font-weight: 500; color: color-mix(in srgb, var(--akzent) 88%, var(--fg)); }
 .m-label::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; align-self: center; }
 .section-label, .kasu-section-label, .m-label { margin-bottom: var(--s2); }
+
+/* ---- Nächster Gottesdienst: Knopf 44 px hoch, das Fenster steht neben ihm; am Handy ist er die erste Zeile im Menü. ---- */
+.nav-live-huelle { position: relative; display: inline-flex; }
+.nav-live-huelle:has(> .nav-live[hidden]) { display: none; }
+.nav-live { min-height: 2.75rem; }
+.nav-live-pop, .nav-live-pop-date, #navLivePopRows { display: block; }
+.nav-live.open + .nav-live-pop { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.nav-live-pop, .nav-live-pop *, .mobile-nav-live .nav-live-row * { font-size: var(--t-klein); }
+.mobile-nav-live { display: grid; gap: .15rem; margin-bottom: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--rund); background: var(--flaeche); color: var(--fg); text-decoration: none; }
+.mobile-nav-live-label { font-size: var(--t-klein); color: var(--muted); }
+.mobile-nav-live-wann { font-family: 'Spectral', serif; font-size: var(--t-karte); line-height: 1.2; }
+.mobile-nav-live-rows { display: block; margin-top: .3rem; }
+.mobile-nav-live .nav-live-row { border-bottom-color: var(--border); }

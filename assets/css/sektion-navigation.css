@@ -630,5 +630,5 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 @media (min-width: 900px) { .nav-mega-inner { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 
-/* Mit zwei Gemeindenamen passen Menü und Gottesdienstknopf erst ab 1560 px nebeneinander; gemessen, nicht geschätzt. */
-@media (max-width: 1559px) { .nav-inner:has(.nav-logo--mehrere) .nav-live { display: none !important; } }
+/* Mit zwei Gemeindenamen passen Menü und Gottesdienstknopf erst ab 1520 px nebeneinander (gut 20 px Luft beim breitesten Wochentag); gemessen, nicht geschätzt. */
+@media (max-width: 1519px) { .nav-inner:has(.nav-logo--mehrere) .nav-live-huelle { display: none !important; } }

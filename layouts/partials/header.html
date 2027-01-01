@@ -201,14 +201,16 @@
         </span>
       {{- end }}
 
-      {{- /* Der nächste Gottesdienst — wird nachgeladen. */ -}}
-      <button class="nav-live" id="navLive" type="button" hidden>
-        <span id="navLiveLabel">Nächster Gottesdienst</span>
-        <div class="nav-live-pop" id="navLivePop">
-          <div class="nav-live-pop-date" id="navLivePopDate"></div>
-          <div id="navLivePopRows"></div>
-        </div>
-      </button>
+      {{- /* Der nächste Gottesdienst wird nachgeladen; das Aufklappfenster steht neben dem Knopf, nicht in ihm. */ -}}
+      <span class="nav-live-huelle">
+        <button class="nav-live" id="navLive" type="button" hidden aria-expanded="false" aria-controls="navLivePop">
+          <span class="visually-hidden">Nächster Gottesdienst: </span><span id="navLiveLabel">Nächster Gottesdienst</span>
+        </button>
+        <span class="nav-live-pop" id="navLivePop" role="group" aria-label="Nächster Gottesdienst">
+          <span class="nav-live-pop-date" id="navLivePopDate"></span>
+          <span id="navLivePopRows"></span>
+        </span>
+      </span>
     </nav>
   </div>
 </header>

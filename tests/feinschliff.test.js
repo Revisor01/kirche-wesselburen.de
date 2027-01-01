@@ -73,3 +73,45 @@ test('Unterseiten auf den fünf Stufen: Titel, Abschnittstitel, Kartentitel, Fli
   assert.doesNotMatch(block.split('/* Rubrik über Abschnittstiteln')[0], /font-size: (?!var\(--t-(titel|gross|karte|text|klein)\))/);
   assert.match(block, /\.m-label\.m-label, \.m-stimmen \.m-label \{[^}]*color: color-mix\(in srgb, var\(--akzent\) 88%, var\(--fg\)\); \}/);
 });
+
+const navi = require('../assets/js/navi.js');
+
+test('Menütitel kommt aus der Leiste: Kurzform vor dem ersten Namen, Leerraum bereinigt', () => {
+  const logo = (treffer) => ({ querySelector: (s) => (treffer[s] ? { textContent: treffer[s] } : null) });
+  assert.equal(navi.titelAusLeiste(logo({ '.nav-logo__kurz': ' Wesselburen ·\n Neuenkirchen ', '.nav-logo__ort': 'Kirchengemeinde Wesselburen' })), 'Wesselburen · Neuenkirchen');
+  assert.equal(navi.titelAusLeiste(logo({ '.nav-logo__ort': 'St. Clemens' })), 'St. Clemens');
+  assert.equal(navi.titelAusLeiste(logo({})), '');
+  assert.equal(navi.titelAusLeiste(null), '');
+});
+
+test('Offenes Menü legt den Rest der Seite still, geschlossen sich selbst; Skripte bleiben unberührt', () => {
+  const overlay = { tagName: 'DIV', inert: true };
+  const kopf = { tagName: 'HEADER', inert: false };
+  const inhalt = { tagName: 'MAIN', inert: false };
+  const skript = { tagName: 'SCRIPT' };
+  navi.stilllegen([kopf, inhalt, skript, overlay], overlay, true);
+  assert.deepEqual([kopf.inert, inhalt.inert, overlay.inert, 'inert' in skript], [true, true, false, false]);
+  navi.stilllegen([kopf, inhalt, skript, overlay], overlay, false);
+  assert.deepEqual([kopf.inert, inhalt.inert, overlay.inert], [false, false, true]);
+});
+
+test('Menü: Dialog mit aria-controls am Knopf, Fokus auf den ersten Eintrag und zurück zum Knopf', () => {
+  const js = lies('assets/js/navi.js');
+  assert.ok(js.includes("burger.setAttribute('aria-controls', 'mobile-nav');"));
+  assert.ok(js.includes("overlay.setAttribute('role', 'dialog');"));
+  assert.ok(js.includes('if (offen) (ersterEintrag(koerper) || schliessen).focus();'));
+  assert.ok(js.includes('else if (zurueck) burger.focus();'));
+  assert.ok(!js.includes('Kirchspiel <span>West</span>'));
+});
+
+test('Gottesdienstknopf: kein Block im Knopf, Zustand und Ziel benannt, Kennungen unverändert, 44 px hoch', () => {
+  const h = lies('layouts/partials/header.html');
+  assert.match(h, /<button class="nav-live" id="navLive" type="button" hidden aria-expanded="false" aria-controls="navLivePop">\n\s+<span class="visually-hidden">Nächster Gottesdienst: <\/span><span id="navLiveLabel">Nächster Gottesdienst<\/span>\n\s+<\/button>/);
+  for (const id of ['navLivePop', 'navLivePopDate', 'navLivePopRows']) assert.equal(h.split(`id="${id}"`).length, 2, id);
+  assert.doesNotMatch(h, /<button class="nav-live"[\s\S]*?<div[\s\S]*?<\/button>/);
+  assert.match(css, /\.nav-live \{ min-height: 2\.75rem; \}/);
+  assert.match(css, /\.nav-live\.open \+ \.nav-live-pop \{ opacity: 1;/);
+  const js = lies('assets/js/navi.js');
+  assert.ok(js.includes("live.setAttribute('aria-expanded', live.classList.contains('open') ? 'true' : 'false');"));
+  assert.ok(js.includes("if (live && live.classList.contains('open')) { live.classList.remove('open'); live.focus(); }"));
+});

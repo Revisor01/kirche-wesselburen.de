@@ -85,6 +85,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Das Menü am Handy lässt sich mit der Tastatur bedienen: Beim Öffnen steht der Fokus auf dem ersten Eintrag, Tab bleibt im Menü, Esc und das Kreuz führen zurück zum Menüknopf. Oben im Menü steht derselbe Name wie in der Leiste.
+- „Nächster Gottesdienst“ steht am Handy als erste Zeile im Menü und ist auf breiten Bildschirmen früher zu sehen; der Knopf ist größer, meldet Vorlesehilfen seinen Zustand und schließt mit Esc.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
 - Kleine Schriften sind größer, blasse Texte kräftiger, Knöpfe und Links am Handy leichter zu treffen.
 - Der Knopf mit dem nächsten Gottesdienst ragte bei mittelbreiten Bildschirmen rechts aus der Kopfleiste; er erscheint jetzt erst, wenn er neben das Menü passt.
