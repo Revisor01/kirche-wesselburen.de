@@ -8,6 +8,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased] - 0.1.0
 
 ### Hinzugefügt
+- Jedes Bildfeld der Redaktion erinnert an Einwilligung der Abgebildeten und Bildnachweis.
+- Anschrift, Öffnungszeit, Anreise und Kartenverweis einer Gemeinde sowie Gemeinden und Schwerpunkte der Menschen lassen sich in der Redaktion pflegen.
+- Die Redaktion hat eine Hilfeseite: Sie erklärt Speichern und Veröffentlichen, was in der Redaktion gepflegt wird und was in ChurchDesk (Termine, Meldungen, neue Predigten).
 - Blogbeiträge aus ChurchDesk erscheinen von selbst bei den Geschichten und auf der Startseite, jeder mit eigener Seite.
 - Sechs Geschichten aus dem Gemeindeleben: Frauenhilfe, Spende für Mohltied, Orange Day der Kita, Zwiebelturm und Glocken, Stimmen zu Mohltied und die App Moin Kark.
 - Fünf weitere Geschichten zum Lesen: Heiligabend in St. Jacobi, der Mittagstisch beim Mohltied, eine Frage aus der Konfi-Zeit, das Tauffest am Meer und die Worte am Grab. Jede führt am Ende auf die passende Seite.
@@ -85,6 +88,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Die Redaktion kann wieder speichern: „Entwurf speichern“ legt eine Änderung beiseite, „Veröffentlichen“ stellt sie online.
 - Jede Website gibt für die Vorschau der Redaktion nur noch Menschen und Bilder weiter, die sie selbst zeigt; Angaben ruhender Gemeinden liegen nicht mehr daneben.
 - Die Website einer Gemeinde zeigt bei den Geschichten nur noch die eigenen und die des ganzen Kirchspiels, nicht mehr die der Nachbargemeinden.
 - Der Fotonachweis bei Predigten, Terminen und Geschichten ist wieder zu sehen.
@@ -167,6 +171,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Die Auswahl „Gemeinde“ in der Redaktion nennt alle fünf Gemeinden und keine Farbnamen mehr; jeder Bereich erklärt in einer Zeile, wofür er da ist.
 - Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.
 - Schrift auf der ganzen Website ruhiger und besser lesbar: normale Schreibweise statt gesperrter Großbuchstaben, wenige einheitliche Größen, kleine Zeilen größer.
 - Der Orgelsommer zeigt die Pfeifen der Klapmeyer-Orgel statt einer Kirchenbank.

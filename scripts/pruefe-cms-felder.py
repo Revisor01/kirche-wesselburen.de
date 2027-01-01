@@ -143,6 +143,37 @@ if ohne_hinweis:
         print(f'  - {name}')
     sys.exit(1)
 
+# Die Redaktion zeigt die Beschreibung einer Sammlung einzeilig und schneidet den Rest ab; an Dateien kennt sie keine.
+beschreibung = [f"{s['name']}: fehlt" for s in konfig['collections'] if not s.get('description')]
+beschreibung += [f"{s['name']}: {len(s['description'])} Zeichen" for s in konfig['collections'] if len(s.get('description') or '') > 110]
+beschreibung += [f"{s['name']}/{d['name']}: an einer Datei wirkungslos" for s in konfig['collections'] for d in s.get('files') or [] if 'description' in d]
+if beschreibung:
+    print('Jede Sammlung braucht eine Beschreibung von höchstens 110 Zeichen:')
+    for zeile in beschreibung:
+        print(f'  - {zeile}')
+    sys.exit(1)
+
+# Hochgeladene Bilder liegen öffentlich; jedes Bildfeld erinnert deshalb an Einwilligung und Nachweis.
+BILDHINWEIS = 'Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
+ohne_bildhinweis = []
+def sammle_bildfelder(o, pfad=''):
+    if isinstance(o, dict):
+        hier = f"{pfad}/{o['name']}" if isinstance(o.get('name'), str) else pfad
+        if o.get('widget') == 'image' and not str(o.get('hint', '')).endswith(BILDHINWEIS):
+            ohne_bildhinweis.append(hier)
+        for wert in o.values():
+            sammle_bildfelder(wert, hier)
+    elif isinstance(o, list):
+        for eintrag in o:
+            sammle_bildfelder(eintrag, pfad)
+sammle_bildfelder(konfig['collections'])
+if ohne_bildhinweis:
+    print('Diesen Bildfeldern fehlt am Ende des Hinweises der gemeinsame Satz zu Einwilligung und Bildnachweis:')
+    for name in sorted(set(ohne_bildhinweis)):
+        print(f'  - {name}')
+    print(f'\nDer Satz: {BILDHINWEIS}')
+    sys.exit(1)
+
 # Ein leeres Pflichtfeld in vorhandenem Inhalt sperrt das Speichern der ganzen Seite in der Redaktion.
 def ist_leer(wert):
     return wert is None or wert == '' or wert == []
@@ -272,25 +303,72 @@ if luecken:
         print(f'  - {zeile}')
     sys.exit(1)
 
-# Ein Schlüssel ohne Feld im Formular kann beim Speichern in der Redaktion verloren gehen.
-ohne_feld = []
+# Je Datei und Sammlung, auch in der Tiefe: eine Angabe ohne Feld im eigenen Formular kann niemand pflegen.
+ohne_feld, ohne_option = [], []
 def kopf_von(datei):
     teile = open(datei, encoding='utf-8').read().split('---', 2)
     return (yaml.safe_load(teile[1]) or {}) if len(teile) == 3 else {}
+
+def pruefe_schluessel(felder, daten, pfad):
+    bekannt = {f['name']: f for f in felder or []}
+    for schluessel, wert in (daten or {}).items():
+        feld = bekannt.get(schluessel)
+        if feld is None:
+            ohne_feld.append(f'{pfad}: {schluessel}')
+        elif feld.get('widget') == 'select' and feld.get('options'):
+            erlaubt = {o['value'] if isinstance(o, dict) else o for o in feld['options']}
+            ohne_option.extend(f'{pfad}: {schluessel} = {w!r}' for w in (wert if isinstance(wert, list) else [wert])
+                               if w not in erlaubt and w not in ('', None))
+        elif isinstance(wert, dict) and feld.get('fields'):
+            pruefe_schluessel(feld['fields'], wert, f'{pfad}.{schluessel}')
+        elif isinstance(wert, list):
+            for i, eintrag in enumerate(wert):
+                if not isinstance(eintrag, dict):
+                    continue
+                stelle = f'{pfad}.{schluessel}.{i}'
+                if feld.get('types'):
+                    typfeld = feld.get('typeKey', 'type')
+                    typ = next((t for t in feld['types'] if t['name'] == eintrag.get(typfeld)), None)
+                    if typ:
+                        pruefe_schluessel(typ.get('fields'), {k: v for k, v in eintrag.items() if k != typfeld}, f"{stelle}<{typ['name']}>")
+                elif feld.get('fields'):
+                    pruefe_schluessel(feld['fields'], eintrag, stelle)
+
 for sammlung in konfig['collections']:
     if sammlung.get('folder'):
-        felder = {f['name'] for f in sammlung['fields']}
-        for datei in glob.glob(f"{sammlung['folder']}/*.md"):
+        for datei in sorted(glob.glob(f"{sammlung['folder']}/*.md")):
             if not datei.endswith('/_index.md'):
-                ohne_feld += [f'{datei}: {k}' for k in kopf_von(datei) if k not in felder]
+                pruefe_schluessel(sammlung['fields'], kopf_von(datei), datei)
     for eintrag in sammlung.get('files') or []:
-        if eintrag['file'].endswith('.md'):
-            felder = {f['name'] for f in eintrag.get('fields') or []}
-            ohne_feld += [f"{eintrag['file']}: {k}" for k in kopf_von(eintrag['file']) if k not in felder]
+        felder = eintrag.get('fields') or []
+        daten = kopf_von(eintrag['file']) if eintrag['file'].endswith('.md') else yaml.safe_load(open(eintrag['file'], encoding='utf-8'))
+        if len(felder) == 1 and felder[0].get('root'):
+            daten = {felder[0]['name']: daten}
+        pruefe_schluessel(felder, daten, eintrag['file'])
+# Der Baustein „Erzählung“ zeigt Label und Zitatquelle nicht an; ein Feld dafür liefe ins Leere.
+OHNE_ANZEIGE = {'content/musik.md.bausteine[]<erzaehlung>: label', 'content/musik.md.bausteine[]<erzaehlung>: zitatQuelle'}
+ohne_feld = sorted({re.sub(r'\.\d+', '[]', z) for z in ohne_feld} - OHNE_ANZEIGE)
 if ohne_feld:
-    print('Diese Angaben haben kein Feld in der Redaktion und können beim Speichern verloren gehen:')
-    for zeile in sorted(ohne_feld)[:30]:
+    print('Diese Angaben haben kein Feld im Formular ihrer Datei oder Sammlung; die Redaktion kann sie nicht pflegen:')
+    for zeile in ohne_feld:
         print(f'  - {zeile}')
+    sys.exit(1)
+
+# Ein Wert, den die Auswahl nicht kennt, zeigt die Redaktion als leer an.
+if ohne_option:
+    print('Diese Werte stehen im Inhalt, fehlen aber in der Auswahl ihres Feldes:')
+    for zeile in sorted({re.sub(r'\.\d+', '[]', z) for z in ohne_option}):
+        print(f'  - {zeile}')
+    sys.exit(1)
+
+# Datendateien ohne Formular sind nur hier ausgenommen, wenn sie Technik sind und keine Inhalte.
+NUR_TECHNIK = {'data/weiterleitungen.yaml'}
+ohne_formular = sorted(set(glob.glob('data/*.yaml')) - NUR_TECHNIK
+                       - {e['file'] for s in konfig['collections'] for e in s.get('files') or []})
+if ohne_formular:
+    print('Diese Datendateien haben kein Formular in der Redaktion:')
+    for datei in ohne_formular:
+        print(f'  - {datei}')
     sys.exit(1)
 
 print(f'Alle {len(pruefen)} redaktionellen Felder sind im CMS pflegbar, kein CMS-Feld läuft ins Leere.')
