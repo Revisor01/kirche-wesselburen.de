@@ -5,6 +5,13 @@
   /* Im vollen Kalender ja, auf Start- und Gemeindeseiten nicht: dort verdrängen sie die besonderen Termine. */
   var REGELMAESSIG = /kinderchor|kantorei|gospelchor|fl(ö|oe)te|pfadfinder|probe|caf(é|e) international|caf(é|e) clemens/i;
 
+  /* Proben tragen eine eigene Kategorie; die übrigen Wochengruppen teilen ihre mit Einzelterminen und sind nur am Titel erkennbar. */
+  var KAT_PROBE = 71547;
+
+  function istGruppe(t) {
+    return (t.kategorieNummern || []).indexOf(KAT_PROBE) !== -1 || REGELMAESSIG.test(t.titel);
+  }
+
   /* Konzerte nach Kategorie ODER Titel: die Kategorie Konzert trägt fast kein echtes Konzert. */
   var KONZERT_TITEL = /konzert|musikalische mittagspause|wort und musik|orgelsommer|matinee|adventssingen|musikfestival|marienvesper|requiem|kantate/i;
   /* Christvesper und -mette sind Gottesdienste; die Marienvesper steht deshalb oben ausdrücklich. */
@@ -21,13 +28,10 @@
     });
   }
 
-  var WOCHENTAG = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-  var MONAT = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sept','Okt','Nov','Dez'];
+  var m = window.ChurchDesk.maskiert;
 
-  function uhrzeit(d) {
-    return d.getHours().toString().padStart(2,'0') + '.' +
-           d.getMinutes().toString().padStart(2,'0') + ' Uhr';
-  }
+  /* Datum und Uhrzeit schreibt allein der Formatierer des Abrufs. */
+  var zeit = window.ChurchDesk.zeit;
 
   /* ChurchDesk-Ortsnamen enthalten oft schon die Gemeinde; doppelt genannt wirkt es ungepflegt. */
   function raum(t) {
@@ -68,7 +72,7 @@
 
   /* Halbsätze wirken wie Fehler: unter 25 Zeichen nichts, sonst am Satzende vor 150 Zeichen kappen. */
   function anriss(t) {
-    var text = (t.beschreibung || (t.langtext || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ')).replace(/\s+/g, ' ').trim();
+    var text = (t.beschreibung || window.ChurchDesk.klartext(t.langtext)).replace(/\s+/g, ' ').trim();
     if (text.length < 25) return '';
     if (text.length <= 150) return text;
 
@@ -81,6 +85,45 @@
     return (wort > 60 ? stueck.slice(0, wort) : stueck) + ' …';
   }
 
+  /* Fällt aus, Geändert, Ausgebucht, Mit Anmeldung: überall dieselbe Marke, lesbar am Wort, nicht an der Farbe. */
+  function markenHtml(t) {
+    return window.ChurchDesk.marken(t).map(function (text) {
+      return '<span class="marke' + (text === 'Fällt aus' ? ' marke--aus' : '') + '">' + text + '</span>';
+    }).join('');
+  }
+
+  /* Alles aus ChurchDesk ist fremder Text und wird maskiert, bevor es ins Dokument kommt. */
+  function kachelHtml(t) {
+    var q = bildFuer(t);
+    var bild = q
+      ? '<div class="event-img" data-bildart="' + m(q.art) + '">' +
+          '<img src="' + m(q.bild) + '" alt="" loading="lazy" decoding="async">' +
+          (q.credit ? '<span class="event-credit">Foto: ' + m(q.credit) + '</span>' : '') +
+        '</div>'
+      : '<div class="event-img event-img--leer"></div>';
+
+    var tag = zeit.stuecke(t.beginn);
+    return bild +
+      '<div class="event-body">' +
+        '<div class="event-kal"><strong>' + tag.tag + '</strong>' +
+          '<span>' + tag.wochentagKurz + ' · ' + tag.monatKurz + '</span>' +
+          (t.ganztags ? '' : '<span>' + zeit.zeit(t) + '</span>') +
+        '</div>' +
+        '<div class="event-date">' +
+          '<span class="event-day">' + zeit.datum(t, 'kurz') + '</span>' +
+          (t.ganztags ? '' : '<span class="event-time">' + zeit.zeit(t) + '</span>') +
+        '</div>' +
+        (markenHtml(t) ? '<div class="event-marken">' + markenHtml(t) + '</div>' : '') +
+        '<h3 class="event-title">' + m(t.titel) + '</h3>' +
+        '<div class="event-meta">' +
+          (t.gemeinde ? '<span class="event-ort">' + m(t.gemeinde.name) + '</span>' : '') +
+          (raum(t) ? '<span class="event-raum"> · ' + m(raum(t)) + '</span>' : '') +
+        '</div>' +
+        (anriss(t) ? '<p class="event-anriss">' + m(anriss(t)) + '</p>' : '') +
+        (t.personen ? '<span class="event-person">' + m(t.personen) + '</span>' : '') +
+      '</div>';
+  }
+
   function kachel(t) {
     var a = document.createElement('a');
     a.className = 'event-card';
@@ -89,44 +132,29 @@
       a.style.setProperty('--c-event', t.gemeinde.farbe);
       a.dataset.gem = t.gemeinde.slug;
     }
-
-    var q = bildFuer(t);
-    var bild = q
-      ? '<div class="event-img" data-bildart="' + q.art + '">' +
-          '<img src="' + q.bild + '" alt="" loading="lazy" decoding="async">' +
-          (q.credit ? '<span class="event-credit">Foto: ' + q.credit + '</span>' : '') +
-        '</div>'
-      : '<div class="event-img event-img--leer"></div>';
-
-    a.innerHTML =
-      bild +
-      '<div class="event-body">' +
-        '<div class="event-kal"><strong>' + t.beginn.getDate() + '</strong>' +
-          '<span>' + WOCHENTAG[t.beginn.getDay()] + ' · ' + MONAT[t.beginn.getMonth()] + '</span>' +
-          (t.ganztags ? '' : '<span>' + uhrzeit(t.beginn) + '</span>') +
-        '</div>' +
-        '<div class="event-date">' +
-          '<span class="event-day">' + WOCHENTAG[t.beginn.getDay()] + ' ' +
-            t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] + '</span>' +
-          (t.ganztags ? '' : '<span class="event-time">' + uhrzeit(t.beginn) + '</span>') +
-        '</div>' +
-        '<h3 class="event-title">' + t.titel + '</h3>' +
-        '<div class="event-meta">' +
-          (t.gemeinde ? '<span class="event-ort">' + t.gemeinde.name + '</span>' : '') +
-          (raum(t) ? '<span class="event-raum"> · ' + raum(t) + '</span>' : '') +
-        '</div>' +
-        (anriss(t) ? '<p class="event-anriss">' + anriss(t) + '</p>' : '') +
-        (t.personen ? '<span class="event-person">' + t.personen + '</span>' : '') +
-      '</div>';
+    a.innerHTML = kachelHtml(t);
     return a;
   }
 
 
   /* Tagesliste: bei vielen Terminen lesbarer als ein Kachelraster. */
-  var WOCHENTAG_LANG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  var tagesSchluessel = zeit.tagSchluessel;
 
-  function tagesSchluessel(d) {
-    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+  function zeileHtml(t) {
+    var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || '');
+
+    return '<div class="k-event-time">' + zeit.zeit(t) + '</div>' +
+      '<div class="k-event-body">' +
+        '<div class="k-event-tags">' +
+          markenHtml(t) +
+          (art ? '<span class="k-event-cat">' + m(art) + '</span>' : '') +
+          (t.gemeinde ? '<span class="k-event-gem">' + m(t.gemeinde.name) + '</span>' : '') +
+        '</div>' +
+        '<h3 class="k-event-title">' + m(t.titel) + '</h3>' +
+        (raum(t) ? '<div class="k-event-people">' + m(raum(t)) + '</div>' : '') +
+      '</div>' +
+      (t.bild ? '<div class="k-event-image"><img src="' + m(t.bild) +
+                '" alt="" loading="lazy" decoding="async"></div>' : '');
   }
 
   function terminZeile(t) {
@@ -137,32 +165,24 @@
       a.style.setProperty('--gc', t.gemeinde.farbe);
       a.dataset.gem = t.gemeinde.slug;
     }
-
-    var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || '');
-
-    a.innerHTML =
-      '<div class="k-event-time">' + (t.ganztags ? 'ganztags' : uhrzeit(t.beginn)) + '</div>' +
-      '<div class="k-event-body">' +
-        '<div class="k-event-tags">' +
-          (t.abgesagt ? '<span class="k-event-cat k-event-cat--aus">Fällt aus</span>' : '') +
-          (art ? '<span class="k-event-cat">' + art + '</span>' : '') +
-          (t.gemeinde ? '<span class="k-event-gem">' + t.gemeinde.name + '</span>' : '') +
-        '</div>' +
-        '<h3 class="k-event-title">' + t.titel + '</h3>' +
-        (raum(t) ? '<div class="k-event-people">' + raum(t) + '</div>' : '') +
-      '</div>' +
-      (t.bild ? '<div class="k-event-image"><img src="' + t.bild +
-                '" alt="" loading="lazy" decoding="async"></div>' : '');
+    a.innerHTML = zeileHtml(t);
     return a;
   }
 
-  function alsListe(behaelter, liste) {
-    behaelter.innerHTML = '';
+  var LUECKE = '<p class="cd-luecke" role="status">Ein Teil der Termine lässt sich gerade nicht laden. ' +
+    '<button type="button" class="cd-luecke-knopf" data-erneut="1">Erneut versuchen</button></p>';
+
+  function alsListe(behaelter, liste, teilweise) {
+    behaelter.innerHTML = teilweise ? LUECKE : '';
     if (!liste.length) {
-      behaelter.innerHTML = '<p class="k-empty">Zurzeit sind keine Termine eingetragen.</p>';
+      behaelter.insertAdjacentHTML('beforeend', '<p class="k-empty">Zurzeit sind keine Termine eingetragen.</p>');
       return;
     }
 
+    tagesBloecke(behaelter, liste);
+  }
+
+  function tagesBloecke(behaelter, liste) {
     var heute = tagesSchluessel(new Date());
     var tage = [];
     var nachTag = {};
@@ -175,12 +195,12 @@
     tage.forEach(function (tag) {
       var block = document.createElement('div');
       block.className = 'k-day-block' + (tag.schluessel === heute ? ' is-today' : '');
-      var d = tag.datum;
+      var d = zeit.stuecke(tag.datum);
 
       var kopf = document.createElement('div');
       kopf.className = 'k-day-date';
-      kopf.innerHTML = '<strong>' + d.getDate() + '. ' + MONAT[d.getMonth()] + '</strong>' +
-                       '<span>' + WOCHENTAG_LANG[d.getDay()] + '</span>' +
+      kopf.innerHTML = '<strong>' + d.tag + '. ' + d.monatKurz + '</strong>' +
+                       '<span>' + d.wochentagLang + '</span>' +
                        (tag.schluessel === heute ? '<span class="k-heute">Heute</span>' : '');
 
       var spalte = document.createElement('div');
@@ -191,6 +211,140 @@
       block.appendChild(spalte);
       behaelter.appendChild(block);
     });
+  }
+
+  /* ---------- Voller Kalender der Terminseite ---------- */
+
+  var MONATE_ANFANG = 2;
+
+  function kalenderAuswahl(alle, wahl) {
+    return alle.filter(function (t) {
+      if (wahl.gemeinde && !(t.gemeinde && t.gemeinde.slug === wahl.gemeinde)) return false;
+      if (wahl.art === 'gottesdienst') return t.istGottesdienst;
+      return wahl.gruppen || !istGruppe(t);
+    });
+  }
+
+  function nachMonaten(liste) {
+    var monate = [];
+    liste.forEach(function (t) {
+      var d = zeit.stuecke(t.beginn);
+      var schluessel = d.jahr + '-' + d.monatNummer;
+      var letzter = monate[monate.length - 1];
+      if (!letzter || letzter.schluessel !== schluessel) {
+        letzter = { schluessel: schluessel, titel: d.monatLang, jahr: d.jahr, termine: [] };
+        monate.push(letzter);
+      }
+      letzter.termine.push(t);
+    });
+    return monate;
+  }
+
+  /* Die ersten Monate mit Terminen; der Rest bleibt zählbar, damit nichts still verschwindet. */
+  function kalenderPlan(liste, anzahlMonate) {
+    var monate = nachMonaten(liste);
+    var spaeter = monate.slice(anzahlMonate);
+    return {
+      monate: monate.slice(0, anzahlMonate),
+      weitere: spaeter.length,
+      rest: spaeter.reduce(function (n, x) { return n + x.termine.length; }, 0),
+      bis: spaeter.length ? spaeter[spaeter.length - 1] : null
+    };
+  }
+
+  function wahlAusAdresse(suche) {
+    var p = new URLSearchParams(suche || '');
+    var slug = p.get('gemeinde') || '';
+    var bekannt = (window.CD_GEMEINDEN || []).some(function (g) { return g.slug === slug; });
+    var monate = parseInt(p.get('monate'), 10);
+    return {
+      gemeinde: bekannt ? slug : '',
+      art: p.get('art') === 'gottesdienst' ? 'gottesdienst' : '',
+      gruppen: p.get('gruppen') === '1',
+      monate: monate >= MONATE_ANFANG && monate <= 24 ? monate : MONATE_ANFANG
+    };
+  }
+
+  function adresseAusWahl(wahl) {
+    var teile = [];
+    if (wahl.gemeinde) teile.push('gemeinde=' + encodeURIComponent(wahl.gemeinde));
+    if (wahl.art) teile.push('art=' + encodeURIComponent(wahl.art));
+    if (wahl.gruppen) teile.push('gruppen=1');
+    if (wahl.monate > MONATE_ANFANG) teile.push('monate=' + wahl.monate);
+    return teile.length ? '?' + teile.join('&') : '';
+  }
+
+  function wahlVon(behaelter) {
+    return {
+      gemeinde: behaelter.dataset.gemeinde || '',
+      art: behaelter.dataset.art || '',
+      gruppen: behaelter.dataset.gruppen === '1',
+      monate: parseInt(behaelter.dataset.monate, 10) || MONATE_ANFANG
+    };
+  }
+
+  function wahlSetzen(behaelter, wahl) {
+    ['gemeinde', 'art'].forEach(function (feld) {
+      if (wahl[feld]) behaelter.dataset[feld] = wahl[feld];
+      else delete behaelter.dataset[feld];
+    });
+    behaelter.dataset.gruppen = wahl.gruppen ? '1' : '';
+    behaelter.dataset.monate = wahl.monate;
+  }
+
+  /* Knöpfe und Adresse zeigen denselben Stand wie die Liste: so bleibt ein geteilter Link gültig und Zurück führt in dieselbe Auswahl. */
+  function wahlZeigen(behaelter) {
+    var wahl = wahlVon(behaelter);
+    var seite = behaelter.closest('.termin-liste') || document;
+    seite.querySelectorAll('.k-filters button').forEach(function (k) {
+      var an = k.dataset.gem !== undefined ? (k.dataset.gem || '') === wahl.gemeinde
+             : k.dataset.art !== undefined ? (k.dataset.art || '') === wahl.art
+             : wahl.gruppen;
+      k.classList.toggle('active', an);
+      k.setAttribute('aria-pressed', an ? 'true' : 'false');
+      /* Bei „Gottesdienste“ gibt es keine Gruppen zu zeigen. */
+      if (k.dataset.gruppen !== undefined) k.disabled = wahl.art === 'gottesdienst';
+    });
+    if (document.documentElement.classList.contains('ein-termin')) return;
+    history.replaceState(history.state, '', location.pathname + adresseAusWahl(wahl) + location.hash);
+  }
+
+  function alsKalender(behaelter, alle, zuNeuemMonat) {
+    var wahl = wahlVon(behaelter);
+    var liste = kalenderAuswahl(alle, wahl);
+    var plan = kalenderPlan(liste, wahl.monate);
+    var vorher = behaelter.querySelectorAll('.k-month-section').length;
+
+    behaelter.innerHTML = alle.teilweise ? LUECKE : '';
+    if (!liste.length) {
+      behaelter.insertAdjacentHTML('beforeend', '<p class="k-empty">' + (wahl.gemeinde || wahl.art
+        ? 'Für diese Auswahl ist zurzeit nichts eingetragen.'
+        : 'Zurzeit sind keine Termine eingetragen.') + '</p>');
+      return;
+    }
+
+    plan.monate.forEach(function (monat) {
+      var abschnitt = document.createElement('section');
+      abschnitt.className = 'k-month-section';
+      abschnitt.innerHTML = '<h2 class="k-month-title" tabindex="-1">' + monat.titel +
+        ' <span class="k-month-title-year">' + monat.jahr + '</span></h2>';
+      tagesBloecke(abschnitt, monat.termine);
+      behaelter.appendChild(abschnitt);
+    });
+
+    if (plan.weitere) {
+      behaelter.insertAdjacentHTML('beforeend', '<div class="k-mehr">' +
+        '<button type="button" class="btn" data-mehr-monate="1">Weitere Monate zeigen</button>' +
+        '<p class="k-mehr-stand">Noch ' + plan.rest + (plan.rest === 1 ? ' Termin' : ' Termine') + ' bis ' + plan.bis.titel + ' ' + plan.bis.jahr + '</p></div>');
+      behaelter.querySelector('[data-mehr-monate]').addEventListener('click', function () {
+        behaelter.dataset.monate = wahl.monate + 2;
+        alsKalender(behaelter, alle, true);
+        wahlZeigen(behaelter);
+      });
+    }
+    /* Nach „Weitere Monate“ liegt der Fokus auf dem ersten neuen Monat, sonst stünde er auf einem entfernten Knopf. */
+    var neu = zuNeuemMonat && behaelter.querySelectorAll('.k-month-section')[vorher];
+    if (neu) neu.querySelector('.k-month-title').focus({ preventScroll: true });
   }
 
   /* Wischreihe für Konzerte; Steuerung wie beim Bilder-Karussell, ohne Skript seitlich scrollbar. */
@@ -304,6 +458,8 @@
     var nurKategorie = behaelter.dataset.kategorie;
     var nurArt = behaelter.dataset.art;
 
+    if (behaelter.dataset.kalender !== undefined) { alsKalender(behaelter, alle); return; }
+
     var liste = window.ChurchDesk.nachNummern(alle.slice(), behaelter.dataset.nummern);
     if (nurGemeinde) {
       liste = liste.filter(function (t) { return t.gemeinde && t.gemeinde.slug === nurGemeinde; });
@@ -311,11 +467,9 @@
     if (nurKategorie) {
       liste = liste.filter(function (t) { return t.kategorien.indexOf(nurKategorie) !== -1; });
     }
-    /* Abgesagtes steht nur noch im Kalender, dort mit Hinweis. */
-    if (behaelter.dataset.ansicht !== 'liste') liste = liste.filter(function (t) { return !t.abgesagt; });
     /* Auf der Startseite ohne die wöchentlichen Gruppen. */
     if (behaelter.dataset.ohneGruppen !== undefined) {
-      liste = liste.filter(function (t) { return !REGELMAESSIG.test(t.titel); });
+      liste = liste.filter(function (t) { return !istGruppe(t); });
     }
     if (nurArt === 'gottesdienst') {
       liste = liste.filter(function (t) { return t.istGottesdienst; });
@@ -333,7 +487,7 @@
     }
     liste = liste.slice(0, anzahl);
 
-    if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste); return; }
+    if (behaelter.dataset.ansicht === 'liste') { alsListe(behaelter, liste, alle.teilweise); return; }
     /* Ohne Terminbilder wirken Karten gleichförmig; die Seite kann dann überall die Liste zeigen. */
     if (window.CD_LISTE) {
       var huelle0 = behaelter.closest('[data-verbergen-wenn-leer]');
@@ -366,31 +520,102 @@
     }
   }
 
+  function gottesdienstZeilenHtml(amTag) {
+    return amTag.map(function (t) {
+      return '<div class="nav-live-row">' +
+        '<span class="nav-live-time">' + zeit.zeit(t) + '</span>' +
+        '<span class="nav-live-body">' +
+          (t.gemeinde ? '<span class="nav-live-parish" data-gem="' + m(t.gemeinde.slug) + '">' +
+                        m(t.gemeinde.name) + '</span>' : '') +
+          '<span class="nav-live-title">' + m(t.titel) + '</span>' +
+        '</span></div>';
+    }).join('');
+  }
+
+  function wannKurz(t) {
+    return zeit.datum(t, 'kurz') + (t.ganztags ? '' : ' · ' + zeit.zeit(t));
+  }
+
+  /* Knopf der Kopfleiste: der nächste Gottesdiensttag mit allen Gottesdiensten dieses Tages. */
+  function gottesdienstKnopf(gd) {
+    var tag = tagesSchluessel(gd[0].beginn);
+    var amTag = gd.filter(function (t) { return tagesSchluessel(t.beginn) === tag; });
+    return { text: wannKurz(gd[0]), tag: zeit.tagLang(gd[0].beginn), zeilen: gottesdienstZeilenHtml(amTag) };
+  }
+
+  function markenzeichenText(t) {
+    return 'Nächster Termin: ' + wannKurz(t);
+  }
+
+  /* Eine Kopf-Folie: Angaben eines Termins und ihr Text, beides für den Bildwechsel der Startseite. */
+  function alsFolie(t) {
+    return {
+      titel: t.titel,
+      kicker: t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Als Nächstes'),
+      wann: wannKurz(t),
+      ort: (t.ort || '').replace(/\s*\|\s*/g, ' · '),
+      bild: t.bild,
+      farbe: t.gemeinde ? t.gemeinde.farbe : '',
+      url: t.link || '/termine/?id=' + t.id
+    };
+  }
+
+  function folieHtml(f) {
+    return '<p class="hero-kicker">' + m(f.kicker || 'Als Nächstes') + '</p>' +
+      '<h2 class="hero-title"><span class="reveal-line"><span>' + m(f.titel) + '</span></span></h2>' +
+      '<p class="hero-sub reveal-line"><span>' + m(f.wann || '') +
+        (f.ort ? ' · ' + m(f.ort) : '') + '</span></p>' +
+      (f.url ? '<div class="hero-actions"><a href="' + m(f.url) +
+        '" class="btn btn-solid">Zum Termin</a>' +
+        '<a href="#woche" class="hero-link">Alle Termine</a></div>' : '');
+  }
+
+  /* Dritter Zustand neben Liste und „nichts eingetragen“: der Abruf ist gescheitert. */
+  function fehlerHtml(buero) {
+    var nummer = buero && buero.telefon ? String(buero.telefon).replace(/[^+0-9]/g, '') : '';
+    return '<div class="cd-fehler" role="alert">' +
+      '<p class="cd-fehler-text">Die Termine lassen sich gerade nicht laden.</p>' +
+      '<div class="cd-fehler-wege"><button type="button" class="btn" data-erneut="1">Erneut versuchen</button>' +
+        (nummer ? '<p class="cd-fehler-tel">' + m(buero.name || 'Kirchenbüro') + ': <a href="tel:' + m(nummer) + '">' +
+          m(buero.telefonAnzeige || buero.telefon) + '</a></p>' : '') +
+      '</div></div>';
+  }
+
+  function fehlerZeigen(behaelter) {
+    var huelle = behaelter.closest('[data-verbergen-wenn-leer]');
+    if (huelle) { huelle.hidden = true; return; }
+    behaelter.innerHTML = fehlerHtml(window.CD_BUERO);
+  }
+
+  /* Abgesagtes wirbt nirgends: nicht im Knopf, nicht im Kopf, nicht auf den Markenzeichen. */
+  function fuerGottesdienstKnopf(alle) {
+    return alle.filter(function (t) { return t.istGottesdienst && !t.abgesagt; });
+  }
+
+  function fuerMarkenzeichen(t, jetzt) {
+    return t.abgesagt || t.beginn < jetzt ? null : motivFuer(t);
+  }
+
+  /* Kopf-Folien: Highlights im Vorlauf zuerst, dann ausdrücklich als Slider Markiertes, aufgefüllt mit bebilderten Terminen. */
+  function fuerKopf(alle, jetzt) {
+    var offen = alle.filter(function (t) { return !t.abgesagt; });
+    var cd = window.ChurchDesk;
+    var markiert = cd.nachVorrang(offen.filter(function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); }), jetzt);
+    var folien = markiert.concat(offen.filter(function (t) { return t.bild && markiert.indexOf(t) === -1; })
+      .slice(0, Math.max(0, 3 - markiert.length)));
+    return folien.length ? folien : offen.slice(0, 2);
+  }
+
   function naechsterGottesdienst(alle) {
     var knopf = document.getElementById('navLive');
     if (!knopf) return;
-    var gd = alle.filter(function (t) { return t.istGottesdienst && !t.abgesagt; });
+    var gd = fuerGottesdienstKnopf(alle);
     if (!gd.length) return;
 
-    var erster = gd[0];
-    var tag = tagesSchluessel(erster.beginn);
-    var amTag = gd.filter(function (t) { return tagesSchluessel(t.beginn) === tag; });
-
-    document.getElementById('navLiveLabel').textContent =
-      WOCHENTAG[erster.beginn.getDay()] + ' ' + uhrzeit(erster.beginn);
-    document.getElementById('navLivePopDate').textContent =
-      WOCHENTAG_LANG[erster.beginn.getDay()] + ', ' + erster.beginn.getDate() + '. ' +
-      MONAT[erster.beginn.getMonth()];
-
-    document.getElementById('navLivePopRows').innerHTML = amTag.map(function (t) {
-      return '<div class="nav-live-row">' +
-        '<span class="nav-live-time">' + uhrzeit(t.beginn) + '</span>' +
-        '<span class="nav-live-body">' +
-          (t.gemeinde ? '<span class="nav-live-parish" data-gem="' + t.gemeinde.slug + '">' +
-                        t.gemeinde.name + '</span>' : '') +
-          '<span class="nav-live-title">' + t.titel + '</span>' +
-        '</span></div>';
-    }).join('');
+    var angaben = gottesdienstKnopf(gd);
+    document.getElementById('navLiveLabel').textContent = angaben.text;
+    document.getElementById('navLivePopDate').textContent = angaben.tag;
+    document.getElementById('navLivePopRows').innerHTML = angaben.zeilen;
 
     knopf.hidden = false;
     knopf.addEventListener('click', function () { knopf.classList.toggle('open'); });
@@ -399,28 +624,53 @@
     });
   }
 
-  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel,
-    istRegelmaessig: function (t) { return REGELMAESSIG.test(t.titel); } };
+  window.Termine = { raum: raum, bildFuer: bildFuer, motivFuer: motivFuer, kachel: kachel, folieHtml: folieHtml, fehlerHtml: fehlerHtml,
+    istRegelmaessig: istGruppe };
 
   /* Der nächste passende Termin auf jedem Markenzeichen; ohne Treffer bleibt die Zeile weg. */
   function markenzeichenTermine(alle) {
     var karten = {};
     document.querySelectorAll('[data-markenzeichen]').forEach(function (k) { karten[k.getAttribute('href')] = k; });
     alle.forEach(function (t) {
-      var m = t.abgesagt || t.beginn < new Date() ? null : motivFuer(t);
-      var k = m && karten[m.url];
+      var motiv = fuerMarkenzeichen(t, new Date());
+      var k = motiv && karten[motiv.url];
       if (!k) return;
-      delete karten[m.url];
+      delete karten[motiv.url];
       var zeile = k.querySelector('[data-mz-termin]');
-      zeile.textContent = 'Nächster Termin: ' + WOCHENTAG_LANG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' + MONAT[t.beginn.getMonth()] +
-        (t.ganztags ? '' : ', ' + uhrzeit(t.beginn));
+      zeile.textContent = markenzeichenText(t);
       zeile.hidden = false;
     });
   }
 
+  /* Auch Seiten ohne Terminliste tragen den Gottesdienst-Knopf in der Kopfleiste. */
+  function brauchtTermine(seite) {
+    return seite.behaelter > 0 || seite.markenzeichen || seite.gottesdienstKnopf;
+  }
+
   function start() {
     var behaelter = document.querySelectorAll('[data-termine]');
-    if ((!behaelter.length && !document.querySelector('[data-markenzeichen]')) || !window.ChurchDesk) return;
+    if (!window.ChurchDesk || !brauchtTermine({
+      behaelter: behaelter.length,
+      markenzeichen: !!document.querySelector('[data-markenzeichen]'),
+      gottesdienstKnopf: !!document.getElementById('navLive')
+    })) return;
+
+    /* Die Auswahl aus der Adresse gilt schon vor dem Abruf, sonst sprängen die Knöpfe nach dem Laden um. */
+    var kalender = document.querySelector('[data-termine][data-kalender]');
+    var einzeln = document.documentElement.classList.contains('ein-termin');
+    if (kalender && !einzeln) {
+      var wahl = wahlAusAdresse(location.search);
+      if (!wahl.gemeinde) {
+        var gemerkt = null;
+        try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
+        wahl.gemeinde = wahlAusAdresse('?gemeinde=' + encodeURIComponent(gemerkt || '')).gemeinde;
+      }
+      wahlSetzen(kalender, wahl);
+      wahlZeigen(kalender);
+    }
+
+    /* Auf der Seite eines einzelnen Termins bleibt der versteckte Kalender leer. */
+    if (einzeln) behaelter = [].filter.call(behaelter, function (b) { return b !== kalender; });
 
     window.ChurchDesk.termine().then(function (alle) {
       behaelter.forEach(function (b) { fuellen(b, alle); });
@@ -428,23 +678,7 @@
 
       /* Die ersten Termine wandern als weitere Folien in den Kopf. */
       if (typeof window.heroTermineAnhaengen === 'function') {
-        /* Mit Highlight oder Slider markierte Termine kommen immer in den Kopf, Highlights zuerst. */
-        var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider && !t.abgesagt; }));
-        var fuerHero = markiert.concat(alle.filter(function (t) { return t.bild && !t.slider && !t.abgesagt; })
-          .slice(0, Math.max(0, 3 - markiert.length)));
-        if (!fuerHero.length) fuerHero = alle.slice(0, 2);
-        window.heroTermineAnhaengen(fuerHero.map(function (t) {
-          return {
-            titel: t.titel,
-            kicker: t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Als Nächstes'),
-            wann: WOCHENTAG[t.beginn.getDay()] + ', ' + t.beginn.getDate() + '. ' +
-                  MONAT[t.beginn.getMonth()] + (t.ganztags ? '' : ' · ' + uhrzeit(t.beginn)),
-            ort: t.ort,
-            bild: t.bild,
-            farbe: t.gemeinde ? t.gemeinde.farbe : '',
-            url: t.link || '/termine/?id=' + t.id
-          };
-        }));
+        window.heroTermineAnhaengen(fuerKopf(alle, new Date()).map(alsFolie));
       }
 
       /* Damit der Umschalter die Listen neu füllen kann. */
@@ -456,7 +690,7 @@
       naechsterGottesdienst(alle);
 
       /* Filterknöpfe: Gemeinde und Art wirken zusammen. */
-      document.querySelectorAll('[data-gem], [data-art]').forEach(function (k) {
+      document.querySelectorAll('[data-gem], [data-art], [data-gruppen]').forEach(function (k) {
         if (k.tagName !== 'BUTTON') return;
         k.addEventListener('click', function () {
           var gruppe = k.closest('.gem-filter, .switcher-pills, .k-filters');
@@ -464,12 +698,16 @@
           if (k.dataset.gem !== undefined && k.closest('.k-filters')) {
             try { sessionStorage.setItem('gemeindewahl', k.dataset.gem || 'all'); } catch (e) {}
           }
-          if (gruppe) {
+          if (gruppe && k.dataset.gruppen === undefined) {
             gruppe.querySelectorAll('.pill').forEach(function (a) {
               a.classList.toggle('active', a === k);
             });
           }
           behaelter.forEach(function (b) {
+            if (k.dataset.gruppen !== undefined) {
+              if (b !== kalender) return;
+              b.dataset.gruppen = b.dataset.gruppen === '1' ? '' : '1';
+            }
             if (k.dataset.gem !== undefined) {
               if (k.dataset.gem && k.dataset.gem !== 'all') b.dataset.gemeinde = k.dataset.gem;
               else delete b.dataset.gemeinde;
@@ -479,18 +717,24 @@
               else delete b.dataset.art;
             }
             fuellen(b, alle);
+            if (b === kalender) wahlZeigen(b);
           });
         });
       });
-
-      var gemerkt = null;
-      try { gemerkt = sessionStorage.getItem('gemeindewahl'); } catch (e) {}
-      var vorwahl = gemerkt && gemerkt !== 'all' &&
-        document.querySelector('.k-filters .pill[data-gem="' + gemerkt + '"]');
-      if (vorwahl) vorwahl.click();
+    }, function () {
+      behaelter.forEach(fehlerZeigen);
     });
   }
 
-  if (document.readyState !== 'loading') start();
-  else document.addEventListener('DOMContentLoaded', start);
+  if (typeof document !== 'undefined') {
+    /* Neu laden statt neu füllen: Fehler werden nicht gespeichert, und Kopf, Knopf und Listen entstehen sauber neu. */
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-erneut]')) location.reload();
+    });
+    if (document.readyState !== 'loading') start();
+    else document.addEventListener('DOMContentLoaded', start);
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { fuerKopf: fuerKopf, fuerGottesdienstKnopf: fuerGottesdienstKnopf, fuerMarkenzeichen: fuerMarkenzeichen, gottesdienstKnopf: gottesdienstKnopf, markenzeichenText: markenzeichenText, brauchtTermine: brauchtTermine, istGruppe: istGruppe, kalenderAuswahl: kalenderAuswahl, kalenderPlan: kalenderPlan, wahlAusAdresse: wahlAusAdresse, adresseAusWahl: adresseAusWahl, fehlerHtml: fehlerHtml, kachelHtml: kachelHtml, zeileHtml: zeileHtml, alsFolie: alsFolie, folieHtml: folieHtml, gottesdienstZeilenHtml: gottesdienstZeilenHtml };
+  }
 })();

@@ -25,7 +25,7 @@ Gemütliche Sofas, Tische zum Zusammensitzen, Live-Musik, moderne Songs und
 vertraute Choräle. Die Kirche bleibt Kirche, sieht aber aus wie ein
 Wohnzimmer, in dem man bleiben mag.
 
-## Bei Ihnen zu Hause
+## Bei euch zu Hause
 
 Wir kommen vorbei, mit Andacht, Musik, Gespräch und Suppe — für
 Nachbarschaftsgruppen, Familien, Geburtstage, oder einfach weil es schön ist.

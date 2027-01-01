@@ -85,8 +85,8 @@ Schnitger, dem bedeutendsten Orgelbauer jener Zeit.
 Erhalten blieb davon zunächst nur das Sichtbare: Der Barockprospekt wurde
 immer geschätzt und deshalb nie zerstört. Das Instrument dahinter wurde im
 19. und 20. Jahrhundert dem jeweiligen Zeitgeschmack angepasst und komplett
-verändert — zuletzt stand eine minderwertige Orgel hinter der barocken
-Fassade.
+verändert — zuletzt stand hinter der barocken Fassade eine ganz andere
+Orgel.
 
 Beim notwendigen Neubau kam deshalb nur eine Lösung in Frage: kein neuer
 Fremdkörper im alten Gehäuse, sondern eine Rekonstruktion im Stil der Orgel
@@ -99,7 +99,7 @@ nach Bach/Barnes. Auf zwei Manualen und Pedal verteilen sich Hauptwerck,
 Brustwerck und Pedal, dazu Koppeln, zwei Tremulanten und ein Cimbelstern.
 
 Seit vielen Jahren ist St. Bartholomäus Spielort des **Schleswig-Holstein
-Musikfestivals** — wegen der Akustik und wegen der Schönheit und Schlichtheit
+Musik Festivals** — wegen der Akustik und wegen der Schönheit und Schlichtheit
 des Raumes. Dazu kommt der Orgelsommer mit seiner eigenen Konzertreihe.
 
 ## Der Zwiebelturm
@@ -122,4 +122,4 @@ abmontiert.
 Der Bund fördert die Sanierung mit 782.500 Euro aus dem
 Denkmalschutz-Sonderprogramm. Rund die Hälfte der auf 1,6 Millionen Euro
 geschätzten Gesamtkosten tragen Kirchenkreis und Kirchengemeinde — unterstützt
-vom Verein „Wir für St. Bartholomäus".
+vom Verein „Wir für St. Bartholomäus“.

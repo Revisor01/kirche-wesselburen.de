@@ -1,4 +1,4 @@
-// Hilfen im Bearbeitungsbereich: Zwischenüberschriften, die nichts speichern, und die Fragen-Shortcodes als Formular.
+// Hilfen der Redaktion: Zwischenüberschriften, die nichts speichern, die Fragen-Shortcodes als Formular und die Hilfeseite.
 (() => {
   const h = window.h;
   const stil = document.createElement('style');
@@ -48,4 +48,50 @@
     toBlock: () => '{{< /fragen >}}',
     toPreview: () => '',
   });
+
+  // Die Hilfeseite steht neben Inhalten und Dateien; wer zum ersten Mal hier ist, findet dort, was wo gepflegt wird.
+  const HILFE = [
+    ['Speichern und veröffentlichen', [
+      '„Entwurf speichern“ legt Ihre Änderung beiseite. Auf der Website ändert sich dadurch noch nichts.',
+      '„Veröffentlichen“ stellt die gespeicherte Änderung online. Nach ein bis zwei Minuten ist sie auf der Website zu sehen.',
+      'Was gespeichert, aber noch nicht veröffentlicht ist, steht oben unter „Entwürfe“. Dort lässt es sich später veröffentlichen oder verwerfen.',
+      'Der Haken „Entwurf“ in manchen Formularen ist etwas anderes: Mit ihm bleibt eine Seite auch nach dem Veröffentlichen unsichtbar, bis der Haken wieder entfernt wird.',
+    ]],
+    ['Was Sie hier pflegen', [
+      'Startseite: Satz und Bild ganz oben.',
+      'Was uns besonders macht: die Markenzeichen wie Mohltied, jedes mit eigener Seite und Kachel.',
+      'Geschichten: Erzähltes aus dem Gemeindeleben, mit Bild.',
+      'Gemeinden und Segen: die Seiten der Gemeinden und der Lebensfeste (Taufe, Trauung, Abschied …).',
+      'Predigten: nachbearbeiten und ergänzen.',
+      'Weitere Seiten: etwa Musik, Kita, Impressum.',
+      'Sünndag: die Hefte des Magazins.',
+      'Verwaltung: Menschen, Büros, Fußzeile und der Schalter, welche Gemeinden erscheinen.',
+    ]],
+    ['Was nicht hier, sondern in ChurchDesk gepflegt wird', [
+      'Termine und Gottesdienste: Sie erscheinen von selbst im Kalender, auf der Startseite und auf den Gemeindeseiten.',
+      'Meldungen und Blog-Beiträge: Sie erscheinen von selbst zwischen den Geschichten.',
+      'Neue Predigten: Sie werden in ChurchDesk angelegt und kommen von dort hierher.',
+    ]],
+    ['Stichworte in ChurchDesk-Terminen', [
+      'Stichworte stehen in der Kurzbeschreibung des Termins in einer eigenen Zeile, die mit „KAT:“ beginnt, mehrere mit Komma getrennt, etwa „KAT: Highlight, Ausgebucht“. Die Zeile selbst erscheint nicht auf der Website.',
+      '„Highlight“: Der Termin steht ab sechs Wochen vor seinem Tag auf der Startseite ganz vorn und läuft im großen Bildwechsel oben mit. Höchstens drei Termine zugleich.',
+      '„Slider“: Der Termin läuft ab sofort im Bildwechsel oben mit, ohne vorn zu stehen.',
+      '„Ausgebucht“ und „Geändert“: Der Termin trägt überall die passende Marke.',
+      'Eine Zeile „ANMELDUNG:“ mit einer Adresse, die mit https:// beginnt, einer Mailadresse oder „tel:“ und der Nummer ohne Leerzeichen: Der Termin trägt die Marke „Mit Anmeldung“, seine Seite den Knopf „Anmelden“.',
+      'Eine Zeile „URL:“ mit einer Adresse: Der Knopf im Bildwechsel führt dorthin statt auf die Seite des Termins, etwa „URL: /besonderes/mohltied/“.',
+      'Absage: „Abgesagt:“, „Fällt aus:“ oder „Entfällt:“ vor den Titel schreiben oder den Termin in ChurchDesk absagen. Er bleibt mit der Marke „Fällt aus“ im Kalender stehen und wird nirgends mehr beworben.',
+      'Bei Blog-Beiträgen sorgt „KAT: Blog“ dafür, dass der Beitrag zwischen den Geschichten erscheint.',
+    ]],
+    ['Bilder', [
+      'Alles, was Sie hochladen, ist öffentlich einsehbar, auch bevor es auf einer Seite steht.',
+      'Bitte nur Bilder hochladen, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben. Bei Kindern und Jugendlichen braucht es immer die Zustimmung der Sorgeberechtigten.',
+      'Zu jedem Bild gehört der Bildnachweis: Wer hat das Foto gemacht?',
+    ]],
+  ];
+  const Hilfe = () => h('div', { style: { maxWidth: '720px', margin: '0 auto', padding: '32px 24px 64px', font: '400 16px/1.55 system-ui, sans-serif' } },
+    h('h2', { style: { font: '600 26px/1.2 system-ui, sans-serif', margin: '0 0 8px' } }, 'So pflegen Sie die Website'),
+    ...HILFE.map(([titel, punkte]) => h('section', { key: titel },
+      h('h3', { style: { font: '600 18px/1.3 system-ui, sans-serif', margin: '32px 0 8px' } }, titel),
+      h('ul', { style: { margin: 0, paddingLeft: '20px' } }, ...punkte.map((punkt) => h('li', { key: punkt, style: { margin: '6px 0' } }, punkt))))));
+  window.CMS.registerCustomPage({ id: 'hilfe', label: 'Hilfe', icon: 'help', component: Hilfe });
 })();

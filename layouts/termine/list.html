@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- /* Vor dem Inhalt, sonst blitzt bei einem einzelnen Termin erst die Liste auf. */ -}}
-<script>if (/[?&]id=\d+/.test(location.search) || /^#\d+$/.test(location.hash)) document.documentElement.classList.add('ein-termin');</script>
+<script>if (/[?&](?:id|eventId|postId)=\d+/.test(location.search) || /^#\d+$/.test(location.hash)) document.documentElement.classList.add('ein-termin');</script>
 <article class="seite termin-einzeln" data-termin-detail>
   <div data-termin-inhalt aria-live="polite"><p class="container-x cd-lade termin-lade">Der Termin wird geladen …</p></div>
   <section class="week termin-weitere" data-termin-weitere hidden>
@@ -9,7 +9,7 @@
       <div class="event-grid" data-termin-weitere-liste></div>
     </div>
   </section>
-  <div class="container-x termin-zurueck"><a href="{{ "/termine/" | relURL }}" class="btn">Alle Termine</a></div>
+  <div class="container-x termin-zurueck" data-termin-zurueck hidden><a href="{{ "/termine/" | relURL }}" class="btn">Alle Termine</a></div>
 </article>
 
 <article class="seite termin-liste">
@@ -41,11 +41,17 @@
           <button class="pill" data-art="gottesdienst" type="button">Gottesdienste</button>
         </div>
       </div>
+      <div>
+        <span class="k-filter-label">Chöre und Gruppen</span>
+        <div class="k-filters">
+          <button class="pill" data-gruppen type="button" aria-pressed="false">Wöchentliche Gruppen zeigen</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="container-x">
-    <div class="k-feed" data-termine data-ansicht="liste" data-anzahl="120">
+    <div class="k-feed" data-termine data-ansicht="liste" data-kalender>
       <p class="cd-lade">Termine werden geladen …</p>
     </div>
   </div>

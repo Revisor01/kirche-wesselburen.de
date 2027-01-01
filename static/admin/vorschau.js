@@ -258,5 +258,6 @@
   CMS.registerPreviewTemplate('gemeinden', Vorlage(einfach, mantelSchlicht));
   CMS.registerPreviewTemplate('besonderes', Vorlage(einfach, mantelSchlicht));
   CMS.registerPreviewTemplate('seiten', Vorlage(einfach, mantelSchlicht));
+  for (const name of ['recht-wesselburen', 'recht-helgoland']) CMS.registerPreviewTemplate(name, Vorlage(einfach, mantelSchlicht));
   window.vorschauBausteine = Object.keys(BAUSTEINE);
 })();

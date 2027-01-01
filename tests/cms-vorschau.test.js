@@ -65,8 +65,8 @@ test('Der Bearbeitungsbereich ist gegliedert und speichert die Gliederung nicht 
   assert.match(konfig, /^output:\n  omit_empty_optional_fields: true$/m);
   for (const s of ['segen', 'besonderes', 'gemeinden', 'seiten', 'predigten', 'geschichten']) {
     const ab = konfig.indexOf(`\n- name: ${s}\n`);
-    const felder = konfig.slice(konfig.indexOf('  fields:\n', ab), konfig.indexOf('\n- name:', ab + 5));
-    assert.match(felder, /^  fields:\n  - name: abschnitt_kopf\n/, s);
+    const felder = konfig.slice(konfig.indexOf('\n  fields:', ab) + 1, konfig.indexOf('\n- name:', ab + 5));
+    assert.match(felder, /^  fields:(?: &[a-z]+)?\n  - name: abschnitt_kopf\n/, s);
   }
   const abschnitte = [...konfig.matchAll(/- name: (abschnitt_[a-z]+)\n\s+label: [^\n]+\n\s+widget: abschnitt\n\s+required: false\n/g)];
   assert.ok(abschnitte.length >= 25, `nur ${abschnitte.length} Abschnitte`);
@@ -79,4 +79,14 @@ test('Die Listen der Verwaltung sind ganze Dateien', () => {
     const block = konfig.slice(ab, ende === -1 ? undefined : ende);
     assert.match(block, /\n {6}root: true\n/, datei);
   }
+});
+
+test('Die Vorschau-Daten einer Ausgabe enthalten nur Menschen und Bilder, die sie selbst zeigt', () => {
+  const vorlage = fs.readFileSync(path.join(wurzel, 'layouts/partials/vorschau-daten.html'), 'utf8');
+  assert.ok(vorlage.includes('{{- range site.Pages }}{{ if partial "sichtbar.html" . }}'));
+  assert.ok(vorlage.includes('{{- if or $aktiv (and (not $p.gemeinden) (in $text (printf "%q" $p.name))) -}}'));
+  assert.ok(vorlage.includes('(in $verwendet .Name) -}}'));
+  const pruefung = fs.readFileSync(path.join(wurzel, 'scripts/pruefe-ruhende-gemeinden.py'), 'utf8');
+  assert.ok(pruefung.includes("glob.glob('public/**/*.json', recursive=True)"));
+  assert.ok(pruefung.includes("if p.get('gemeinden') and set(p['gemeinden']) <= inaktiv]"));
 });

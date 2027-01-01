@@ -52,10 +52,10 @@ bausteine:
   anker: stimmen
   label: Stimmen zu Mohltied
   titel: Warum wir mitmachen
-  intro: Menschen, die Mohltied tragen, erzählen in einer Minute, was dieser Tisch für sie bedeutet. Jede Woche kommt eine neue Stimme dazu.
+  intro: Menschen, die Mohltied tragen, erzählen in einer Minute, was dieser Tisch für sie bedeutet. Nach und nach kommen weitere dazu.
   hinweis:
-    text: "Mehr auf Instagram: @kirchewesselburen"
-    ziel: https://www.instagram.com/kirchewesselburen/
+    text: "Mehr auf Instagram: @kirche.wesselburen"
+    ziel: https://www.instagram.com/kirche.wesselburen/
   videos:
   - person: Ina Brinkmann
     rolle: Pastorin
@@ -170,7 +170,7 @@ bausteine:
     wann: Fr · 14.30 Uhr
   - titel: Sozialberatung
     wann: Mo und Do · 12–14 Uhr
-  hinweis: "**Sie brauchen einen Fahrdienst?** Rufen Sie an: [04833 · 42 86 0](tel:0483342860)"
+  hinweis: "**Sie brauchen einen Fahrdienst?** Rufen Sie an: [04833 · 42 86 0](tel:+49483342860)"
   vorderseite: /images/mohltied/mohltied-27-karte-vorn.jpg
   vorderseiteAlt: "Vorderseite der Postkarte: Mohltied – viel Gutes für alle. Eröffnungsgottesdienst 10. Januar 2027 um 11 Uhr, Mittagstisch 11. bis 29. Januar 2027, montags bis freitags 11 bis 16 Uhr in St. Bartholomäus Wesselburen."
   rueckseite: /images/mohltied/mohltied-27-karte-hinten.jpg
@@ -191,7 +191,7 @@ bausteine:
   - titel: Zeit spenden
     text: Service, Küche, Auf- und Abbau. Einen Tag oder mehrere — Tatkraft und Zuwendung.
   - titel: Sachen spenden
-    text: Über das „Kaufhaus mit Herz" der AWO Wesselburen — warme Kleidung und mehr.
+    text: Über das „Kaufhaus mit Herz“ der AWO Wesselburen — warme Kleidung und mehr.
   - titel: Geld spenden
     text: "IBAN DE22 5206 0410 3306 4031 07 · Stichwort: Mohltied-Kirche · ab 100 € mit Spendenbescheinigung"
   personen:

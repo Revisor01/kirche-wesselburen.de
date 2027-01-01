@@ -30,7 +30,11 @@
           </span>
           <span>
             <span class="mz-personname">{{ delimit (apply $kontakte "index" "." "name") ", " " & " }}</span>
-            {{- $rollen := slice }}{{ range $kontakte }}{{ with .rolle }}{{ if not (in $rollen .) }}{{ $rollen = $rollen | append . }}{{ end }}{{ end }}{{ end }}
+            {{- /* Zwei Menschen mit derselben Rolle tragen sie in der Mehrzahl: „Pastoren“, nicht „Pastor“. */ -}}
+            {{- $mehrzahl := dict "Pastor" "Pastoren" "Pastorin" "Pastorinnen" }}
+            {{- $rollen := slice }}{{ range $kontakte }}{{ with .rolle }}{{ $rolle := . }}
+              {{- if gt (len (where $kontakte "rolle" $rolle)) 1 }}{{ $rolle = index $mehrzahl $rolle | default $rolle }}{{ end }}
+              {{- if not (in $rollen $rolle) }}{{ $rollen = $rollen | append $rolle }}{{ end }}{{ end }}{{ end }}
             {{- with delimit $rollen ", " " und " }}<span class="mz-rolle">{{ . }}</span>{{ end }}
           </span>
         </div>

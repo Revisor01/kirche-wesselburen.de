@@ -1041,3 +1041,5 @@ button, input, select, textarea { font-family: inherit; }
   .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > * { grid-column: 1; }
   .gemeinde-team > .container-x:has(.member-card:nth-child(3)):not(:has(.member-card:nth-child(4))) > .team-grid { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
+/* Verweise der untersten Zeile brauchen Abstand, seit dort mehr als zwei stehen. */
+.footer-bottom a + a { margin-left: 1.25rem; }
