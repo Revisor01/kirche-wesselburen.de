@@ -251,3 +251,14 @@ test('Filterleiste der Terminseite: Papiergrund statt Weiß, linksbündig statt 
   assert.match(ende, /\.k-filter-inner \{ padding-inline: var\(--rand\); \}/);
   assert.doesNotMatch(ende, /center/);
 });
+
+test('Die Textschrift wird vorab geladen, damit Filterknöpfe nicht nach dem ersten Bild neu umbrechen', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const kopf = fs.readFileSync(path.join(__dirname, '../layouts/partials/head.html'), 'utf8');
+  for (const schnitt of ['400', '500']) {
+    const datei = '/fonts/barlow-latin-' + schnitt + '-normal.woff2';
+    assert.ok(kopf.includes('<link rel="preload" href="' + datei + '" as="font" type="font/woff2" crossorigin>'), datei);
+    assert.ok(fs.existsSync(path.join(__dirname, '../static', datei)), datei);
+    assert.ok(kopf.indexOf(datei) < kopf.indexOf('/fonts/schriften.css'));
+  }
+});

@@ -98,6 +98,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Beim ersten Öffnen springen Terminseite und Markenzeichen-Seiten nicht mehr, wenn die Schrift nachlädt: Die Filterknöpfe brachen dann neu um und schoben die Liste.
 - Überschriften der Termine im Bildwechsel werden nicht mehr mitten im Wort getrennt, und ein langer Titel macht den Kopf der Startseite nicht mehr höher.
 - Beim Öffnen einer einzelnen Geschichte springt die Seite nicht mehr, wenn der Text eintrifft.
 - Lässt sich eine einzelne Geschichte gerade nicht laden, steht dort ein Hinweis mit „Erneut versuchen“ und der Nummer des Büros statt „Diese Geschichte finden wir nicht“.
