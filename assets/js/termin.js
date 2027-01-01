@@ -2,22 +2,23 @@
 (function () {
   'use strict';
 
-  var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  var MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var zeit = window.ChurchDesk.zeit;
   var ERLAUBT = { P: 'p', BR: 'br', STRONG: 'strong', B: 'strong', EM: 'em', I: 'em', UL: 'ul', OL: 'ol', LI: 'li', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', BLOCKQUOTE: 'blockquote' };
   var VERWORFEN = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, TEMPLATE: 1, NOSCRIPT: 1, SVG: 1, FORM: 1 };
 
-  /* Alte Verweise trugen die Nummer hinter dem Rautezeichen und stehen in geteilten Nachrichten. */
+  /* Alte Verweise leben in geteilten Nachrichten weiter: die Nummer hinter dem Rautezeichen und eventId vom früheren Auftritt. */
   function nummerAus(suche, raute) {
-    var m = /[?&]id=(\d+)(?:&|$)/.exec(suche || '') || /^#(\d+)$/.exec(raute || '');
+    var m = /[?&](?:id|eventId)=(\d+)(?:&|$)/.exec(suche || '') || /^#(\d+)$/.exec(raute || '');
     return m ? m[1] : '';
   }
 
-  function maskiert(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (z) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z];
-    });
+  /* Der frühere Auftritt führte Beiträge unter derselben Adresse wie Termine; sie gehören zu den Geschichten. */
+  function umwegAus(suche) {
+    var m = /[?&]postId=(\d+)(?:&|$)/.exec(suche || '');
+    return m ? '/geschichten/?id=' + m[1] : '';
   }
+
+  var maskiert = window.ChurchDesk.maskiert;
 
   /* Fremdes HTML wird neu geschrieben statt gefiltert: nur Bekanntes kommt durch, nur geprüfte Adressen. */
   function reinigen(knoten) {
@@ -48,32 +49,19 @@
     return aus;
   }
 
-  function zwei(n) { return (n < 10 ? '0' : '') + n; }
-  function uhr(d) { return d.getHours() + (d.getMinutes() ? '.' + zwei(d.getMinutes()) : ''); }
-  function tag(d) { return d.getDate() + '. ' + MONATE[d.getMonth()] + ' ' + d.getFullYear(); }
-  function gleicherTag(a, b) { return a.toDateString() === b.toDateString(); }
-
-  function datumText(t) {
-    if (t.ende && !gleicherTag(t.beginn, t.ende) && (t.ganztags || t.ende - t.beginn > 18 * 3600 * 1000)) {
-      return tag(t.beginn) + ' bis ' + tag(t.ende);
-    }
-    return TAGE[t.beginn.getDay()] + ', ' + tag(t.beginn);
-  }
-
-  function zeitText(t) {
-    if (t.ganztags) return 'Ganztägig';
-    var mitEnde = t.zeigtEnde && t.ende && t.ende > t.beginn && gleicherTag(t.beginn, t.ende);
-    return uhr(t.beginn) + (mitEnde ? ' bis ' + uhr(t.ende) : '') + ' Uhr';
-  }
+  function datumText(t) { return zeit.datum(t, 'lang'); }
+  function zeitText(t) { return zeit.zeit(t, true); }
 
   function icsZeit(d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); }
-  function icsTag(d) { return '' + d.getFullYear() + zwei(d.getMonth() + 1) + zwei(d.getDate()); }
+  function icsTag(d) { return zeit.tagSchluessel(d).replace(/-/g, ''); }
   function icsText(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
 
   function kalenderdatei(t, adresse) {
     var ende = t.ende || new Date(t.beginn.getTime() + 3600 * 1000);
     /* Bei ganztägigen Terminen ist DTEND nach RFC 5545 der Tag danach. */
-    var danach = new Date(ende.getFullYear(), ende.getMonth(), ende.getDate() + 1);
+    var z = zeit.teile(ende);
+    /* Mittags gerechnet, damit die Zeitumstellung den Folgetag nicht verschiebt. */
+    var danach = new Date(Date.UTC(z.jahr, z.monat, z.tag + 1, 12));
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kirchspiel West//Termine//DE', 'BEGIN:VEVENT',
       'UID:churchdesk-' + t.id + '@kirchspiel-west', 'DTSTAMP:' + icsZeit(new Date()),
       t.ganztags ? 'DTSTART;VALUE=DATE:' + icsTag(t.beginn) : 'DTSTART:' + icsZeit(t.beginn),
@@ -87,11 +75,17 @@
     return wert ? '<div class="m-info-item">' + titel + '<br><b>' + wert + '</b></div>' : '';
   }
 
-  function aufbauen(t, bild, langtext) {
+  function aufbauen(t, bild, langtext, jetzt) {
     var ort = maskiert(window.Termine.raum(t) || t.ort);
     var karte = t.adresse ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(t.adresse) : '';
     var art = t.istGottesdienst ? 'Gottesdienst' : (t.kategorien[0] || 'Termin');
-    var vorbei = (t.ende || t.beginn) < new Date();
+    var vorbei = (t.ende || t.beginn) < (jetzt || new Date());
+    var offen = !vorbei && !t.abgesagt;
+    var hinweis = t.abgesagt ? 'Dieser Termin fällt aus.' : vorbei ? 'Dieser Termin ist vorbei.'
+      : t.ausgebucht ? 'Dieser Termin ist ausgebucht.' : t.geaendert ? 'Bei diesem Termin hat sich etwas geändert.' : '';
+    /* Netzadressen öffnen daneben, Mail und Telefon übernimmt das Gerät. */
+    var anmelden = offen && !t.ausgebucht && t.anmeldung
+      ? '<a class="btn btn-solid" href="' + maskiert(t.anmeldung) + '"' + (/^https:/.test(t.anmeldung) ? ' target="_blank" rel="noopener"' : '') + '>Anmelden</a>' : '';
     var motiv = window.Termine.motivFuer(t);
     var ziel = t.link || (motiv && motiv.url) || '';
     var zielText = t.link ? 'Mehr dazu' : (motiv ? 'Mehr zu: ' + maskiert(motiv.name) : '');
@@ -100,10 +94,9 @@
         '<div class="m-overline">' + maskiert(art) + ' · ' + maskiert(t.gemeinde.name) + '</div>' +
         '<h1 class="m-title">' + maskiert(t.titel) + '</h1>' +
         '<p class="termin-wann">' + datumText(t) + '<br>' + zeitText(t) + '</p>' +
-        (t.abgesagt ? '<p class="termin-hinweis">Dieser Termin fällt aus.</p>' : '') +
-        (vorbei && !t.abgesagt ? '<p class="termin-hinweis">Dieser Termin ist vorbei.</p>' : '') +
-        '<div class="m-actions">' +
-          (vorbei || t.abgesagt ? '' : '<button class="btn btn-solid" type="button" data-termin-kalender>In meinen Kalender</button>') +
+        (hinweis ? '<p class="termin-hinweis">' + hinweis + '</p>' : '') +
+        '<div class="m-actions">' + anmelden +
+          (offen ? '<button class="btn' + (anmelden ? '' : ' btn-solid') + '" type="button" data-termin-kalender>In meinen Kalender</button>' : '') +
           '<button class="btn" type="button" data-termin-teilen>Teilen</button>' +
         '</div></div>' +
         (bild ? '<figure class="m-hero-foto termin-foto"><img src="' + maskiert(bild.bild) + '" alt="" fetchpriority="high" decoding="async">' +
@@ -138,6 +131,8 @@
 
   function zeigen(huelle, t, alle) {
     var ziel = huelle.querySelector('[data-termin-inhalt]');
+    /* Der Rückweg erscheint erst mit dem Inhalt, sonst stünde er unter dem Ladetext und spränge. */
+    huelle.querySelector('[data-termin-zurueck]').hidden = false;
     if (!t) {
       ziel.innerHTML = '<div class="container-x termin-fehlt"><h1 class="week-title">Diesen Termin finden wir nicht</h1>' +
         '<p>Vielleicht wurde er verschoben oder gelöscht. Alle aktuellen Termine stehen in der Übersicht.</p></div>';
@@ -162,22 +157,31 @@
     huelle.querySelector('[data-termin-weitere]').hidden = false;
   }
 
-  if (typeof window !== 'undefined') window.Fremdtext = { reinigen: reinigen, maskiert: maskiert };
+  window.Fremdtext = { reinigen: reinigen, maskiert: maskiert };
 
   function start() {
     var huelle = document.querySelector('[data-termin-detail]');
     if (!huelle) return;
     /* Ein Rautenverweis innerhalb der Seite lädt sie nicht neu. */
     window.addEventListener('hashchange', function () { if (nummerAus('', location.hash)) location.reload(); });
+    var umweg = umwegAus(location.search);
+    if (umweg) { location.replace(umweg); return; }
     var nummer = nummerAus(location.search, location.hash);
     if (!nummer) return;
-    if (!location.search) history.replaceState(null, '', location.pathname + '?id=' + nummer);
+    if (!/[?&]id=\d+/.test(location.search)) history.replaceState(null, '', location.pathname + '?id=' + nummer);
 
-    window.ChurchDesk.termine().then(function (alle) {
-      var gefunden = alle.filter(function (t) { return String(t.id) === nummer; })[0];
+    /* Fällt die Liste aus, kann der einzelne Abruf den Termin noch liefern. */
+    window.ChurchDesk.termine().catch(function () { return null; }).then(function (alle) {
+      var gefunden = (alle || []).filter(function (t) { return String(t.id) === nummer; })[0];
       /* Vergangene Termine stehen nicht mehr in der Liste, ihre Links leben aber weiter. */
       var quelle = gefunden ? Promise.resolve(gefunden) : window.ChurchDesk.termin(nummer);
-      return quelle.then(function (t) { zeigen(huelle, t, alle); });
+      return quelle.then(function (t) {
+        if (!t && !alle) throw new Error('Termin nicht ladbar');
+        zeigen(huelle, t, alle || []);
+      });
+    }).catch(function () {
+      huelle.querySelector('[data-termin-zurueck]').hidden = false;
+      huelle.querySelector('[data-termin-inhalt]').innerHTML = '<div class="container-x termin-fehlt">' + window.Termine.fehlerHtml(window.CD_BUERO) + '</div>';
     });
   }
 
@@ -186,6 +190,6 @@
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { nummerAus: nummerAus, reinigen: reinigen, datumText: datumText, zeitText: zeitText, kalenderdatei: kalenderdatei };
+    module.exports = { aufbauen: aufbauen, nummerAus: nummerAus, umwegAus: umwegAus, reinigen: reinigen, datumText: datumText, zeitText: zeitText, kalenderdatei: kalenderdatei };
   }
 })();

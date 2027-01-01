@@ -73,7 +73,7 @@ test('Terminbilder sind rechteckig und ohne Schatten, Termine stehen nicht in K�
 
 test('Terminkarten tragen das Datum als eigene Zahl, der heutige Tag ein Heute-Zeichen', () => {
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
-  assert.ok(js.includes('<div class="event-kal"><strong>\' + t.beginn.getDate() + \'</strong>'));
+  assert.ok(js.includes('<div class="event-kal"><strong>\' + tag.tag + \'</strong>'));
   assert.ok(js.includes('<span class="k-heute">Heute</span>'));
 });
 
@@ -240,7 +240,8 @@ test('Terminfilter übernimmt „Was zeigen wir?“ und gibt seine Wahl zurück'
   const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
   assert.ok(js.includes("k.closest('.gem-filter, .switcher-pills, .k-filters')"));
   assert.ok(js.includes("sessionStorage.setItem('gemeindewahl', k.dataset.gem || 'all')"));
-  assert.ok(js.includes(`document.querySelector('.k-filters .pill[data-gem="' + gemerkt + '"]')`));
+  assert.ok(js.includes("gemerkt = sessionStorage.getItem('gemeindewahl')"));
+  assert.ok(js.includes("wahl.gemeinde = wahlAusAdresse('?gemeinde=' + encodeURIComponent(gemerkt || '')).gemeinde;"));
 });
 
 test('„Was ansteht“ zeigt den Aushang der Gemeindeseiten mit dem nächsten Termin als breiter Zeile', () => {
@@ -414,7 +415,8 @@ test('Startseite: Highlights vorn in „Was ansteht“, markierte Termine immer 
   const home = fs.readFileSync(path.join(__dirname, '../layouts/home.html'), 'utf8');
   assert.ok(home.includes('data-termine data-ohne-gruppen data-highlights-zuerst data-anzahl="7"'));
   const t = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
-  assert.ok(t.includes('var markiert = window.ChurchDesk.nachVorrang(alle.filter(function (t) { return t.slider && !t.abgesagt; }));'));
+  assert.ok(t.includes('window.heroTermineAnhaengen(fuerKopf(alle, new Date()).map(alsFolie));'));
+  assert.ok(t.includes('var markiert = cd.nachVorrang(offen.filter(function (t) { return t.sliderMarke || cd.imVorlauf(t, jetzt); }), jetzt);'));
 });
 
 test('Abschied, Seelsorge, Rituale und die Helgoland-Lebensfeste folgen dem Muster der Taufseite', () => {

@@ -145,6 +145,7 @@ test('Der Gottesdienstknopf ragt bei zwei Gemeindenamen nicht aus der Leiste', (
 
 test('Markenzeichen zeigen den nächsten Termin aus ChurchDesk und tragen keine alten Kartenregeln mehr', () => {
   assert.ok(lies('layouts/partials/projekt-kachel.html').includes('<p class="mz-termin" data-mz-termin hidden></p>'));
-  assert.ok(lies('assets/js/termine.js').includes("zeile.textContent = 'Nächster Termin: '"));
+  assert.ok(lies('assets/js/termine.js').includes("zeile.textContent = markenzeichenText(t);"));
+  assert.ok(lies('assets/js/termine.js').includes("return 'Nächster Termin: ' + wannKurz(t);"));
   for (const f of alleDateien('assets/css', '.css')) assert.ok(!/\.usp-/.test(lies(f)), f);
 });

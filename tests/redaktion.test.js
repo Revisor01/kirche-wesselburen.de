@@ -123,3 +123,15 @@ test('Die Hilfeseite sagt, was hier gepflegt wird und was in ChurchDesk', () => 
   const churchdesk = text.slice(text.indexOf('in ChurchDesk gepflegt'), text.indexOf('"Bilder"'));
   for (const wort of ['Termine', 'Gottesdienste', 'Meldungen', 'Blog', 'Predigten']) assert.ok(churchdesk.includes(wort), wort);
 });
+
+test('Die Hilfeseite erklärt jedes Stichwort, das die Website in ChurchDesk-Terminen auswertet', () => {
+  const hilfe = lies('static/admin/redaktion.js');
+  const abschnitt = hilfe.slice(hilfe.indexOf("['Stichworte in ChurchDesk-Terminen'"), hilfe.indexOf("['Bilder'"));
+  for (const wort of ['KAT:', 'Highlight', 'Slider', 'Ausgebucht', 'Geändert', 'ANMELDUNG:', 'URL:', 'Abgesagt:', 'Fällt aus:', 'Entfällt:', 'KAT: Blog', 'sechs Wochen', 'Höchstens drei']) {
+    assert.ok(abschnitt.includes(wort), wort);
+  }
+  const abruf = lies('assets/js/churchdesk.js');
+  for (const marke of ["'highlight'", "'slider'", "'ausgebucht'", "'geändert'", 'ANMELDUNG:', 'URL:', 'abgesagt|fällt aus|entfällt', 'var VORLAUF = 42 *', 'var HOECHSTENS_VORN = 3;']) {
+    assert.ok(abruf.includes(marke), marke);
+  }
+});

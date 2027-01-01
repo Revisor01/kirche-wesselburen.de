@@ -12,10 +12,9 @@
 
 
   var HALTBAR = 10 * 60 * 1000;   /* zehn Minuten */
-  /* Teil des Speicherschlüssels. Wird die Abruflogik geändert, gibt eine neue
-     Nummer den alten Zwischenstand frei — sonst liefert der Sitzungsspeicher
-     noch tagelang das Ergebnis der vorigen Fassung. */
-  var ABRUF_VERSION = 'v7';
+  var ZEITLIMIT = 8000;
+  /* Teil des Speicherschlüssels: bei geänderter Abruflogik hochzählen, sonst liefert der Sitzungsspeicher den alten Stand. */
+  var ABRUF_VERSION = 'v8';
 
   var laufend = null;             /* geteiltes Versprechen: nur ein Abruf */
 
@@ -44,6 +43,20 @@
     } catch (e) { /* voller oder gesperrter Speicher ist kein Fehler */ }
   }
 
+  /* Ohne Zeitlimit bliebe bei einer hängenden Verbindung die Lademeldung für immer stehen. */
+  function abruf(adresse) {
+    var steuerung = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var uhr = setTimeout(function () { if (steuerung) steuerung.abort(); }, ZEITLIMIT);
+    var fertig = function () { clearTimeout(uhr); };
+    var antwort = fetch(adresse, { headers: { Accept: 'application/json' }, signal: steuerung ? steuerung.signal : undefined })
+      .then(function (a) {
+        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
+        return a.json();
+      });
+    antwort.then(fertig, fertig);
+    return antwort;
+  }
+
   function holen(pfad, parameter) {
     var u = new URL(BASIS + pfad);
     u.searchParams.set('organizationId', ORG);
@@ -51,13 +64,90 @@
     Object.keys(parameter || {}).forEach(function (k) {
       u.searchParams.set(k, parameter[k]);
     });
-    return fetch(u.toString(), { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
-      .then(function (d) { return Array.isArray(d) ? d : (d.items || []); });
+    return abruf(u.toString()).then(function (d) { return Array.isArray(d) ? d : (d.items || []); });
   }
+
+  /* Zeit: der einzige Ort, an dem Datum und Uhrzeit zu Text werden; fest auf Berlin, damit jedes Gerät dieselbe Zeit zeigt. */
+
+  var ZONE = 'Europe/Berlin';
+  var TAG_KURZ = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var TAG_LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MONAT_KURZ = ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
+  var MONAT_LANG = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var ZERLEGER = new Intl.DateTimeFormat('en-GB', {
+    timeZone: ZONE, hourCycle: 'h23', weekday: 'short',
+    year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
+  });
+  var WOCHENTAG_NUMMER = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  function zeitTeile(d) {
+    var roh = {};
+    ZERLEGER.formatToParts(d).forEach(function (teil) { roh[teil.type] = teil.value; });
+    return {
+      jahr: +roh.year, monat: +roh.month - 1, tag: +roh.day,
+      stunde: +roh.hour % 24, minute: +roh.minute, wochentag: WOCHENTAG_NUMMER[roh.weekday]
+    };
+  }
+
+  function zweistellig(n) { return (n < 10 ? '0' : '') + n; }
+
+  function tagSchluessel(d) {
+    var z = zeitTeile(d);
+    return z.jahr + '-' + zweistellig(z.monat + 1) + '-' + zweistellig(z.tag);
+  }
+
+  /* Einzelteile für Stellen mit eigener Anordnung, etwa die große Tageszahl der Karte. */
+  function zeitStuecke(d) {
+    var z = zeitTeile(d);
+    return {
+      tag: z.tag, jahr: z.jahr, monatNummer: z.monat,
+      wochentagKurz: TAG_KURZ[z.wochentag], wochentagLang: TAG_LANG[z.wochentag],
+      monatKurz: MONAT_KURZ[z.monat], monatLang: MONAT_LANG[z.monat]
+    };
+  }
+
+  function tagKurz(d) {
+    var s = zeitStuecke(d);
+    return s.wochentagKurz + ', ' + s.tag + '. ' + s.monatKurz;
+  }
+
+  function tagLang(d) {
+    var s = zeitStuecke(d);
+    return s.wochentagLang + ', ' + s.tag + '. ' + s.monatLang + ' ' + s.jahr;
+  }
+
+  function uhr(d, ohneWort) {
+    var z = zeitTeile(d);
+    return z.stunde + (z.minute ? '.' + zweistellig(z.minute) : '') + (ohneWort ? '' : ' Uhr');
+  }
+
+  /* Mehrtägig ist, was ganztägig über Tage läuft oder länger als 18 Stunden dauert; ein Abend bis nach Mitternacht bleibt ein Tag. */
+  function mehrtaegig(t) {
+    return !!t.ende && tagSchluessel(t.beginn) !== tagSchluessel(t.ende) &&
+      (t.ganztags || t.ende - t.beginn > 18 * 3600 * 1000);
+  }
+
+  function terminDatum(t, form) {
+    var lang = form === 'lang';
+    if (!mehrtaegig(t)) return lang ? tagLang(t.beginn) : tagKurz(t.beginn);
+    var a = zeitStuecke(t.beginn), b = zeitStuecke(t.ende);
+    var gleichesJahr = a.jahr === b.jahr;
+    var von = a.tag + '.' +
+      (gleichesJahr && a.monatNummer === b.monatNummer ? '' : ' ' + a.monatLang) +
+      (lang && !gleichesJahr ? ' ' + a.jahr : '');
+    return von + ' bis ' + b.tag + '. ' + b.monatLang + (lang ? ' ' + b.jahr : '');
+  }
+
+  function terminZeit(t, mitEnde) {
+    if (t.ganztags) return 'Ganztägig';
+    var ende = mitEnde && t.zeigtEnde && t.ende && t.ende > t.beginn && tagSchluessel(t.beginn) === tagSchluessel(t.ende);
+    return ende ? uhr(t.beginn, true) + ' bis ' + uhr(t.ende) : uhr(t.beginn);
+  }
+
+  var zeit = {
+    teile: zeitTeile, stuecke: zeitStuecke, tagSchluessel: tagSchluessel, tagKurz: tagKurz, tagLang: tagLang,
+    uhr: uhr, mehrtaegig: mehrtaegig, datum: terminDatum, zeit: terminZeit
+  };
 
   /* ---------- Termine ---------------------------------------------- */
 
@@ -85,6 +175,35 @@
     });
   }
 
+  function maskiert(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (z) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z];
+    });
+  }
+
+  var ZEICHEN = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', shy: '' };
+
+  /* Langtext kommt als HTML: ohne Tags und mit aufgelösten Zeichenkürzeln, sonst stünde nach dem Maskieren „&amp;“ da. */
+  function klartext(html) {
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, function (ganz, name) {
+      if (name.charAt(0) !== '#') return ZEICHEN.hasOwnProperty(name.toLowerCase()) ? ZEICHEN[name.toLowerCase()] : ganz;
+      var nummer = /^#x/i.test(name) ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+      return nummer > 0 && nummer <= 0x10FFFF ? String.fromCodePoint(nummer) : '';
+    });
+  }
+
+  /* Bilder nur verschlüsselt und ohne Zeichen, die ein Attribut beenden könnten. */
+  function sichereBildadresse(adresse) {
+    var a = String(adresse || '').trim();
+    return /^https:\/\/[^\s"'<>\\]+$/.test(a) ? a : '';
+  }
+
+  /* Nur eigene Pfade und http(s); Anführungszeichen und spitze Klammern beenden sonst das Attribut. */
+  function sicheresZiel(ziel) {
+    var z = String(ziel || '').trim();
+    return /^(\/(?!\/)|https?:\/\/)[^\s"'<>\\]*$/.test(z) ? z : '';
+  }
+
   function adresseAus(o) {
     if (!o || !o.address) return '';
     return [o.address, [o.zipcode, o.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -100,18 +219,24 @@
       gemeinde = gemeindeZuId(orte[i].id);
     }
     var kategorien = (roh.categories || []).map(function (k) { return k.id; });
-    var bild = roh.image && roh.image['span4_16-9'] ? roh.image['span4_16-9'] : '';
+    var bild = sichereBildadresse(roh.image && roh.image['span4_16-9']);
     var nachweis = roh.image && roh.image.copyright;
     if (nachweis === 'null') nachweis = '';
 
+    var absage = ABSAGE.exec(roh.title || '');
+    var ausgebucht = hatMarke(roh.summary, 'ausgebucht');
+
     return {
       id: roh.id,
-      titel: anfuehrung(roh.title),
+      titel: anfuehrung(absage ? roh.title.slice(absage[0].length) : roh.title),
       beginn: roh.startDate ? new Date(roh.startDate) : null,
       ende: roh.endDate ? new Date(roh.endDate) : null,
       ganztags: !!roh.allDay,
       zeigtEnde: roh.showEndtime === true || roh.hideEndTime === false,
-      abgesagt: !!roh.cancelledAt,
+      abgesagt: !!roh.cancelledAt || !!absage,
+      ausgebucht: ausgebucht,
+      geaendert: hatMarke(roh.summary, 'geändert') || hatMarke(roh.summary, 'geaendert'),
+      anmeldung: anmeldungAusText(roh.summary),
       adresse: adresseAus(roh.locationObj),
       preis: roh.price ? String(roh.price).trim() : '',
       langtext: ohneMarkerAbsaetze(roh.description),
@@ -119,6 +244,7 @@
       gemeinde: gemeinde,
       istGottesdienst: kategorien.indexOf(gemeinde && gemeinde.gottesdienstKategorie || KAT_GOTTESDIENST) !== -1,
       kategorien: (roh.categories || []).map(function (k) { return k.name || k.title; }),
+      kategorieNummern: kategorien,
       bild: bild ? bild.replace('span4_16-9', 'span12_16-9') : '',
       bildNachweis: nachweis || '',
       /* Eine PERSONEN:-Zeile der Redaktion geht vor, weil sie ausdrücklich für die Website gedacht ist. */
@@ -130,25 +256,55 @@
       beschreibung: ohneMarker(roh.summary),
       highlight: hatMarke(roh.summary, 'highlight'),
       slider: hatMarke(roh.summary, 'highlight') || hatMarke(roh.summary, 'slider'),
+      sliderMarke: hatMarke(roh.summary, 'slider'),
       link: zielAusText(roh.summary)
     };
   }
 
-  /* Eine URL:-Zeile führt die Folie im Kopf auf eine eigene Seite statt in die Terminliste; nur eigene Pfade und https. */
+  /* So schreibt die Redaktion Absagen in den Titel; das Vorwort wird zur Marke und fällt aus dem Titel. */
+  var ABSAGE = /^\s*(abgesagt|fällt aus|entfällt)\s*:\s*/i;
+
+  /* Anmeldung nur über verschlüsselte Adresse, Mail oder Telefon; alles andere könnte Skript sein. */
+  function anmeldungAusText(text) {
+    var m = (text || '').match(/ANMELDUNG:\s*([^<\s]+)/i);
+    var z = m ? m[1] : '';
+    if (/["'<>\\]/.test(z)) return '';
+    if (/^https:\/\/\S+$/.test(z) || /^mailto:[^@:]+@[^@:]+$/i.test(z) || /^tel:\+?[0-9]+$/i.test(z)) return z;
+    return /^[^@:\/]+@[^@:\/]+\.[a-z]{2,}$/i.test(z) ? 'mailto:' + z : '';
+  }
+
+  /* Die Marken eines Termins in fester Folge; eine Absage macht die übrigen gegenstandslos. */
+  function marken(t) {
+    if (t.abgesagt) return ['Fällt aus'];
+    var liste = [];
+    if (t.geaendert) liste.push('Geändert');
+    if (t.ausgebucht) liste.push('Ausgebucht');
+    else if (t.anmeldung) liste.push('Mit Anmeldung');
+    return liste;
+  }
+
+  /* Eine URL:-Zeile führt die Folie im Kopf auf eine eigene Seite statt in die Terminliste. */
   function zielAusText(text) {
     var m = (text || '').match(/URL:\s*([^<\s]+)/i);
-    if (!m) return '';
-    return /^(\/(?!\/)|https:\/\/)/.test(m[1]) ? m[1] : '';
+    return m ? sicheresZiel(m[1]) : '';
   }
 
   function hatMarke(text, marke) {
     return kategorienAusText(text).some(function (k) { return k.toLowerCase() === marke; });
   }
 
-  /* Highlights stehen vorn, untereinander und dahinter bleibt die Zeitfolge. */
-  function nachVorrang(liste) {
-    return liste.filter(function (t) { return t.highlight; })
-      .concat(liste.filter(function (t) { return !t.highlight; }));
+  var VORLAUF = 42 * 24 * 3600 * 1000;
+  var HOECHSTENS_VORN = 3;
+
+  /* Ein Highlight wirbt erst sechs Wochen vorher, sonst stünde ein Sommerfest schon im Januar vorn. */
+  function imVorlauf(t, jetzt) {
+    return !!t.highlight && !t.abgesagt && t.beginn - (jetzt || new Date()) <= VORLAUF;
+  }
+
+  /* Höchstens drei Highlights stehen vorn, untereinander und dahinter bleibt die Zeitfolge. */
+  function nachVorrang(liste, jetzt) {
+    var vorn = liste.filter(function (t) { return imVorlauf(t, jetzt); }).slice(0, HOECHSTENS_VORN);
+    return vorn.concat(liste.filter(function (t) { return vorn.indexOf(t) === -1; }));
   }
 
   /* Ausgewählte Termine nach ihrer Nummer aus ChurchDesk; die Zeitfolge der Liste bleibt. */
@@ -190,11 +346,7 @@
     u.searchParams.set('offset', String(offset));
     u.searchParams.set('imageFormat', 'span4 16-9');
     u.searchParams.set('filters[0][organizationId]', String(org));
-    return fetch(u.toString(), { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
+    return abruf(u.toString())
       .then(function (d) {
         var items = (d.items || []).map(widgetZuRoh);
         var alle = bisher.concat(items);
@@ -215,8 +367,21 @@
       b.setMonth(b.getMonth() + m + 1);
       fenster.push([a, b]);
     }
-    return Promise.all(fenster.map(function (f) { return zeitraumHolen(f[0], f[1], 0); }))
-      .then(function (teile) { return [].concat.apply([], teile); });
+    return Promise.all(fenster.map(function (f) { return einzeln(zeitraumHolen(f[0], f[1], 0)); }))
+      .then(function (teile) {
+        return {
+          termine: [].concat.apply([], teile.map(function (t) { return t.termine; })),
+          fehler: teile.reduce(function (n, t) { return n + t.fehler; }, 0)
+        };
+      });
+  }
+
+  /* Jeder Abruf für sich: scheitert einer, bleiben die Termine der anderen. */
+  function einzeln(anfrage) {
+    return anfrage.then(function (liste) { return { termine: liste, fehler: 0 }; }, function (fehler) {
+      console.warn('[ChurchDesk] Ein Teil der Termine fehlt:', fehler);
+      return { termine: [], fehler: 1 };
+    });
   }
 
   /* Alle Termine der nächsten Monate — einmal geholt, überall verwendet. */
@@ -225,11 +390,13 @@
 
     var zwischen = ausSpeicher('cd-termine-' + ABRUF_VERSION);
     if (zwischen) {
-      laufend = Promise.resolve(zwischen.map(function (t) {
+      var gemerkt = zwischen.map(function (t) {
         t.beginn = t.beginn ? new Date(t.beginn) : null;
         t.ende = t.ende ? new Date(t.ende) : null;
         return t;
-      }));
+      });
+      gemerkt.teilweise = false;
+      laufend = Promise.resolve(gemerkt);
       return laufend;
     }
 
@@ -239,48 +406,45 @@
     var orgs = {};
     GEMEINDEN.forEach(function (g) { orgs[orgVon(g)] = true; });
     Object.keys(orgs).forEach(function (org) {
-      var anfrage = Number(org) === ORG && TOKEN ? partnerTermine() : widgetHolen(org, 0, []);
-      quellen.push(anfrage.catch(function (fehler) {
-        console.warn('[ChurchDesk] Termine von ' + org + ' fehlen:', fehler);
-        return [];
-      }));
+      quellen.push(Number(org) === ORG && TOKEN ? partnerTermine() : einzeln(widgetHolen(org, 0, [])));
     });
 
     laufend = Promise.all(quellen)
       .then(function (teile) {
-        var gesehen = {}, rohdaten = [];
-        teile.forEach(function (seite) {
-          seite.forEach(function (e) {
+        var gesehen = {}, rohdaten = [], fehler = 0;
+        teile.forEach(function (teil) {
+          fehler += teil.fehler;
+          teil.termine.forEach(function (e) {
             if (!gesehen[e.id]) { gesehen[e.id] = true; rohdaten.push(e); }
           });
         });
+        /* Ein Fehler ist kein leerer Kalender: ohne jede Antwort gibt es keine Liste. */
+        if (fehler && !rohdaten.length) throw new Error('Die Termine konnten nicht geladen werden');
         var alle = rohdaten
           .map(terminAufbereiten)
           .filter(function (t) { return t.beginn && t.gemeinde; })   /* ruhende Gemeinden fallen hier heraus */
           .sort(function (a, b) { return a.beginn - b.beginn; });
-        inSpeicher('cd-termine-' + ABRUF_VERSION, alle);
+        alle.teilweise = fehler > 0;
+        /* Nur Vollständiges merken, sonst hielte sich eine Lücke zehn Minuten. */
+        if (!fehler && alle.length) inSpeicher('cd-termine-' + ABRUF_VERSION, alle);
         return alle;
-      })
-      .catch(function (fehler) {
-        console.warn('[ChurchDesk] Termine konnten nicht geladen werden:', fehler);
-        return [];
       });
+    /* Nach einem Fehler darf der nächste Aufruf neu holen. */
+    laufend.catch(function () { laufend = null; });
 
     return laufend;
   }
 
 
-  /* Ein einzelner Termin, auch ein vergangener; ohne Token (fremde Organisation) bleibt nur die Liste. */
+  /* Ein einzelner Termin, auch ein vergangener; ohne Token (fremde Organisation) bleibt nur die Liste.
+     Eine unbekannte Nummer beantwortet ChurchDesk mit einem leeren Objekt, nicht mit einem Fehler. */
   function termin(nummer) {
     if (!TOKEN) return Promise.resolve(null);
     var u = BASIS + '/events/' + encodeURIComponent(nummer) + '?organizationId=' + ORG + '&partnerToken=' + encodeURIComponent(TOKEN);
-    return fetch(u, { headers: { Accept: 'application/json' } })
-      .then(function (a) { return a.ok ? a.json() : null; })
-      .then(function (roh) {
-        var t = roh && roh.id ? terminAufbereiten(roh) : null;
-        return t && t.beginn && t.gemeinde ? t : null;
-      })
-      .catch(function () { return null; });
+    return abruf(u).then(function (roh) {
+      var t = roh && roh.id ? terminAufbereiten(roh) : null;
+      return t && t.beginn && t.gemeinde ? t : null;
+    });
   }
 
 
@@ -290,7 +454,7 @@
   var laufendBlogs = null;
 
   /* Marker stehen als <p> oder als Text mit Umbruch; beides abräumen, sonst stehen sie auf der Karte. */
-  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT';
+  var MARKER = 'KAT|PASTOR|BIBELTEXT|PERSONEN|URL|EMBED|TRAEGER|ORT|ANMELDUNG';
 
   function ohneMarker(roh) {
     return (roh || '')
@@ -314,7 +478,7 @@
     var i = text.indexOf('KAT:');
     if (i === -1) return [];
     var rest = text.slice(i + 4);
-    ['</p>', 'URL:', 'EMBED:', '\n'].forEach(function (ende) {
+    ['</p>', 'URL:', 'EMBED:', 'ANMELDUNG:', '\n'].forEach(function (ende) {
       var j = rest.indexOf(ende);
       if (j !== -1) rest = rest.slice(0, j);
     });
@@ -327,7 +491,7 @@
 
   function beitragAufbereiten(roh) {
     var text = roh.summary || '';
-    var bild = roh.image && roh.image['span4_16-9'] ? roh.image['span4_16-9'] : '';
+    var bild = sichereBildadresse(roh.image && roh.image['span4_16-9']);
     var nachweis = roh.image && roh.image.copyright;
     if (nachweis === 'null') nachweis = '';
 
@@ -357,13 +521,8 @@
   }
 
   function beitragsseiten(offset, bisher) {
-    return fetch('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
-                 '&partnerToken=' + encodeURIComponent(TOKEN) + '&limit=50&offset=' + offset,
-                 { headers: { Accept: 'application/json' } })
-      .then(function (a) {
-        if (!a.ok) throw new Error('ChurchDesk antwortete mit ' + a.status);
-        return a.json();
-      })
+    return abruf('https://api.churchdesk.com/v3.0.0/blogs?organizationId=' + ORG +
+                 '&partnerToken=' + encodeURIComponent(TOKEN) + '&limit=50&offset=' + offset)
       .then(function (d) {
         var seite = Array.isArray(d) ? d : (d.items || []);
         var alle = bisher.concat(seite);
@@ -392,7 +551,7 @@
           .map(beitragAufbereiten)
           .filter(function (b) { return b.datum; })
           .sort(function (a, b) { return b.datum - a.datum; });
-        inSpeicher('cd-beitraege-' + ABRUF_VERSION, alle);
+        if (alle.length) inSpeicher('cd-beitraege-' + ABRUF_VERSION, alle);
         return alle;
       })
       .catch(function (fehler) {
@@ -403,8 +562,8 @@
     return laufendBlogs;
   }
 
-  window.ChurchDesk = { termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, nachVorrang: nachVorrang, nachNummern: nachNummern };
+  window.ChurchDesk = { zeit: zeit, maskiert: maskiert, klartext: klartext, termine: termine, termin: termin, beitraege: beitraege, gemeindeZuId: gemeindeZuId, marken: marken, imVorlauf: imVorlauf, nachVorrang: nachVorrang, nachNummern: nachNummern };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, nachVorrang: nachVorrang, nachNummern: nachNummern };
+    module.exports = { zeit: zeit, maskiert: maskiert, klartext: klartext, sichereBildadresse: sichereBildadresse, sicheresZiel: sicheresZiel, widgetZuRoh: widgetZuRoh, terminAufbereiten: terminAufbereiten, beitragAufbereiten: beitragAufbereiten, marken: marken, imVorlauf: imVorlauf, nachVorrang: nachVorrang, nachNummern: nachNummern };
   }
 })();
