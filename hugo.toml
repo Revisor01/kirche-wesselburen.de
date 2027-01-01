@@ -17,6 +17,9 @@ disableKinds = ["taxonomy", "term", "rss"]
   umamiWebsiteId = ""
   googleVerification = ""
 
+  # Entwürfe (entwurf: true) erscheinen nirgends; eine Ausgabe zeigt sie nur, wenn sie hier ausdrücklich false setzt.
+  entwuerfeAusblenden = true
+
   # Leerer fussTitel zählt die aktiven Gemeinden; fester Text bliebe falsch, wenn Büsum zurückkommt.
   fussTitel = ""
   fussLetzteSpalte = "Folgen und lesen"
