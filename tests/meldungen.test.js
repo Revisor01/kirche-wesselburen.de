@@ -168,3 +168,9 @@ test('Weggeklickt bleibt das Band für diese Meldung weg, für eine neue erschei
   assert.equal(meldungen.bandOffen(null, speicher, ''), false);
   assert.equal(meldungen.bandOffen(mit({ id: 52 }), { getItem: () => { throw new Error('gesperrt'); } }, ''), true);
 });
+
+test('Ein überlanges Wort in einer Meldung bricht um, statt die Seite zu verbreitern', () => {
+  const css = lies('assets/css/sektion-meldungen.css');
+  assert.match(css, /\.meldung \{[^}]*grid-template-columns: minmax\(0, 1fr\);[^}]*overflow-wrap: anywhere;/);
+  assert.match(css, /\.meldeband-text span \{ overflow-wrap: anywhere;/);
+});
