@@ -18,7 +18,7 @@ bausteine:
 
 Jeder Mensch ist als Ebenbild Gottes geschaffen und besitzt eine unantastbare Würde. Wir sehen es als unseren Auftrag, Räume zu schaffen, in denen Menschen in ihrer von Gott gegebenen Einzigartigkeit wertgeschätzt und geschützt werden. Der Schutz vor jeder Form von Gewalt, insbesondere sexualisierter Gewalt, hat dabei oberste Priorität.
 
-So beginnt das Schutzkonzept für die Kinder- und Jugendmaßnahmen unserer Kirchengemeinden. Es gilt für Freizeiten, Übernachtungen und alle anderen Angebote für Kinder und Jugendliche.
+So beginnt das Schutzkonzept für die Kinder- und Jugendmaßnahmen unserer Kirchengemeinden. Es gilt in Wesselburen und Neuenkirchen für Freizeiten, Übernachtungen und alle anderen Angebote für Kinder und Jugendliche. Für die Konfi-Zeit und die Jugendreise gilt es auch in Büsum.
 
 ## Was es regelt
 
