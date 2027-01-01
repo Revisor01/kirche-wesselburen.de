@@ -82,7 +82,8 @@ test('Geschichten mit Platzhaltern sind Entwurf und erscheinen auf den Gemeinde-
     if (/\[[^\]\n]{3,}\](?!\()/.test(text)) assert.match(text, /^entwurf: true$/m, datei);
   }
   assert.ok(lies('layouts/partials/sichtbar.html').includes('{{- if and .Params.entwurf site.Params.entwuerfeAusblenden }}{{ $ok = false }}{{ end -}}'));
-  for (const name of ['wesselburen', 'helgoland']) assert.match(lies(`config/${name}/hugo.toml`), /entwuerfeAusblenden = true/, name);
+  assert.match(lies('hugo.toml'), /^\[params\]\n(?:(?!\[).*\n)*?  entwuerfeAusblenden = true$/m, 'Voreinstellung für alle Ausgaben');
+  for (const { name, toml } of ausgaben) assert.doesNotMatch(toml, /entwuerfeAusblenden/, `${name} übernimmt die Voreinstellung`);
 });
 
 test('die fünf allgemein gehaltenen Geschichten sind fertig und führen auf eine vorhandene Seite', () => {

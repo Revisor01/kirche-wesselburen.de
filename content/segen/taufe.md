@@ -36,10 +36,10 @@ bausteine:
     text: Eine Wohnzimmer-Taufe für den engsten Kreis — bei euch zu Hause, im Garten, auf dem Hof.
   - kicker: Später noch möglich
     titel: Taufe im Erwachsenenalter
-    text: Wer als Kind nicht getauft wurde, kann das jederzeit nachholen. Auch während der Konfizeit —
+    text: Wer als Kind nicht getauft wurde, kann das jederzeit nachholen. Auch während der Konfi-Zeit —
       oft einer der schönsten Momente des Jahres.
     ziel: /segen/konfirmation/
-    zielText: Zur Konfizeit
+    zielText: Zur Konfi-Zeit
 - typ: wissen
   label: Gut zu wissen
   titel: Häufige Fragen zur Taufe

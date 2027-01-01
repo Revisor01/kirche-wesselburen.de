@@ -1,6 +1,7 @@
 ---
 gemeinden: [helgoland]
 title: Impressum
+imFuss: true
 weight: 90
 description: Impressum der Ev.-Luth. Kirchengemeinde Helgoland.
 ---

@@ -11,6 +11,9 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Hilfe der Redaktion erklärt die Stichworte, die in ChurchDesk-Terminen etwas bewirken: Highlight, Slider, Ausgebucht, Geändert, die Zeilen für Anmeldung und eigene Adresse und die Absage im Titel.
 - Termine tragen Marken: „Ausgebucht“ und „Geändert“ (Stichwort in der KAT-Zeile in ChurchDesk) sowie „Mit Anmeldung“, wenn im Termin eine Zeile „ANMELDUNG:“ mit Adresse, Mail oder Telefon steht; die Terminseite zeigt dann den Knopf „Anmelden“.
 - Die Auswahl im Kalender (Gemeinde, Gottesdienste, Gruppen) steht in der Adresse: Ein Link auf eine gefilterte Liste lässt sich teilen, und der Weg zurück von einem Termin führt in dieselbe Auswahl.
+- Das Schutzkonzept für Kinder- und Jugendmaßnahmen hat eine eigene Seite: mit dem Dokument zum Herunterladen, einer Kurzfassung und den Stellen, an die man sich wenden kann. Sie ist unten auf jeder Seite verlinkt und von Konfirmation, Jugendreise und Kinder-Kirchen-Übernachtung aus erreichbar; die alten Adressen des Dokuments führen weiter dorthin.
+- Die Redaktion pflegt Impressum und Datenschutz je Website unter „Rechtliches“ und kann jede Seite mit einem Haken in der untersten Zeile verlinken.
+- Die Website von Wesselburen und Neuenkirchen hat ein eigenes Impressum und eigene Datenschutzhinweise; beide sind ganz unten auf jeder Seite verlinkt. Die Datenschutzhinweise nennen genau die Dienste, die beim Besuch erreicht werden.
 - Jedes Bildfeld der Redaktion erinnert an Einwilligung der Abgebildeten und Bildnachweis.
 - Anschrift, Öffnungszeit, Anreise und Kartenverweis einer Gemeinde sowie Gemeinden und Schwerpunkte der Menschen lassen sich in der Redaktion pflegen.
 - Die Redaktion hat eine Hilfeseite: Sie erklärt Speichern und Veröffentlichen, was in der Redaktion gepflegt wird und was in ChurchDesk (Termine, Meldungen, neue Predigten).
@@ -98,6 +101,12 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Hängt die Verbindung zu ChurchDesk, endet das Warten nach acht Sekunden; ein gescheiterter Abruf bleibt nicht mehr zehn Minuten lang als leerer Kalender stehen.
 - Lassen sich die Termine nicht laden, steht das jetzt da, mit einem Knopf „Erneut versuchen“ und der Telefonnummer des Kirchenbüros, statt der falschen Auskunft, es sei nichts eingetragen. Fehlt nur ein Teil, erscheinen die übrigen Termine mit einem Hinweis.
 - Titel, Orte, Mitwirkende und Bildnachweise aus ChurchDesk erscheinen auf Terminkarten, im Kalender, im Bildwechsel oben und beim nächsten Gottesdienst immer als reiner Text; Sonderzeichen in einem Termin können die Seite nicht mehr verändern.
+- Das Trauercafé verweist für seine Termine auf den Sünndag und die Terminseite.
+- Die Kantorei probt mittwochs um 19.30 Uhr, nicht dienstags; Gunnar Sundebo steht überall als Kirchenmusikdirektor, das Schleswig-Holstein Musik Festival und die Konfi-Zeit sind einheitlich geschrieben, und beim Meersegen stehen zwei Pastoren statt „Pastor“.
+- Drei weitere alte Adressen der bisherigen Website führen auf die passenden neuen Seiten.
+- Wer eine Adresse aufruft, die es nicht gibt, sieht die eigene Hinweisseite mit Weg zur Startseite statt einer kahlen Fehlermeldung; Seiten von Gemeinden, die auf einer Website nicht dabei sind, gelten dort als nicht vorhanden.
+- Die Symbole für Facebook und Instagram in der Fußzeile führen zu den Kanälen der Gemeinden Wesselburen und Büsum; Verweise auf Kanäle, die es nicht gibt, sind entfernt.
+- Die Telefonnummer des Kirchenbüros Wesselburen und Neuenkirchen stimmt wieder: in der Fußzeile hatte sie eine Ziffer zu viel, beim Abschied eine zu wenig; ein Tipp darauf wählt jetzt 04833 42860.
 - Die Redaktion kann wieder speichern: „Entwurf speichern“ legt eine Änderung beiseite, „Veröffentlichen“ stellt sie online.
 - Jede Website gibt für die Vorschau der Redaktion nur noch Menschen und Bilder weiter, die sie selbst zeigt; Angaben ruhender Gemeinden liegen nicht mehr daneben.
 - Die Website einer Gemeinde zeigt bei den Geschichten nur noch die eigenen und die des ganzen Kirchspiels, nicht mehr die der Nachbargemeinden.
@@ -184,6 +193,8 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Datum und Uhrzeit eines Termins stehen überall gleich: kurz „So, 10. Jan.“, ausgeschrieben „Sonntag, 10. Januar 2027“, die Uhrzeit als „11 Uhr“ oder „11.30 Uhr“, mehrtägige Termine als „10. bis 12. Januar“.
 - Chorproben und andere wöchentliche Gruppen stehen im Kalender erst nach einem Klick auf „Wöchentliche Gruppen zeigen“, damit Gottesdienste und besondere Termine nicht zwischen ihnen untergehen.
 - Der Kalender zeigt alle Termine, nach Monaten gegliedert: zuerst zwei Monate, mit „Weitere Monate zeigen“ nach und nach alles Eingetragene. Bisher brach die Liste nach 120 Zeilen ohne Hinweis ab.
+- Texte zu Konfirmation, Jugendreise, Musik, Abschied, Ritualen, Seelsorge, Mohltied und zur Orgel sind gestrafft: Sätze ohne Aussage sind gestrichen, die Wohnzimmerkirche spricht durchgehend mit Du an.
+- Als Entwurf markierte Geschichten erscheinen auf keiner Website mehr, auch nicht auf der von Büsum und in der Gesamtansicht.
 - Die Auswahl „Gemeinde“ in der Redaktion nennt alle fünf Gemeinden und keine Farbnamen mehr; jeder Bereich erklärt in einer Zeile, wofür er da ist.
 - Jugendreise, Kinder-Kirchen-Übernachtung und „Segen für dich“ zeigen eigene Fotos statt gekaufter Bilder.
 - Die Seiten der Markenzeichen beginnen mit einem großen Foto über die volle Breite, Titel und Kurztext stehen unten im Bild; Mohltied behält seinen farbigen Kopf.

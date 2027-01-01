@@ -36,3 +36,7 @@ Kirche.
 ## Für wen
 
 Für die Kinderkirche und ihre Familien — ein Format für die ganze Familie.
+
+## Gut aufgehoben
+
+Für die Nacht in der Kirche gilt unser [Schutzkonzept für Kinder- und Jugendmaßnahmen](/schutzkonzept/), mit einem eigenen Abschnitt für Übernachtungen in Kirchen.

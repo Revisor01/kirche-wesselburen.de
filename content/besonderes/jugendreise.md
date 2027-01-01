@@ -11,7 +11,6 @@ gemeinde: ""
 motto: Einmal im Jahr eine Woche raus.
 rhythmus: Einmal im Jahr
 kurzbeschreibung: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
-lead: Eine Woche gemeinsam unterwegs — neue Orte, neue Erfahrungen, und Zeit füreinander.
 kontaktName: Simon Luthe
 kontaktRolle: Pastor
 weitereKontakte:
@@ -39,8 +38,6 @@ bausteine:
   bild: /images/uploads/unsplash-reise-1530541930.jpg
   bildCredit: Unsplash
   bildAlt: Jugendliche unterwegs in den Bergen
-  zitat: Einmal im Jahr fahren die Jugendlichen aus dem Kirchspiel eine Woche weg. Nicht als Programm,
-    das abgearbeitet wird, sondern als Zeit, in der etwas entstehen darf.
 - typ: karten
   label: Wohin es ging
   titel: Immer woanders
@@ -58,6 +55,11 @@ bausteine:
   - kicker: Und dann?
     titel: "Deine Idee"
     text: Wohin es als Nächstes geht, entscheiden wir gemeinsam. Wer einen Vorschlag hat, bringt ihn mit.
+- typ: hinweis
+  titel: Gut aufgehoben unterwegs
+  text: Für die Reise gilt unser Schutzkonzept für Kinder- und Jugendmaßnahmen, mit Verhaltenskodex, geschultem Team und festen Ansprechpersonen.
+  ziel: /schutzkonzept/
+  zielText: Zum Schutzkonzept
 - typ: formular
   label: Mitfahren
   titel: Anmeldung zur Sommerfreizeit
