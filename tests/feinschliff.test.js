@@ -44,3 +44,15 @@ test('Abschnittskopf: Titel in der großen Stufe über die volle Breite, Anriss 
   assert.match(css, /\.kasu-section-head \.kasu-section-title\.kasu-section-title \{ font-size: var\(--t-gross\);[^}]*text-wrap: balance; \}/);
   assert.match(css, /\.kasu-section-head \.kasu-section-intro\.kasu-section-intro \{[^}]*max-width: 60ch;/);
 });
+
+test('Personen erscheinen überall als dieselbe Karte; ohne Foto stehen die Anfangsbuchstaben auf der Gemeindefarbe', () => {
+  const b = lies('layouts/partials/baustein.html');
+  assert.ok(!b.includes('kasu-contact-card'));
+  assert.ok(b.includes('<div class="team-grid personen-raster">'));
+  assert.equal(b.match(/partial "person-karte\.html"/g).length, 2);
+  const k = lies('layouts/partials/person-karte.html');
+  assert.match(k, /\{\{- else \}\}\n[^\n]*\n\s+<span class="member-initialen" aria-hidden="true">\{\{ \$initialen \}\}<\/span>/);
+  assert.ok(k.includes('(substr (index $teile 0) 0 1) (cond (gt (len $teile) 1) (substr (index (last 1 $teile) 0) 0 1) "")'));
+  assert.match(css, /\.personen-raster\.personen-raster, \.gemeinde-team \.team-grid \{\n  grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 15rem\), 17rem\)\) !important;/);
+  assert.match(css, /\.member-initialen \{ position: absolute; inset: 0; display: grid; place-items: center;/);
+});

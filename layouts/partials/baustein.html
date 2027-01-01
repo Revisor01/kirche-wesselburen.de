@@ -75,7 +75,7 @@
     {{- end -}}
   {{- end -}}
   {{- with $gefunden }}
-    <section class="kasu-section">
+    <section class="kasu-section personen-abschnitt">
       <div class="container-x">
         {{- if or $b.titel $b.label }}
           <div class="kasu-section-head">
@@ -85,14 +85,9 @@
             </div>
           </div>
         {{- end }}
-        <div class="kasu-contact-grid">
+        <div class="team-grid personen-raster">
           {{- range . }}
-            <div class="kasu-contact-card">
-              <div class="kasu-contact-role">{{ .rolle }}</div>
-              <div class="kasu-contact-name">{{ .name }}</div>
-              {{- with .telefon }}<span class="kasu-contact-tel">{{ . }}</span>{{ end }}
-              {{- with .email }}<a class="kasu-contact-mail" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
-            </div>
+            {{- partial "person-karte.html" (dict "person" . "orte" false) }}
           {{- end }}
         </div>
       </div>
@@ -433,16 +428,13 @@
             {{- end }}
           {{- end }}
           {{- with $gefunden }}
-            <div class="kasu-wissen__block">
+            <div class="kasu-wissen__block kasu-wissen__block--personen">
               <div class="kasu-wissen__titel">{{ $b.personenTitel | default "Wer euch begleitet" }}</div>
-              <ul class="kasu-wissen__kreise">
+              <div class="kasu-wissen__personen">
                 {{- range . }}
-                  <li title="{{ .name }}{{ with .rolle }} · {{ . }}{{ end }}">
-                    {{- with .bild }}{{ partial "bild.html" (dict "src" . "alt" "" "variante" "portrait" "credit" "" "ohneNachweis" true) }}{{ end }}
-                    <span class="visually-hidden">{{ .name }}{{ with .rolle }}, {{ . }}{{ end }}</span>
-                  </li>
+                  {{- partial "person-karte.html" (dict "person" . "orte" false "zeile" true) }}
                 {{- end }}
-              </ul>
+              </div>
             </div>
           {{- end }}
           {{- with $b.hinweis }}{{ if .titel }}
