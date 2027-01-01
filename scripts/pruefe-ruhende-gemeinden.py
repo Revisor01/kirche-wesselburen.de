@@ -27,7 +27,7 @@ if not inaktiv:
     print('Alle Gemeinden sind sichtbar — nichts zu prüfen.')
     sys.exit(0)
 
-treffer = []
+treffer, genannt = [], set()
 for datei in glob.glob('public/**/*.html', recursive=True):
     text = open(datei, encoding='utf-8', errors='ignore').read()
     # Gesperrte Seiten ruhender Gemeinden tragen nur noch ihre Adresse.
@@ -35,11 +35,13 @@ for datei in glob.glob('public/**/*.html', recursive=True):
         continue
     # Themen der Sünndag-Hefte sind Artikeltitel; ein Ort darin sagt nichts über die Gemeinde.
     text = re.sub(r'<ul class="?sd-themen.*?</ul>', '', text, flags=re.S)
+    genannt |= {name for name in fremde if name in text}
     for name in ruhend:
         if re.search(re.escape(name), text, re.I):
             treffer.append((name, datei))
 
-# Daten für die Vorschau der Redaktion liegen öffentlich neben den Seiten.
+# Daten für die Vorschau der Redaktion liegen öffentlich neben den Seiten; wer auf einer Seite steht, darf auch darin stehen.
+fremde = [name for name in fremde if name not in genannt]
 in_daten = []
 for datei in glob.glob('public/**/*.json', recursive=True):
     text = open(datei, encoding='utf-8', errors='ignore').read()

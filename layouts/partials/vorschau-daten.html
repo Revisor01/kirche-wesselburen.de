@@ -11,12 +11,12 @@
 {{- $personen := slice -}}
 {{- range hugo.Data.personen -}}
   {{- $p := . -}}
-  {{- $aktiv := false }}{{ range $p.gemeinden }}{{ if partial "gemeinde.html" . }}{{ $aktiv = true }}{{ end }}{{ end -}}
-  {{- /* Wer keiner Gemeinde zugeordnet ist, erscheint nur dort, wo eine gezeigte Seite ihn nennt. */ -}}
-  {{- if or $aktiv (and (not $p.gemeinden) (in $text (printf "%q" $p.name))) -}}
+  {{- $aktiv := false }}{{ $farbe := "" }}{{ range $p.gemeinden }}{{ with partial "gemeinde.html" . }}{{ $aktiv = true }}{{ $farbe = $farbe | default .farbe }}{{ end }}{{ end -}}
+  {{- /* Wer zu keiner gezeigten Gemeinde gehört, erscheint nur dort, wo eine gezeigte Seite ihn nennt. */ -}}
+  {{- if or $aktiv (in $text (printf "%q" $p.name)) -}}
     {{- $bild := "" -}}
-    {{- with $p.bild }}{{ $text = printf "%s\n%q" $text . }}{{ with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}{{ if ne .MediaType.SubType "svg" }}{{ $bild = (.Fill "240x240 webp q80 Lanczos Center").RelPermalink }}{{ end }}{{ end }}{{ end -}}
-    {{- $personen = $personen | append (dict "name" $p.name "rolle" ($p.rolle | default "") "telefon" ($p.telefon | default "") "gemeinden" ($p.gemeinden | default slice) "aktiv" $aktiv "bild" $bild) -}}
+    {{- with $p.bild }}{{ $text = printf "%s\n%q" $text . }}{{ with resources.Get (printf "images/%s" (strings.TrimPrefix "/images/" .)) }}{{ if ne .MediaType.SubType "svg" }}{{ $bild = (.Fill "480x480 webp q80 Lanczos Center").RelPermalink }}{{ end }}{{ end }}{{ end -}}
+    {{- $personen = $personen | append (dict "name" $p.name "rolle" ($p.rolle | default "") "telefon" ($p.telefon | default "") "email" ($p.email | default "") "fokus" ($p.fokus | default "") "farbe" $farbe "gemeinden" ($p.gemeinden | default slice) "aktiv" $aktiv "bild" $bild) -}}
   {{- end -}}
 {{- end -}}
 {{- $verwendet := findRE `/images/[^"'\\\s)]+` $text | uniq -}}

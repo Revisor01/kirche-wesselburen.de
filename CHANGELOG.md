@@ -100,6 +100,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Die Vorschau in der Redaktion zeigt Menschen als dieselben Karten wie die Website.
 - Im Kalender liegt das Datum beim Scrollen auf dem Handy nicht mehr über den Terminen und am Rechner nicht mehr hinter den Filtern.
 - Mohltied: Eine Spendenbescheinigung gibt es ab 300 €, nicht ab 100 €.
 - Beim ersten Öffnen springen Terminseite und Markenzeichen-Seiten nicht mehr, wenn die Schrift nachlädt: Die Filterknöpfe brachen dann neu um und schoben die Liste.

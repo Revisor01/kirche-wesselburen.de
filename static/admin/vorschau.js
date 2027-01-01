@@ -92,6 +92,20 @@
         : b.bild ? h('div', { className: 'kasu-section-bild', ...kp(p, 'bild') }, h(Bild, { src: b.bild, alt: b.bildAlt, getAsset })) : null);
   };
 
+  // Dieselbe Karte wie person-karte.html auf der Website; in schmalen Spalten als Zeile mit Foto links.
+  const PersonKarte = ({ p, schmal }) => {
+    const teile = p.name.trim().split(/\s+/);
+    return h('article', { className: 'member-card' + (schmal ? ' member-card--zeile' : ''), style: { '--member-c': p.farbe || 'var(--fg)' } },
+      h('div', { className: 'member-img' }, p.bild
+        ? h('picture', null, h('img', { src: p.bild, alt: p.name }))
+        : h('span', { className: 'member-initialen', 'aria-hidden': true }, teile[0][0] + (teile.length > 1 ? teile[teile.length - 1][0] : ''))),
+      h('div', { className: 'member-body' },
+        h('div', { className: 'member-role' }, p.rolle), h('div', { className: 'member-name' }, p.name),
+        !schmal && p.fokus ? h('p', { className: 'member-focus' }, p.fokus) : null,
+        p.telefon ? h('a', { className: 'member-tel', href: tel(p.telefon) }, p.telefon) : null,
+        !schmal && p.email ? h('a', { className: 'member-mail', href: 'mailto:' + p.email }, p.email) : null));
+  };
+
   const KopfEinfach = ({ b, p }) => (b.titel
     ? h('div', { className: 'kasu-section-head' },
       h('div', null,
@@ -106,7 +120,7 @@
     karten: (b, g, seite, p) => sektion('kasu-section' + (b.bild || (b.bilder && b.bilder.length) ? ' kasu-section--bild' : ''),
       h(Kopf, { b, getAsset: g, p }),
       (b.karten || []).length ? h('div', { className: 'kasu-highlights' }, b.karten.map((k, i) => h(k.ziel ? 'a' : 'div', { className: 'kasu-hl', key: i, ...kp(p, 'karten.' + i + '.titel') },
-        h('div', { className: 'kasu-hl-num', ...kp(p, 'karten.' + i + '.kicker') }, k.kicker || String(i + 1).padStart(2, '0')),
+        k.kicker ? h('div', { className: 'kasu-hl-num', ...kp(p, 'karten.' + i + '.kicker') }, k.kicker) : null,
         h('h3', { className: 'kasu-hl-title', ...kp(p, 'karten.' + i + '.titel'), dangerouslySetInnerHTML: zeile(k.titel) }),
         k.text ? h('p', { className: 'kasu-hl-text', ...kp(p, 'karten.' + i + '.text') }, k.text) : null,
         k.ziel ? h('span', { className: 'kasu-hl-link' }, k.zielText || 'Mehr dazu', ' ', PFEIL) : null))) : null),
@@ -119,10 +133,8 @@
       b.ziel ? h('a', { className: 'kasu-resource-cta', ...kp(p, 'ziel') }, b.zielText || 'Mehr erfahren', ' ', PFEIL) : null)),
     personen: (b, g, seite, p) => {
       const leute = (b.personen || []).map(person).filter(Boolean);
-      return leute.length ? sektion('kasu-section', h(KopfEinfach, { p, b }),
-        h('div', { className: 'kasu-contact-grid', ...kp(p, 'personen') }, leute.map((x) => h('div', { className: 'kasu-contact-card', key: x.name },
-          h('div', { className: 'kasu-contact-role' }, x.rolle), h('div', { className: 'kasu-contact-name' }, x.name),
-          x.telefon ? h('span', { className: 'kasu-contact-tel' }, x.telefon) : null)))) : null;
+      return leute.length ? sektion('kasu-section personen-abschnitt', h(KopfEinfach, { p, b }),
+        h('div', { className: 'team-grid personen-raster', ...kp(p, 'personen') }, leute.map((x) => h(PersonKarte, { key: x.name, p: x })))) : null;
     },
     termine: (b, g, seite, p) => platzhalter('kasu-section', { titel: b.titel || 'Termine', intro: b.intro }, 'Hier stehen online die Termine aus ChurchDesk.', p),
     orte: (b, g, seite, p) => platzhalter('kasu-section orte-abschnitt', { titel: b.titel || 'Orte', intro: b.intro }, 'Hier stehen online die Orte aus der Verwaltung.', p),
@@ -189,10 +201,9 @@
         h('div', { className: 'kasu-wissen__raster' },
           b.text ? h(Text, { className: 'kasu-body kasu-wissen__fragen', ...kp(p, 'text'), text: b.text }) : null,
           h('aside', { className: 'kasu-wissen__seite' },
-            leute.length ? h('div', { className: 'kasu-wissen__block', ...kp(p, 'personen') },
+            leute.length ? h('div', { className: 'kasu-wissen__block kasu-wissen__block--personen', ...kp(p, 'personen') },
               h('div', { className: 'kasu-wissen__titel', ...kp(p, 'personenTitel') }, b.personenTitel || 'Wer euch begleitet'),
-              h('ul', { className: 'kasu-wissen__kreise' }, leute.map((p) => h('li', { key: p.name, title: p.name + (p.rolle ? ' · ' + p.rolle : '') },
-                p.bild ? h('picture', null, h('img', { src: p.bild, alt: '' })) : null)))) : null,
+              h('div', { className: 'kasu-wissen__personen' }, leute.map((x) => h(PersonKarte, { key: x.name, p: x, schmal: true })))) : null,
             hw.titel ? h('div', { className: 'kasu-wissen__block kasu-wissen__hinweis', ...kp(p, 'hinweis') },
               h('div', { className: 'kasu-wissen__titel', ...kp(p, 'hinweis.titel'), dangerouslySetInnerHTML: zeile(hw.titel) }),
               hw.text ? h('p', kp(p, 'hinweis.text'), hw.text) : null,
