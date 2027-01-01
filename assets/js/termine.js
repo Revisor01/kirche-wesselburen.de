@@ -669,6 +669,9 @@
       wahlZeigen(kalender);
     }
 
+    /* Auf der Seite eines einzelnen Termins bleibt der versteckte Kalender leer. */
+    if (einzeln) behaelter = [].filter.call(behaelter, function (b) { return b !== kalender; });
+
     window.ChurchDesk.termine().then(function (alle) {
       behaelter.forEach(function (b) { fuellen(b, alle); });
       markenzeichenTermine(alle);

@@ -90,6 +90,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Der Kalender und die Seite eines Termins springen beim Laden nicht mehr: Knopf und Fußzeile stehen von Anfang an unterhalb des Inhalts.
 - Termine zeigen immer die Uhrzeit vor Ort, auch wenn das Gerät auf eine andere Zeitzone eingestellt ist, etwa im Urlaub.
 - Der Knopf „Nächster Gottesdienst“ in der Kopfleiste erscheint jetzt auf jeder Seite, auch dort, wo keine Terminliste steht, etwa bei den Geschichten und Predigten.
 - Verweise der früheren Website auf einen einzelnen Termin oder Beitrag führen wieder dorthin: zum Termin im Kalender und zum Beitrag bei den Geschichten, statt nur auf die allgemeine Terminliste.

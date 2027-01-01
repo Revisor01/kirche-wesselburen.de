@@ -131,6 +131,8 @@
 
   function zeigen(huelle, t, alle) {
     var ziel = huelle.querySelector('[data-termin-inhalt]');
+    /* Der Rückweg erscheint erst mit dem Inhalt, sonst stünde er unter dem Ladetext und spränge. */
+    huelle.querySelector('[data-termin-zurueck]').hidden = false;
     if (!t) {
       ziel.innerHTML = '<div class="container-x termin-fehlt"><h1 class="week-title">Diesen Termin finden wir nicht</h1>' +
         '<p>Vielleicht wurde er verschoben oder gelöscht. Alle aktuellen Termine stehen in der Übersicht.</p></div>';
@@ -178,6 +180,7 @@
         zeigen(huelle, t, alle || []);
       });
     }).catch(function () {
+      huelle.querySelector('[data-termin-zurueck]').hidden = false;
       huelle.querySelector('[data-termin-inhalt]').innerHTML = '<div class="container-x termin-fehlt">' + window.Termine.fehlerHtml(window.CD_BUERO) + '</div>';
     });
   }

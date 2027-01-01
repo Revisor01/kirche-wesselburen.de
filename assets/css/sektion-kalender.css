@@ -288,3 +288,7 @@ body:has(.nav.scrolled) .k-filter-section { top: 4.6rem; }
 /* Gestapelt nähmen drei haftende Filterzeilen ein Drittel des Telefonbildschirms. */
 @media (max-width: 899px) { .k-filter-section { position: static; } }
 .pill:disabled { opacity: .45; cursor: default; }
+
+/* Platz halten, bis die Termine da sind: sonst springen Knopf und Fußzeile beim Füllen durch das Bild. */
+.k-feed { min-height: 100svh; }
+.ein-termin .termin-einzeln { min-height: 100svh; }

@@ -67,8 +67,7 @@
     return abruf(u.toString()).then(function (d) { return Array.isArray(d) ? d : (d.items || []); });
   }
 
-  /* ---------- Zeit ----------
-     Der einzige Ort, an dem Datum und Uhrzeit zu Text werden; fest auf Berlin, damit ein Gerät in anderer Zeitzone dieselbe Zeit zeigt. */
+  /* Zeit: der einzige Ort, an dem Datum und Uhrzeit zu Text werden; fest auf Berlin, damit jedes Gerät dieselbe Zeit zeigt. */
 
   var ZONE = 'Europe/Berlin';
   var TAG_KURZ = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];

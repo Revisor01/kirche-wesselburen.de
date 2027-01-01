@@ -185,3 +185,15 @@ test('Der Knopf „Nächster Gottesdienst“ allein genügt, damit eine Seite di
   const js = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'assets/js/termine.js'), 'utf8');
   assert.ok(js.includes("gottesdienstKnopf: !!document.getElementById('navLive')"));
 });
+
+test('Kalender und Terminseite halten ihren Platz frei, bis die Termine da sind', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const css = fs.readFileSync(path.join(__dirname, '../assets/css/sektion-kalender.css'), 'utf8');
+  assert.match(css, /\n\.k-feed \{ min-height: 100svh; \}/);
+  assert.match(css, /\n\.ein-termin \.termin-einzeln \{ min-height: 100svh; \}/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../layouts/termine/list.html'), 'utf8'), /class="container-x termin-zurueck" data-termin-zurueck hidden>/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../layouts/termine/list.html'), 'utf8'), /data-termin-inhalt[^>]*><p class="[^"]*termin-lade"/);
+  const js = fs.readFileSync(path.join(__dirname, '../assets/js/termine.js'), 'utf8');
+  assert.ok(js.includes('if (einzeln) behaelter = [].filter.call(behaelter, function (b) { return b !== kalender; });'));
+});
