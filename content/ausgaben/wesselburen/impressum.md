@@ -21,13 +21,13 @@ Die Kirchengemeinde ist eine Körperschaft des öffentlichen Rechts im Ev.-Luth.
 ## Vertreten durch
 
 Den Kirchengemeinderat<br>
-1\. Vorsitzende: Pastorin Ina Brinkmann<br>
-Telefon [04833 42861](tel:+49483342861)<br>
-[pastorin.brinkmann@kirche-dithmarschen.de](mailto:pastorin.brinkmann@kirche-dithmarschen.de)
+1\. Vorsitzender: Pastor Simon Luthe<br>
+Telefon [04833 42862](tel:+49483342862)<br>
+[simon.luthe@kirche-dithmarschen.de](mailto:simon.luthe@kirche-dithmarschen.de)
 
 ## Verantwortlich für den Inhalt
 
-Pastorin Ina Brinkmann<br>
+Pastor Simon Luthe<br>
 Marktstraße 2<br>
 25764 Wesselburen
 
