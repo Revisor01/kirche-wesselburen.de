@@ -125,9 +125,9 @@ test('die Datenschutzhinweise von Wesselburen nennen jeden Dienst, den der Brows
   assert.match(text, /DSG-EKD/);
   assert.match(text, /Sitzungsspeicher/);
   assert.match(text, /öffnet eine Seite dieser Website, nicht ChurchDesk/);
-  // Gemessen am 01.01.2027 auf dem Server: Wechsel wöchentlich, vier ältere Stände, IP darin gekürzt; AWStats speichert sie ganz.
-  for (const angabe of ['netcup GmbH', 'höchstens eine Woche', 'nach rund fünf Wochen', 'AWStats', 'Hetzner Online GmbH']) assert.ok(text.includes(angabe), angabe);
-  assert.doesNotMatch(text, /zählt keine Besuche|nach kurzer Zeit gelöscht/);
+  // Gemessen am 01.01.2027 auf dem Server: Wechsel wöchentlich, vier ältere Stände, IP darin gekürzt.
+  for (const angabe of ['netcup GmbH', 'höchstens eine Woche', 'nach rund fünf Wochen', 'Hetzner Online GmbH']) assert.ok(text.includes(angabe), angabe);
+  assert.doesNotMatch(text, /zählt keine Besuche|nach kurzer Zeit gelöscht|AWStats/);
   for (const angabe of ['Umami', 'auf unserem eigenen Server', 'wechselt jeden Monat', 'Do Not Track', 'Global Privacy Control', 'data-messung-schalter']) assert.ok(text.includes(angabe), angabe);
   assert.match(lies('hugo.toml'), /^\s*umamiSkript = ""\n\s*umamiWebsiteId = ""$/m, 'Ausgaben ohne diesen Text zählen nicht');
   assert.match(lies('layouts/partials/baustein.html'), /<iframe class="kasu-form-iframe"[^>]*loading="lazy"/s, 'Formulare laden erst beim Aufklappen');
