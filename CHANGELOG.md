@@ -101,6 +101,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Bei allen Fotos der Mitarbeitenden ist in der Redaktionsoberfläche jetzt der Bildnachweis eingetragen.
 
 ### Behoben
+- Geteilte Links und Suchtreffer auf einzelne Termine und Beiträge der bisherigen Website führen zum richtigen Termin statt ins Leere.
 - Auf dem Handy: Bilder der Termine erscheinen im Startkopf auch auf dem iPhone, das Mohltied-Heft füllt die Breite, Telefonnummern und Mailadressen bei Kita und Haus der Jugend lassen sich antippen, und Uhrzeiten brechen nicht mehr um.
 - Auf dem Handy füllen die Karten der Mitarbeitenden auf den Gemeindeseiten die Breite, zeigen das Gesicht ganz, und Mailadressen brechen nicht mehr mitten im Wort um.
 - Die Vorschau in der Redaktion zeigt Menschen als dieselben Karten wie die Website.
