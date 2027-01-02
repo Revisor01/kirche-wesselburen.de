@@ -44,7 +44,6 @@ Die Website liegt auf einem Server bei der netcup GmbH, Emmy-Noether-Straße 10,
 
 - **Zugriffsprotokolle** enthalten die vollständige IP-Adresse höchstens eine Woche. Danach wird sie automatisch gekürzt, nach rund fünf Wochen wird das Protokoll gelöscht.
 - **Fehlerprotokolle** entstehen nur, wenn beim Abruf etwas schiefgeht. Sie enthalten die IP-Adresse und werden ebenfalls nach rund fünf Wochen gelöscht.
-- **Auswertung der Protokolle:** Der Server erstellt daraus mit dem Programm AWStats eine Übersicht je Monat, etwa wie oft eine Seite aufgerufen wurde. Ihre Datei enthält auch die IP-Adressen der Besuche und wird nicht automatisch gelöscht.
 - **Sicherungskopien** des Servers sind verschlüsselt und liegen bei der Hetzner Online GmbH sowie auf einem eigenen Gerät. Dort können Protokolle bis zu sieben Wochen länger enthalten sein.
 
 ## Statistik

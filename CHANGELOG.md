@@ -212,7 +212,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Startseite auf dem Handy kürzer: Lebensfeste und Menschen stehen in kompakten Karten.
 - Die Kinderkonzerte sind neu beschrieben: eine Woche im Juni mit dem Duo Pertar für Kitas und Grundschulen. Die Musikseite zeigt das Musikjahr mit Kinderkonzerten, Festival und Orgelsommer.
 - Die beiden Haltungspapiere zur Landtagswahl liegen jetzt direkt auf der Website.
-- Die Datenschutzhinweise nennen den Anbieter des Servers, die Speicherdauer der Protokolle und die Statistik.
+- Die Datenschutzhinweise nennen den Anbieter des Servers, die Speicherdauer der Protokolle und die Sicherungskopien.
 - Über den Geschichten steht keine kleine Zeile mehr wie „Danke“ oder „Ein Abschied“.
 - Über den Abschnittsüberschriften stehen keine kleinen Zeilen mehr wie „Begleitung durchs Leben“ oder „Gut zu wissen“; einige Überschriften sagen dafür selbst deutlicher, worum es geht.
 - Das Impressum nennt Pastor Simon Luthe als Vorsitzenden des Kirchengemeinderats und als inhaltlich verantwortlich.
