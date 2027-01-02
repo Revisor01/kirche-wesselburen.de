@@ -2,6 +2,12 @@
 # Ziele müssen in der gebauten Ausgabe existieren, sonst bricht der Build ab.
 
 wesselburen:
+  # Links aus Nachrichten und Suchmaschinen: Termine tragen in ChurchDesk acht Ziffern, Beiträge sechs.
+  - {von: "/details/event/([0-9]+)", nach: "/termine/?id=$1"}
+  - {von: "/b/.*-([0-9]{7,})", nach: "/termine/?id=$1"}
+  - {von: "/details/blog/([0-9]+)", nach: "/geschichten/?id=$1"}
+  - {von: "/b/.*-([0-9]{5,6})", nach: "/geschichten/?id=$1"}
+  - {von: "/details/predigt/([0-9]+)", nach: /predigten/}
   - {von: /jugendfreizeit, nach: /besonderes/jugendreise/}
   - {von: /blog, nach: /geschichten/}
   - {von: /blog/zwiebel, nach: "https://zwiebel.kirche-wesselburen.de/"}

@@ -18,7 +18,7 @@ fehler, zeilen = [], []
 for r in regeln:
     von, nach = r['von'], r['nach']
     if not nach.startswith('http'):
-        pfad = nach.split('#')[0].strip('/')
+        pfad = re.split(r'[#?]', nach)[0].strip('/')
         if not (ziel / pfad / 'index.html').is_file() and not (ziel / pfad).is_file() and pfad:
             fehler.append(f'{von} → {nach}: Ziel fehlt in der Ausgabe')
         if pfad == '' and not (ziel / 'index.html').is_file():

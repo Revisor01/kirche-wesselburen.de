@@ -50,3 +50,16 @@ test('keine Weiterleitung führt auf ihre eigene Adresse', () => {
     assert.notEqual(ohneStrich(von), ohneStrich(nach), `${von} leitet auf sich selbst`);
   }
 });
+
+test('alte Links auf einzelne Termine und Beiträge behalten ihre Nummer', () => {
+  const regeln = [...lies('data/weiterleitungen.yaml').split('\nhelgoland:')[0].matchAll(/\{von: "?([^",}]+(?:\{[^}]*\}[^",}]*)?)"?, nach: "?([^"}]+)"?\}/g)]
+    .filter((m) => m[1].includes('(')).map((m) => [new RegExp(`^${m[1]}/?$`), m[2]]);
+  const ziel = (pfad) => { for (const [muster, nach] of regeln) { const t = muster.exec(pfad); if (t) return nach.replace('$1', t[1]); } return null; };
+  assert.equal(ziel('/details/event/49779896'), '/termine/?id=49779896');
+  assert.equal(ziel('/b/familiengottesdienst-an-heiligabend-mit-den-konfirmand-innen-55914747'), '/termine/?id=55914747');
+  assert.equal(ziel('/b/lichterfahrt-2026-43678699/'), '/termine/?id=43678699');
+  assert.equal(ziel('/details/blog/248504'), '/geschichten/?id=248504');
+  assert.equal(ziel('/b/neues-vom-turm-248504'), '/geschichten/?id=248504');
+  assert.equal(ziel('/details/predigt/224560'), '/predigten/');
+  assert.equal(ziel('/details/event/abc'), null);
+});
