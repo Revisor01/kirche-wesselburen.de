@@ -7,7 +7,6 @@ vorspann: "Was ist Mohltied? Menschen aus Wesselburen erzählen es in kurzen Vid
 bild: https://edge.churchdesk.com/blog-246521/span12_16-9/public/o/2729/tmpnk3pgdo6_mohltied-27-karte.jpg
 bildAlt: "Karte zu Mohltied im Januar 2027 mit Gästen an gedeckten Tischen in der Kirche"
 bildCredit: "Mohltied"
-namensform: anonym
 ---
 
 Im Januar öffnet St. Bartholomäus wieder für Mohltied: zum gemeinsamen Essen, zu Begegnung und Gespräch. Was das für sie bedeutet, erzählen Menschen, die Mohltied tragen, in kurzen Videos.

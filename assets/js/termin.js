@@ -12,10 +12,10 @@
     return m ? m[1] : '';
   }
 
-  /* Der frühere Auftritt führte Beiträge unter derselben Adresse wie Termine; sie gehören zu den Geschichten. */
+  /* Der frühere Auftritt führte Beiträge unter derselben Adresse wie Termine; sie gehören zu „Aktuelles“. */
   function umwegAus(suche) {
     var m = /[?&]postId=(\d+)(?:&|$)/.exec(suche || '');
-    return m ? '/geschichten/?id=' + m[1] : '';
+    return m ? '/aktuelles/?id=' + m[1] : '';
   }
 
   var maskiert = window.ChurchDesk.maskiert;

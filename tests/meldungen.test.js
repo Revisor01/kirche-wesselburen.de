@@ -63,7 +63,7 @@ test('Die Übersicht trennt aktuelle und vergangene Meldungen, jeweils die neues
 
 test('Eine Zeile trägt Datum, Gemeinde, Titel, einen Satz und den Verweis auf die eigene Seite', () => {
   assert.equal(meldungen.zeileHtml(mit({})),
-    '<a class="meldung" href="/meldungen/?id=50" data-gemeinden="wessel">' +
+    '<a class="meldung" href="/aktuelles/?id=50" data-gemeinden="wessel">' +
     '<span class="meldung-datum">28. Dezember 2026 · Wesselburen</span>' +
     '<span class="meldung-titel">Gemeindebüro zwischen den Jahren geschlossen</span>' +
     '<span class="meldung-satz">Das Büro in St. Bartholomäus bleibt bis zum 3. Januar geschlossen.</span>' +
@@ -86,15 +86,15 @@ test('Der erste Satz endet nicht an Abkürzung oder Ordnungszahl und bleibt kurz
   assert.ok(lang.endsWith('wort …'));
 });
 
-test('Die Übersicht kennt drei Fälle: Meldungen, nur vergangene, gar keine', () => {
+test('Oben steht nur, was gilt, Vergangenes darunter; ohne Meldungen bleibt beides leer', () => {
   const aktuell = mit({}), alt = mit({ id: 51, publishDate: '2026-10-01T09:00:00.000Z' });
-  const beide = meldungen.listeHtml({ aktuell: [aktuell], vergangen: [alt] });
-  assert.equal(beide.split('class="meldung"').length - 1, 2);
-  assert.ok(beide.indexOf('?id=50') < beide.indexOf('<h2 class="meldungen-zwischen">Vergangene Meldungen</h2>'));
-  assert.ok(beide.indexOf('Vergangene Meldungen') < beide.indexOf('?id=51'));
-  assert.ok(!meldungen.listeHtml({ aktuell: [aktuell], vergangen: [] }).includes('Vergangene'));
-  assert.ok(meldungen.listeHtml({ aktuell: [], vergangen: [alt] }).startsWith('<p class="cd-leer">Zurzeit gibt es keine aktuelle Meldung.</p><h2'));
-  assert.equal(meldungen.listeHtml({ aktuell: [], vergangen: [] }), '<p class="cd-leer">Zurzeit gibt es keine Meldungen.</p>');
+  assert.equal(meldungen.aktuellHtml([aktuell]).split('class="meldung"').length - 1, 1);
+  assert.ok(!meldungen.aktuellHtml([aktuell]).includes('Vergangene'));
+  const unten = meldungen.altHtml([alt]);
+  assert.ok(unten.startsWith('<h2 class="meldungen-zwischen">Vergangene Meldungen</h2>'));
+  assert.ok(unten.includes('?id=51'));
+  assert.equal(meldungen.aktuellHtml([]), '');
+  assert.equal(meldungen.altHtml([]), '');
 });
 
 test('Die einzelne Meldung nutzt die Seite der Geschichten und nennt den Tag; Vergangenes ist so gekennzeichnet', () => {
@@ -115,11 +115,12 @@ test('Eine Meldung erscheint nicht zusätzlich bei den Geschichten, auch nicht m
   assert.deepEqual(nummern(geschichten.auswaehlen(alle, [], JETZT)), [61]);
 });
 
-test('Die Seite /meldungen/ trägt Ladezustand, Übersicht und einzelne Meldung und ist eingebunden', () => {
-  const layout = lies('layouts/meldungen/list.html');
-  assert.ok(layout.includes('<p class="cd-lade">Meldungen werden geladen …</p>'));
-  assert.ok(layout.includes('data-meldung-inhalt aria-live="polite"'));
-  assert.ok(layout.includes('data-meldungen aria-live="polite"'));
+test('Aktuelles vereint Meldungen, Beiträge und die einzelne Seite', () => {
+  const layout = lies('layouts/aktuelles/list.html');
+  assert.ok(layout.includes('data-geschichte-inhalt aria-live="polite"'));
+  const stelle = (t) => { const n = layout.indexOf(t); assert.ok(n > 0, t); return n; };
+  assert.ok(stelle('data-meldungen aria-live="polite" hidden') < stelle('data-geschichten=') && stelle('data-geschichten=') < stelle('data-meldungen-alt hidden'));
+  assert.ok(lies('assets/js/geschichten.js').includes('window.Meldungen.einzelHtml(meldung, jetzt, baumAus(meldung.langtext))'));
   const skripte = lies('layouts/partials/scripts.html');
   assert.ok(skripte.indexOf('js/geschichten.js') < skripte.indexOf('js/meldungen.js'));
   assert.ok(skripte.indexOf('js/meldungen.js') < skripte.indexOf('js/haupt.js'));
@@ -136,12 +137,12 @@ test('Die Startseite zeigt höchstens drei aktuelle Meldungen, bei gewählter Ge
   assert.deepEqual(nummern(meldungen.fuerStart([alle[4]], JETZT)), []);
 });
 
-test('Der Abschnitt der Startseite ist zunächst verborgen und steht zwischen Terminen und Geschichten', () => {
+test('Startseite: erst Termine, dann Geschichten und Lebensfeste, Neuigkeiten danach; Meldungen zunächst verborgen', () => {
   const start = lies('layouts/home.html');
-  assert.ok(start.includes('<section class="week meldungen-start" id="meldungen" data-meldungen-start hidden>'));
-  assert.ok(start.indexOf('id="woche"') < start.indexOf('data-meldungen-start'));
-  assert.ok(start.indexOf('data-meldungen-start') < start.indexOf('partial "geschichten-start.html"'));
-  assert.ok(start.indexOf('data-meldungen-start') < start.indexOf('id="besonderes"'));
+  const folge = ['id="woche"', 'partial "herz-start.html"', 'partial "kasualien.html"', 'id="besonderes"', 'partial "aktuelles-start.html"', 'partial "letzte-predigt.html"'].map((t) => start.indexOf(t));
+  assert.ok(folge.every((n) => n > 0));
+  assert.deepEqual(folge, [...folge].sort((a, b) => a - b));
+  assert.ok(lies('layouts/partials/aktuelles-start.html').includes('id="meldungen" data-meldungen-start hidden>'));
 });
 
 test('Das Band zeigt höchstens eine Meldung: die neueste aktuelle mit dem Stichwort Wichtig', () => {
@@ -155,7 +156,7 @@ test('Das Band zeigt höchstens eine Meldung: die neueste aktuelle mit dem Stich
 
 test('Das Band verweist auf die Meldung, lässt sich schließen und hält fremden Text als Text', () => {
   const html = meldungen.bandHtml(mit({ title: 'Gottesdienst <b>fällt</b> aus' }));
-  assert.ok(html.includes('<a class="meldeband-text" href="/meldungen/?id=50"><strong>Wichtig</strong><span>Gottesdienst &lt;b&gt;fällt&lt;/b&gt; aus</span></a>'));
+  assert.ok(html.includes('<a class="meldeband-text" href="/aktuelles/?id=50"><strong>Wichtig</strong><span>Gottesdienst &lt;b&gt;fällt&lt;/b&gt; aus</span></a>'));
   assert.ok(html.includes('<button type="button" class="meldeband-zu" aria-label="Meldung ausblenden">'));
 });
 

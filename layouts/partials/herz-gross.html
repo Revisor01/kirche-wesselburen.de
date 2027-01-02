@@ -1,0 +1,9 @@
+{{- /* Eine Geschichte groß: Foto über zwei Drittel, der Anfang daneben. Aufruf: {{ partial "herz-gross.html" $seite }} */ -}}
+<a class="herz-gross" href="{{ .RelPermalink }}">
+  <div class="herz-bild">{{ partial "herz-bild.html" (dict "seite" . "sizes" "(min-width: 900px) 60vw, 100vw") }}</div>
+  <div class="herz-text">
+    <h3 class="herz-titel">{{ .Title | markdownify }}</h3>
+    {{- with .Params.vorspann }}<p class="herz-anfang">{{ . | plainify }}</p>{{ end }}
+    <span class="btn btn-solid">Geschichte lesen</span>
+  </div>
+</a>

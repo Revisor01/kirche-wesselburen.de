@@ -60,7 +60,8 @@
     ['Was Sie hier pflegen', [
       'Startseite: Satz und Bild ganz oben.',
       'Was uns besonders macht: die Markenzeichen wie Mohltied, jedes mit eigener Seite und Kachel.',
-      'Geschichten: Erzähltes aus dem Gemeindeleben, mit Bild.',
+      'Geschichten: erlebte Momente, groß erzählt. Sie stehen auf der Startseite und bei den Lebensfesten.',
+      'Aktuelles: Neuigkeiten mit Datum, etwa Spenden, Kita oder Bauarbeiten.',
       'Gemeinden und Segen: die Seiten der Gemeinden und der Lebensfeste (Taufe, Trauung, Abschied …).',
       'Predigten: nachbearbeiten und ergänzen.',
       'Weitere Seiten: etwa Musik, Kita, Impressum.',
@@ -69,8 +70,8 @@
     ]],
     ['Was nicht hier, sondern in ChurchDesk gepflegt wird', [
       'Termine und Gottesdienste: Sie erscheinen von selbst im Kalender, auf der Startseite und auf den Gemeindeseiten.',
-      'Blog-Beiträge: Sie erscheinen von selbst zwischen den Geschichten.',
-      'Meldungen: Sie erscheinen von selbst auf der Startseite und auf der Seite „Meldungen“.',
+      'Blog-Beiträge: Sie erscheinen von selbst unter „Aktuelles“.',
+      'Meldungen: Sie erscheinen von selbst auf der Startseite und oben auf der Seite „Aktuelles“.',
       'Neue Predigten: Sie werden in ChurchDesk angelegt und kommen von dort hierher.',
     ]],
     ['Stichworte in ChurchDesk-Terminen', [
@@ -84,11 +85,11 @@
     ]],
     ['Stichworte in ChurchDesk-Beiträgen', [
       'Auch bei Beiträgen steht die Zeile „KAT:“ in der Kurzbeschreibung. Der Beitrag braucht außerdem die Kategorie der Gemeinde, sonst erscheint er nirgends.',
-      '„KAT: Blog“: Der Beitrag erscheint zwischen den Geschichten.',
-      '„KAT: Meldung“: Der Beitrag erscheint als Meldung auf der Startseite und auf der Seite „Meldungen“, mit Datum, Titel und dem ersten Satz der Kurzbeschreibung. Er gilt 14 Tage, danach steht er zwölf Monate unter „Vergangene Meldungen“.',
+      '„KAT: Blog“: Der Beitrag erscheint unter „Aktuelles“.',
+      '„KAT: Meldung“: Der Beitrag erscheint als Meldung auf der Startseite und oben auf der Seite „Aktuelles“, mit Datum, Titel und dem ersten Satz der Kurzbeschreibung. Er gilt 14 Tage, danach steht er zwölf Monate unter „Vergangene Meldungen“.',
       'Eine eigene Zeile „BIS:“ mit einem Datum, etwa „BIS: 10.1.2027“: Die Meldung gilt bis zum Ende dieses Tages statt 14 Tage. Das Ablaufdatum von ChurchDesk bitte nur setzen, wenn die Meldung danach ganz verschwinden soll, auch aus den vergangenen Meldungen.',
       '„KAT: Meldung, Wichtig“: Die Meldung steht zusätzlich als schmales Band auf jeder Seite, bis sie abläuft. Es erscheint immer nur eine, die neueste. Bitte sparsam verwenden, etwa für einen verlegten Gottesdienst.',
-      'Eine Meldung erscheint nicht zwischen den Geschichten, auch wenn zusätzlich „Blog“ dasteht.',
+      'Eine Meldung erscheint nicht zusätzlich als Blog-Beitrag, auch wenn „Blog“ dabeisteht.',
     ]],
     ['Bilder', [
       'Alles, was Sie hochladen, ist öffentlich einsehbar, auch bevor es auf einer Seite steht.',

@@ -7,7 +7,6 @@ vorspann: "Unserem Zwiebelturm fehlt die Spitze, und die Glocken sind nach über
 bild: https://edge.churchdesk.com/blog-243019/span12_16-9/public/o/2729/tmp27sfh2ae_turmspitze-1738.jpg
 bildAlt: "Alte Wetterfahne mit der Jahreszahl 1738 auf dem Kirchenboden"
 bildCredit: "Christine Raczka"
-namensform: anonym
 ---
 
 Schon bemerkt? Unserem Zwiebelturm fehlt die Spitze. Die Bekrönung wurde 2020 aus Sicherheitsgründen abgenommen, aufwändig restauriert und steht seitdem hier in der Kirche, gleich unter der Kanzel. Zurück nach oben kommt sie erst, wenn der Turm saniert ist: Nach fast 300 Jahren ist sein Kupferkleid dünn und löchrig geworden.

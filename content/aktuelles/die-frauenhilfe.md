@@ -7,7 +7,6 @@ vorspann: "Ohne die Frauenhilfe wäre unsere Gemeinde ärmer. Jetzt tragen die F
 bild: https://edge.churchdesk.com/blog-245890/span12_16-9/public/o/2729/tmpb_lw08lj_frauenhilfe-2026-blur.jpg
 bildAlt: "Neun Frauen der Frauenhilfe in dunkelroten T-Shirts mit dem Zeichen der Kirche"
 bildCredit: "Frauenhilfe Wesselburen"
-namensform: anonym
 ---
 
 Die Frauenhilfe ist ein wichtiger Teil unserer Gemeinde. Einmal im Monat trifft sie sich, und vor allem organisiert sie den Seniorennachmittag.

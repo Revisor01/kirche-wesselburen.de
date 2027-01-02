@@ -2,6 +2,7 @@
 # Platzhalter-Text, allgemein gehalten: durch eine erlebte Geschichte ersetzen, nur mit Einwilligung der Angehörigen.
 title: "Was am Grab gesagt wurde"
 date: 2026-09-04
+lebensfest: abschied
 draft: false
 bild: /images/geschichten/was-am-grab-gesagt-wurde.jpg
 bildAlt: Weiße Blumen auf einer Grabplatte

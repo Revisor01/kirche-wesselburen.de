@@ -464,9 +464,9 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 
 @media (max-width: 700px) { .nav-dropdown-menu.cols { width: 100% !important; } }
 
-/* Umschaltpunkt zur Burger-Navigation: Namen und Menü brauchen zusammen 1290 px.
+/* Umschaltpunkt zur Burger-Navigation: Namen und Menü brauchen zusammen 1326 px.
    Neuer Menüpunkt: document.querySelector('.nav-inner').scrollWidth muss darunter bleiben. */
-@media (max-width: 1319px) {
+@media (max-width: 1359px) {
   /* Burger sichtbar, Desktop-Nav-Links versteckt — Burger sitzt sicher in der Nav-Bar */
   .nav-burger { display: block; }
   .nav-live { display: none !important; }
@@ -626,9 +626,9 @@ body:has(.nav.scrolled) .switcher-section { top: 4.6rem; }
 }
 
 /* Muss zur Grenze oben passen, sonst ist dazwischen weder Burger noch Kopfleiste sichtbar. */
-@media (min-width: 1320px) { .nav-links { display:flex; } .mobile-nav { display:none; } }
+@media (min-width: 1360px) { .nav-links { display:flex; } .mobile-nav { display:none; } }
 
 @media (min-width: 900px) { .nav-mega-inner { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
 
-/* Mit zwei Gemeindenamen passen Menü und Gottesdienstknopf erst ab 1520 px nebeneinander (gut 20 px Luft beim breitesten Wochentag); gemessen, nicht geschätzt. */
-@media (max-width: 1519px) { .nav-inner:has(.nav-logo--mehrere) .nav-live-huelle { display: none !important; } }
+/* Mit zwei Gemeindenamen passen Menü und Gottesdienstknopf erst ab 1600 px nebeneinander; gemessen, nicht geschätzt. */
+@media (max-width: 1599px) { .nav-inner:has(.nav-logo--mehrere) .nav-live-huelle { display: none !important; } }

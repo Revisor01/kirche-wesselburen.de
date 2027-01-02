@@ -1,36 +1,14 @@
 {{ define "main" }}
-{{- /* Raster statt Jahrgangsarchiv: Geschichten liest man, weil sie interessieren, nicht wegen des Jahrs. */ -}}
+{{- /* Die neueste groß, die übrigen zu zweit: hier wird gelesen, nicht gesucht. */ -}}
 {{- $farbwelt := .Params.kopffarbe | default "kirchspiel" -}}
-{{- /* Vor dem Inhalt, sonst blitzt bei einem einzelnen Beitrag erst die Übersicht auf. */ -}}
-<script>if (/[?&]id=\d+/.test(location.search)) document.documentElement.classList.add('eine-geschichte');</script>
-<article class="seite geschichte gesch-einzeln">
-  <div data-geschichte-inhalt aria-live="polite"><p class="container-x cd-lade termin-lade">Die Geschichte wird geladen …</p></div>
-  <div class="container-x termin-zurueck"><a href="{{ "/geschichten/" | relURL }}" class="btn">Alle Geschichten</a></div>
-</article>
-
-<article class="seite kasu gesch-uebersicht" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
+<article class="seite kasu herz-seite" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
   {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt) }}
-
-  <div class="container-x gesch-liste">
-    {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
-    {{- /* geschichten.js zeigt nur Gemeinden mit Geschichten; sonst führte ein Knopf ins Leere. */ -}}
-    <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern" data-gesch-filter hidden>
-      <button class="pill active" data-gesch="" type="button">Alle</button>
-      {{- range partialCached "aktive-gemeinden.html" "alle" }}
-        <button class="pill" data-gesch="{{ .slug }}" type="button"
-                style="--gc: {{ .farbe }}">{{ .name }}</button>
-      {{- end }}
+  {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
+  <div class="container-x herz-liste">
+    {{- range first 1 $alle }}{{ partial "herz-gross.html" . }}{{ end }}
+    <div class="herz-raster">
+      {{- range after 1 $alle }}{{ partial "herz-karte.html" . }}{{ end }}
     </div>
-
-    {{- if $alle }}
-      <div class="gesch-raster" data-geschichten="{{ partial "blognummern.html" . | jsonify }}">
-        {{- range $alle }}
-          {{ partial "geschichte-karte.html" . }}
-        {{- end }}
-      </div>
-    {{- else }}
-      <p class="cd-leer">Hier stehen bald die ersten Geschichten.</p>
-    {{- end }}
   </div>
 </article>
 {{ end }}

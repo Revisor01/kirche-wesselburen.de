@@ -2,6 +2,7 @@
 # Platzhalter-Text, allgemein gehalten: durch eine erlebte Geschichte ersetzen.
 title: "Die Frage, die hängen blieb"
 date: 2026-08-24
+lebensfest: konfirmation
 draft: false
 bild: /images/wesselburen/kirche-st-bartholomaeus-8233.jpg
 bildAlt: Blick durch den Mittelgang von St. Bartholomäus zum Altar

@@ -1,4 +1,4 @@
-/* Meldungen aus ChurchDesk (KAT: Meldung): Übersicht und einzelne Meldung unter /meldungen/, Abschnitt der Startseite, Band für Wichtiges auf jeder Seite. */
+/* Meldungen aus ChurchDesk (KAT: Meldung): Übersicht und einzelne Meldung unter /aktuelles/, Zeilen auf der Startseite, Band für Wichtiges auf jeder Seite. */
 (function () {
   'use strict';
 
@@ -47,20 +47,27 @@
     var cd = window.ChurchDesk, m = cd.maskiert;
     var mehrere = (window.CD_GEMEINDEN || []).length > 1;
     var satz = ersterSatz(b.anriss);
-    return '<a class="meldung" href="/meldungen/?id=' + m(b.id) + '" data-gemeinden="' + m(b.gemeinde.slug) + '">' +
+    return '<a class="meldung" href="/aktuelles/?id=' + m(b.id) + '" data-gemeinden="' + m(b.gemeinde.slug) + '">' +
       '<span class="meldung-datum">' + m(cd.zeit.tag(b.datum)) + (mehrere ? ' · ' + m(b.gemeinde.name) : '') + '</span>' +
       '<span class="meldung-titel">' + m(b.titel) + '</span>' +
       (satz ? '<span class="meldung-satz">' + m(satz) + '</span>' : '') +
       '<span class="meldung-mehr">Weiterlesen</span></a>';
   }
 
-  function listeHtml(teile) {
-    var zeilen = function (liste) { return liste.map(zeileHtml).join(''); };
-    if (!teile.aktuell.length && !teile.vergangen.length) return '<p class="cd-leer">Zurzeit gibt es keine Meldungen.</p>';
-    return (teile.aktuell.length ? '<div class="meldungen-liste">' + zeilen(teile.aktuell) + '</div>'
-        : '<p class="cd-leer">Zurzeit gibt es keine aktuelle Meldung.</p>') +
-      (teile.vergangen.length ? '<h2 class="meldungen-zwischen">Vergangene Meldungen</h2>' +
-        '<div class="meldungen-liste meldungen-liste--alt">' + zeilen(teile.vergangen) + '</div>' : '');
+  /* Oben gilt, was noch gilt; Abgelaufenes steht unter den Beiträgen. */
+  function aktuellHtml(liste) {
+    return liste.length ? '<div class="meldungen-liste">' + liste.map(zeileHtml).join('') + '</div>' : '';
+  }
+
+  function altHtml(liste) {
+    return liste.length ? '<h2 class="meldungen-zwischen">Vergangene Meldungen</h2>' +
+      '<div class="meldungen-liste meldungen-liste--alt">' + liste.map(zeileHtml).join('') + '</div>' : '';
+  }
+
+  function fuellen(ziel, html) {
+    if (!ziel) return;
+    ziel.innerHTML = html;
+    ziel.hidden = !html;
   }
 
   /* Die Startseite zeigt höchstens drei aktuelle, bei gewählter Gemeinde nur deren. */
@@ -84,7 +91,7 @@
   function bandHtml(b) {
     var m = window.ChurchDesk.maskiert;
     return '<div class="container-x meldeband-innen">' +
-      '<a class="meldeband-text" href="/meldungen/?id=' + m(b.id) + '"><strong>Wichtig</strong><span>' + m(b.titel) + '</span></a>' +
+      '<a class="meldeband-text" href="/aktuelles/?id=' + m(b.id) + '"><strong>Wichtig</strong><span>' + m(b.titel) + '</span></a>' +
       '<button type="button" class="meldeband-zu" aria-label="Meldung ausblenden">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
       '</button></div>';
@@ -154,7 +161,7 @@
   function start() {
     if (!window.ChurchDesk) return;
     var m = /[?&]id=(\d+)(?:&|$)/.exec(location.search);
-    var einzel = m && document.querySelector('[data-meldung-inhalt]');
+    var einzel = m && document.querySelector('[data-geschichte-inhalt]');
     var uebersicht = document.querySelector('[data-meldungen]');
     var abschnitt = document.querySelector('[data-meldungen-start]');
 
@@ -162,14 +169,11 @@
       var jetzt = new Date();
       var oben = wichtige(alle, jetzt);
       if (bandOffen(oben, sessionStorage, einzel ? m[1] : '')) bandZeigen(oben);
-      if (einzel) {
-        var b = finden(alle, m[1], jetzt);
-        if (b) document.title = b.titel;
-        einzel.innerHTML = einzelHtml(b, jetzt, b && window.Geschichten.baumAus(b.langtext));
-        document.dispatchEvent(new CustomEvent('seite:bereit'));
-        return;
-      }
-      if (uebersicht) uebersicht.innerHTML = listeHtml(aufteilen(alle, jetzt));
+      /* Den einzelnen Beitrag zeichnet geschichten.js, gleich ob Meldung oder Blog. */
+      if (einzel) return;
+      var teile = aufteilen(alle, jetzt);
+      fuellen(uebersicht, aktuellHtml(teile.aktuell));
+      fuellen(document.querySelector('[data-meldungen-alt]'), altHtml(teile.vergangen));
       if (abschnitt) {
         startFuellen(abschnitt, alle);
         /* Die Gemeindewahl der Startseite steht am Wurzelelement; ändert sie sich, ändert sich die Auswahl. */
@@ -177,18 +181,16 @@
           .observe(document.documentElement, { attributes: true, attributeFilter: ['data-gemeinde'] });
       }
     }).catch(function () {
-      if (einzel) document.dispatchEvent(new CustomEvent('seite:fehler'));
-      if (einzel) einzel.innerHTML = window.Geschichten.fehlerSeite('Die Meldung lässt sich gerade nicht laden.');
-      else if (uebersicht) uebersicht.innerHTML = fehler('Die Meldungen lassen sich gerade nicht laden.');
+      if (!einzel && uebersicht) fuellen(uebersicht, fehler('Die neuesten Meldungen lassen sich gerade nicht laden.'));
     });
   }
 
-  if (typeof window !== 'undefined') window.Meldungen = { finden: finden };
+  if (typeof window !== 'undefined') window.Meldungen = { finden: finden, einzelHtml: einzelHtml };
   if (typeof document !== 'undefined') {
     if (document.readyState !== 'loading') start();
     else document.addEventListener('DOMContentLoaded', start);
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { istMeldung: istMeldung, stand: stand, aufteilen: aufteilen, ersterSatz: ersterSatz, zeileHtml: zeileHtml, listeHtml: listeHtml, finden: finden, einzelHtml: einzelHtml, fuerStart: fuerStart, wichtige: wichtige, bandHtml: bandHtml, bandOffen: bandOffen };
+    module.exports = { istMeldung: istMeldung, stand: stand, aufteilen: aufteilen, ersterSatz: ersterSatz, zeileHtml: zeileHtml, aktuellHtml: aktuellHtml, altHtml: altHtml, finden: finden, einzelHtml: einzelHtml, fuerStart: fuerStart, wichtige: wichtige, bandHtml: bandHtml, bandOffen: bandOffen };
   }
 })();

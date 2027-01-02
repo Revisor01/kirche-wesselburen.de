@@ -171,8 +171,8 @@
     });
     document.addEventListener('seite:fehler', function () { aufruf(); ereignis('ChurchDesk nicht erreichbar', { seite: location.pathname }); });
 
-    /* Einzelne Termine, Geschichten und Meldungen heißen erst nach dem Laden richtig; so lange wartet der Aufruf. */
-    var einzeln = /^\/(?:termine|geschichten|meldungen)\/$/.test(location.pathname)
+    /* Einzelne Termine und Beiträge heißen erst nach dem Laden richtig; so lange wartet der Aufruf. */
+    var einzeln = /^\/(?:termine|aktuelles)\/$/.test(location.pathname)
       && (/[?&](?:id|eventId|postId)=\d+/.test(location.search) || /^#\d+$/.test(location.hash));
     if (einzeln) setTimeout(aufruf, 10000); else aufruf();
 

@@ -59,9 +59,19 @@ test('Bilder im Text nur aus ChurchDesk', () => {
   assert.equal(reinigen(img('https://edge.churchdesk.com.fremd.example/a.jpg')), '');
 });
 
-test('Übersicht und Startseite nehmen Blogbeiträge auf und kennen die übernommenen', () => {
-  assert.ok(lies('layouts/geschichte/list.html').includes('data-geschichten="{{ partial "blognummern.html" . | jsonify }}"'));
-  assert.ok(lies('layouts/partials/geschichten-start.html').includes('data-hoechstens="3"'));
+test('Blogbeiträge aus ChurchDesk kommen zu „Aktuelles“, nie zwischen die Geschichten', () => {
+  assert.ok(lies('layouts/aktuelles/list.html').includes('data-geschichten="{{ partial "blognummern.html" . | jsonify }}"'));
+  assert.ok(lies('layouts/partials/aktuelles-start.html').includes('data-hoechstens="3"'));
+  for (const datei of ['layouts/geschichte/list.html', 'layouts/partials/herz-start.html']) assert.doesNotMatch(lies(datei), /data-geschichten/, datei);
+});
+
+test('Jede Geschichte zu einem Lebensfest erscheint auf dessen Seite und führt am Ende dorthin', () => {
+  const ordner = path.join(__dirname, '../content/geschichten');
+  const feste = fs.readdirSync(ordner).map((d) => (fs.readFileSync(path.join(ordner, d), 'utf8').match(/^lebensfest: (\S+)$/m) || [])[1]).filter(Boolean);
+  assert.deepEqual([...feste].sort(), ['abschied', 'konfirmation', 'taufe', 'trauung']);
+  for (const f of feste) assert.ok(fs.existsSync(path.join(__dirname, `../content/segen/${f}.md`)), f);
+  assert.ok(lies('layouts/segen/single.html').includes('"Params.lebensfest" .File.ContentBaseName'));
+  assert.ok(lies('layouts/partials/beitrag.html').includes('site.GetPage (printf "/segen/%s" .)'));
 });
 
 test('Die einzelne Geschichte nennt Monat und Jahr nach Ortszeit Berlin, gleich auf welchem Gerät', () => {

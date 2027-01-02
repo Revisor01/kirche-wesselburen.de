@@ -7,7 +7,6 @@ vorspann: "Die Kita Tausendfüßler hat sich wieder am Aktionstag gegen häuslic
 bild: https://edge.churchdesk.com/blog-244845/span12_16-9/public/o/2729/tmpfjhkgzhe_orange-16zu9.jpg
 bildAlt: "Zwei Frauen in der Bäckerei zeigen bedruckte Brötchentüten zum Aktionstag"
 bildCredit: "Ina Brinkmann"
-namensform: anonym
 ---
 
 Wie in fast jedem Jahr hat sich die Kita Tausendfüßler in Wesselburen am bundesweiten Aktionstag gegen häusliche Gewalt beteiligt.

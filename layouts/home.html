@@ -89,30 +89,10 @@
   </div>
 </section>
 
-{{- /* Steht erst mit einer aktuellen Meldung da; ein leerer Kasten hilft niemandem. */ -}}
-{{- with site.GetPage "/meldungen" }}{{ if partial "sichtbar.html" . }}
-<section class="week meldungen-start" id="meldungen" data-meldungen-start hidden>
-  <div class="container-x">
-    <div class="week-head">
-      <div>
-        <h2 class="week-title">Meldungen</h2>
-      </div>
-    </div>
+{{- /* Erst was ansteht, dann was hier geschieht und was wir feiern; Neuigkeiten folgen danach. */ -}}
+{{ partial "herz-start.html" . }}
 
-    <div class="meldungen-liste" data-meldungen-start-liste></div>
-
-    <div class="week-foot">
-      <a href="{{ .RelPermalink }}" class="btn">
-        Alle Meldungen
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-{{ end }}{{ end }}
-
-{{- /* Geschichten direkt nach den Terminen: was ansteht, zieht an; was geschah, zeigt, warum es lohnt. */ -}}
-{{ partial "geschichten-start.html" . }}
+{{ partial "kasualien.html" . }}
 
 {{- /* Was uns besonders macht — aus den Projekt-Seiten */}}
 {{ $projekte := where site.RegularPages "Type" "projekt" }}
@@ -154,9 +134,9 @@
   </section>
 {{ end }}
 
-{{ partial "letzte-predigt.html" . }}
+{{ partial "aktuelles-start.html" . }}
 
-{{ partial "kasualien.html" . }}
+{{ partial "letzte-predigt.html" . }}
 
 {{ partial "team.html" . }}
 

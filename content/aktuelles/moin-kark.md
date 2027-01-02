@@ -7,7 +7,6 @@ vorspann: "Alle Gottesdienste, Konzerte und Veranstaltungen in Dithmarschen auf 
 bild: https://edge.churchdesk.com/blog-247808/span12_16-9/public/o/2729/tmpl3dmsmkz_moin-kark-startseite.jpg
 bildAlt: "Gezeichnete Kirche mit Zwiebelturm und leuchtenden Fenstern in einer Winternacht"
 bildCredit: "Moin Kark"
-namensform: anonym
 ---
 
 Moin Kark ist da: Die Kirche in Dithmarschen hat jetzt eine eigene App. Auf einer Karte siehst du, was in den Gemeinden los ist: Gottesdienste, Konzerte, Gruppen und Veranstaltungen. Wesselburen ist natürlich dabei.

@@ -11,8 +11,11 @@
        "anriss" (.Params.lead | default .Params.kurzbeschreibung)) }}
 
   {{- /* Die Bausteine, in der Reihenfolge, in der sie gepflegt sind */ -}}
-  {{ range .Params.bausteine }}
-    {{ partial "baustein.html" (dict "b" . "seite" $) }}
+  {{- /* Nach dem ersten Abschnitt eine Geschichte dazu: sie sagt mehr als jede Beschreibung. */ -}}
+  {{ $geschichte := first 1 (where (partial "sichtbare.html" (where site.RegularPages "Type" "geschichte").ByDate.Reverse) "Params.lebensfest" .File.ContentBaseName) }}
+  {{ range $i, $b := .Params.bausteine }}
+    {{ partial "baustein.html" (dict "b" $b "seite" $) }}
+    {{ if eq $i 0 }}{{ range $geschichte }}<section class="herz herz--segen"><div class="container-x">{{ partial "herz-gross.html" . }}</div></section>{{ end }}{{ end }}
   {{ end }}
 
   {{- /* Fließtext aus dem Textfeld — für alles, was keinen Baustein braucht */ -}}

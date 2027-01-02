@@ -897,14 +897,14 @@ collections:
   slug: '{{slug}}'
   summary: '{{title}}'
   sortable_fields: [date, title]
-  description: 'Erzähltes aus dem Gemeindeleben. Wer vorkommt, muss einverstanden sein. Meldungen und Blog: in ChurchDesk.'
+  description: 'Das Herz der Website: erlebte Momente, groß erzählt. Wer vorkommt, muss einverstanden sein.'
   fields:
   - name: abschnitt_kopf
     label: 1 · Kopf der Geschichte
     widget: abschnitt
     required: false
     preview: false
-    hint: 'Überschrift, Anriss und Bild. Wer in einer Geschichte vorkommt, muss einverstanden sein; bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen. Kurze Meldungen gehören nicht hierher, sondern nach ChurchDesk.'
+    hint: 'Überschrift, Anriss und Bild. Wer in einer Geschichte vorkommt, muss einverstanden sein; bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen. Neuigkeiten gehören zu „Aktuelles“.'
   - name: title
     label: Überschrift
     widget: string
@@ -915,6 +915,19 @@ collections:
     date_format: DD.MM.YYYY
     time_format: false
     hint: Bestimmt die Reihenfolge. Am Ende der Geschichte stehen Monat und Jahr, im Kopf steht kein Datum.
+  - name: lebensfest
+    label: Gehört zu
+    widget: select
+    required: false
+    hint: 'Die neueste Geschichte erscheint auf der Seite dieses Lebensfests und führt am Ende dorthin.'
+    options:
+    - {label: Nichts davon, value: ''}
+    - {label: Taufe, value: taufe}
+    - {label: Konfi, value: konfirmation}
+    - {label: Trauung, value: trauung}
+    - {label: Abschied, value: abschied}
+    - {label: Seelsorge, value: seelsorge}
+    - {label: Rituale, value: rituale}
   - name: gemeinde
     label: Gemeinde
     widget: select
@@ -1007,6 +1020,126 @@ collections:
     widget: text
     required: false
     hint: Wird von Hand gepostet, nicht automatisch. Ein Satz, der neugierig macht, dann der Link auf die Geschichte.
+  - name: socialBild
+    label: Bild für Instagram (quadratisch)
+    widget: image
+    required: false
+    hint: 'Leer = das Bild oben wird genommen. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
+  - name: abschnitt_einstellungen
+    label: 4 · Sichtbarkeit
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Ob die Geschichte schon erscheint.'
+  - name: draft
+    label: Entwurf
+    widget: boolean
+    required: false
+    default: true
+    hint: 'Mit Haken erscheint die Seite nicht auf der Website. Gut zum Vorbereiten.'
+
+
+- name: aktuelles
+  label: 📰 Aktuelles
+  label_singular: Beitrag
+  folder: content/aktuelles
+  create: true
+  slug: '{{slug}}'
+  summary: '{{title}}'
+  sortable_fields: [date, title]
+  description: 'Neuigkeiten mit Datum. Blog und Meldungen aus ChurchDesk erscheinen hier von selbst.'
+  fields:
+  - name: abschnitt_kopf
+    label: 1 · Kopf des Beitrags
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Überschrift, Anriss und Bild. Wer in einem Beitrag vorkommt, muss einverstanden sein; bei Trauerfeiern, Taufen und allem, was Kinder und Jugendliche betrifft, besonders sorgfältig. Im Zweifel anonym erzählen.'
+  - name: title
+    label: Überschrift
+    widget: string
+    hint: 'Sagt, worum es geht, z. B. „300 Euro für Mohltied“.'
+  - name: date
+    label: Wann war das?
+    widget: datetime
+    date_format: DD.MM.YYYY
+    time_format: false
+    hint: Bestimmt die Reihenfolge. Der neueste Beitrag steht oben.
+  - name: gemeinde
+    label: Gemeinde
+    widget: select
+    required: false
+    hint: 'Der Beitrag bekommt die Farbe dieser Gemeinde und erscheint nur auf Websites, die diese Gemeinde zeigen. Leer = ganzes Kirchspiel.'
+    options:
+    - label: Wesselburen
+      value: wessel
+    - label: Neuenkirchen
+      value: neuen
+    - label: Büsum
+      value: buesum
+    - label: Urlauberseelsorge
+      value: urlauber
+    - label: Helgoland
+      value: helgoland
+    - label: Ganzes Kirchspiel
+      value: ''
+  - name: vorspann
+    label: Anriss
+    widget: text
+    required: false
+    hint: Ein, zwei Sätze mit dem Wichtigsten. Steht groß unter der Überschrift und auf der Kachel.
+  - name: bild
+    label: Bild
+    widget: image
+    required: false
+    hint: 'Das Bild zum Beitrag. Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.'
+  - name: bildCredit
+    label: Bildnachweis
+    widget: string
+    required: false
+    hint: Wer hat das Foto gemacht? Pflicht, sobald ein Bild gewählt ist.
+  - name: bildAlt
+    label: Bildbeschreibung (für Screenreader)
+    widget: string
+    required: false
+    hint: Was ist zu sehen? Ein kurzer Satz.
+  - name: abschnitt_inhalt
+    label: 2 · Der Beitrag
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Der Text und wer ihn aufgeschrieben hat.'
+  - name: body
+    label: Der Beitrag
+    widget: markdown
+    hint: 'Das Wichtigste zuerst, kurze Absätze. Ein hervorgehobener Satz mit > am Zeilenanfang.'
+  - name: aufgeschriebenVon
+    label: Aufgeschrieben von
+    widget: string
+    required: false
+    hint: Steht klein unter dem Beitrag. Leer = keine Nennung.
+  - name: entwurf
+    label: Noch Entwurf
+    widget: boolean
+    required: false
+    default: false
+    hint: 'Angekreuzt = erscheint nur in der Vorschau, nicht auf den Websites der Gemeinden. Haken weg, sobald der Text fertig ist.'
+  - name: abschnitt_social
+    label: 3 · Instagram und Facebook
+    widget: abschnitt
+    required: false
+    preview: false
+    hint: 'Für den Beitrag in den sozialen Netzwerken. Auf der Website steht das nicht.'
+  - name: instagram
+    label: Link zum Instagram-Beitrag
+    widget: string
+    required: false
+    hint: Die Adresse des konkreten Beitrags, nicht des Profils. Erscheint unter dem Beitrag.
+  - name: facebook
+    label: Link zum Facebook-Beitrag
+    widget: string
+    required: false
+    hint: Die Adresse des konkreten Beitrags, nicht der Seite.
   - name: socialBild
     label: Bild für Instagram (quadratisch)
     widget: image
@@ -1424,22 +1557,22 @@ collections:
       - {label: Urlauberseelsorge, value: urlauber}
       - {label: Helgoland, value: helgoland}
       hint: 'Leer = die Seite steht immer da. Sonst nur, solange eine der angekreuzten Gemeinden eingeschaltet ist.'
-  - name: uebersicht-meldungen
-    label: Meldungen
-    file: content/meldungen/_index.md
+  - name: uebersicht-aktuelles
+    label: Aktuelles
+    file: content/aktuelles/_index.md
     fields:
     - name: abschnitt_kopf
       label: 1 · Kopf der Übersicht
       widget: abschnitt
       required: false
       preview: false
-      hint: 'Die Übersicht der Meldungen; die Meldungen selbst kommen aus ChurchDesk. Was ganz oben auf der Seite /meldungen/ steht.'
+      hint: 'Die Übersicht der Neuigkeiten. Was ganz oben auf der Seite /aktuelles/ steht.'
     - name: imFuss
       label: Ganz unten auf jeder Seite verlinken
       widget: boolean
       required: false
       default: false
-      hint: 'Mit Haken steht ein Link auf die Meldungen in der untersten Zeile jeder Seite, neben Impressum und Datenschutz.'
+      hint: 'Mit Haken steht ein Link auf „Aktuelles“ in der untersten Zeile jeder Seite, neben Impressum und Datenschutz.'
     - name: kachelTitel
       label: Große Überschrift
       widget: string
@@ -1475,7 +1608,7 @@ collections:
       required: false
       preview: false
       hint: 'Steht im Browser-Tab, im Menü und bei Google.'
-    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /meldungen/ im Browser-Tab und im Menü.'}
+    - {name: title, label: Titel, widget: string, hint: 'Name der Seite /aktuelles/ im Browser-Tab und im Menü.'}
     - name: description
       label: Beschreibung für Google
       widget: text

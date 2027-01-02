@@ -210,6 +210,7 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 - Die Taufseite zeigte beliebige Wesselburener Termine und war fälschlich nur dieser Gemeinde zugeordnet.
 
 ### Geändert
+- Geschichten und Neuigkeiten sind getrennt: „Geschichten“ erzählt von Taufen, Trauungen und Abschieden, groß auf der Startseite und auf den Seiten der Lebensfeste. „Aktuelles“ sammelt Meldungen und Beiträge.
 - Startseite auf dem Handy kürzer: Lebensfeste und Menschen stehen in kompakten Karten.
 - Die Kinderkonzerte sind neu beschrieben: eine Woche im Juni mit dem Duo Pertar für Kitas und Grundschulen. Die Musikseite zeigt das Musikjahr mit Kinderkonzerten, Festival und Orgelsommer.
 - Die beiden Haltungspapiere zur Landtagswahl liegen jetzt direkt auf der Website.

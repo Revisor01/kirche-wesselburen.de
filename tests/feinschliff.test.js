@@ -11,7 +11,7 @@ test('Lesetexte: eine Spalte in Textgröße mit höchstens 34rem, auf Predigt, G
   assert.match(css, /\.seite-body > \*, \.kasu-body:not\(\.kasu-wissen__fragen\) > \* \{ max-width: 34rem; \}/);
   assert.match(css, /\.seite-body, \.seite-body p,[^{]*\{ font-size: var\(--t-text\); line-height: 1\.7; \}/);
   assert.match(css, /@media \(min-width: 1100px\) \{\n  \.lese:has\(> \.lese-rand\) \{ grid-template-columns: minmax\(0, 34rem\) minmax\(0, 22rem\); justify-content: space-between; \}\n  \.lese-rand \{ position: sticky;/);
-  for (const datei of ['layouts/predigt/single.html', 'layouts/geschichte/single.html', 'layouts/page.html']) {
+  for (const datei of ['layouts/predigt/single.html', 'layouts/partials/beitrag.html', 'layouts/page.html']) {
     const l = lies(datei);
     assert.match(l, /<div class="container-x lese">\n\s+<div class="[^"]*seite-body[^"]*lese-text">/, datei);
     assert.match(l, /<aside class="lese-rand[^"]*" aria-label="[^"]+">/, datei);
