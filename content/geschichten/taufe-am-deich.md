@@ -2,6 +2,7 @@
 # Platzhalter-Text, allgemein gehalten: durch eine erlebte Geschichte ersetzen.
 title: "Getauft, wo das Wasser hingehört"
 date: 2026-08-28
+lebensfest: taufe
 draft: false
 bild: /images/geschichten/taufe-am-deich.jpg
 bildAlt: Menschen stehen in der Brandung am Strand

@@ -1,0 +1,6 @@
+{{- /* Eine Geschichte als Karte, Hochformat, damit sie anders aussieht als eine Nachricht. Aufruf: {{ partial "herz-karte.html" $seite }} */ -}}
+<a class="herz-karte" href="{{ .RelPermalink }}">
+  <div class="herz-bild">{{ partial "herz-bild.html" (dict "seite" . "sizes" "(min-width: 900px) 40vw, 92vw") }}</div>
+  <h3 class="herz-titel">{{ .Title | markdownify }}</h3>
+  {{- with .Params.vorspann }}<p class="herz-anfang">{{ . | plainify | truncate 170 }}</p>{{ end }}
+</a>

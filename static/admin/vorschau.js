@@ -259,7 +259,7 @@
   const mantelKopf = (s, kinder) => h('article', { className: 'kasu', style: { '--c-this': `var(--c-${s.kopffarbe || 'besonderes'}, var(--fg))` } }, ...kinder);
 
   CMS.registerPreviewTemplate('segen', Vorlage(lebensfest, mantelFarbe));
-  for (const name of ['besonderes', 'geschichten', 'meldungen', 'gemeinden', 'predigten', 'termine', 'suenndag']) {
+  for (const name of ['besonderes', 'geschichten', 'aktuelles', 'gemeinden', 'predigten', 'termine', 'suenndag']) {
     CMS.registerPreviewTemplate('uebersicht-' + name, Vorlage(uebersicht, mantelKopf));
   }
   CMS.registerPreviewTemplate('gemeinden', Vorlage(einfach, mantelSchlicht));

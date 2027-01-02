@@ -1,6 +1,7 @@
 ---
 title: "Und dann fing es an zu regnen"
 date: 2026-09-07
+lebensfest: trauung
 draft: false
 bild: /images/geschichten/eine-trauung-im-regen.jpg
 bildAlt: Durchsichtiger Regenschirm mit Regentropfen

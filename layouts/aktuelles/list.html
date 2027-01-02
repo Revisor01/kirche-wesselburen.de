@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $farbwelt := .Params.kopffarbe | default "kirchspiel" -}}
+{{- /* Vor dem Inhalt, sonst blitzt bei einem einzelnen Beitrag erst die Übersicht auf. */ -}}
+<script>if (/[?&]id=\d+/.test(location.search)) document.documentElement.classList.add('eine-geschichte');</script>
+<article class="seite geschichte gesch-einzeln">
+  <div data-geschichte-inhalt aria-live="polite"><p class="container-x cd-lade termin-lade">Der Beitrag wird geladen …</p></div>
+  <div class="container-x termin-zurueck"><a href="{{ "/aktuelles/" | relURL }}" class="btn">Alles Aktuelle</a></div>
+</article>
+
+<article class="seite kasu gesch-uebersicht" style="--c-this: var(--c-{{ $farbwelt }}, var(--fg))">
+  {{ partial "seitenkopf.html" (dict "seite" . "farbe" $farbwelt) }}
+
+  {{- /* Kurze Meldungen aus ChurchDesk; ohne aktuelle bleibt der Abschnitt weg. */ -}}
+  <div class="container-x aktuelles-meldungen" data-meldungen aria-live="polite" hidden></div>
+
+  <div class="container-x gesch-liste">
+    {{- $alle := partial "sichtbare.html" .Pages.ByDate.Reverse }}
+    {{- /* geschichten.js zeigt nur Gemeinden mit Beiträgen; sonst führte ein Knopf ins Leere. */ -}}
+    <div class="gem-filter" role="group" aria-label="Nach Gemeinde filtern" data-gesch-filter hidden>
+      <button class="pill active" data-gesch="" type="button">Alle</button>
+      {{- range partialCached "aktive-gemeinden.html" "alle" }}
+        <button class="pill" data-gesch="{{ .slug }}" type="button"
+                style="--gc: {{ .farbe }}">{{ .name }}</button>
+      {{- end }}
+    </div>
+    <div class="gesch-raster" data-geschichten="{{ partial "blognummern.html" . | jsonify }}">
+      {{- range $alle }}
+        {{ partial "geschichte-karte.html" . }}
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="container-x aktuelles-alt" data-meldungen-alt hidden></div>
+</article>
+{{ end }}

@@ -32,7 +32,7 @@ test('über Abschnittsüberschriften steht keine kleine Zeile: nicht in Vorlagen
   assert.deepEqual(felder, ['    label: Kleine Zeile über der Überschrift'], 'nur im Kopf der einzelnen Seiten');
   assert.doesNotMatch(lies('static/admin/vorschau.js'), /section-label|m-label/);
   for (const datei of alleDateien('content/geschichten', '.md')) assert.doesNotMatch(lies(datei), /^anlass:/m, datei);
-  for (const datei of ['layouts/partials/geschichte-karte.html', 'layouts/geschichte/single.html', 'assets/js/geschichten.js']) assert.doesNotMatch(lies(datei), /anlass|karte-label|overline/i, datei);
+  for (const datei of ['layouts/partials/geschichte-karte.html', 'layouts/partials/beitrag.html', 'assets/js/geschichten.js']) assert.doesNotMatch(lies(datei), /anlass|karte-label|overline/i, datei);
 });
 
 test('die Infozeile bricht nicht bei fünf Angaben um: Spalten richten sich nach der Zahl der Angaben', () => {
@@ -102,7 +102,7 @@ test('In der Übersicht führt die neueste Geschichte über die ganze Breite, au
 });
 
 test('Eine Geschichte trägt den Farbkopf mit Foto, Monat und Jahr stehen am Ende', () => {
-  const v = lies('layouts/geschichte/single.html');
+  const v = lies('layouts/partials/beitrag.html');
   assert.match(v, /partial "seitenkopf\.html" \(dict "seite" \. "art" "farbe"/);
   assert.ok(v.includes('{{ time.Format "January 2006" .Date -}}'));
   assert.ok(!v.includes('gesch-kopf'));
@@ -145,14 +145,14 @@ test('Der Hero trägt keine Koordinaten- und Kirchenkreiszeile und keine Tafel',
 
 test('Startseiten-Abschnitte wiederholen ihre Überschrift nicht in einer Überzeile', () => {
   for (const [f, zeile] of [['layouts/home.html', 'Als Nächstes'], ['layouts/home.html', 'Was uns ausmacht'], ['layouts/home.html', 'Unsere Kirchen'],
-    ['layouts/partials/geschichten-start.html', 'Aktuelles'], ['layouts/partials/letzte-predigt.html', 'Zum Nachlesen'], ['layouts/partials/team.html', 'Wer wir sind']]) {
+    ['layouts/partials/herz-start.html', 'Aktuelles'], ['layouts/partials/letzte-predigt.html', 'Zum Nachlesen'], ['layouts/partials/team.html', 'Wer wir sind']]) {
     assert.ok(!lies(f).includes(`<div class="section-label">${zeile}</div>`), `${f}: ${zeile}`);
   }
-  assert.ok(!lies('layouts/partials/geschichten-start.html').includes('nicht in Zahlen'));
+  assert.ok(!lies('layouts/partials/herz-start.html').includes('nicht in Zahlen'));
 });
 
 test('Der Gottesdienstknopf ragt bei zwei Gemeindenamen nicht aus der Leiste', () => {
-  assert.match(lies('assets/css/sektion-navigation.css'), /@media \(max-width: 1519px\) \{ \.nav-inner:has\(\.nav-logo--mehrere\) \.nav-live-huelle \{ display: none !important; \} \}/);
+  assert.match(lies('assets/css/sektion-navigation.css'), /@media \(max-width: 1599px\) \{ \.nav-inner:has\(\.nav-logo--mehrere\) \.nav-live-huelle \{ display: none !important; \} \}/);
 });
 
 test('Markenzeichen zeigen den nächsten Termin aus ChurchDesk und tragen keine alten Kartenregeln mehr', () => {

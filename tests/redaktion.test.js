@@ -64,7 +64,7 @@ test('Die Konfiguration nutzt nur Angaben, die die Redaktion auch auswertet', ()
 
 test('Jede Sammlung erklärt in einer Zeile, wofür sie da ist', () => {
   const sammlungen = konfig.split(/^(?=- name: )/m).slice(1);
-  assert.equal(sammlungen.length, 13);
+  assert.equal(sammlungen.length, 14);
   const texte = {};
   for (const s of sammlungen) {
     const name = s.match(/^- name: (.+)$/m)[1];
@@ -73,7 +73,7 @@ test('Jede Sammlung erklärt in einer Zeile, wofür sie da ist', () => {
     assert.ok(text[1].length <= 110, `${name}: ${text[1].length} Zeichen`);
     texte[name] = text[1];
   }
-  for (const name of ['startseite', 'geschichten', 'gemeinden', 'predigten']) assert.match(texte[name], /ChurchDesk/, name);
+  for (const name of ['startseite', 'aktuelles', 'gemeinden', 'predigten']) assert.match(texte[name], /ChurchDesk/, name);
 });
 
 test('Anschrift, Öffnungszeit, Anreise und Karte einer Gemeinde lassen sich in der Redaktion pflegen', () => {
@@ -92,7 +92,7 @@ test('Gemeinden und Schwerpunkte einer Person lassen sich in der Redaktion pfleg
 
 test('Die Auswahl „Gemeinde“ nennt alle fünf Gemeinden und keine Farben', () => {
   const felder = [...konfig.matchAll(/^ {2}- name: gemeinde\n(?: {4}.*\n)+/gm)].map((m) => m[0]);
-  assert.equal(felder.length, 5);
+  assert.equal(felder.length, 6);
   for (const feld of felder) {
     const werte = [...feld.matchAll(/^ {6}value: (\S+)$/gm)].map((m) => m[1]).filter((w) => w !== "''");
     assert.deepEqual(werte, ['wessel', 'neuen', 'buesum', 'urlauber', 'helgoland']);
@@ -103,7 +103,7 @@ test('Die Auswahl „Gemeinde“ nennt alle fünf Gemeinden und keine Farben', (
 test('Jedes Bildfeld erinnert an Einwilligung und Bildnachweis', () => {
   const satz = 'Bitte nur Bilder, auf denen niemand zu erkennen ist oder deren Veröffentlichung die Abgebildeten zugestimmt haben (bei Kindern und Jugendlichen immer die Sorgeberechtigten). Bildnachweis eintragen.';
   const bildfelder = konfig.split('widget: image').length - 1;
-  assert.equal(bildfelder, 25);
+  assert.equal(bildfelder, 27);
   assert.equal(konfig.split(`${satz}'`).length - 1, bildfelder);
   assert.ok(lies('scripts/pruefe-cms-felder.py').includes(`BILDHINWEIS = '${satz}'`));
 });

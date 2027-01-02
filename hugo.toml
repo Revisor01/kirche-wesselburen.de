@@ -44,6 +44,12 @@ disableKinds = ["taxonomy", "term", "rss"]
   [cascade.target]
     path = "{/geschichten,/geschichten/**}"
 [[cascade]]
+  type = "aktuelles"
+  [cascade.params]
+    gemeinden = ["wessel", "neuen", "buesum", "urlauber"]
+  [cascade.target]
+    path = "{/aktuelles,/aktuelles/**}"
+[[cascade]]
   type = "predigt"
   [cascade.params]
     gemeinden = ["wessel", "neuen", "buesum", "urlauber"]

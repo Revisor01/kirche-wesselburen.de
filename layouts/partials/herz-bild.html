@@ -1,0 +1,6 @@
+{{- /* Bild einer Geschichte. Aufruf: (dict "seite" $s "sizes" "…") */ -}}
+{{- $s := .seite -}}
+{{- with $s.Params.bild }}
+  {{- if hasPrefix . "https://" }}<img src="{{ . }}" alt="{{ $s.Params.bildAlt }}" loading="lazy" decoding="async">
+  {{- else }}{{ partial "bild.html" (dict "src" . "alt" ($s.Params.bildAlt | default "") "variante" "kachel" "credit" ($s.Params.bildCredit | default "") "ohneNachweis" true "sizes" $.sizes "seite" $s.File.Path) }}{{ end }}
+{{- end -}}

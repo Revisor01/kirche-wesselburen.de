@@ -64,13 +64,13 @@ test('Karten, Listenzeilen und Kopf-Folien führen auf die Detailseite', () => {
   assert.match(lies('layouts/termine/list.html'), /data-termin-detail/);
 });
 
-test('Alte Verweise: eventId gilt wie id, postId führt zu den Geschichten', () => {
+test('Alte Verweise: eventId gilt wie id, postId führt zu „Aktuelles“', () => {
   assert.equal(termin.nummerAus('?eventId=69849801', ''), '69849801');
   assert.equal(termin.nummerAus('?x=1&eventId=5', ''), '5');
   assert.equal(termin.nummerAus('?eventId=5abc', ''), '');
   assert.equal(termin.nummerAus('?postId=245777', ''), '');
-  assert.equal(termin.umwegAus('?postId=245777'), '/geschichten/?id=245777');
-  assert.equal(termin.umwegAus('?a=1&postId=7&b=2'), '/geschichten/?id=7');
+  assert.equal(termin.umwegAus('?postId=245777'), '/aktuelles/?id=245777');
+  assert.equal(termin.umwegAus('?a=1&postId=7&b=2'), '/aktuelles/?id=7');
   assert.equal(termin.umwegAus('?postId=7"onload='), '');
   assert.equal(termin.umwegAus('?id=7'), '');
   assert.equal(termin.umwegAus('?eventId=7'), '');

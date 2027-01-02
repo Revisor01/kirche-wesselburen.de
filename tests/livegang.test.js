@@ -58,8 +58,8 @@ test('alte Links auf einzelne Termine und Beiträge behalten ihre Nummer', () =>
   assert.equal(ziel('/details/event/49779896'), '/termine/?id=49779896');
   assert.equal(ziel('/b/familiengottesdienst-an-heiligabend-mit-den-konfirmand-innen-55914747'), '/termine/?id=55914747');
   assert.equal(ziel('/b/lichterfahrt-2026-43678699/'), '/termine/?id=43678699');
-  assert.equal(ziel('/details/blog/248504'), '/geschichten/?id=248504');
-  assert.equal(ziel('/b/neues-vom-turm-248504'), '/geschichten/?id=248504');
+  assert.equal(ziel('/details/blog/248504'), '/aktuelles/?id=248504');
+  assert.equal(ziel('/b/neues-vom-turm-248504'), '/aktuelles/?id=248504');
   assert.equal(ziel('/details/predigt/224560'), '/predigten/');
   assert.equal(ziel('/details/event/abc'), null);
 });

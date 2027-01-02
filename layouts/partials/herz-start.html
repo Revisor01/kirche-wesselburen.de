@@ -1,0 +1,17 @@
+{{- /* Startseite: eine Geschichte groß, drei weitere darunter, direkt vor den Lebensfesten, von denen sie erzählen. */ -}}
+{{- $alle := partial "sichtbare.html" (where site.RegularPages "Type" "geschichte").ByDate.Reverse -}}
+{{- with $alle }}
+<section class="herz" id="geschichten">
+  <div class="container-x">
+    <h2 class="week-title">Geschichten</h2>
+    {{- range first 1 . }}{{ partial "herz-gross.html" . }}{{ end }}
+    {{- with first 3 (after 1 .) }}
+      <div class="herz-raster herz-raster--drei">{{ range . }}{{ partial "herz-karte.html" . }}{{ end }}</div>
+    {{- end }}
+    <div class="week-foot">
+      <a href="{{ "/geschichten" | relURL }}" class="btn">Alle Geschichten
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+{{- end }}

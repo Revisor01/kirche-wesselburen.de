@@ -129,6 +129,10 @@
         <a href="{{ "/geschichten" | relURL }}">Geschichten</a>
       {{- end }}
 
+      {{- with site.GetPage "/aktuelles" }}{{ if partial "sichtbar.html" . }}
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- end }}{{ end }}
+
       {{- with partial "sichtbare.html" (where site.RegularPages "Type" "predigt") }}
       <a href="{{ "/predigten" | relURL }}">Predigten</a>
       {{- end }}

@@ -1,0 +1,37 @@
+/* Geschichten: große Bilder und der Anfang des Textes, deutlich ruhiger als die Karten unter „Aktuelles“. */
+.herz { padding-block: var(--abschnitt); background: var(--bg); }
+.herz-bild { overflow: hidden; border-radius: var(--rund); background: var(--linie); }
+.herz-bild picture { display: block; height: 100%; }
+.herz-bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.herz-gross, .herz-karte { color: var(--fg); text-decoration: none; }
+.herz-titel { margin: 0; font-family: 'Spectral', serif; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+.herz-anfang { margin: 0; font-size: var(--t-text); line-height: 1.6; text-wrap: pretty; }
+.herz-gross { display: grid; gap: var(--s4); }
+.herz-gross .herz-bild { aspect-ratio: 4 / 3; }
+.herz-gross .herz-titel { font-size: var(--t-titel); line-height: 1.04; letter-spacing: -.025em; }
+.herz-gross .herz-text { display: grid; gap: var(--s3); align-content: center; justify-items: start; }
+.herz-gross .herz-anfang { font-family: 'Spectral', serif; font-size: var(--t-karte); line-height: 1.45; max-width: 34rem; }
+.herz-raster { display: grid; gap: var(--s6) var(--s4); margin-top: var(--s6); }
+.herz-karte { display: grid; gap: var(--s2); align-content: start; }
+.herz-karte .herz-bild { aspect-ratio: 4 / 3; }
+.herz-karte .herz-titel { font-size: var(--t-gross); line-height: 1.1; }
+.herz-liste { padding-block: var(--abschnitt); }
+.herz--segen { background: var(--surface); }
+.herz-weg { padding-bottom: var(--s6); }
+.aktuelles-meldungen { padding-top: var(--s6); }
+.aktuelles-alt { padding-bottom: var(--abschnitt); }
+.aktuelles-meldungen > *, .aktuelles-alt > * { max-width: 62rem; }
+.gesch-start .meldungen-start { padding: 0 0 var(--s6); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.herz-gross, .herz-karte):hover .herz-titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+}
+@media (min-width: 700px) {
+  .herz-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .herz-karte .herz-bild { aspect-ratio: 4 / 5; }
+  .herz-liste .herz-karte .herz-bild { aspect-ratio: 1; }
+}
+@media (min-width: 900px) {
+  .herz-gross { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); }
+  .herz-gross .herz-bild { aspect-ratio: 5 / 4; }
+  .herz-raster--drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

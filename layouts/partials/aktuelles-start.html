@@ -1,0 +1,27 @@
+{{- /* Aktuelles auf der Startseite: kurze Meldungen als Zeilen, darunter die drei neuesten Beiträge; geschichten.js mischt Blogbeiträge aus ChurchDesk darunter. */ -}}
+{{- $alle := partial "sichtbare.html" (where site.RegularPages "Type" "aktuelles") -}}
+{{- with first 3 $alle.ByDate.Reverse }}
+<section class="week gesch-start" id="aktuelles">
+  <div class="container-x">
+    <div class="week-head">
+      <div>
+        <h2 class="week-title">Aktuelles</h2>
+      </div>
+    </div>
+    <div class="meldungen-start" id="meldungen" data-meldungen-start hidden>
+      <div class="meldungen-liste" data-meldungen-start-liste></div>
+    </div>
+    <div class="gesch-raster gesch-raster--start" data-geschichten="{{ partial "blognummern.html" . | jsonify }}" data-hoechstens="3">
+      {{- range . }}
+        {{ partial "geschichte-karte.html" . }}
+      {{- end }}
+    </div>
+    <div class="week-foot">
+      <a href="{{ "/aktuelles" | relURL }}" class="btn">
+        Alles Aktuelle
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{{- end }}

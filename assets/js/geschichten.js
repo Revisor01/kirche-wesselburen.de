@@ -1,4 +1,4 @@
-/* Blogbeiträge aus ChurchDesk (KAT: Blog) zwischen den Geschichten des Repos und als eigene Seite: /geschichten/?id=NUMMER. */
+/* Blogbeiträge aus ChurchDesk (KAT: Blog) zwischen den Beiträgen des Repos und als eigene Seite: /aktuelles/?id=NUMMER. */
 (function () {
   'use strict';
 
@@ -22,7 +22,7 @@
     var m = window.Fremdtext.maskiert;
     var a = document.createElement('a');
     a.className = 'gesch-karte';
-    a.href = '/geschichten/?id=' + b.id;
+    a.href = '/aktuelles/?id=' + b.id;
     a.dataset.gem = b.gemeinde.slug;
     a.dataset.datum = b.datum.toISOString();
     a.style.setProperty('--c-gesch', b.gemeinde.farbe);
@@ -78,8 +78,8 @@
     return new DOMParser().parseFromString(html || '', 'text/html').body;
   }
 
-  var FEHLT = '<div class="container-x termin-fehlt"><h1 class="week-title">Diese Geschichte finden wir nicht</h1>' +
-    '<p>Vielleicht wurde sie zurückgezogen. Alle anderen stehen in der Übersicht.</p></div>';
+  var FEHLT = '<div class="container-x termin-fehlt"><h1 class="week-title">Diesen Beitrag finden wir nicht</h1>' +
+    '<p>Vielleicht ist er schon älter oder wurde zurückgezogen. Alles Neue steht in der Übersicht.</p></div>';
 
   /* Gescheiterter Abruf ist etwas anderes als eine zurückgezogene Geschichte. */
   function fehlerSeite(text) {
@@ -99,9 +99,9 @@
         var fest = document.querySelector('[data-blog="' + m[1] + '"]');
         if (fest) { location.replace(fest.getAttribute('href')); return; }
         var b = auswaehlen(alle, [], jetzt).filter(function (x) { return String(x.id) === m[1]; })[0];
-        if (!b && window.Meldungen.finden(alle, m[1], jetzt)) { location.replace('/meldungen/?id=' + m[1]); return; }
-        if (b) document.title = b.titel;
-        ziel.innerHTML = b ? seite(b, baumAus(b.langtext)) : FEHLT;
+        var meldung = b ? null : window.Meldungen.finden(alle, m[1], jetzt);
+        if (b || meldung) document.title = (b || meldung).titel;
+        ziel.innerHTML = b ? seite(b, baumAus(b.langtext)) : meldung ? window.Meldungen.einzelHtml(meldung, jetzt, baumAus(meldung.langtext)) : FEHLT;
         document.dispatchEvent(new CustomEvent('seite:bereit'));
         return;
       }
@@ -111,7 +111,7 @@
     }).catch(function () {
       /* Die Übersicht trägt ihre eigenen Geschichten; nur die einzelne Seite steht sonst leer da. */
       if (ziel) document.dispatchEvent(new CustomEvent('seite:fehler'));
-      if (ziel) ziel.innerHTML = fehlerSeite('Die Geschichte lässt sich gerade nicht laden.');
+      if (ziel) ziel.innerHTML = fehlerSeite('Der Beitrag lässt sich gerade nicht laden.');
     });
   }
 
